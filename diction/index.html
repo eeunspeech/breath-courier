@@ -1,0 +1,1579 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta name="theme-color" content="#4ba3e3" />
+<title>발음 배틀 게임 · 스피치 도구</title>
+<style>
+  :root{
+    --sky-top:#4ba3e3; --sky-mid:#8fcbf3; --sky-bot:#ffe0b5;
+    --surface:rgba(255,255,255,.92); --surface-2:rgba(255,255,255,.68); --solid:#ffffff;
+    --border:rgba(27,54,77,.13); --ink:#1b364d; --ink-soft:#4a6883;
+    --accent:#e86a33; --accent-press:#c9521f;
+    --sweet:#1a9c72; --warn:#d9931f; --danger:#d94c4c; --sky:#2e7fb8;
+    --shadow:0 12px 32px rgba(27,54,77,.16);
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --sky-top:#13223b; --sky-mid:#1f3c63; --sky-bot:#473957;
+      --surface:rgba(16,30,50,.88); --surface-2:rgba(16,30,50,.62); --solid:#15263e;
+      --border:rgba(255,255,255,.15); --ink:#f2f6fb; --ink-soft:#b8c9de;
+      --accent:#ff8c52; --accent-press:#e6733b;
+      --sweet:#3ad4a0; --warn:#f5b94c; --danger:#ff6e6e; --sky:#7cc4f5;
+      --shadow:0 14px 36px rgba(0,0,0,.42);
+    }
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  [hidden]{display:none !important}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; min-height:100dvh; color:var(--ink); font-size:17px; line-height:1.5;
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",Pretendard,"Malgun Gothic",sans-serif;
+    background:linear-gradient(180deg,var(--sky-top) 0%,var(--sky-mid) 46%,var(--sky-bot) 100%) fixed;
+    padding-bottom:max(28px,env(safe-area-inset-bottom));
+  }
+  button,input,select,textarea{font:inherit;color:inherit}
+  button{cursor:pointer}
+  .topbar{width:100%;max-width:592px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) 16px 6px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .nav-btn,.name-chip{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--border);background:var(--surface-2);color:var(--ink);font-size:14.5px;font-weight:800;text-decoration:none;backdrop-filter:blur(10px);white-space:nowrap}
+  .name-chip{max-width:56vw;overflow:hidden;text-overflow:ellipsis}
+  .name-chip.set{border-color:var(--accent);color:var(--accent);background:var(--surface)}
+  .wrap{width:100%;max-width:560px;margin:0 auto;padding:0 16px 10px}
+  section[hidden]{display:none}
+  .head{text-align:center;padding:4px 0 14px}
+  .head h1{margin:0 0 6px;font-size:clamp(24px,6.8vw,32px);font-weight:900;letter-spacing:-.8px;line-height:1.2}
+  .head p{margin:0;font-size:15px;color:var(--ink);opacity:.86;font-weight:600;line-height:1.5}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:24px;box-shadow:var(--shadow);padding:18px;backdrop-filter:blur(12px);margin-bottom:14px}
+  .card.center{text-align:center}
+  .card-title{font-size:15px;font-weight:900;color:var(--ink-soft);margin:0 0 10px}
+  .seg{display:grid;gap:7px;margin-bottom:8px}
+  .seg.seg4{grid-template-columns:1fr 1fr 1fr 1.35fr}
+  .seg-btn{appearance:none;border:1.5px solid var(--border);background:var(--surface-2);border-radius:14px;min-height:48px;font-size:13.5px;font-weight:800;color:var(--ink);padding:4px 2px;line-height:1.2;word-break:keep-all}
+  .seg-btn.active{border-color:var(--accent);background:rgba(232,106,51,.16);color:var(--accent)}
+  .field-label{display:block;font-size:13.5px;font-weight:800;color:var(--ink-soft);margin:2px 0 5px}
+  .row{display:flex;gap:8px;align-items:center}
+  .row.wrap-row{flex-wrap:wrap;margin-top:8px}
+  .select,.text-input{flex:1;min-width:0;min-height:48px;border-radius:14px;border:1.5px solid var(--border);background:var(--surface-2);padding:0 12px;font-size:16px;font-weight:800;outline:none}
+  .select:focus,.text-input:focus{border-color:var(--accent)}
+  .stage-list{display:grid;gap:6px;margin:12px 0}
+  .stage-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border:1px solid var(--border);border-radius:12px;background:var(--surface-2);font-size:14.5px;font-weight:800}
+  .stage-row span{color:var(--ink-soft);font-size:13px;font-weight:700}
+  .notice-soft{margin:8px 0;padding:10px 12px;border-radius:12px;background:rgba(46,127,184,.13);font-size:13.5px;font-weight:700;line-height:1.5;color:var(--ink)}
+  .notice-soft.warn{background:rgba(217,147,31,.18)}
+  .notice-soft[hidden]{display:none}
+  .switch-row{display:flex;align-items:center;gap:8px;margin:8px 0 10px;font-size:14px;font-weight:800;color:var(--ink-soft);min-height:44px}
+  .switch-row input{width:22px;height:22px;accent-color:var(--accent)}
+  .btn{appearance:none;border:1px solid var(--border);background:var(--surface-2);color:var(--ink);border-radius:999px;min-height:52px;padding:0 18px;font-weight:900;font-size:16.5px;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:transform .08s ease;width:100%}
+  .btn:active{transform:scale(.98)}
+  .btn:disabled{opacity:.45}
+  .btn.primary{background:var(--accent);border-color:transparent;color:#fff;box-shadow:0 8px 20px rgba(232,106,51,.32)}
+  .btn.primary:active{background:var(--accent-press)}
+  .btn.big{min-height:60px;font-size:19px}
+  .btn.sm{min-height:46px;font-size:14px;padding:0 13px;width:auto;flex:0 0 auto}
+  .btn.danger-soft{color:var(--danger);border-color:rgba(217,76,76,.4);background:rgba(217,76,76,.1)}
+  .hint{margin:10px 2px 0;font-size:13px;color:var(--ink-soft);line-height:1.55;font-weight:600}
+  .best-box{font-size:16px;font-weight:800;line-height:1.6}
+  .best-box b{font-size:24px;color:var(--accent)}
+  /* editor */
+  .view-head{display:flex;align-items:center;gap:10px;margin:2px 0 12px}
+  .view-head h2{margin:0;font-size:20px;font-weight:900;letter-spacing:-.4px}
+  .edit-list{display:grid;gap:8px;margin-bottom:10px}
+  .edit-item{display:flex;gap:8px;align-items:flex-start}
+  .edit-item textarea{flex:1;min-width:0;min-height:50px;border-radius:14px;border:1.5px solid var(--border);background:var(--surface-2);padding:10px 12px;font-size:16px;font-weight:700;line-height:1.45;resize:vertical;outline:none}
+  .edit-item textarea:focus{border-color:var(--accent)}
+  .del-btn{appearance:none;flex:0 0 auto;width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(217,76,76,.4);background:rgba(217,76,76,.1);color:var(--danger);font-size:19px;font-weight:900;line-height:1}
+  .edit-empty{font-size:13.5px;color:var(--ink-soft);font-weight:700;padding:6px 2px}
+  .io-text{width:100%;min-height:120px;border-radius:14px;border:1.5px solid var(--border);background:var(--surface-2);padding:12px;font-size:13px;font-weight:600;line-height:1.5;resize:vertical;outline:none;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  /* stage intro / done / final */
+  .stage-badge{display:inline-block;padding:6px 16px;border-radius:999px;background:rgba(232,106,51,.16);color:var(--accent);font-size:19px;font-weight:900;margin:2px 0 8px}
+  .intro-meta{font-size:16px;font-weight:800;color:var(--ink-soft);margin-bottom:8px}
+  .intro-tip{font-size:14.5px;font-weight:700;line-height:1.55;color:var(--ink);background:var(--surface-2);border:1px solid var(--border);border-radius:14px;padding:12px 14px;margin:8px 0 14px;text-align:left}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+  .stat{background:var(--surface-2);border:1px solid var(--border);border-radius:14px;padding:10px 8px}
+  .stat span{display:block;font-size:12.5px;color:var(--ink-soft);font-weight:700}
+  .stat b{display:block;font-size:19px;font-weight:900;margin-top:2px}
+  .tip{background:rgba(26,156,114,.14);border-radius:14px;padding:12px 14px;font-size:14.5px;font-weight:700;line-height:1.55;text-align:left;margin:10px 0}
+  .res-label{font-size:15px;font-weight:800;color:var(--accent)}
+  /* battle */
+  .battle-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 0 10px}
+  .lvl-pill{display:inline-flex;align-items:center;min-height:34px;padding:0 13px;border-radius:999px;background:rgba(46,127,184,.16);color:var(--sky);font-size:14px;font-weight:900}
+  .idx-pill{font-size:15px;font-weight:900;color:var(--ink);font-variant-numeric:tabular-nums}
+  .mini-btn{appearance:none;min-height:44px;padding:0 12px;border-radius:999px;border:1px solid var(--border);background:var(--surface-2);font-size:13.5px;font-weight:800;color:var(--ink);white-space:nowrap}
+  .battle-card{padding-top:16px}
+  .timer-row{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+  .stage-timer{flex:0 0 auto;font-size:34px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-1px;min-width:108px;color:var(--sweet)}
+  .stage-timer .unit{font-size:.42em;font-weight:800;color:var(--ink-soft);margin-left:2px}
+  .stage-timer.warn{color:var(--warn)}
+  .stage-timer.danger{color:var(--danger);animation:blink .6s steps(2,start) infinite}
+  @keyframes blink{50%{opacity:.45}}
+  .time-track{flex:1;height:14px;border-radius:999px;background:rgba(27,54,77,.14);overflow:hidden}
+  .time-fill{height:100%;width:100%;border-radius:999px;background:var(--sweet);transition:width .1s linear}
+  .time-fill.warn{background:var(--warn)}
+  .time-fill.danger{background:var(--danger)}
+  .sentence-wrap{display:flex;align-items:center;justify-content:center;min-height:200px;padding:10px 2px}
+  .sentence{font-size:clamp(25px,7vw,34px);font-weight:900;line-height:1.66;letter-spacing:-.4px;word-break:keep-all;text-align:center}
+  .sentence .d-ok{background:rgba(26,156,114,.2);border-bottom:4px solid var(--sweet);border-radius:6px;padding:0 2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+  .sentence .d-bad{background:rgba(217,76,76,.22);border-bottom:4px solid var(--danger);border-radius:6px;padding:0 2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+  .hear-line{text-align:center;font-size:14px;font-weight:700;color:var(--ink-soft);min-height:22px;line-height:1.45;word-break:keep-all}
+  .hear-line.live{color:var(--sweet)}
+  .feedback{border-radius:16px;padding:12px 14px;margin-top:10px;text-align:center}
+  .feedback[hidden]{display:none}
+  .feedback.pass{background:rgba(26,156,114,.16)}
+  .feedback.miss{background:rgba(217,76,76,.14)}
+  .fb-title{font-size:22px;font-weight:900;line-height:1.25}
+  .feedback.pass .fb-title{color:var(--sweet)}
+  .feedback.miss .fb-title{color:var(--danger)}
+  .fb-sub{font-size:14.5px;font-weight:800;color:var(--ink);margin-top:2px}
+  .fb-heard{font-size:12.5px;font-weight:600;color:var(--ink-soft);margin-top:4px;line-height:1.45;word-break:keep-all}
+  .actions{display:grid;gap:8px;margin-top:12px}
+  .actions.two{grid-template-columns:1fr 1fr}
+  /* final */
+  .res-name{font-size:clamp(23px,6.4vw,29px);font-weight:900;letter-spacing:-.6px;margin:4px 0 6px;line-height:1.25}
+  .final-score{display:flex;align-items:baseline;justify-content:center;gap:6px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+  .final-score #finalScore{font-size:clamp(60px,18vw,88px);font-weight:900;letter-spacing:-2px;line-height:1.05}
+  .final-score .unit{font-size:22px;font-weight:800;color:var(--ink-soft)}
+  .rank-pill{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;background:var(--accent);color:#fff;font-size:19px;font-weight:900;margin-left:6px;align-self:center}
+  .final-rank-desc{font-size:16.5px;font-weight:900;color:var(--accent);margin:6px 0 4px;line-height:1.4}
+  .final-breakdown{font-size:13px;font-weight:700;color:var(--ink-soft);line-height:1.6;margin:2px 0 6px;word-break:keep-all}
+  .share-cue{margin-top:12px;padding:10px 12px;border-radius:12px;background:rgba(232,106,51,.14);font-size:14.5px;font-weight:800}
+  .local-note{margin-top:8px;font-size:12px;color:var(--ink-soft);line-height:1.45;font-weight:600}
+  .banner{position:fixed;top:max(14px,env(safe-area-inset-top));left:50%;transform:translate(-50%,-14px);opacity:0;pointer-events:none;z-index:60;background:var(--accent);color:#fff;padding:11px 18px;border-radius:999px;font-weight:900;font-size:16px;box-shadow:0 8px 24px rgba(0,0,0,.22);transition:all .2s ease;max-width:92vw;text-align:center}
+  .banner.show{opacity:1;transform:translate(-50%,0)}
+  .banner.good{background:var(--sweet)}
+  .modal{position:fixed;inset:0;background:rgba(10,24,40,.5);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:18px;z-index:100}
+  .modal[hidden]{display:none}
+  .modal-card{width:100%;max-width:400px;background:var(--solid);border:1px solid var(--border);border-radius:24px;padding:22px;box-shadow:var(--shadow)}
+  .modal-card h2{margin:0 0 6px;font-size:21px;font-weight:900}
+  .modal-desc{margin:0 0 14px;font-size:14px;color:var(--ink-soft);font-weight:600;line-height:1.5}
+  .name-input{width:100%;min-height:54px;border-radius:16px;border:1.5px solid var(--border);background:var(--surface-2);padding:0 16px;font-size:20px;font-weight:800;outline:none}
+  .name-input:focus{border-color:var(--accent)}
+  .modal-actions{display:flex;gap:8px;margin-top:14px}
+  .modal-actions .btn{flex:1;min-height:50px;font-size:16px;border-radius:999px;background:var(--surface-2)}
+  .modal-actions .btn.primary{background:var(--accent)}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="nav-btn" href="../hub/">← 도구 모음</a>
+  <button class="name-chip" id="nameChip" type="button">👤 이름 입력</button>
+</header>
+
+<div class="banner" id="banner" role="status" aria-live="polite"></div>
+
+<main class="wrap">
+
+  <!-- HOME -->
+  <section id="viewHome">
+    <div class="head">
+      <h1>👅 발음 배틀 게임</h1>
+      <p>문장을 소리 내어 읽으면 크롬이 듣고 자동 채점! 초록은 패스, 빨강은 감점이에요.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🎤 배틀 준비</div>
+      <label class="field-label" for="packSelect">기관·문장 팩</label>
+      <div class="row">
+        <select id="packSelect" class="select"></select>
+        <button class="btn sm" id="openEditorBtn" type="button">✎ 편집</button>
+      </div>
+      <div class="stage-list" id="stageList"></div>
+      <div class="notice-soft" id="srNotice"></div>
+      <label class="switch-row"><input type="checkbox" id="sfxToggle" checked /> <span>🔊 효과음 (출발 · 패스 · 오답 · 결과)</span></label>
+      <button class="btn primary big" id="startBattleBtn" type="button">▶ 배틀 시작</button>
+      <p class="hint">문장을 소리 내어 읽으면 자동으로 채점돼요. 맞게 읽은 글자는 <b>초록(패스)</b>, 틀리거나 빠뜨린 글자는 <b>빨강(감점)</b>으로 표시돼요. 단계마다 제한 시간이 있고, 빨리 끝낼수록 스피드 보너스가 붙어요!</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🏆 내 최고 기록</div>
+      <div id="bestBox" class="best-box">아직 기록이 없어요 — 첫 배틀을 시작해 보세요!</div>
+    </div>
+  </section>
+
+  <!-- EDITOR -->
+  <section id="viewEditor" hidden>
+    <div class="view-head">
+      <button class="btn sm" id="editorBackBtn" type="button">← 돌아가기</button>
+      <h2>✎ 기관별 문장 편집기</h2>
+    </div>
+
+    <div class="card">
+      <div class="card-title">기관·팩 관리</div>
+      <label class="field-label" for="packNameInput">기관명(팩 이름)</label>
+      <div class="row">
+        <input id="packNameInput" class="text-input" type="text" maxlength="24" placeholder="예: 기본, 우리회사 연수원" />
+        <button class="btn sm" id="packRenameBtn" type="button">이름 저장</button>
+      </div>
+      <div class="row wrap-row">
+        <button class="btn sm" id="packNewBtn" type="button">＋ 새 기관 팩</button>
+        <button class="btn sm" id="packDupBtn" type="button">⧉ 복제</button>
+        <button class="btn sm danger-soft" id="packDeleteBtn" type="button">🗑 팩 삭제</button>
+        <button class="btn sm" id="packResetBtn" type="button">↺ 기본 문장 복원</button>
+      </div>
+      <p class="hint">문장은 이 기기에만 저장돼요. JSON이나 텍스트로 내보내 다른 강의 기기에서 그대로 불러올 수 있어요.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">단계별 문장 <span id="editCount" style="color:var(--accent);font-weight:800"></span></div>
+      <div class="seg seg4" id="editLevelTabs" role="group" aria-label="편집할 단계">
+        <button class="seg-btn active" data-lvl="0" type="button">1단계 입문</button>
+        <button class="seg-btn" data-lvl="1" type="button">2단계 중급</button>
+        <button class="seg-btn" data-lvl="2" type="button">3단계 고급</button>
+        <button class="seg-btn" data-lvl="3" type="button">4단계 끝판왕</button>
+      </div>
+      <div id="editSentenceList" class="edit-list"></div>
+      <button class="btn" id="addSentenceBtn" type="button">＋ 문장 추가</button>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📤 내보내기 · 📥 가져오기</div>
+      <textarea id="ioText" class="io-text" rows="6" placeholder="‘JSON 복사’나 ‘텍스트 복사’를 누르면 여기에 내용이 담겨요. 다른 곳에서 받은 내용을 붙여넣고 ‘가져오기’를 눌러도 돼요." aria-label="내보내기·가져오기 텍스트"></textarea>
+      <div class="row wrap-row">
+        <button class="btn sm" id="copyJsonBtn" type="button">JSON 복사</button>
+        <button class="btn sm" id="copyTextBtn" type="button">텍스트 복사</button>
+        <button class="btn sm" id="importJsonBtn" type="button">JSON 가져오기</button>
+        <button class="btn sm" id="importTextBtn" type="button">텍스트 가져오기</button>
+      </div>
+      <p class="hint">텍스트 형식 예:<br>[1단계]<br>간장 공장 공장장은 강 공장장이고, 된장 공장 공장장은 장 공장장이다.<br>[2단계]<br>…</p>
+    </div>
+  </section>
+
+  <!-- STAGE INTRO -->
+  <section id="viewStageIntro" hidden>
+    <div class="card center">
+      <div class="res-label">발음 배틀</div>
+      <div class="stage-badge" id="introStageName">1단계 입문</div>
+      <div class="intro-meta" id="introMeta">6문장 · 제한 시간 52초</div>
+      <div class="intro-tip" id="introTip">‘출발!’을 누르고 문장을 또박또박 소리 내어 읽어 주세요. 다 읽으면 자동으로 채점되고 다음 문장으로 넘어가요. 마이크 권한을 물으면 ‘허용’을 눌러 주세요.</div>
+      <div class="notice-soft warn" id="introNotice" hidden></div>
+      <div class="actions">
+        <button class="btn primary big" id="stageGoBtn" type="button">▶ 출발!</button>
+        <button class="btn" id="introQuitBtn" type="button">✕ 그만하기</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- BATTLE -->
+  <section id="viewBattle" hidden>
+    <div class="battle-top">
+      <span class="lvl-pill" id="battleStage">1단계 입문</span>
+      <span class="idx-pill" id="battleIdx">1 / 6</span>
+      <button class="mini-btn" id="quitBattleBtn" type="button">✕ 그만하기</button>
+    </div>
+    <div class="card battle-card" id="battleCard">
+      <div class="timer-row">
+        <div class="stage-timer" id="stageTimer">52.0<span class="unit">초</span></div>
+        <div class="time-track"><div class="time-fill" id="stageFill"></div></div>
+      </div>
+      <div class="notice-soft warn" id="battleNotice" hidden></div>
+      <div class="sentence-wrap">
+        <div class="sentence" id="battleSentence">…</div>
+      </div>
+      <div class="hear-line" id="hearLine">🎙️ 준비 중…</div>
+      <div class="feedback" id="feedback" hidden>
+        <div class="fb-title" id="fbTitle">✅ 패스!</div>
+        <div class="fb-sub" id="fbSub"></div>
+        <div class="fb-heard" id="fbHeard"></div>
+      </div>
+      <div class="actions">
+        <button class="btn primary big" id="finishSentenceBtn" type="button">✓ 다 읽었어요</button>
+        <button class="btn primary big" id="nextSentenceBtn" type="button" hidden>다음 문장 ▶</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- STAGE DONE -->
+  <section id="viewStageDone" hidden>
+    <div class="card center">
+      <div class="res-label">🎉 단계 완료!</div>
+      <div class="stage-badge" id="doneStageName">1단계 입문</div>
+      <div class="stats">
+        <div class="stat"><span>정확도</span><b id="doneAcc">0%</b></div>
+        <div class="stat"><span>맞힌 글자</span><b id="doneChars">0 / 0</b></div>
+        <div class="stat"><span>퍼펙트 문장</span><b id="donePerfect">0 / 6</b></div>
+        <div class="stat"><span>스피드 보너스</span><b id="doneSpeed">+0</b></div>
+      </div>
+      <div class="tip" id="doneTip"></div>
+      <div class="actions">
+        <button class="btn primary big" id="stageNextBtn" type="button">2단계 중급 도전 ▶</button>
+        <button class="btn" id="doneQuitBtn" type="button">✕ 그만하기</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL -->
+  <section id="viewFinal" hidden>
+    <div class="card center result-card">
+      <div class="res-label">🏆 발음 배틀 최종 결과</div>
+      <div class="res-name" id="finalName">도전자님 · 0점 (C등급)</div>
+      <div class="final-score">
+        <span id="finalScore">0</span><span class="unit">점</span><span class="rank-pill" id="finalRank">C등급</span>
+      </div>
+      <div class="final-rank-desc" id="finalRankDesc"></div>
+      <div class="stats">
+        <div class="stat"><span>정확도</span><b id="finalAcc">0%</b></div>
+        <div class="stat"><span>퍼펙트 문장</span><b id="finalPerfect">0 / 0</b></div>
+        <div class="stat"><span>스피드 보너스</span><b id="finalSpeed">+0</b></div>
+        <div class="stat"><span>총 걸린 시간</span><b id="finalTime">0초</b></div>
+      </div>
+      <div class="final-breakdown" id="finalBreakdown"></div>
+      <div class="tip" id="finalTip"></div>
+      <div class="share-cue">📸 화면 캡처해서 공유 / 강사님께 보여 주세요</div>
+      <div class="local-note">기록은 이 기기에만 저장돼요 · 여러 명이 각자 폰에서 동시에 플레이할 수 있어요</div>
+      <div class="actions two">
+        <button class="btn primary" id="retryBattleBtn" type="button">↻ 다시 배틀</button>
+        <button class="btn" id="finalHomeBtn" type="button">🏠 처음으로</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="modal" id="nameModal" hidden role="dialog" aria-modal="true" aria-labelledby="nameModalTitle">
+  <div class="modal-card">
+    <h2 id="nameModalTitle">👤 본인 이름 / 닉네임</h2>
+    <p class="modal-desc">한 번 입력하면 이 브라우저의 스피치 도구 전체에서 그대로 쓰여요.<br>이름은 이 기기에만 저장되고 밖으로 나가지 않아요.</p>
+    <input id="nameInput" class="name-input" type="text" maxlength="16" placeholder="예: 홍길동" autocomplete="nickname" enterkeyhint="done" aria-label="본인 이름 또는 닉네임" />
+    <div class="modal-actions">
+      <button class="btn" id="nameCancel" type="button">취소</button>
+      <button class="btn primary" id="nameSave" type="button">저장</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* =========================================================
+     0) Player name (shared key across all speech tools)
+     ========================================================= */
+  var NAME_KEY = 'speech_player_name';
+  var nameChip = document.getElementById('nameChip');
+  var nameModal = document.getElementById('nameModal');
+  var nameInput = document.getElementById('nameInput');
+  var nameSave = document.getElementById('nameSave');
+  var nameCancel = document.getElementById('nameCancel');
+
+  function getName() {
+    try { return (localStorage.getItem(NAME_KEY) || '').trim(); } catch (e) { return ''; }
+  }
+  function setName(v) {
+    var t = String(v || '').trim().replace(/\s+/g, ' ').slice(0, 16);
+    try { if (t) localStorage.setItem(NAME_KEY, t); else localStorage.removeItem(NAME_KEY); } catch (e) {}
+    return t;
+  }
+  function refreshNameUI() {
+    var n = getName();
+    nameChip.textContent = n ? '👤 ' + n : '👤 이름 입력';
+    nameChip.classList.toggle('set', !!n);
+    if (lastFinal) renderFinalName();
+  }
+  function openNameModal() {
+    nameInput.value = getName();
+    nameModal.hidden = false;
+    setTimeout(function () { try { nameInput.focus(); nameInput.select(); } catch (e) {} }, 30);
+  }
+  function closeNameModal() { nameModal.hidden = true; }
+  function commitName() { setName(nameInput.value); closeNameModal(); refreshNameUI(); }
+  nameChip.addEventListener('click', openNameModal);
+  nameSave.addEventListener('click', commitName);
+  nameCancel.addEventListener('click', closeNameModal);
+  nameInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); commitName(); } });
+  nameModal.addEventListener('click', function (e) { if (e.target === nameModal) closeNameModal(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !nameModal.hidden) closeNameModal(); });
+
+  /* =========================================================
+     1) Sound effects (Web Audio, no files)
+     ========================================================= */
+  var SFX_KEY = 'speechSuite.diction.sfx.v1';
+  var sfxToggle = document.getElementById('sfxToggle');
+  var sfxOn = true;
+  try { var sfxv = localStorage.getItem(SFX_KEY); if (sfxv === '0') sfxOn = false; } catch (e) {}
+  sfxToggle.checked = sfxOn;
+  sfxToggle.addEventListener('change', function () {
+    sfxOn = !!sfxToggle.checked;
+    try { localStorage.setItem(SFX_KEY, sfxOn ? '1' : '0'); } catch (e) {}
+  });
+
+  var audioCtx = null;
+  function ensureAudio() {
+    if (!audioCtx) {
+      try {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        audioCtx = new AC();
+      } catch (e) { return null; }
+    }
+    if (audioCtx.state === 'suspended') { try { audioCtx.resume(); } catch (e) {} }
+    return audioCtx;
+  }
+  function tone(freq, offset, dur, type, vol) {
+    if (!sfxOn) return;
+    var ac = ensureAudio();
+    if (!ac) return;
+    try {
+      var t0 = ac.currentTime + (offset || 0);
+      var osc = ac.createOscillator();
+      var g = ac.createGain();
+      osc.type = type || 'sine';
+      osc.frequency.setValueAtTime(freq, t0);
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(vol || 0.08, t0 + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      osc.connect(g);
+      g.connect(ac.destination);
+      osc.start(t0);
+      osc.stop(t0 + dur + 0.03);
+    } catch (e) {}
+  }
+  function sfxStart() { tone(523, 0, 0.16, 'triangle', 0.08); tone(659, 0.11, 0.16, 'triangle', 0.08); tone(784, 0.22, 0.22, 'triangle', 0.09); }
+  function sfxPass() { tone(880, 0, 0.1, 'sine', 0.08); tone(1175, 0.08, 0.18, 'sine', 0.08); }
+  function sfxPerfect() { tone(880, 0, 0.09, 'sine', 0.08); tone(1175, 0.08, 0.09, 'sine', 0.08); tone(1568, 0.16, 0.22, 'sine', 0.08); }
+  function sfxMiss() { tone(233, 0, 0.16, 'sawtooth', 0.055); tone(185, 0.13, 0.22, 'sawtooth', 0.055); }
+  function sfxStageClear() { tone(523, 0, 0.14, 'triangle', 0.085); tone(659, 0.1, 0.14, 'triangle', 0.085); tone(784, 0.2, 0.14, 'triangle', 0.085); tone(1046, 0.3, 0.3, 'triangle', 0.09); }
+  function sfxResult(rank) {
+    if (rank === 'S') {
+      tone(523, 0, 0.15, 'triangle', 0.09); tone(659, 0.12, 0.15, 'triangle', 0.09); tone(784, 0.24, 0.15, 'triangle', 0.09);
+      tone(1046, 0.36, 0.2, 'triangle', 0.09); tone(1318, 0.52, 0.42, 'triangle', 0.1);
+    } else if (rank === 'A') {
+      tone(523, 0, 0.15, 'triangle', 0.09); tone(659, 0.12, 0.15, 'triangle', 0.09); tone(784, 0.24, 0.2, 'triangle', 0.09);
+      tone(1046, 0.4, 0.36, 'triangle', 0.09);
+    } else if (rank === 'B') {
+      tone(392, 0, 0.3, 'sine', 0.08); tone(494, 0.12, 0.3, 'sine', 0.08); tone(587, 0.24, 0.4, 'sine', 0.08);
+    } else {
+      tone(440, 0, 0.22, 'sine', 0.07); tone(392, 0.2, 0.3, 'sine', 0.07); tone(330, 0.4, 0.4, 'sine', 0.07);
+    }
+  }
+
+  /* =========================================================
+     2) Sentence packs (기관별 편집)
+     ========================================================= */
+  var PACKS_KEY = 'speechSuite.diction.packs.v1';
+  var BEST_KEY = 'speechSuite.diction.battle.best.v1';
+  var LEVEL_NAMES = ['1단계 입문', '2단계 중급', '3단계 고급', '4단계 아나운서 끝판왕'];
+  var LEVEL_SHORT = ['입문', '중급', '고급', '끝판왕'];
+
+  function builtinLevels() {
+    return [
+      ['간장 공장 공장장은 강 공장장이고, 된장 공장 공장장은 장 공장장이다.',
+       '경찰청 철창살은 외철창살이냐 쌍철창살이냐.',
+       '서울특별시 특허허가과 허가과장 허과장.',
+       '다람쥐 헌 쳇바퀴에 타고파.',
+       '꿩은 꿩이고 닭은 닭이다. 꿩고기는 꿩고기, 닭고기는 닭고기다.',
+       '소라를 사러 소래포구로 갔다. 소래포구에서 소라를 사 왔다.'],
+      ['저 분은 백 법학 박사이고, 이 분은 박 법학 박사이다.',
+       '앞집 팥죽은 붉은 팥 팥죽이고, 뒷집 콩죽은 검은 콩 콩죽이다.',
+       '중앙청 창살은 쌍창살이고, 검찰청 창살은 외창살이다.',
+       '내가 그린 기린 그림은 잘 그린 기린 그림이고, 네가 그린 기린 그림은 잘못 그린 기린 그림이다.',
+       '김서방네 집 뒷담은 곱돌담이고, 박서방네 집 뒷담은 반돌담이다.',
+       '양파를 까고 또 까고, 깐 양파를 다시 깠다.'],
+      ['기상청은 오늘 밤 열 시를 기해 수도권 전역에 대설주의보를 발령했습니다. 예상 적설량은 오에서 십 센티미터입니다.',
+       '국회는 오늘 오후 두 시 본회의를 열고 내년도 예산안을 처리했습니다. 총지출은 올해보다 삼 점 이 퍼센트 늘어난 오백육십오조 원입니다.',
+       '한국은행은 오늘 기준금리를 연 삼 점 오 퍼센트로 동결했습니다. 코스피 지수는 전 거래일보다 일 점 이 퍼센트 오른 이천육백오십 포인트에 마감했습니다.',
+       '법률 제1조, 모든 국민은 법 앞에 평등하고 누구든지 성별이나 종교 또는 사회적 신분에 의하여 차별을 받지 아니한다.',
+       '지구촌 곳곳에서 이상기후로 인한 집중호우와 가뭄이 번갈아 발생하면서 국제 곡물가격이 요동치고 있습니다.',
+       '유엔 안전보장이사회는 긴급 회의를 소집하고 국제사회의 공동 대응 방안을 논의했습니다.'],
+      ['삼백팔십 원짜리 지폐 삼백팔십 장, 사백팔십 원짜리 지폐 사백팔십 장.',
+       '재작년에 재계약한 재개발 재건축 계약서를 다시 꼼꼼하게 재점검해 주시기 바랍니다.',
+       '산 아래 아름드리 늙은 소나무 아래에서 늙은 스님이 새끼 다람쥐 세 마리에게 도토리를 나눠 주고 있었다.',
+       '한국 항공우주연구원은 차세대 발사체 누리호의 첫 번째 비행 준비 상태를 최종 점검하고 있다고 밝혔습니다.',
+       '금융위원회와 금융감독원은 합동 점검반을 꾸려 가계대출 금리와 수수료 체계를 점검하기로 했습니다.',
+       '안내 번호는 공일영 일이삼사 오육칠팔입니다. 다시 한번 천천히 불러 드리겠습니다. 공일영, 일이삼사, 오육칠팔.']
+    ];
+  }
+  function defaultPack() {
+    var lv = builtinLevels();
+    var levels = [];
+    for (var i = 0; i < 4; i++) levels.push({ name: LEVEL_NAMES[i], sentences: lv[i].slice() });
+    return { id: 'default', name: '기본', builtin: true, levels: levels };
+  }
+
+  var store = { activeId: 'default', packs: [defaultPack()] };
+
+  function sanitizePack(p) {
+    if (!p || typeof p !== 'object') return null;
+    var out = {
+      id: String(p.id || ('pack_' + Date.now() + '_' + Math.floor(Math.random() * 1000))).slice(0, 40),
+      name: String(p.name || '이름 없는 팩').trim().slice(0, 24) || '새 기관',
+      builtin: p.id === 'default',
+      levels: []
+    };
+    for (var i = 0; i < 4; i++) {
+      var lv = (p.levels && p.levels[i]) || {};
+      var arr = Array.isArray(lv.sentences) ? lv.sentences : (Array.isArray(lv) ? lv : []);
+      var sents = [];
+      for (var j = 0; j < arr.length; j++) {
+        var s = String(arr[j] || '').trim();
+        if (s) sents.push(s.slice(0, 300));
+      }
+      out.levels.push({ name: LEVEL_NAMES[i], sentences: sents });
+    }
+    return out;
+  }
+
+  function loadStore() {
+    try {
+      var raw = localStorage.getItem(PACKS_KEY);
+      if (!raw) return;
+      var obj = JSON.parse(raw);
+      if (!obj || !Array.isArray(obj.packs)) return;
+      var packs = [];
+      for (var i = 0; i < obj.packs.length; i++) {
+        var p = sanitizePack(obj.packs[i]);
+        if (p && !packs.some(function (x) { return x.id === p.id; })) packs.push(p);
+      }
+      if (!packs.length) return;
+      if (!packs.some(function (x) { return x.id === 'default'; })) packs.unshift(defaultPack());
+      store.packs = packs;
+      store.activeId = packs.some(function (x) { return x.id === obj.activeId; }) ? obj.activeId : 'default';
+    } catch (e) {}
+  }
+  function saveStore() {
+    try { localStorage.setItem(PACKS_KEY, JSON.stringify(store)); } catch (e) {}
+  }
+  function activePack() {
+    for (var i = 0; i < store.packs.length; i++) if (store.packs[i].id === store.activeId) return store.packs[i];
+    return store.packs[0];
+  }
+  function packById(id) {
+    for (var i = 0; i < store.packs.length; i++) if (store.packs[i].id === id) return store.packs[i];
+    return null;
+  }
+  function packSentenceCount(pack) {
+    var n = 0;
+    for (var i = 0; i < 4; i++) n += pack.levels[i].sentences.length;
+    return n;
+  }
+
+  /* =========================================================
+     3) Text diff (char level, Levenshtein alignment)
+     ========================================================= */
+  function isSkipChar(ch) {
+    return /[\s.,!?;:'"·…~()\-—“”‘’\[\]{}<>\/\\|]/.test(ch);
+  }
+  function isHangulSyllable(code) { return code >= 0xAC00 && code <= 0xD7A3; }
+
+  function normalizeWithMap(text) {
+    var norm = '', map = [];
+    for (var i = 0; i < text.length; i++) {
+      var ch = text.charAt(i);
+      if (isSkipChar(ch)) { map.push(-1); continue; }
+      norm += ch.toLowerCase();
+      map.push(norm.length - 1);
+    }
+    return { norm: norm, map: map };
+  }
+  function normalizeOnly(text) {
+    return normalizeWithMap(text).norm;
+  }
+
+  function align(target, heard) {
+    var n = target.length, m = heard.length;
+    var dp = [];
+    var i, j;
+    for (i = 0; i <= n; i++) { dp.push(new Array(m + 1)); dp[i][0] = i; }
+    for (j = 0; j <= m; j++) dp[0][j] = j;
+    for (i = 1; i <= n; i++) {
+      for (j = 1; j <= m; j++) {
+        var cost = target.charAt(i - 1) === heard.charAt(j - 1) ? 0 : 1;
+        var a = dp[i - 1][j] + 1;
+        var b = dp[i][j - 1] + 1;
+        var c = dp[i - 1][j - 1] + cost;
+        dp[i][j] = Math.min(a, b, c);
+      }
+    }
+    var status = new Array(n);
+    i = n; j = m;
+    while (i > 0 || j > 0) {
+      if (i > 0 && j > 0) {
+        var same = target.charAt(i - 1) === heard.charAt(j - 1);
+        if (dp[i][j] === dp[i - 1][j - 1] + (same ? 0 : 1)) {
+          status[i - 1] = same ? 'ok' : 'bad';
+          i--; j--;
+          continue;
+        }
+      }
+      if (i > 0 && dp[i][j] === dp[i - 1][j] + 1) { status[i - 1] = 'bad'; i--; continue; }
+      j--;
+    }
+    var matched = 0;
+    for (i = 0; i < n; i++) if (status[i] === 'ok') matched++;
+    return { status: status, matched: matched, total: n };
+  }
+
+  /* =========================================================
+     4) Views + DOM refs
+     ========================================================= */
+  var views = {
+    home: document.getElementById('viewHome'),
+    editor: document.getElementById('viewEditor'),
+    intro: document.getElementById('viewStageIntro'),
+    battle: document.getElementById('viewBattle'),
+    done: document.getElementById('viewStageDone'),
+    final: document.getElementById('viewFinal')
+  };
+  function showView(name) {
+    for (var k in views) if (views.hasOwnProperty(k)) views[k].hidden = (k !== name);
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+
+  var banner = document.getElementById('banner');
+  var bannerTimer = null;
+  function showBanner(msg, kind, ms) {
+    banner.textContent = msg;
+    banner.className = 'banner show' + (kind ? ' ' + kind : '');
+    clearTimeout(bannerTimer);
+    bannerTimer = setTimeout(function () { banner.className = 'banner' + (kind ? ' ' + kind : ''); }, ms || 1800);
+  }
+
+  var packSelect = document.getElementById('packSelect');
+  var openEditorBtn = document.getElementById('openEditorBtn');
+  var stageList = document.getElementById('stageList');
+  var srNotice = document.getElementById('srNotice');
+  var startBattleBtn = document.getElementById('startBattleBtn');
+  var bestBox = document.getElementById('bestBox');
+
+  var editorBackBtn = document.getElementById('editorBackBtn');
+  var packNameInput = document.getElementById('packNameInput');
+  var packRenameBtn = document.getElementById('packRenameBtn');
+  var packNewBtn = document.getElementById('packNewBtn');
+  var packDupBtn = document.getElementById('packDupBtn');
+  var packDeleteBtn = document.getElementById('packDeleteBtn');
+  var packResetBtn = document.getElementById('packResetBtn');
+  var editLevelTabs = document.getElementById('editLevelTabs');
+  var editSentenceList = document.getElementById('editSentenceList');
+  var editCount = document.getElementById('editCount');
+  var addSentenceBtn = document.getElementById('addSentenceBtn');
+  var ioText = document.getElementById('ioText');
+  var copyJsonBtn = document.getElementById('copyJsonBtn');
+  var copyTextBtn = document.getElementById('copyTextBtn');
+  var importJsonBtn = document.getElementById('importJsonBtn');
+  var importTextBtn = document.getElementById('importTextBtn');
+
+  var introStageName = document.getElementById('introStageName');
+  var introMeta = document.getElementById('introMeta');
+  var introTip = document.getElementById('introTip');
+  var introNotice = document.getElementById('introNotice');
+  var stageGoBtn = document.getElementById('stageGoBtn');
+  var introQuitBtn = document.getElementById('introQuitBtn');
+
+  var battleStage = document.getElementById('battleStage');
+  var battleIdx = document.getElementById('battleIdx');
+  var quitBattleBtn = document.getElementById('quitBattleBtn');
+  var battleCard = document.getElementById('battleCard');
+  var stageTimer = document.getElementById('stageTimer');
+  var stageFill = document.getElementById('stageFill');
+  var battleNotice = document.getElementById('battleNotice');
+  var battleSentence = document.getElementById('battleSentence');
+  var hearLine = document.getElementById('hearLine');
+  var feedback = document.getElementById('feedback');
+  var fbTitle = document.getElementById('fbTitle');
+  var fbSub = document.getElementById('fbSub');
+  var fbHeard = document.getElementById('fbHeard');
+  var finishSentenceBtn = document.getElementById('finishSentenceBtn');
+  var nextSentenceBtn = document.getElementById('nextSentenceBtn');
+
+  var doneStageName = document.getElementById('doneStageName');
+  var doneAcc = document.getElementById('doneAcc');
+  var doneChars = document.getElementById('doneChars');
+  var donePerfect = document.getElementById('donePerfect');
+  var doneSpeed = document.getElementById('doneSpeed');
+  var doneTip = document.getElementById('doneTip');
+  var stageNextBtn = document.getElementById('stageNextBtn');
+  var doneQuitBtn = document.getElementById('doneQuitBtn');
+
+  var finalName = document.getElementById('finalName');
+  var finalScore = document.getElementById('finalScore');
+  var finalRank = document.getElementById('finalRank');
+  var finalRankDesc = document.getElementById('finalRankDesc');
+  var finalAcc = document.getElementById('finalAcc');
+  var finalPerfect = document.getElementById('finalPerfect');
+  var finalSpeed = document.getElementById('finalSpeed');
+  var finalTime = document.getElementById('finalTime');
+  var finalBreakdown = document.getElementById('finalBreakdown');
+  var finalTip = document.getElementById('finalTip');
+  var retryBattleBtn = document.getElementById('retryBattleBtn');
+  var finalHomeBtn = document.getElementById('finalHomeBtn');
+
+  /* =========================================================
+     5) Speech recognition availability
+     ========================================================= */
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+  var srSupported = !!SR;
+  var manualMode = !srSupported;
+  var manualReason = '';
+
+  function manualNoticeText(reason) {
+    if (reason === 'denied') return '마이크 권한이 거부됐어요. 주소창 왼쪽 🔒 → 마이크 → 허용으로 바꾸면 자동 채점이 켜져요. 지금은 ‘통과(수동 채점)’로 계속할 수 있어요.';
+    if (reason === 'nocapture') return '마이크를 찾을 수 없어요. ‘통과(수동 채점)’로 계속할 수 있어요.';
+    if (reason === 'network') return '음성 인식 서버에 연결하지 못했어요. 크롬(Chrome) 브라우저에서 자동 채점이 지원됩니다. 지금은 ‘통과(수동 채점)’로 계속할 수 있어요.';
+    if (reason === 'silent') return '소리가 잘 안 들려 자동 채점을 멈췄어요. ‘통과(수동 채점)’로 계속할 수 있어요.';
+    if (reason === 'unsupported') return '이 브라우저에서는 자동 음성 채점이 지원되지 않아요. 크롬(Chrome) 브라우저에서 자동 채점이 지원됩니다. 지금은 ‘통과(수동 채점)’ 버튼으로 배틀을 진행할 수 있어요.';
+    return '자동 음성 채점을 쓸 수 없어요. 크롬(Chrome) 브라우저에서 자동 채점이 지원됩니다. 지금은 ‘통과(수동 채점)’로 계속할 수 있어요.';
+  }
+
+  function paintSrNotice() {
+    if (manualMode) {
+      srNotice.className = 'notice-soft warn';
+      srNotice.textContent = '🎙️ ' + manualNoticeText(manualReason || 'unsupported');
+    } else {
+      srNotice.className = 'notice-soft';
+      srNotice.textContent = '🎙️ 음성 인식(한국어)으로 자동 채점해요. 시작할 때 마이크 권한을 ‘허용’으로 눌러 주세요.';
+    }
+    // also mirror manual notice in the intro + battle views
+    if (manualMode) {
+      introNotice.hidden = false;
+      introNotice.textContent = manualNoticeText(manualReason || 'unsupported');
+      battleNotice.hidden = false;
+      battleNotice.textContent = manualNoticeText(manualReason || 'unsupported');
+    } else {
+      introNotice.hidden = true;
+      battleNotice.hidden = true;
+    }
+  }
+
+  /* =========================================================
+     6) Pack UI (home + editor)
+     ========================================================= */
+  var editLevelIdx = 0;
+
+  function fillPackSelect() {
+    packSelect.textContent = '';
+    for (var i = 0; i < store.packs.length; i++) {
+      var p = store.packs[i];
+      var opt = document.createElement('option');
+      opt.value = p.id;
+      opt.textContent = p.name + (p.id === 'default' ? ' (기본)' : '');
+      packSelect.appendChild(opt);
+    }
+    packSelect.value = store.activeId;
+  }
+
+  function sentenceLimitFor(text) {
+    var norm = normalizeOnly(text);
+    return Math.max(5, Math.ceil(2.5 + norm.length / 5.0));
+  }
+  function stageLimitFor(pack, lvl) {
+    var sents = pack.levels[lvl].sentences;
+    var total = 0;
+    for (var i = 0; i < sents.length; i++) total += sentenceLimitFor(sents[i]);
+    return total;
+  }
+
+  function renderHome() {
+    fillPackSelect();
+    var pack = activePack();
+    stageList.textContent = '';
+    for (var i = 0; i < 4; i++) {
+      var row = document.createElement('div');
+      row.className = 'stage-row';
+      var left = document.createElement('b');
+      left.textContent = LEVEL_NAMES[i];
+      var right = document.createElement('span');
+      var n = pack.levels[i].sentences.length;
+      right.textContent = n + '문장 · 제한 ' + stageLimitFor(pack, i) + '초';
+      row.appendChild(left); row.appendChild(right);
+      stageList.appendChild(row);
+    }
+    paintSrNotice();
+    renderBest();
+    renderEditor();
+  }
+
+  function renderBest() {
+    var best = null;
+    try {
+      var raw = localStorage.getItem(BEST_KEY);
+      if (raw) best = JSON.parse(raw);
+    } catch (e) {}
+    bestBox.textContent = '';
+    if (!best || typeof best.score !== 'number') {
+      bestBox.textContent = '아직 기록이 없어요 — 첫 배틀을 시작해 보세요!';
+      return;
+    }
+    var line1 = document.createElement('div');
+    var b = document.createElement('b');
+    b.textContent = best.score + '점';
+    line1.appendChild(b);
+    line1.appendChild(document.createTextNode(' · ' + (best.rank || 'C') + '등급 · 정확도 ' + (best.acc || 0) + '%'));
+    var line2 = document.createElement('div');
+    line2.textContent = (best.who ? best.who + '님 · ' : '') + '퍼펙트 ' + (best.perfect || 0) + '/' + (best.total || 0) + '문장 · 플레이 ' + (best.plays || 1) + '회';
+    bestBox.appendChild(line1);
+    bestBox.appendChild(line2);
+  }
+
+  packSelect.addEventListener('change', function () {
+    store.activeId = packSelect.value;
+    saveStore();
+    renderHome();
+  });
+  openEditorBtn.addEventListener('click', function () {
+    editLevelIdx = 0;
+    renderEditor();
+    showView('editor');
+  });
+  editorBackBtn.addEventListener('click', function () {
+    renderHome();
+    showView('home');
+  });
+
+  /* ---------- Editor ---------- */
+  function renderEditor() {
+    var pack = activePack();
+    packNameInput.value = pack.name;
+    var tabs = editLevelTabs.querySelectorAll('.seg-btn');
+    for (var t = 0; t < tabs.length; t++) tabs[t].classList.toggle('active', parseInt(tabs[t].getAttribute('data-lvl'), 10) === editLevelIdx);
+    editCount.textContent = '· ' + LEVEL_SHORT[editLevelIdx] + ' ' + pack.levels[editLevelIdx].sentences.length + '문장';
+    editSentenceList.textContent = '';
+    var sents = pack.levels[editLevelIdx].sentences;
+    if (!sents.length) {
+      var empty = document.createElement('div');
+      empty.className = 'edit-empty';
+      empty.textContent = '이 단계에는 문장이 없어요. 아래 ‘＋ 문장 추가’로 넣어 보세요.';
+      editSentenceList.appendChild(empty);
+    }
+    for (var i = 0; i < sents.length; i++) {
+      (function (idx) {
+        var item = document.createElement('div');
+        item.className = 'edit-item';
+        var ta = document.createElement('textarea');
+        ta.rows = 2;
+        ta.maxLength = 300;
+        ta.value = sents[idx];
+        ta.setAttribute('aria-label', LEVEL_SHORT[editLevelIdx] + ' 문장 ' + (idx + 1));
+        ta.addEventListener('input', function () {
+          activePack().levels[editLevelIdx].sentences[idx] = ta.value;
+          saveStore();
+        });
+        ta.addEventListener('blur', function () {
+          var v = ta.value.trim();
+          ta.value = v;
+          activePack().levels[editLevelIdx].sentences[idx] = v;
+          saveStore();
+        });
+        var del = document.createElement('button');
+        del.type = 'button';
+        del.className = 'del-btn';
+        del.textContent = '×';
+        del.setAttribute('aria-label', '문장 ' + (idx + 1) + ' 삭제');
+        del.addEventListener('click', function () {
+          activePack().levels[editLevelIdx].sentences.splice(idx, 1);
+          saveStore();
+          renderEditor();
+          renderHome();
+        });
+        item.appendChild(ta);
+        item.appendChild(del);
+        editSentenceList.appendChild(item);
+      })(i);
+    }
+    packDeleteBtn.disabled = (pack.id === 'default');
+    packResetBtn.textContent = (pack.id === 'default') ? '↺ 기본 문장 복원' : '↺ 이 팩을 기본 문장으로';
+  }
+
+  editLevelTabs.addEventListener('click', function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest('.seg-btn') : null;
+    if (!btn) return;
+    editLevelIdx = parseInt(btn.getAttribute('data-lvl'), 10) || 0;
+    renderEditor();
+  });
+
+  addSentenceBtn.addEventListener('click', function () {
+    var pack = activePack();
+    pack.levels[editLevelIdx].sentences.push('');
+    saveStore();
+    renderEditor();
+    renderHome();
+    var areas = editSentenceList.querySelectorAll('textarea');
+    if (areas.length) { try { areas[areas.length - 1].focus(); } catch (e) {} }
+  });
+
+  packRenameBtn.addEventListener('click', function () {
+    var pack = activePack();
+    var v = String(packNameInput.value || '').trim().slice(0, 24);
+    if (!v) { showBanner('기관명을 입력해 주세요', '', 1400); return; }
+    if (pack.id === 'default') {
+      // 기본 팩 이름도 바꿀 수 있지만 '기본' 라벨 유지
+      pack.name = v || '기본';
+    } else {
+      pack.name = v;
+    }
+    saveStore();
+    fillPackSelect();
+    showBanner('기관명을 저장했어요', 'good', 1300);
+  });
+
+  packNewBtn.addEventListener('click', function () {
+    var p = sanitizePack({
+      id: 'pack_' + Date.now(),
+      name: '새 기관',
+      levels: [
+        { sentences: ['이 단계에 넣을 문장을 입력하세요.'] },
+        { sentences: [] }, { sentences: [] }, { sentences: [] }
+      ]
+    });
+    store.packs.push(p);
+    store.activeId = p.id;
+    saveStore();
+    editLevelIdx = 0;
+    renderHome();
+    renderEditor();
+    showBanner('새 기관 팩을 만들었어요 — 문장을 넣어 보세요', 'good', 1800);
+  });
+
+  packDupBtn.addEventListener('click', function () {
+    var src = activePack();
+    var copy = sanitizePack(JSON.parse(JSON.stringify(src)));
+    copy.id = 'pack_' + Date.now();
+    copy.name = (src.name + ' 복사본').slice(0, 24);
+    copy.builtin = false;
+    store.packs.push(copy);
+    store.activeId = copy.id;
+    saveStore();
+    renderHome();
+    renderEditor();
+    showBanner('팩을 복제했어요', 'good', 1400);
+  });
+
+  packDeleteBtn.addEventListener('click', function () {
+    var pack = activePack();
+    if (pack.id === 'default') { showBanner('기본 팩은 삭제할 수 없어요', '', 1500); return; }
+    for (var i = 0; i < store.packs.length; i++) {
+      if (store.packs[i].id === pack.id) { store.packs.splice(i, 1); break; }
+    }
+    store.activeId = 'default';
+    saveStore();
+    renderHome();
+    renderEditor();
+    showBanner('팩을 삭제했어요', '', 1400);
+  });
+
+  packResetBtn.addEventListener('click', function () {
+    var pack = activePack();
+    var lv = builtinLevels();
+    for (var i = 0; i < 4; i++) pack.levels[i].sentences = lv[i].slice();
+    saveStore();
+    renderEditor();
+    renderHome();
+    showBanner('기본 문장으로 되돌렸어요', 'good', 1500);
+  });
+
+  /* ---------- Export / Import ---------- */
+  function packToExport(pack) {
+    return {
+      app: 'speech-qr-suite',
+      type: 'diction-pack',
+      version: 1,
+      name: pack.name,
+      levels: [
+        { name: LEVEL_NAMES[0], sentences: pack.levels[0].sentences.slice() },
+        { name: LEVEL_NAMES[1], sentences: pack.levels[1].sentences.slice() },
+        { name: LEVEL_NAMES[2], sentences: pack.levels[2].sentences.slice() },
+        { name: LEVEL_NAMES[3], sentences: pack.levels[3].sentences.slice() }
+      ]
+    };
+  }
+  function packToText(pack) {
+    var lines = ['#발음배틀팩', '#이름: ' + pack.name];
+    for (var i = 0; i < 4; i++) {
+      lines.push('[' + (i + 1) + '단계]');
+      var s = pack.levels[i].sentences;
+      for (var j = 0; j < s.length; j++) if (s[j]) lines.push(s[j]);
+    }
+    return lines.join('\n');
+  }
+  function copyToClipboard(text, okMsg) {
+    var done = function () { showBanner(okMsg || '복사했어요!', 'good', 1400); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function () {
+        // fallback
+        try { ioText.focus(); ioText.select(); document.execCommand('copy'); done(); } catch (e) { showBanner('복사가 안 됐어요 — 직접 길게 눌러 복사해 주세요', '', 1800); }
+      });
+    } else {
+      try { ioText.focus(); ioText.select(); document.execCommand('copy'); done(); } catch (e) { showBanner('복사가 안 됐어요 — 직접 길게 눌러 복사해 주세요', '', 1800); }
+    }
+  }
+  copyJsonBtn.addEventListener('click', function () {
+    ioText.value = JSON.stringify(packToExport(activePack()), null, 2);
+    copyToClipboard(ioText.value, 'JSON을 복사했어요! 다른 기기에서 ‘JSON 가져오기’로 붙여넣으세요');
+  });
+  copyTextBtn.addEventListener('click', function () {
+    ioText.value = packToText(activePack());
+    copyToClipboard(ioText.value, '텍스트를 복사했어요! 메신저로 보내서 다른 기기에서 붙여넣어도 돼요');
+  });
+  function addImportedPack(pack, how) {
+    var p = sanitizePack(pack);
+    if (!p || packSentenceCount(p) === 0) {
+      showBanner('가져올 문장이 없어요 — 형식을 확인해 주세요', '', 2000);
+      return false;
+    }
+    p.id = 'pack_' + Date.now();
+    p.builtin = false;
+    var baseName = p.name || '가져온 팩';
+    var exists = store.packs.some(function (x) { return x.name === baseName; });
+    if (exists) p.name = (baseName + ' (가져옴)').slice(0, 24);
+    store.packs.push(p);
+    store.activeId = p.id;
+    saveStore();
+    renderHome();
+    renderEditor();
+    showBanner('‘' + p.name + '’ 팩을 가져왔어요! (' + packSentenceCount(p) + '문장)', 'good', 2000);
+    return true;
+  }
+  importJsonBtn.addEventListener('click', function () {
+    var raw = String(ioText.value || '').trim();
+    if (!raw) { showBanner('아래 칸에 JSON을 붙여넣어 주세요', '', 1600); return; }
+    try {
+      var obj = JSON.parse(raw);
+      addImportedPack(obj, 'json');
+    } catch (e) {
+      showBanner('JSON 형식이 아니에요 — 다시 확인해 주세요', '', 2000);
+    }
+  });
+  function parseTextPack(text) {
+    var lines = String(text || '').replace(/\r/g, '').split('\n');
+    var name = '가져온 팩';
+    var levels = [[], [], [], []];
+    var cur = 0;
+    for (var i = 0; i < lines.length; i++) {
+      var line = lines[i].trim();
+      if (!line) continue;
+      var mName = line.match(/^#\s*이름\s*[:：]\s*(.+)$/);
+      if (mName) { name = mName[1].trim().slice(0, 24); continue; }
+      if (line.charAt(0) === '#') continue;
+      var mLv = line.match(/^\[?\s*([1-4])\s*단계?\s*\]?$/);
+      if (mLv) { cur = parseInt(mLv[1], 10) - 1; continue; }
+      if (/^\d+\s*단계$/.test(line)) { cur = Math.min(3, Math.max(0, parseInt(line, 10) - 1)); continue; }
+      levels[cur].push(line.slice(0, 300));
+    }
+    return { name: name, levels: [{ sentences: levels[0] }, { sentences: levels[1] }, { sentences: levels[2] }, { sentences: levels[3] }] };
+  }
+  importTextBtn.addEventListener('click', function () {
+    var raw = String(ioText.value || '').trim();
+    if (!raw) { showBanner('아래 칸에 텍스트를 붙여넣어 주세요', '', 1600); return; }
+    addImportedPack(parseTextPack(raw), 'text');
+  });
+
+  /* =========================================================
+     7) Battle
+     ========================================================= */
+  var state = 'home'; // home | editor | intro | battle | stageDone | final
+  var battle = null;
+  var lastFinal = null;
+  var sentenceGraded = false;
+  var autoNextTimer = null;
+  var rec = null;
+  var heardFinal = '', heardInterim = '';
+  var restarts = 0;
+
+  function stopRecognition() {
+    if (rec) {
+      var r = rec;
+      rec = null;
+      try { r.onresult = null; r.onerror = null; r.onend = null; } catch (e) {}
+      try { r.abort ? r.abort() : r.stop(); } catch (e) {}
+    }
+  }
+
+  function spawnRecognition() {
+    if (!srSupported || manualMode || state !== 'battle' || sentenceGraded) return;
+    var r;
+    try { r = new SR(); } catch (e) { fallbackToManual('unsupported'); return; }
+    rec = r;
+    try {
+      r.lang = 'ko-KR';
+      r.interimResults = true;
+      r.continuous = true;
+      r.maxAlternatives = 1;
+    } catch (e) {}
+    r.onresult = function (ev) {
+      if (rec !== r || state !== 'battle' || sentenceGraded) return;
+      var interim = '', fin = '';
+      try {
+        for (var i = ev.resultIndex; i < ev.results.length; i++) {
+          var res = ev.results[i];
+          var txt = (res && res[0]) ? (res[0].transcript || '') : '';
+          if (res.isFinal) fin += ' ' + txt; else interim += txt;
+        }
+      } catch (e) {}
+      if (fin.trim()) heardFinal = (heardFinal + ' ' + fin).trim();
+      heardInterim = interim.trim();
+      updateHearLine();
+    };
+    r.onerror = function (ev) {
+      if (rec !== r) return;
+      var err = (ev && ev.error) ? ev.error : '';
+      if (err === 'not-allowed' || err === 'service-not-allowed') fallbackToManual('denied');
+      else if (err === 'audio-capture') fallbackToManual('nocapture');
+      else if (err === 'network') fallbackToManual('network');
+      else if (err === 'language-not-supported') fallbackToManual('unsupported');
+      // 'no-speech', 'aborted', others: wait for onend
+    };
+    r.onend = function () {
+      if (rec !== r) return;
+      rec = null;
+      if (state !== 'battle' || sentenceGraded) return;
+      var txt = (heardFinal + ' ' + heardInterim).trim();
+      if (txt) { gradeCurrent('end'); return; }
+      restarts++;
+      if (restarts <= 6) {
+        setTimeout(function () {
+          if (state === 'battle' && !sentenceGraded && !manualMode) spawnRecognition();
+        }, 150);
+      } else {
+        fallbackToManual('silent');
+      }
+    };
+    try { r.start(); } catch (e) { fallbackToManual('unsupported'); }
+  }
+
+  function startRecognition() {
+    stopRecognition();
+    heardFinal = ''; heardInterim = ''; restarts = 0;
+    spawnRecognition();
+  }
+
+  function fallbackToManual(reason) {
+    manualMode = true;
+    manualReason = reason || 'unsupported';
+    stopRecognition();
+    paintSrNotice();
+    updateFinishButton();
+    if (state === 'battle' && !sentenceGraded) {
+      hearLine.textContent = '✋ 수동 모드 — 문장을 다 읽고 ‘✓ 통과(수동 채점)’를 눌러 주세요';
+      hearLine.className = 'hear-line';
+    }
+  }
+
+  function updateHearLine() {
+    if (state !== 'battle' || sentenceGraded) return;
+    if (manualMode) return;
+    var heard = (heardFinal + ' ' + (heardInterim || '')).trim();
+    if (heard) {
+      hearLine.textContent = '🎙️ 듣는 중… ' + (heard.length > 48 ? heard.slice(-48) : heard);
+      hearLine.className = 'hear-line live';
+    } else {
+      hearLine.textContent = '🎙️ 듣고 있어요 — 문장을 또박또박 읽어 주세요';
+      hearLine.className = 'hear-line live';
+    }
+  }
+
+  function updateFinishButton() {
+    if (state !== 'battle') return;
+    finishSentenceBtn.textContent = manualMode ? '✓ 통과 (수동 채점)' : '✓ 다 읽었어요';
+  }
+
+  function fmt1(n) { return (Math.round(n * 10) / 10).toFixed(1); }
+
+  function renderStageTimer(remain, limit) {
+    var unit = document.createElement('span');
+    unit.className = 'unit';
+    unit.textContent = '초';
+    var shown = remain < 10 ? fmt1(Math.max(0, remain)) : String(Math.ceil(remain));
+    stageTimer.textContent = shown;
+    stageTimer.appendChild(unit);
+    stageTimer.className = 'stage-timer' + (remain <= 5 ? ' danger' : (remain <= 12 ? ' warn' : ''));
+    var pct = limit > 0 ? Math.max(0, Math.min(100, remain / limit * 100)) : 0;
+    stageFill.style.width = pct + '%';
+    stageFill.className = 'time-fill' + (remain <= 5 ? ' danger' : (remain <= 12 ? ' warn' : ''));
+  }
+
+  /* ---------- Start battle ---------- */
+  function beginBattle() {
+    var pack = activePack();
+    if (packSentenceCount(pack) === 0) {
+      showBanner('문장이 없어요 — 배틀 전에 ‘✎ 편집’에서 문장을 넣어 주세요', '', 2200);
+      return;
+    }
+    // need at least one sentence in stage 1
+    var firstNonEmpty = -1;
+    for (var i = 0; i < 4; i++) if (pack.levels[i].sentences.length > 0) { firstNonEmpty = i; break; }
+    if (firstNonEmpty === -1) return;
+    if (srSupported) manualMode = false;
+    if (manualMode) manualReason = manualReason || 'unsupported';
+    paintSrNotice();
+    battle = {
+      pack: pack, stageIdx: firstNonEmpty,
+      totalMatched: 0, totalTotal: 0, totalPerfect: 0, totalCount: 0,
+      totalRemaining: 0, totalTime: 0, stageResults: []
+    };
+    openStageIntro(firstNonEmpty);
+  }
+
+  function openStageIntro(idx) {
+    state = 'intro';
+    battle.stageIdx = idx;
+    var pack = battle.pack;
+    var sents = pack.levels[idx].sentences;
+    introStageName.textContent = LEVEL_NAMES[idx];
+    introMeta.textContent = sents.length + '문장 · 제한 시간 ' + stageLimitFor(pack, idx) + '초';
+    if (manualMode) {
+      introNotice.hidden = false;
+      introNotice.textContent = manualNoticeText(manualReason || 'unsupported');
+    } else {
+      introNotice.hidden = true;
+    }
+    stageGoBtn.textContent = '▶ 출발!';
+    showView('intro');
+  }
+
+  /* ---------- Stage playing ---------- */
+  function beginStage() {
+    var idx = battle.stageIdx;
+    var sents = battle.pack.levels[idx].sentences;
+    if (!sents.length) { showBanner('이 단계에는 문장이 없어요', '', 1600); return; }
+    state = 'battle';
+    battle.sentIdx = 0;
+    battle.stageSents = sents.slice();
+    battle.stageLimit = stageLimitFor(battle.pack, idx);
+    battle.stageRemain = battle.stageLimit;
+    battle.stageStartAt = performance.now();
+    battle.stageMatched = 0;
+    battle.stageTotal = 0;
+    battle.stagePerfect = 0;
+    battle.stageDone = 0;
+    battle.stageTimeUp = false;
+
+    battleStage.textContent = LEVEL_NAMES[idx];
+    battleCard.classList.remove('done');
+    if (manualMode) {
+      battleNotice.hidden = false;
+      battleNotice.textContent = manualNoticeText(manualReason || 'unsupported');
+    } else {
+      battleNotice.hidden = true;
+    }
+    sfxStart();
+    showView('battle');
+    renderStageTimer(battle.stageRemain, battle.stageLimit);
+    startSentence();
+  }
+
+  function startSentence() {
+    sentenceGraded = false;
+    clearTimeout(autoNextTimer);
+    var idx = battle.stageIdx;
+    var text = battle.stageSents[battle.sentIdx];
+    battleIdx.textContent = (battle.sentIdx + 1) + ' / ' + battle.stageSents.length;
+    battleSentence.textContent = text;
+    feedback.hidden = true;
+    feedback.className = 'feedback';
+    nextSentenceBtn.hidden = true;
+    finishSentenceBtn.hidden = false;
+    finishSentenceBtn.disabled = false;
+    updateFinishButton();
+    battle.sentenceStartAt = performance.now();
+    battle.sentenceLimit = sentenceLimitFor(text);
+
+    if (manualMode) {
+      hearLine.textContent = '✋ 수동 모드 — 문장을 다 읽고 ‘✓ 통과(수동 채점)’를 눌러 주세요';
+      hearLine.className = 'hear-line';
+    } else {
+      hearLine.textContent = '🎙️ 듣고 있어요 — 문장을 또박또박 읽어 주세요';
+      hearLine.className = 'hear-line live';
+    }
+    startRecognition();
+  }
+
+  function renderDiff(targetText, heardNorm) {
+    var nm = normalizeWithMap(targetText);
+    var al = align(nm.norm, heardNorm);
+    battleSentence.textContent = '';
+    var i = 0;
+    while (i < targetText.length) {
+      var nIdx = nm.map[i];
+      if (nIdx < 0) {
+        // punctuation / whitespace -> plain, group consecutive
+        var plain = '';
+        while (i < targetText.length && nm.map[i] < 0) { plain += targetText.charAt(i); i++; }
+        battleSentence.appendChild(document.createTextNode(plain));
+        continue;
+      }
+      var cls = al.status[nIdx] === 'ok' ? 'd-ok' : 'd-bad';
+      var buf = '';
+      while (i < targetText.length && nm.map[i] >= 0 && (al.status[nm.map[i]] === 'ok' ? 'd-ok' : 'd-bad') === cls) {
+        buf += targetText.charAt(i); i++;
+      }
+      var sp = document.createElement('span');
+      sp.className = cls;
+      sp.textContent = buf;
+      battleSentence.appendChild(sp);
+    }
+    return al;
+  }
+
+  function gradeCurrent(reason) {
+    if (state !== 'battle' || sentenceGraded) return;
+    sentenceGraded = true;
+    stopRecognition();
+    clearTimeout(autoNextTimer);
+
+    var text = battle.stageSents[battle.sentIdx];
+    var nm = normalizeWithMap(text);
+    var total = nm.norm.length;
+    var matched = 0, acc = 0;
+    var heardRaw = (heardFinal + ' ' + heardInterim).trim();
+
+    if (manualMode) {
+      matched = total; acc = 1;
+      battleSentence.textContent = text;
+    } else {
+      var heardNorm = normalizeOnly(heardRaw);
+      if (!heardNorm) {
+        // nothing heard → all red, deduction for everything
+        renderDiff(text, '');
+        matched = 0; acc = 0;
+      } else {
+        var al = renderDiff(text, heardNorm);
+        matched = al.matched;
+        acc = total > 0 ? al.matched / total : 0;
+      }
+    }
+
+    battle.stageMatched += matched;
+    battle.stageTotal += total;
+    battle.stageDone++;
+    battle.totalMatched += matched;
+    battle.totalTotal += total;
+    battle.totalCount++;
+    var isPerfect = acc >= 0.98;
+    if (isPerfect) { battle.stagePerfect++; battle.totalPerfect++; }
+    var pct = Math.round(acc * 100);
+
+    // feedback
+    feedback.hidden = false;
+    var pass = acc >= 0.9;
+    feedback.className = 'feedback ' + (pass ? 'pass' : 'miss');
+    if (manualMode) {
+      fbTitle.textContent = '✅ 통과! (수동 채점)';
+      fbSub.textContent = '자동 음성 채점이 켜지면 글자 하나하나 맞게 채점돼요';
+    } else if (isPerfect) {
+      fbTitle.textContent = '🌟 퍼펙트! ' + pct + '점';
+      fbSub.textContent = '맞힌 글자 ' + matched + ' / ' + total + ' · 감점 없음!';
+    } else if (pass) {
+      fbTitle.textContent = '✅ 패스! ' + pct + '점';
+      fbSub.textContent = '맞힌 글자 ' + matched + ' / ' + total + ' · 감점 −' + (100 - pct) + '점';
+    } else {
+      fbTitle.textContent = '⚠️ 오답 · ' + pct + '점';
+      fbSub.textContent = '감점 −' + (100 - pct) + '점 · 빨간 글자를 다시 또박또박 읽어 보세요';
+    }
+    fbHeard.textContent = manualMode ? '' : ('들은 문장: “' + (heardRaw || '(못 들었어요)') + '”');
+
+    if (manualMode) { /* no sound grade cue for manual? still a soft pass */ tone(880, 0, 0.1, 'sine', 0.07); }
+    else if (isPerfect) sfxPerfect();
+    else if (pass) sfxPass();
+    else sfxMiss();
+
+    hearLine.textContent = reason === 'timeout' ? '⏰ 문장 시간이 부족했어요' : '채점 완료!';
+    hearLine.className = 'hear-line';
+
+    finishSentenceBtn.hidden = true;
+    nextSentenceBtn.hidden = false;
+    var isLast = battle.sentIdx >= battle.stageSents.length - 1;
+    nextSentenceBtn.textContent = isLast ? '단계 결과 보기 ▶' : '다음 문장 ▶';
+
+    if (reason === 'timeout') {
+      // stage ends right away
+      finishStage(true);
+      return;
+    }
+    battle.gradeAt = performance.now();
+    autoNextTimer = setTimeout(function () {
+      if (state !== 'battle' || !sentenceGraded) return;
+      goNextSentence();
+    }, 2200);
+  }
+
+  function goNextSentence() {
+    if (state !== 'battle' || !sentenceGraded) return;
+    // pause the stage timer while the feedback card was on screen
+    if (battle.gradeAt) {
+      battle.stageStartAt += (performance.now() - battle.gradeAt);
+      battle.gradeAt = 0;
+    }
+    if (battle.sentIdx < battle.stageSents.length - 1) {
+      battle.sentIdx++;
+      startSentence();
+    } else {
+      finishStage(false);
+    }
+  }
+
+  nextSentenceBtn.addEventListener('click', function () {
+    clearTimeout(autoNextTimer);
+    goNextSentence();
+  });
+
+  finishSentenceBtn.addEventListener('click', function () {
+    if (state !== 'battle' || sentenceGraded) return;
+    gradeCurrent('manual');
+  });
+
+  /* ---------- Stage finished ---------- */
+  function finishStage(timeUp) {
+    if (state !== 'battle') return;
+    clearTimeout(autoNextTimer);
+    stopRecognition();
+    sentenceGraded = true;
+    var now = performance.now();
+    var elapsed = Math.min(battle.stageLimit, Math.max(0, (now - battle.stageStartAt) / 1000));
+    var remain = timeUp ? 0 : Math.max(0, battle.stageLimit - elapsed);
+    battle.stageRemain = remain;
+    battle.totalRemaining += remain;
+    battle.totalTime += elapsed;
+
+    var acc = battle.stageTotal > 0 ? Math.round(battle.stageMatched / battle.stageTotal * 100) : 0;
+    var speedBonus = Math.round(remain * 5);
+    battle.stageResults.push({ name: LEVEL_NAMES[battle.stageIdx], acc: acc, matched: battle.stageMatched, total: battle.stageTotal, perfect: battle.stagePerfect, count: battle.stageDone, remain: Math.round(remain), speedBonus: speedBonus });
+
+    state = 'stageDone';
+    doneStageName.textContent = LEVEL_NAMES[battle.stageIdx];
+    doneAcc.textContent = acc + '%';
+    doneChars.textContent = battle.stageMatched + ' / ' + battle.stageTotal;
+    donePerfect.textContent = battle.stagePerfect + ' / ' + battle.stageDone;
+    doneSpeed.textContent = '+' + speedBonus + '점 (' + Math.round(remain) + '초 남김)';
+    if (timeUp) doneTip.textContent = '⏰ 제한 시간이 끝났어요! 다음에는 조금 더 빠르게 이어 읽어 보세요.';
+    else if (acc >= 90) doneTip.textContent = '훌륭해요! 또박또박, 속도까지 좋아요. 이 감각 그대로 다음 단계로!';
+    else if (acc >= 75) doneTip.textContent = '좋아요! 빨간 글자만 한 번 더 소리 내어 읽어 보면 금방 올라가요.';
+    else doneTip.textContent = '괜찮아요! 어려운 문장은 천천히 반으로 끊어 먼저 읽어 보세요.';
+
+    var hasNext = false;
+    for (var i = battle.stageIdx + 1; i < 4; i++) if (battle.pack.levels[i].sentences.length > 0) { hasNext = true; break; }
+    stageNextBtn.textContent = hasNext ? (LEVEL_NAMES[nextNonEmptyStage(battle.stageIdx)] + ' 도전 ▶') : '🏆 최종 결과 보기';
+
+    sfxStageClear();
+    showView('done');
+  }
+
+  function nextNonEmptyStage(from) {
+    for (var i = from + 1; i < 4; i++) if (battle.pack.levels[i].sentences.length > 0) return i;
+    return -1;
+  }
+
+  stageNextBtn.addEventListener('click', function () {
+    if (!battle) { showView('home'); return; }
+    var next = nextNonEmptyStage(battle.stageIdx);
+    if (next === -1) showFinal();
+    else openStageIntro(next);
+  });
+  doneQuitBtn.addEventListener('click', quitToHome);
+
+  /* ---------- Final ---------- */
+  function showFinal() {
+    state = 'final';
+    stopRecognition();
+    clearTimeout(autoNextTimer);
+    var accPct = battle.totalTotal > 0 ? Math.round(battle.totalMatched / battle.totalTotal * 100) : 0;
+    var speedBonus = Math.min(200, Math.round(battle.totalRemaining * 2));
+    var score = Math.round(accPct * 8) + speedBonus;
+    var rank = accPct >= 90 ? 'S' : (accPct >= 80 ? 'A' : (accPct >= 65 ? 'B' : 'C'));
+    var rankDesc = {
+      S: 'S등급 · 아나운서급! 또박또박, 속도까지 완벽해요',
+      A: 'A등급 · 아주 좋아요! 조금만 더 다듬으면 S등급이에요',
+      B: 'B등급 · 좋은 감각이에요. 어려운 문장을 한 번 더!',
+      C: 'C등급 · 괜찮아요, 다시 도전! 천천히 또박또박이면 충분해요'
+    }[rank];
+    var tip;
+    if (battle.stageResults.length) {
+      var worst = battle.stageResults[0];
+      for (var i = 1; i < battle.stageResults.length; i++) if (battle.stageResults[i].acc < worst.acc) worst = battle.stageResults[i];
+      if (rank === 'S') tip = '발음 배틀을 완주했어요! 이 속도와 또렷함을 실제 발표 첫 문장에 그대로 써 보세요.';
+      else tip = '가장 아쉬운 단계는 ‘' + worst.name + '’ (' + worst.acc + '%)였어요. 그 단계만 다시 배틀해 보면 점수가 쑥 올라가요.';
+    } else {
+      tip = '다시 한번 도전해 보세요!';
+    }
+
+    lastFinal = { score: score, rank: rank, acc: accPct, speedBonus: speedBonus, perfect: battle.totalPerfect, total: battle.totalCount, matched: battle.totalMatched, chars: battle.totalTotal, time: battle.totalTime, rankDesc: rankDesc, tip: tip, results: battle.stageResults.slice() };
+
+    // best record
+    try {
+      var prev = null;
+      var raw = localStorage.getItem(BEST_KEY);
+      if (raw) prev = JSON.parse(raw);
+      var plays = prev && prev.plays ? prev.plays + 1 : 1;
+      if (!prev || score > prev.score) {
+        localStorage.setItem(BEST_KEY, JSON.stringify({ score: score, rank: rank, acc: accPct, perfect: battle.totalPerfect, total: battle.totalCount, plays: plays, who: getName() || '도전자', at: Date.now() }));
+      } else {
+        prev.plays = plays;
+        localStorage.setItem(BEST_KEY, JSON.stringify(prev));
+      }
+    } catch (e) {}
+
+    renderFinal();
+    sfxResult(rank);
+    showView('final');
+    renderHome();
+  }
+
+  function renderFinalName() {
+    if (!lastFinal) return;
+    var who = getName() || '도전자';
+    finalName.textContent = who + '님 · ' + lastFinal.score + '점 (' + lastFinal.rank + '등급)';
+  }
+  function renderFinal() {
+    var f = lastFinal;
+    if (!f) return;
+    renderFinalName();
+    finalScore.textContent = String(f.score);
+    finalRank.textContent = f.rank + '등급';
+    finalRankDesc.textContent = f.rankDesc;
+    finalAcc.textContent = f.acc + '% (' + f.matched + ' / ' + f.chars + '자)';
+    finalPerfect.textContent = f.perfect + ' / ' + f.total + '문장';
+    finalSpeed.textContent = '+' + f.speedBonus + '점';
+    finalTime.textContent = (f.time < 60 ? fmt1(f.time) + '초' : Math.floor(f.time / 60) + '분 ' + Math.round(f.time % 60) + '초');
+    var parts = [];
+    for (var i = 0; i < f.results.length; i++) parts.push(f.results[i].name + ' ' + f.results[i].acc + '%');
+    finalBreakdown.textContent = parts.join(' · ');
+    finalTip.textContent = f.tip;
+  }
+
+  function quitToHome() {
+    stopRecognition();
+    clearTimeout(autoNextTimer);
+    state = 'home';
+    renderHome();
+    showView('home');
+  }
+
+  startBattleBtn.addEventListener('click', function () {
+    if (sfxOn) { ensureAudio(); tone(523, 0, 0.12, 'triangle', 0.06); }
+    beginBattle();
+  });
+  stageGoBtn.addEventListener('click', function () {
+    if (sfxOn) ensureAudio();
+    beginStage();
+  });
+  introQuitBtn.addEventListener('click', quitToHome);
+  quitBattleBtn.addEventListener('click', quitToHome);
+  retryBattleBtn.addEventListener('click', function () {
+    if (sfxOn) ensureAudio();
+    beginBattle();
+  });
+  finalHomeBtn.addEventListener('click', quitToHome);
+
+  /* ---------- Stage timer loop ---------- */
+  setInterval(function () {
+    if (state !== 'battle') return;
+    var now = performance.now();
+    var remain = battle.stageLimit - (now - battle.stageStartAt) / 1000;
+    if (remain < 0) remain = 0;
+    battle.stageRemain = remain;
+    renderStageTimer(remain, battle.stageLimit);
+    if (remain <= 0 && !sentenceGraded) {
+      gradeCurrent('timeout');
+    } else if (remain <= 0 && sentenceGraded) {
+      finishStage(true);
+    }
+  }, 100);
+
+  window.addEventListener('pagehide', function () { stopRecognition(); });
+
+  /* ---------- Init ---------- */
+  loadStore();
+  saveStore();
+  renderHome();
+  showView('home');
+  refreshNameUI();
+})();
+</script>
+</body>
+</html>

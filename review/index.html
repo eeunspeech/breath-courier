@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta name="theme-color" content="#4ba3e3" />
+<title>강의 후 복습 1장 치트키 · 스피치 도구</title>
+<style>
+  :root{
+    --sky-top:#4ba3e3; --sky-mid:#8fcbf3; --sky-bot:#ffe0b5;
+    --surface:rgba(255,255,255,.92); --surface-2:rgba(255,255,255,.68); --solid:#ffffff;
+    --border:rgba(27,54,77,.13); --ink:#1b364d; --ink-soft:#4a6883;
+    --accent:#e86a33; --accent-press:#c9521f;
+    --sweet:#1a9c72; --warn:#d9931f; --danger:#d94c4c; --sky:#2e7fb8;
+    --shadow:0 12px 32px rgba(27,54,77,.16);
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --sky-top:#13223b; --sky-mid:#1f3c63; --sky-bot:#473957;
+      --surface:rgba(16,30,50,.88); --surface-2:rgba(16,30,50,.62); --solid:#15263e;
+      --border:rgba(255,255,255,.15); --ink:#f2f6fb; --ink-soft:#b8c9de;
+      --accent:#ff8c52; --accent-press:#e6733b;
+      --sweet:#3ad4a0; --warn:#f5b94c; --danger:#ff6e6e; --sky:#7cc4f5;
+      --shadow:0 14px 36px rgba(0,0,0,.42);
+    }
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; min-height:100dvh; color:var(--ink); font-size:17px; line-height:1.5;
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",Pretendard,"Malgun Gothic",sans-serif;
+    background:linear-gradient(180deg,var(--sky-top) 0%,var(--sky-mid) 46%,var(--sky-bot) 100%) fixed;
+    padding-bottom:max(28px,env(safe-area-inset-bottom));
+  }
+  button,input{font:inherit;color:inherit}
+  button{cursor:pointer}
+  .topbar{width:100%;max-width:592px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) 16px 6px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .nav-btn,.print-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--border);background:var(--surface-2);color:var(--ink);font-size:14.5px;font-weight:800;text-decoration:none;backdrop-filter:blur(10px);white-space:nowrap}
+  .print-btn{border-color:var(--accent);color:var(--accent);background:var(--surface)}
+  .wrap{width:100%;max-width:600px;margin:0 auto;padding:0 16px 10px}
+  .head{text-align:center;padding:4px 0 14px}
+  .head h1{margin:0 0 6px;font-size:clamp(24px,6.8vw,32px);font-weight:900;letter-spacing:-.8px;line-height:1.2}
+  .head p{margin:0;font-size:15px;color:var(--ink);opacity:.86;font-weight:600;line-height:1.5}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:24px;box-shadow:var(--shadow);padding:18px;backdrop-filter:blur(12px);margin-bottom:14px}
+  .sec-title{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:19px;font-weight:900;letter-spacing:-.4px}
+  .num{flex:0 0 auto;width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:17px;font-weight:900}
+  .sec-sub{margin:0 0 10px;font-size:13px;font-weight:700;color:var(--ink-soft)}
+  /* 1. routine */
+  .routine{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+  .routine li{display:flex;gap:10px;background:var(--surface-2);border:1px solid var(--border);border-radius:16px;padding:11px 13px}
+  .rt-time{flex:0 0 auto;min-width:48px;text-align:center;font-size:13px;font-weight:900;color:var(--accent);background:rgba(232,106,51,.14);border-radius:10px;padding:4px 6px;height:fit-content}
+  .rt-body b{display:block;font-size:16px;font-weight:900;margin-bottom:1px}
+  .rt-body span{font-size:14.5px;font-weight:600;color:var(--ink-soft);line-height:1.5}
+  /* 2. checklist */
+  .check-list{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+  .check-list li{border:1px solid var(--border);border-radius:14px;background:var(--surface-2)}
+  .check-list label{display:flex;align-items:center;gap:11px;min-height:52px;padding:8px 13px;font-size:15.5px;font-weight:800;cursor:pointer;line-height:1.4}
+  .check-list input{width:24px;height:24px;flex:0 0 auto;accent-color:var(--sweet)}
+  .check-list input:checked + span{color:var(--ink-soft);text-decoration:line-through;text-decoration-thickness:2px}
+  .reset-btn{appearance:none;margin-top:10px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--border);background:var(--surface-2);font-size:13.5px;font-weight:800;color:var(--ink-soft)}
+  /* 3. self check */
+  .self{list-style:none;margin:0;padding:0;display:grid;gap:9px;counter-reset:self}
+  .self li{display:flex;gap:10px;align-items:flex-start;padding:2px 2px}
+  .self .k{flex:0 0 auto;min-width:54px;text-align:center;font-size:14px;font-weight:900;color:var(--sky);background:rgba(46,127,184,.14);border-radius:10px;padding:3px 6px}
+  .self p{margin:0;font-size:15px;font-weight:700;line-height:1.5}
+  .self p small{display:block;font-size:13px;font-weight:600;color:var(--ink-soft)}
+  /* 4. instructor */
+  .teacher{display:grid;gap:8px}
+  .teacher-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .t-label{flex:0 0 auto;min-width:56px;font-size:13.5px;font-weight:900;color:var(--ink-soft)}
+  .t-slot{flex:1;min-width:160px;border:1.5px dashed var(--border);border-radius:12px;padding:9px 12px;font-size:15.5px;font-weight:800;color:var(--ink-soft);background:var(--surface-2)}
+  .t-note{margin:2px 0 0;font-size:13px;font-weight:600;color:var(--ink-soft);line-height:1.5}
+  .foot{margin:14px 4px 0;text-align:center;font-size:12.5px;font-weight:600;color:var(--ink-soft);line-height:1.55}
+  .foot a{color:var(--ink);font-weight:800}
+  /* ---------- Print: 1 A4 page ---------- */
+  @page{ size:A4; margin:10mm 12mm; }
+  @media print{
+    html,body{background:#fff !important; color:#111 !important;}
+    body{font-size:10.5pt; padding:0; -webkit-print-color-adjust:exact; print-color-adjust:exact;}
+    .no-print{display:none !important;}
+    .wrap{max-width:none; width:auto; padding:0; margin:0;}
+    .head{padding:0 0 5px; text-align:left; border-bottom:2pt solid #e86a33; margin-bottom:7px;}
+    .head h1{font-size:19pt; margin:0 0 2px; letter-spacing:-.5px;}
+    .head p{font-size:10pt; opacity:1; color:#444;}
+    .card{box-shadow:none; border:1pt solid #bbb; border-radius:6px; padding:7px 10px; margin:0 0 6px; background:#fff; backdrop-filter:none; break-inside:avoid; page-break-inside:avoid;}
+    .sec-title{font-size:12.5pt; margin:0 0 4px; gap:6px;}
+    .num{width:20px; height:20px; font-size:10pt;}
+    .routine{gap:3px;}
+    .routine li{padding:3px 8px; border-radius:4px; background:#f7f9fb; gap:7px;}
+    .rt-time{min-width:40px; font-size:8.5pt; padding:1px 4px; border-radius:3px; background:#fdece4; color:#b4471a;}
+    .rt-body b{font-size:10.5pt; display:inline; margin-right:4px;}
+    .rt-body span{font-size:10pt; color:#333;}
+    .check-list{gap:2px;}
+    .check-list li{border-radius:4px; background:#fff;}
+    .check-list label{min-height:0; padding:2px 4px; font-size:10.5pt; gap:6px;}
+    .check-list input{width:13px; height:13px;}
+    .self{gap:3px;}
+    .self .k{min-width:44px; font-size:9.5pt; padding:1px 4px; border-radius:3px; background:#e8f1f8; color:#1f5d8a;}
+    .self p{font-size:10.5pt;}
+    .self p small{font-size:9.5pt; color:#333;}
+    .teacher{gap:4px;}
+    .t-label{font-size:9.5pt; min-width:48px;}
+    .t-slot{padding:4px 8px; font-size:10.5pt; border-radius:4px; background:#fff;}
+    .t-note{font-size:9pt;}
+    .foot{margin:6px 0 0; font-size:8.5pt; text-align:left;}
+  }
+</style>
+</head>
+<body>
+<header class="topbar no-print">
+  <a class="nav-btn" href="../hub/">← 도구 모음</a>
+  <button class="print-btn" id="printBtn" type="button">🖨️ 인쇄 · PDF 저장</button>
+</header>
+
+<main class="wrap">
+  <div class="head">
+    <h1>📝 스피치·보이스 1장 치트키</h1>
+    <p>강의 후 3분 복습 — 인쇄해서 책상·대본 옆에 붙여 두세요.</p>
+  </div>
+
+  <section class="card" aria-labelledby="sec1">
+    <h2 class="sec-title" id="sec1"><span class="num">1</span>3분 호흡·입 풀기 루틴</h2>
+    <ul class="routine">
+      <li>
+        <div class="rt-time">1분</div>
+        <div class="rt-body"><b>복식호흡</b><span>한 손을 배 위에 두고, 코로 4초 들이쉬고 입으로 6초 내쉬기 × 6번. 어깨는 올리지 않기.</span></div>
+      </li>
+      <li>
+        <div class="rt-time">30초</div>
+        <div class="rt-body"><b>목·어깨 이완</b><span>어깨를 귀 쪽으로 5초 올렸다가 툭 떨어뜨리기 × 3번, 고개를 천천히 좌우로 5초씩 기울이기.</span></div>
+      </li>
+      <li>
+        <div class="rt-time">30초</div>
+        <div class="rt-body"><b>허밍</b><span>입술을 가볍게 닫고 낮게 “음~”. 가슴이 울리는 지점을 느끼며 10초씩 × 3번.</span></div>
+      </li>
+      <li>
+        <div class="rt-time">30초</div>
+        <div class="rt-body"><b>코 재호흡</b><span>코로 짧게 들이쉬고 “후~” 길게 내보내기 × 5번. 볼·턱 근육을 풀며 마무리.</span></div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="card" aria-labelledby="sec2">
+    <h2 class="sec-title" id="sec2"><span class="num">2</span>첫 5초 오프닝 체크리스트</h2>
+    <ul class="check-list" id="checkList">
+      <li><label><input type="checkbox" data-i="0" /><span>첫 문장은 짧게, 10자 안팎으로</span></label></li>
+      <li><label><input type="checkbox" data-i="1" /><span>청중을 한 번 바라보고, 숨을 한 번 내쉰 뒤 시작</span></label></li>
+      <li><label><input type="checkbox" data-i="2" /><span>첫 단어는 평소보다 반 톤 크고 또렷하게</span></label></li>
+      <li><label><input type="checkbox" data-i="3" /><span>인사 다음에 오늘의 목적을 한 문장으로 붙이기</span></label></li>
+      <li><label><input type="checkbox" data-i="4" /><span>질문 하나로 시작했다면, 잠깐 멈춰 시선 주기</span></label></li>
+    </ul>
+    <button class="reset-btn no-print" id="resetChecks" type="button">체크 초기화</button>
+  </section>
+
+  <section class="card" aria-labelledby="sec3">
+    <h2 class="sec-title" id="sec3"><span class="num">3</span>말하기 전 셀프 점검 4항목</h2>
+    <ul class="self">
+      <li><span class="k">호흡</span><p>문장 끝까지 숨이 남아 있는가<small>말하기 전에 숨을 배에 채웠는지 먼저 확인해요.</small></p></li>
+      <li><span class="k">속도</span><p>1분에 300자 안팎으로 말하고 있는가<small>문장 끝을 흘리지 않고 또렷하게 마무리해요.</small></p></li>
+      <li><span class="k">강조</span><p>꼭 전하고 싶은 단어 한 개를 키웠는가<small>크기·높낮이·속도 중 하나로 그 단어를 살려요.</small></p></li>
+      <li><span class="k">시선</span><p>한 사람에게 3초 머물렀다가 전체로 훑었는가<small>대본보다 사람을 봐요. 시선이 말의 신뢰를 만듭니다.</small></p></li>
+    </ul>
+  </section>
+
+  <section class="card" aria-labelledby="sec4">
+    <h2 class="sec-title" id="sec4"><span class="num">4</span>강사 소개 / 강의 문의</h2>
+    <div class="teacher">
+      <div class="teacher-row"><span class="t-label">강사</span><span class="t-slot">[강사명]</span></div>
+      <div class="teacher-row"><span class="t-label">연락처</span><span class="t-slot">[연락처 또는 이메일]</span></div>
+      <p class="t-note">기관·기업·행사 스피치·보이스 강의 문의를 환영합니다.</p>
+      <p class="t-note no-print">✎ 발행 전에 [강사명]·[연락처]를 실제 내용으로 바꿔 주세요. (이 파일에는 개인 정보가 들어 있지 않아요)</p>
+    </div>
+  </section>
+
+  <p class="foot">🎤 스피치 강의 도구 모음 — <a href="../hub/">도구 모음으로 돌아가기</a><br class="no-print">이 장은 강의 후 복습용이에요 · 서버·광고·추적 없이 이 기기에서만 동작해요</p>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  var CHECKS_KEY = 'speechSuite.review.checks.v1';
+  var list = document.getElementById('checkList');
+  var boxes = list.querySelectorAll('input[type="checkbox"]');
+  var resetBtn = document.getElementById('resetChecks');
+  var printBtn = document.getElementById('printBtn');
+
+  function load() {
+    try {
+      var raw = localStorage.getItem(CHECKS_KEY);
+      if (!raw) return;
+      var arr = JSON.parse(raw);
+      if (!Array.isArray(arr)) return;
+      for (var i = 0; i < boxes.length; i++) boxes[i].checked = !!arr[i];
+    } catch (e) {}
+  }
+  function save() {
+    try {
+      var arr = [];
+      for (var i = 0; i < boxes.length; i++) arr.push(!!boxes[i].checked);
+      localStorage.setItem(CHECKS_KEY, JSON.stringify(arr));
+    } catch (e) {}
+  }
+  for (var i = 0; i < boxes.length; i++) {
+    boxes[i].addEventListener('change', save);
+  }
+  resetBtn.addEventListener('click', function () {
+    for (var i = 0; i < boxes.length; i++) boxes[i].checked = false;
+    save();
+  });
+  printBtn.addEventListener('click', function () { try { window.print(); } catch (e) {} });
+
+  load();
+})();
+</script>
+</body>
+</html>

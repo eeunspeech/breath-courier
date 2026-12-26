@@ -225,6 +225,31 @@
     background: rgba(30, 168, 122, 0.14); border-radius: 14px; padding: 12px 14px;
     font-size: 14px; line-height: 1.5; margin-bottom: 16px; text-align: left; font-weight: 700;
   }
+  .panel { animation: pop .45s cubic-bezier(.2,1.4,.4,1); }
+  @keyframes pop { from { opacity:0; transform: perspective(900px) rotateX(14deg) scale(.9); } }
+  .primary-btn { background: linear-gradient(180deg, #ff9a5c, #e86a33 55%, #cc5220); border-bottom: 4px solid #a93f15; }
+  .primary-btn:active { transform: translateY(2px); border-bottom-width: 2px; }
+  .gauge-fill { box-shadow: 0 0 14px rgba(255,255,255,.7) inset; }
+
+  /* Player name (shared across speech tools: localStorage key speech_player_name) */
+  .name-box {
+    display: flex; align-items: center; gap: 8px; text-align: left;
+    background: rgba(255,255,255,0.45); border: 1.5px solid var(--surface-border);
+    border-radius: 14px; padding: 6px 10px 6px 12px; margin-bottom: 12px;
+  }
+  @media (prefers-color-scheme: dark) { .name-box { background: rgba(255,255,255,0.06); } }
+  .name-box-label { font-size: 13px; font-weight: 800; color: var(--ink-soft); white-space: nowrap; }
+  .name-input {
+    flex: 1; min-width: 0; width: 100%; min-height: 44px; border: none; outline: none;
+    background: transparent; color: var(--ink); font-size: 17px; font-weight: 800; padding: 0 4px;
+  }
+  .name-input::placeholder { color: #8aa1b5; font-weight: 600; font-size: 13.5px; }
+  .result-name { font-size: 23px; font-weight: 900; margin: 0 0 8px; color: var(--accent); letter-spacing: -0.4px; line-height: 1.25; }
+  .share-cue {
+    margin-top: 12px; padding: 10px 12px; border-radius: 12px;
+    background: rgba(232, 106, 51, 0.14); font-size: 14px; font-weight: 800; color: var(--ink);
+  }
+  .local-note { margin-top: 8px; font-size: 12px; color: var(--ink-soft); line-height: 1.45; }
 </style>
 </head>
 <body>
@@ -272,6 +297,11 @@
       <h1>숨결 배달부</h1>
       <p class="subtitle">버튼 없이 <strong>마이크에 `후~` 불어서</strong> 열기구를 띄워요.<br>소중한 편지를 구불구불한 미로 끝까지 옮겨 주세요!</p>
 
+      <div class="name-box">
+        <label class="name-box-label" for="playerName">👤 이름</label>
+        <input class="name-input" id="playerName" type="text" maxlength="16" placeholder="본인 이름 / 닉네임 (결과에 찍혀요)" autocomplete="nickname" enterkeyhint="done" />
+      </div>
+
       <div class="notice" id="micNotice"></div>
 
       <div class="mic-box">
@@ -292,6 +322,8 @@
         <button class="seg-btn selected" id="dur20Btn" type="button">20초 기본</button>
       </div>
 
+      <button class="secondary-btn" id="sfxBtn" type="button" style="margin:0 0 10px">🔊 효과음·진동 켜짐</button>
+
       <button class="primary-btn" id="startBtn" type="button">마이크 켜고 배달 출발</button>
 
       <div class="guide-line">
@@ -304,6 +336,7 @@
   <!-- Result Screen -->
   <div class="overlay hidden" id="resultOverlay">
     <div class="panel">
+      <div class="result-name" id="resultName">도전자님 · 92% (A등급)</div>
       <div class="grade-chip" id="resultGrade">A등급 · 안정적인 진행자</div>
       <div class="big-score" id="resultScore">92%</div>
       <div class="stats-grid">
@@ -314,6 +347,8 @@
       <div class="tip-box" id="resultTip">말도 이 게임처럼 세게가 아니라 일정하게 밀어줘야 끝까지 갑니다.</div>
       <button class="primary-btn" id="retryBtn" type="button">다시 배달하기</button>
       <button class="secondary-btn" id="homeBtn" type="button">처음 화면으로</button>
+      <div class="share-cue">📸 화면 캡처해서 공유 / 강사님께 보여 주세요</div>
+      <div class="local-note">기록은 이 기기에만 저장돼요 · 여러 명이 각자 폰에서 동시에 플레이할 수 있어요</div>
     </div>
   </div>
 </div>
@@ -360,6 +395,20 @@
   const readBest = () => { try { return parseInt(localStorage.getItem(LS_BEST) || '0', 10) || 0; } catch { return 0; } };
   const saveBest = (v) => { try { if (v > readBest()) localStorage.setItem(LS_BEST, String(v)); } catch {} };
 
+  // Player name — shared localStorage key with every speech tool: speech_player_name
+  const NAME_KEY = 'speech_player_name';
+  const playerNameInput = document.getElementById('playerName');
+  const resultName = document.getElementById('resultName');
+  const getName = () => { try { return (localStorage.getItem(NAME_KEY) || '').trim(); } catch { return ''; } };
+  const setName = (v) => {
+    try {
+      const t = String(v || '').trim().replace(/\s+/g, ' ').slice(0, 16);
+      if (t) localStorage.setItem(NAME_KEY, t); else localStorage.removeItem(NAME_KEY);
+    } catch {}
+  };
+  playerNameInput.value = getName();
+  playerNameInput.addEventListener('input', () => setName(playerNameInput.value));
+
   let W = 390, H = 760, DPR = 1;
   let state = 'start';
   let courseDuration = 20;
@@ -375,9 +424,46 @@
   // Mic audio
   let audioCtx = null, analyser = null, micStream = null, timeData = null, freqData = null, micReady = false;
 
+  // ---- 효과음 · 진동 ----
+  let sfxOn = true, muteUntil = 0, fxCtx = null, countLeft = 0, countShown = 0, flash = 0;
+  function unlockSound() {
+    const A = window.AudioContext || window.webkitAudioContext;
+    if (!fxCtx && A) fxCtx = new A();
+    if (fxCtx && fxCtx.state !== 'running') fxCtx.resume().catch(() => {});
+  }
+  function tone(freq, dur, type = 'sine', vol = 0.12, delay = 0, endFreq = freq) {
+    if (!sfxOn || !fxCtx) return;
+    const t = fxCtx.currentTime + delay, o = fxCtx.createOscillator(), g = fxCtx.createGain();
+    o.type = type;
+    o.frequency.setValueAtTime(freq, t);
+    o.frequency.exponentialRampToValueAtTime(endFreq, t + dur);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(fxCtx.destination);
+    o.start(t); o.stop(t + dur + 0.02);
+    // 효과음이 마이크에 잡히는 동안은 호흡 값을 잠시 고정
+    muteUntil = Math.max(muteUntil, performance.now() + (delay + dur) * 1000 + 120);
+  }
+  const buzz = (v) => { if (sfxOn && navigator.vibrate) navigator.vibrate(v); };
+  const SFX = {
+    count: () => { tone(660, 0.12, 'triangle', 0.2); buzz(20); },
+    go: () => { tone(990, 0.3, 'triangle', 0.22, 0, 1320); buzz(60); },
+    ring: () => { tone(1318, 0.07, 'sine', 0.09); tone(1760, 0.09, 'sine', 0.08, 0.06); buzz(25); },
+    bump: () => { tone(170, 0.16, 'square', 0.09, 0, 60); buzz([50, 30, 50]); },
+    rest: () => { tone(528, 0.18, 'sine', 0.07); },
+    win: () => { [523, 659, 784, 1047].forEach((f, i) => tone(f, 0.28, 'triangle', 0.18, i * 0.13)); tone(1568, 0.6, 'sine', 0.12, 0.52); buzz([80, 40, 80, 40, 160]); }
+  };
+  const sfxBtn = document.getElementById('sfxBtn');
+  sfxBtn.addEventListener('click', () => {
+    sfxOn = !sfxOn; unlockSound();
+    sfxBtn.textContent = sfxOn ? '🔊 효과음·진동 켜짐' : '🔇 효과음·진동 꺼짐';
+    SFX.ring();
+  });
+
   function resize() {
-    DPR = Math.min(window.devicePixelRatio || 1, 2);
     W = window.innerWidth; H = window.innerHeight;
+    DPR = Math.min(window.devicePixelRatio || 1, 3, Math.sqrt(3840 * 2160 / (W * H)));
     canvas.width = Math.floor(W * DPR); canvas.height = Math.floor(H * DPR);
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   }
@@ -508,10 +594,11 @@
   micTestBtn.addEventListener('click', ensureMic);
 
   async function startGame() {
+    unlockSound();
     const ok = await ensureMic();
     if (!ok) return;
 
-    state = 'playing';
+    state = 'count'; countLeft = 3; countShown = 0;
     elapsed = 0; balloonY = 0.48; balloonVy = 0;
     safety = 100; bumps = 0; bumpCooldown = 0; shakeTime = 0;
     breathLevel = 0; sweetTicks = 0; totalTicks = 0; inRestPrev = false;
@@ -523,11 +610,12 @@
     hud.classList.remove('hidden');
     progressWrap.classList.remove('hidden');
     controlsBar.classList.remove('hidden');
-    showBanner('후~ 불어서 열기구를 띄워 주세요!', false, 1500);
+    showBanner('숨을 들이마시고 준비!', false, 2800);
   }
 
   function finishGame() {
     state = 'result';
+    SFX.win(); flash = 0.6; confetti();
     hud.classList.add('hidden');
     progressWrap.classList.add('hidden');
     controlsBar.classList.add('hidden');
@@ -550,6 +638,9 @@
       tip = '아주 안정적인 호흡이에요. 발표 직전 15초만 이 리듬으로 숨을 뱉어도 목소리 떨림이 확 줄어요.';
     }
 
+    const who = getName() || '도전자';
+    const gradeShort = grade.split(' ')[0];
+    resultName.textContent = `${who}님 · ${finalSafety}% (${gradeShort})`;
     resultGrade.textContent = grade;
     resultScore.textContent = `${finalSafety}%`;
     statSmooth.textContent = `${smoothScore}점`;
@@ -581,13 +672,25 @@
     }
     for (let i = particles.length - 1; i >= 0; i--) {
       const pt = particles[i]; pt.age += dt; pt.x += pt.vx * dt; pt.y += pt.vy * dt;
+      if (pt.g) pt.vy += pt.g * dt;
       if (pt.age >= pt.life) particles.splice(i, 1);
     }
     if (shakeTime > 0) shakeTime = Math.max(0, shakeTime - dt);
     if (bumpCooldown > 0) bumpCooldown = Math.max(0, bumpCooldown - dt);
 
-    const raw = micReady ? readBreathLevel() : 0;
+    const raw = performance.now() < muteUntil ? breathLevel : (micReady ? readBreathLevel() : 0);
     breathLevel += (raw - breathLevel) * Math.min(1, dt * 11);
+
+    if (flash > 0) flash = Math.max(0, flash - dt);
+    animTime += dt;
+
+    if (state === 'count') {
+      countLeft -= dt;
+      const n = Math.ceil(countLeft);
+      if (n !== countShown && n > 0) { countShown = n; SFX.count(); }
+      if (countLeft <= 0) { state = 'playing'; elapsed = 0; SFX.go(); showBanner('후~ 불어서 띄워 주세요!', false, 1500); }
+      return;
+    }
 
     if (state !== 'playing') {
       elapsed += dt;
@@ -604,7 +707,7 @@
     const remaining = Math.max(0, courseDuration - elapsed);
 
     const inRest = isRest(p);
-    if (inRest && !inRestPrev) showBanner('들숨 쉼터! 숨 잠깐 고르세요', false, 1600);
+    if (inRest && !inRestPrev) { showBanner('들숨 쉼터! 숨 잠깐 고르세요', false, 1600); SFX.rest(); }
     inRestPrev = inRest;
 
     const gravity = inRest ? 0.24 : 0.50;
@@ -628,13 +731,13 @@
     if (balloonY < topLimit) {
       balloonY = topLimit; balloonVy = Math.max(0.06, Math.abs(balloonVy) * 0.4);
       if (bumpCooldown <= 0) {
-        bumps++; safety = Math.max(10, safety - 8); bumpCooldown = 0.6; shakeTime = 0.22;
+        SFX.bump(); bumps++; safety = Math.max(10, safety - 8); bumpCooldown = 0.6; shakeTime = 0.22;
         spawnPuff(px, py - 18, '#ffd1d1', 9); showBanner('살짝만 덜 세게 불어요!', true, 900);
       }
     } else if (balloonY > botLimit) {
       balloonY = botLimit; balloonVy = -Math.max(0.06, Math.abs(balloonVy) * 0.4);
       if (bumpCooldown <= 0) {
-        bumps++; safety = Math.max(10, safety - 8); bumpCooldown = 0.6; shakeTime = 0.22;
+        SFX.bump(); bumps++; safety = Math.max(10, safety - 8); bumpCooldown = 0.6; shakeTime = 0.22;
         spawnPuff(px, py + 24, '#ffd1d1', 9); showBanner('후~ 더 불어 주세요!', true, 900);
       }
     }
@@ -644,7 +747,7 @@
 
     for (const r of rings) {
       if (!r.got && Math.abs(r.p - p) < 0.025 && Math.abs(r.y - balloonY) < 0.11) {
-        r.got = true; safety = Math.min(100, safety + 1); spawnPuff(px + 12, py, '#ffe28a', 10);
+        r.got = true; SFX.ring(); safety = Math.min(100, safety + 1); spawnPuff(px + 12, py, '#ffe28a', 10);
       }
     }
 
@@ -665,9 +768,60 @@
     if (p >= 1) finishGame();
   }
 
+  // ---- 그래픽 ----
+  let animTime = 0, theme = {};
+  const darkMq = window.matchMedia('(prefers-color-scheme: dark)');
+  function readTheme() {
+    const css = getComputedStyle(document.documentElement);
+    const v = (n) => css.getPropertyValue(n).trim();
+    theme = { dark: darkMq.matches, top: v('--sky-top'), mid: v('--sky-mid'), bot: v('--sky-bot'), cloud: v('--cloud-fill'), wall: v('--wall-main'), hi: v('--wall-hi'), rest: v('--rest-bg') };
+  }
+  readTheme();
+  if (darkMq.addEventListener) darkMq.addEventListener('change', readTheme);
+  const stars = Array.from({ length: 70 }, () => ({ x: Math.random(), y: Math.random() * 0.7, r: 0.5 + Math.random() * 1.4, t: Math.random() * 6 }));
+
+  function confetti() {
+    const colors = ['#ff595e', '#ffd166', '#1ea87a', '#4ba3e3', '#c77dff', '#ffffff'];
+    for (let i = 0; i < 160; i++) {
+      particles.push({ x: Math.random() * W, y: -20 - Math.random() * H * 0.3, vx: (Math.random() - 0.5) * 90, vy: 90 + Math.random() * 190, g: 70, r: 3 + Math.random() * 4, life: 3.2, age: 0, color: colors[i % colors.length], flat: true });
+    }
+  }
+
+  function drawSky(scroll) {
+    const g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, theme.top); g.addColorStop(0.56, theme.mid); g.addColorStop(1, theme.bot);
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    if (theme.dark) {
+      ctx.fillStyle = '#fff';
+      for (const st of stars) {
+        ctx.globalAlpha = 0.45 + Math.sin(animTime * 2 + st.t) * 0.35;
+        ctx.beginPath(); ctx.arc(st.x * W, st.y * H, st.r, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
+    const sx = W * 0.8, sy = H * 0.17;
+    const halo = ctx.createRadialGradient(sx, sy, 10, sx, sy, 150);
+    halo.addColorStop(0, theme.dark ? 'rgba(220,232,255,0.55)' : 'rgba(255,244,190,0.95)');
+    halo.addColorStop(1, 'rgba(255,240,180,0)');
+    ctx.fillStyle = halo; ctx.fillRect(sx - 150, sy - 150, 300, 300);
+    ctx.fillStyle = theme.dark ? '#e8efff' : '#fff6c9';
+    ctx.beginPath(); ctx.arc(sx, sy, 28, 0, Math.PI * 2); ctx.fill();
+    // 원근감 있는 산 세 겹
+    [[0.08, 0.72, 46, '#8fb8d8', '#2a3f60'], [0.18, 0.80, 40, '#6f9fbe', '#1f3250'], [0.34, 0.89, 32, '#568a86', '#152540']].forEach(([speed, base, amp, light, dark], k) => {
+      ctx.fillStyle = theme.dark ? dark : light;
+      ctx.beginPath(); ctx.moveTo(0, H);
+      for (let x = 0; x <= W + 12; x += 12) {
+        const q = x + scroll * speed;
+        ctx.lineTo(x, H * base + Math.sin(q * 0.011 + k * 2) * amp + Math.sin(q * 0.027 + k) * amp * 0.4);
+      }
+      ctx.lineTo(W + 12, H); ctx.closePath(); ctx.fill();
+    });
+  }
+
   function drawCloud(x, y, s) {
     ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
-    ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--cloud-fill').trim();
+    ctx.fillStyle = theme.cloud;
+    ctx.shadowColor = 'rgba(30,60,100,0.18)'; ctx.shadowBlur = 14; ctx.shadowOffsetY = 8;
     ctx.beginPath();
     ctx.arc(0, 0, 26, 0, Math.PI * 2); ctx.arc(24, -10, 22, 0, Math.PI * 2);
     ctx.arc(50, -2, 24, 0, Math.PI * 2); ctx.arc(26, 12, 20, 0, Math.PI * 2);
@@ -677,71 +831,78 @@
   function drawBalloon(x, y, bLevel, sway) {
     ctx.save(); ctx.translate(x, y); ctx.rotate(sway);
     if (bLevel > 0.12) {
-      const auraR = 26 + bLevel * 20;
-      const g = ctx.createRadialGradient(0, -6, 8, 0, -6, auraR);
-      g.addColorStop(0, 'rgba(255, 220, 130, 0.42)'); g.addColorStop(1, 'rgba(255, 220, 130, 0)');
-      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, -6, auraR, 0, Math.PI * 2); ctx.fill();
+      const auraR = 34 + bLevel * 30;
+      const g = ctx.createRadialGradient(0, -8, 8, 0, -8, auraR);
+      g.addColorStop(0, 'rgba(255, 220, 130, 0.6)'); g.addColorStop(1, 'rgba(255, 220, 130, 0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, -8, auraR, 0, Math.PI * 2); ctx.fill();
     }
-    ctx.strokeStyle = '#6c4b36'; ctx.lineWidth = 1.6;
-    ctx.beginPath(); ctx.moveTo(-7, 12); ctx.lineTo(-6, 22); ctx.moveTo(7, 12); ctx.lineTo(6, 22); ctx.stroke();
+    ctx.strokeStyle = '#6c4b36'; ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.moveTo(-9, 10); ctx.lineTo(-9, 22); ctx.moveTo(9, 10); ctx.lineTo(9, 22); ctx.stroke();
     if (bLevel > 0.08) {
+      const f = 1 + Math.sin(animTime * 38) * 0.18;
+      ctx.save(); ctx.shadowColor = '#ff9f1c'; ctx.shadowBlur = 18;
       ctx.fillStyle = bLevel > 0.68 ? '#ff595e' : '#ffd166';
-      ctx.beginPath(); ctx.ellipse(0, 16, 3.5 + bLevel * 2, 4 + bLevel * 6, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(0, 17, 3 + bLevel * 2.5, (4 + bLevel * 7) * f, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
     }
-    ctx.fillStyle = '#e86a33'; ctx.beginPath(); ctx.ellipse(0, -8, 19, 21, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#ffd166'; ctx.beginPath(); ctx.ellipse(0, -8, 9, 21, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = 'rgba(255,255,255,0.45)'; ctx.beginPath(); ctx.ellipse(-8, -14, 3.5, 7, 0.35, 0, Math.PI * 2); ctx.fill();
+    // 세로 줄무늬 + 입체 음영
+    ['#c94a2a', '#ffd166', '#e86a33', '#ffd166'].forEach((c, i) => {
+      ctx.fillStyle = c; ctx.beginPath(); ctx.ellipse(0, -10, 22 - i * 6, 24, 0, 0, Math.PI * 2); ctx.fill();
+    });
+    const shade = ctx.createRadialGradient(-8, -20, 2, 0, -10, 27);
+    shade.addColorStop(0, 'rgba(255,255,255,0.75)'); shade.addColorStop(0.35, 'rgba(255,255,255,0.05)'); shade.addColorStop(1, 'rgba(60,10,0,0.45)');
+    ctx.fillStyle = shade; ctx.beginPath(); ctx.ellipse(0, -10, 22, 24, 0, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = '#fff9ee'; ctx.strokeStyle = '#8a5a36'; ctx.lineWidth = 1.8;
-    ctx.beginPath(); ctx.roundRect(-12, 21, 24, 15, 3); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.rect(-12, 21, 24, 15); ctx.fill(); ctx.stroke();
     ctx.strokeStyle = '#d16b43'; ctx.lineWidth = 1.4;
     ctx.beginPath(); ctx.moveTo(-11, 22); ctx.lineTo(0, 30); ctx.lineTo(11, 22); ctx.stroke();
     ctx.fillStyle = '#e86a33'; ctx.beginPath(); ctx.arc(0, 29, 2.7, 0, Math.PI * 2); ctx.fill();
     ctx.restore();
   }
 
+  function drawWall(pts, edgeY) {
+    const g = ctx.createLinearGradient(0, edgeY, 0, edgeY ? H * 0.4 : H * 0.6);
+    g.addColorStop(0, theme.wall); g.addColorStop(1, theme.hi);
+    ctx.save();
+    ctx.shadowColor = 'rgba(0,15,35,0.45)'; ctx.shadowBlur = 22; ctx.shadowOffsetY = edgeY ? -8 : 12;
+    ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(-20, edgeY);
+    pts.forEach(([x, y]) => ctx.lineTo(x, y)); ctx.lineTo(W + 20, edgeY); ctx.closePath(); ctx.fill();
+    ctx.restore();
+    ctx.save(); ctx.shadowColor = '#9fe8ff'; ctx.shadowBlur = 12; ctx.strokeStyle = '#bfeeff'; ctx.lineWidth = 3;
+    ctx.beginPath(); pts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke(); ctx.restore();
+  }
+
   function render() {
-    ctx.clearRect(0, 0, W, H);
-    for (const c of bgClouds) drawCloud(c.x, c.y * H, c.s);
     const { top, bot, span } = playBounds();
     const px = W < 520 ? W * 0.26 : W * 0.28;
+    const inCourse = state === 'playing' || state === 'count';
     const pNow = state === 'playing' ? Math.min(1, elapsed / courseDuration) : 0;
     const worldScale = Math.max(W * 1.45, courseDuration * 130);
 
     ctx.save();
+    drawSky(inCourse ? pNow * worldScale : animTime * 30);
+    for (const c of bgClouds) drawCloud(c.x, c.y * H, c.s);
     if (shakeTime > 0) {
-      const amt = shakeTime * 22;
+      const amt = shakeTime * 34;
       ctx.translate((Math.random() - 0.5) * amt, (Math.random() - 0.5) * amt);
     }
 
-    if (state === 'playing') {
-      const wallMain = getComputedStyle(document.documentElement).getPropertyValue('--wall-main').trim();
-      const wallHi = getComputedStyle(document.documentElement).getPropertyValue('--wall-hi').trim();
-      const restBg = getComputedStyle(document.documentElement).getPropertyValue('--rest-bg').trim();
-
+    if (inCourse) {
       for (const z of restZones) {
         const x1 = px + (z.start - pNow) * worldScale;
         const x2 = px + (z.end - pNow) * worldScale;
         if (x2 < -20 || x1 > W + 20) continue;
-        ctx.fillStyle = restBg; ctx.fillRect(x1, top, x2 - x1, span);
+        ctx.fillStyle = theme.rest; ctx.fillRect(x1, top, x2 - x1, span);
         ctx.fillStyle = 'rgba(30, 168, 122, 0.9)'; ctx.font = '700 13px sans-serif'; ctx.textAlign = 'center';
         ctx.fillText('들숨 쉼터', (x1 + x2) / 2, top + 20);
       }
 
-      const step = 18, topPts = [], botPts = [];
-      for (let x = -step; x <= W + step; x += step) {
+      const step = 8, topPts = [], botPts = [];
+      for (let x = -step * 3; x <= W + step * 3; x += step) {
         const pc = Math.max(0, Math.min(1, pNow + (x - px) / worldScale));
         const prof = courseProfile(pc);
         topPts.push([x, top + (prof.center - prof.gap / 2) * span]);
         botPts.push([x, top + (prof.center + prof.gap / 2) * span]);
       }
-
-      ctx.save(); ctx.setLineDash([8, 10]); ctx.strokeStyle = 'rgba(255,255,255,0.42)'; ctx.lineWidth = 2;
-      ctx.beginPath();
-      for (let i = 0; i < topPts.length; i++) {
-        const cy = (topPts[i][1] + botPts[i][1]) / 2;
-        i ? ctx.lineTo(topPts[i][0], cy) : ctx.moveTo(topPts[i][0], cy);
-      }
-      ctx.stroke(); ctx.restore();
 
       const finX = px + (1 - pNow) * worldScale;
       if (finX > -40 && finX < W + 80) {
@@ -751,35 +912,51 @@
         ctx.fillText('도착 우체통', finX, top + 28); ctx.restore();
       }
 
-      ctx.fillStyle = wallMain; ctx.beginPath(); ctx.moveTo(-20, 0);
-      topPts.forEach(([x, y]) => ctx.lineTo(x, y)); ctx.lineTo(W + 20, 0); ctx.closePath(); ctx.fill();
-      ctx.strokeStyle = wallHi; ctx.lineWidth = 4; ctx.beginPath();
-      topPts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke();
-
-      ctx.fillStyle = wallMain; ctx.beginPath(); ctx.moveTo(-20, H);
-      botPts.forEach(([x, y]) => ctx.lineTo(x, y)); ctx.lineTo(W + 20, H); ctx.closePath(); ctx.fill();
-      ctx.strokeStyle = wallHi; ctx.lineWidth = 4; ctx.beginPath();
-      botPts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke();
+      drawWall(topPts, 0);
+      drawWall(botPts, H);
 
       for (const r of rings) {
         if (r.got) continue;
         const rx = px + (r.p - pNow) * worldScale;
         if (rx < -30 || rx > W + 30) continue;
-        ctx.save(); ctx.strokeStyle = 'rgba(255,226,138,0.92)'; ctx.lineWidth = 3;
-        ctx.beginPath(); ctx.ellipse(rx, top + r.y * span, 9, 18, 0, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+        const wide = 4 + Math.abs(Math.sin(animTime * 3 + r.p * 20)) * 9;
+        ctx.save(); ctx.shadowColor = '#ffd166'; ctx.shadowBlur = 16; ctx.strokeStyle = '#ffe28a'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.ellipse(rx, top + r.y * span, wide, 19, 0, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
       }
 
-      drawBalloon(px, top + balloonY * span, breathLevel, balloonVy * 0.25);
+      const by = top + balloonY * span;
+      if (breathLevel > 0.1) {
+        ctx.strokeStyle = 'rgba(255,255,255,0.7)'; ctx.lineWidth = 2; ctx.lineCap = 'round';
+        for (let i = 0; i < 6; i++) {
+          const t = (animTime * 2.2 + i / 6) % 1;
+          const wx = px + (i - 2.5) * 10, wy = by + 95 - t * 55;
+          ctx.globalAlpha = breathLevel * (1 - t);
+          ctx.beginPath(); ctx.moveTo(wx, wy); ctx.quadraticCurveTo(wx + 6, wy - 8, wx, wy - 18); ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
+      }
+      drawBalloon(px, by, breathLevel, balloonVy * 0.25);
     } else {
-      drawBalloon(W * 0.5, top + balloonY * span * 0.55, 0.25 + breathLevel * 0.65, Math.sin(elapsed * 1.1) * 0.06);
+      drawBalloon(W * 0.5, top + balloonY * span * 0.55, 0.25 + breathLevel * 0.65, Math.sin(animTime * 1.1) * 0.06);
     }
 
     for (const pt of particles) {
-      const a = 1 - pt.age / pt.life;
-      ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = pt.color;
-      ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.r * a, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+      const a = Math.max(0, 1 - pt.age / pt.life);
+      ctx.save(); ctx.globalAlpha = Math.min(1, a * (pt.flat ? 3 : 1)); ctx.fillStyle = pt.color;
+      if (pt.flat) { ctx.translate(pt.x, pt.y); ctx.rotate(pt.age * 5 + pt.r); ctx.fillRect(-pt.r, -pt.r / 2, pt.r * 2, pt.r * Math.abs(Math.cos(pt.age * 7 + pt.r))); }
+      else { ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.r * a, 0, Math.PI * 2); ctx.fill(); }
+      ctx.restore();
     }
     ctx.restore();
+
+    if (state === 'count' && countLeft > 0) {
+      const frac = countLeft - Math.floor(countLeft);
+      ctx.save(); ctx.translate(W / 2, H * 0.45); ctx.scale(1 + frac * 0.7, 1 + frac * 0.7);
+      ctx.font = '900 110px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.lineWidth = 10; ctx.strokeStyle = '#1b364d'; ctx.fillStyle = '#fff';
+      ctx.strokeText(Math.ceil(countLeft), 0, 0); ctx.fillText(Math.ceil(countLeft), 0, 0); ctx.restore();
+    }
+    if (flash > 0) { ctx.fillStyle = `rgba(255,255,255,${flash})`; ctx.fillRect(0, 0, W, H); }
   }
 
   function loop(ts) {

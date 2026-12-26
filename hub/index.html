@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta name="theme-color" content="#4ba3e3" />
+<title>스피치 강의 도구 모음 · 7종</title>
+<style>
+  :root{
+    --sky-top:#4ba3e3; --sky-mid:#8fcbf3; --sky-bot:#ffe0b5;
+    --surface:rgba(255,255,255,.92); --surface-2:rgba(255,255,255,.68); --solid:#ffffff;
+    --border:rgba(27,54,77,.13); --ink:#1b364d; --ink-soft:#4a6883;
+    --accent:#e86a33; --accent-press:#c9521f;
+    --sweet:#1a9c72; --warn:#d9931f; --danger:#d94c4c; --sky:#2e7fb8;
+    --shadow:0 12px 32px rgba(27,54,77,.16);
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --sky-top:#13223b; --sky-mid:#1f3c63; --sky-bot:#473957;
+      --surface:rgba(16,30,50,.88); --surface-2:rgba(16,30,50,.62); --solid:#15263e;
+      --border:rgba(255,255,255,.15); --ink:#f2f6fb; --ink-soft:#b8c9de;
+      --accent:#ff8c52; --accent-press:#e6733b;
+      --sweet:#3ad4a0; --warn:#f5b94c; --danger:#ff6e6e; --sky:#7cc4f5;
+      --shadow:0 14px 36px rgba(0,0,0,.42);
+    }
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; min-height:100dvh; color:var(--ink); font-size:17px; line-height:1.5;
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",Pretendard,"Malgun Gothic",sans-serif;
+    background:linear-gradient(180deg,var(--sky-top) 0%,var(--sky-mid) 46%,var(--sky-bot) 100%) fixed;
+    padding-bottom:max(28px,env(safe-area-inset-bottom));
+  }
+  button,input{font:inherit;color:inherit}
+  button{cursor:pointer}
+  .topbar{width:100%;max-width:640px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) 16px 4px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .brand{font-size:14.5px;font-weight:900;letter-spacing:-.2px;opacity:.92}
+  .name-chip{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--border);background:var(--surface-2);font-size:14.5px;font-weight:800;backdrop-filter:blur(10px);max-width:56vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .name-chip.set{border-color:var(--accent);color:var(--accent);background:var(--surface)}
+  .wrap{width:100%;max-width:640px;margin:0 auto;padding:0 16px}
+  .hero{text-align:center;padding:14px 4px 18px}
+  .hero h1{margin:0 0 8px;font-size:clamp(28px,7.4vw,38px);font-weight:900;letter-spacing:-1px;line-height:1.2}
+  .hero p{margin:0;font-size:16px;color:var(--ink);opacity:.86;font-weight:600;line-height:1.5}
+  .tools{display:grid;gap:12px}
+  .tool{
+    display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink);
+    background:var(--surface);border:1px solid var(--border);border-radius:24px;
+    padding:16px 16px;box-shadow:var(--shadow);backdrop-filter:blur(12px);
+    min-height:96px;transition:transform .08s ease;
+  }
+  .tool:active{transform:scale(.985)}
+  .tool .ico{
+    flex:0 0 auto;width:60px;height:60px;border-radius:18px;display:flex;align-items:center;justify-content:center;
+    font-size:32px;background:linear-gradient(160deg,rgba(75,163,227,.22),rgba(232,106,51,.18));
+  }
+  .tool .body{flex:1;min-width:0}
+  .tool .title{font-size:19px;font-weight:900;letter-spacing:-.3px;line-height:1.3;display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+  .tool .desc{margin-top:3px;font-size:14.5px;color:var(--ink-soft);font-weight:600;line-height:1.45}
+  .badge{display:inline-block;font-size:11.5px;font-weight:800;padding:3px 8px;border-radius:999px;background:rgba(26,156,114,.16);color:var(--sweet);border:1px solid rgba(26,156,114,.35);white-space:nowrap}
+  .badge.free{background:rgba(46,127,184,.14);color:var(--sky);border-color:rgba(46,127,184,.3)}
+  .tool .arrow{flex:0 0 auto;font-size:22px;font-weight:900;color:var(--accent);opacity:.9;padding-left:2px}
+  .info{
+    margin-top:16px;background:var(--surface);border:1px solid var(--border);border-radius:22px;
+    padding:16px 18px;box-shadow:var(--shadow);backdrop-filter:blur(12px);
+  }
+  .info h2{margin:0 0 6px;font-size:17px;font-weight:900}
+  .info p{margin:0;font-size:14.5px;line-height:1.55;color:var(--ink-soft);font-weight:600}
+  .foot{margin:18px 4px 0;text-align:center;font-size:12.5px;color:var(--ink-soft);line-height:1.55;font-weight:600}
+  /* Name modal */
+  .modal{position:fixed;inset:0;background:rgba(10,24,40,.5);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:18px;z-index:100}
+  .modal[hidden]{display:none}
+  .modal-card{width:100%;max-width:400px;background:var(--solid);border:1px solid var(--border);border-radius:24px;padding:22px;box-shadow:var(--shadow)}
+  .modal-card h2{margin:0 0 6px;font-size:21px;font-weight:900}
+  .modal-desc{margin:0 0 14px;font-size:14px;color:var(--ink-soft);font-weight:600;line-height:1.5}
+  .name-input{width:100%;min-height:54px;border-radius:16px;border:1.5px solid var(--border);background:var(--surface-2);padding:0 16px;font-size:20px;font-weight:800;outline:none}
+  .name-input:focus{border-color:var(--accent)}
+  .modal-actions{display:flex;gap:8px;margin-top:14px}
+  .btn{flex:1;appearance:none;border:1px solid var(--border);background:var(--surface-2);border-radius:999px;min-height:50px;padding:0 18px;font-weight:800;font-size:16px}
+  .btn.primary{background:var(--accent);border-color:transparent;color:#fff;box-shadow:0 8px 20px rgba(232,106,51,.3)}
+  @media (min-width:560px){ .tool{padding:18px 20px} }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <span class="brand">🎤 스피치 강의 도구</span>
+  <button class="name-chip" id="nameChip" type="button">👤 이름 입력</button>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>스피치 강의 도구 모음</h1>
+    <p>설치 없이 브라우저에서 바로 여는 7가지 도구<br>마이크 소리는 기기 밖으로 나가지 않아요</p>
+  </section>
+
+  <nav class="tools" aria-label="도구 목록">
+    <a class="tool" href="../">
+      <span class="ico" aria-hidden="true">🎈</span>
+      <span class="body">
+        <span class="title">숨결 배달부 <span class="badge">마이크 사용</span></span>
+        <span class="desc">마이크에 “후~” 불어 열기구를 띄우는 호흡 미로 게임</span>
+      </span>
+      <span class="arrow" aria-hidden="true">›</span>
+    </a>
+
+    <a class="tool" href="../longtone/">
+      <span class="ico" aria-hidden="true">⏱️</span>
+      <span class="body">
+        <span class="title">롱톤 버티기 &amp; 호흡 타이머 <span class="badge">마이크 사용</span></span>
+        <span class="desc">‘아~’·‘스~’를 한 호흡에 얼마나 오래, 일정하게 유지하는지 측정</span>
+      </span>
+      <span class="arrow" aria-hidden="true">›</span>
+    </a>
+
+    <a class="tool" href="../pace-meter/">
+      <span class="ico" aria-hidden="true">🌡️</span>
+      <span class="body">
+        <span class="title">속말·말투 온도계 <span class="badge">마이크 사용</span></span>
+        <span class="desc">1분에 몇 글자로 말하는지, 끊김·생동감까지 신호등으로 체크</span>
+      </span>
+      <span class="arrow" aria-hidden="true">›</span>
+    </a>
+
+    <a class="tool" href="../roulette/">
+      <span class="ico" aria-hidden="true">🎯</span>
+      <span class="body">
+        <span class="title">1분 스피치 랜덤 주제 룰렛</span>
+        <span class="desc">주제를 뽑아 30·60·90초 타이머로 바로 말하기 · 구조 힌트 포함</span>
+      </span>
+      <span class="arrow" aria-hidden="true">›</span>
+    </a>
+
+    <a class="tool" href="../diction/">
+      <span class="ico" aria-hidden="true">👅</span>
+      <span class="body">
+        <span class="title">발음 배틀 게임 <span class="badge">마이크 사용</span></span>
+        <span class="desc">문장을 읽으면 자동 음성 채점(초록 패스·빨간 감점) · 기관별 문장 편집 포함</span>
+      </span>
+      <span class="arrow" aria-hidden="true">›</span>
+    </a>
+
+    <a class="tool" href="../adlib-board/">
+      <span class="ico" aria-hidden="true">🎲</span>
+      <span class="body">
+        <span class="title">애드리브 키워드 뽑기 보드</span>
+        <span class="desc">감정·상황·사물·반전 조건 키워드 뽑기 + 10초 즉흥 연결 타이머</span>
+      </span>
+      <span class="arrow" aria-hidden="true">›</span>
+    </a>
+
+    <a class="tool" href="../review/">
+      <span class="ico" aria-hidden="true">📝</span>
+      <span class="body">
+        <span class="title">강의 후 복습 1장 치트키</span>
+        <span class="desc">3분 호흡 풀기 루틴 · 첫 5초 오프닝 체크리스트 · 인쇄 가능</span>
+      </span>
+      <span class="arrow" aria-hidden="true">›</span>
+    </a>
+  </nav>
+
+  <section class="info">
+    <h2>여러 명이 함께 할 때</h2>
+    <p>각자 자기 폰으로 이 페이지를 열면 <strong>동시에 플레이</strong>할 수 있어요. 기록은 각자 기기에만 저장되고, 결과는 <strong>화면 캡처해서 강사님께</strong> 보여 주세요. 실시간으로 순위를 모아 주는 기능은 서버 없이 동작하는 구조라 지원하지 않아요.</p>
+  </section>
+
+  <p class="foot">마이크를 쓰는 도구는 크롬(Chrome)·사파리(Safari)에서 열어 주세요<br>카카오톡 내 브라우저에서는 마이크가 막힐 수 있어요 · 광고·추적 없음</p>
+</main>
+
+<div class="modal" id="nameModal" hidden role="dialog" aria-modal="true" aria-labelledby="nameModalTitle">
+  <div class="modal-card">
+    <h2 id="nameModalTitle">👤 본인 이름 / 닉네임</h2>
+    <p class="modal-desc">한 번 입력하면 이 브라우저의 스피치 도구 전체에서 그대로 쓰여요.<br>이름은 이 기기에만 저장되고 밖으로 나가지 않아요.</p>
+    <input id="nameInput" class="name-input" type="text" maxlength="16" placeholder="예: 홍길동" autocomplete="nickname" enterkeyhint="done" aria-label="본인 이름 또는 닉네임" />
+    <div class="modal-actions">
+      <button class="btn" id="nameCancel" type="button">취소</button>
+      <button class="btn primary" id="nameSave" type="button">저장</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var NAME_KEY = 'speech_player_name';
+  var nameChip = document.getElementById('nameChip');
+  var nameModal = document.getElementById('nameModal');
+  var nameInput = document.getElementById('nameInput');
+  var nameSave = document.getElementById('nameSave');
+  var nameCancel = document.getElementById('nameCancel');
+
+  function getName() {
+    try { return (localStorage.getItem(NAME_KEY) || '').trim(); } catch (e) { return ''; }
+  }
+  function setName(v) {
+    var t = String(v || '').trim().replace(/\s+/g, ' ').slice(0, 16);
+    try {
+      if (t) localStorage.setItem(NAME_KEY, t); else localStorage.removeItem(NAME_KEY);
+    } catch (e) {}
+    return t;
+  }
+  function refreshNameUI() {
+    var n = getName();
+    nameChip.textContent = n ? '👤 ' + n : '👤 이름 입력';
+    nameChip.classList.toggle('set', !!n);
+  }
+  function openNameModal() {
+    nameInput.value = getName();
+    nameModal.hidden = false;
+    setTimeout(function () { try { nameInput.focus(); nameInput.select(); } catch (e) {} }, 30);
+  }
+  function closeNameModal() { nameModal.hidden = true; }
+  function commitName() {
+    setName(nameInput.value);
+    closeNameModal();
+    refreshNameUI();
+  }
+  nameChip.addEventListener('click', openNameModal);
+  nameSave.addEventListener('click', commitName);
+  nameCancel.addEventListener('click', closeNameModal);
+  nameInput.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); commitName(); }
+  });
+  nameModal.addEventListener('click', function (e) { if (e.target === nameModal) closeNameModal(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !nameModal.hidden) closeNameModal();
+  });
+  refreshNameUI();
+})();
+</script>
+</body>
+</html>

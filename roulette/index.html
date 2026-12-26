@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta name="theme-color" content="#4ba3e3" />
+<title>1분 스피치 랜덤 주제 룰렛 · 스피치 도구</title>
+<style>
+  :root{
+    --sky-top:#4ba3e3; --sky-mid:#8fcbf3; --sky-bot:#ffe0b5;
+    --surface:rgba(255,255,255,.92); --surface-2:rgba(255,255,255,.68); --solid:#ffffff;
+    --border:rgba(27,54,77,.13); --ink:#1b364d; --ink-soft:#4a6883;
+    --accent:#e86a33; --accent-press:#c9521f;
+    --sweet:#1a9c72; --warn:#d9931f; --danger:#d94c4c; --sky:#2e7fb8;
+    --shadow:0 12px 32px rgba(27,54,77,.16);
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --sky-top:#13223b; --sky-mid:#1f3c63; --sky-bot:#473957;
+      --surface:rgba(16,30,50,.88); --surface-2:rgba(16,30,50,.62); --solid:#15263e;
+      --border:rgba(255,255,255,.15); --ink:#f2f6fb; --ink-soft:#b8c9de;
+      --accent:#ff8c52; --accent-press:#e6733b;
+      --sweet:#3ad4a0; --warn:#f5b94c; --danger:#ff6e6e; --sky:#7cc4f5;
+      --shadow:0 14px 36px rgba(0,0,0,.42);
+    }
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; min-height:100dvh; color:var(--ink); font-size:17px; line-height:1.5;
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",Pretendard,"Malgun Gothic",sans-serif;
+    background:linear-gradient(180deg,var(--sky-top) 0%,var(--sky-mid) 46%,var(--sky-bot) 100%) fixed;
+    padding-bottom:max(28px,env(safe-area-inset-bottom));
+  }
+  button,input{font:inherit;color:inherit}
+  button{cursor:pointer}
+  .topbar{width:100%;max-width:592px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) 16px 6px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .nav-btn,.name-chip{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--border);background:var(--surface-2);color:var(--ink);font-size:14.5px;font-weight:800;text-decoration:none;backdrop-filter:blur(10px);white-space:nowrap}
+  .name-chip{max-width:56vw;overflow:hidden;text-overflow:ellipsis}
+  .name-chip.set{border-color:var(--accent);color:var(--accent);background:var(--surface)}
+  .wrap{width:100%;max-width:560px;margin:0 auto;padding:0 16px 10px}
+  .head{text-align:center;padding:4px 0 14px}
+  .head h1{margin:0 0 6px;font-size:clamp(24px,6.8vw,32px);font-weight:900;letter-spacing:-.8px;line-height:1.2}
+  .head p{margin:0;font-size:15px;color:var(--ink);opacity:.86;font-weight:600;line-height:1.5}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:24px;box-shadow:var(--shadow);padding:18px;backdrop-filter:blur(12px);margin-bottom:14px}
+  .card-title{font-size:15px;font-weight:900;color:var(--ink-soft);margin:0 0 10px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{appearance:none;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--border);background:var(--surface-2);font-weight:800;font-size:14.5px;color:var(--ink)}
+  .chip.active{border-color:var(--accent);background:rgba(232,106,51,.16);color:var(--accent)}
+  .chip:disabled{opacity:.5}
+  .topic-meta{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+  .cat-pill{display:inline-flex;align-items:center;min-height:30px;padding:0 12px;border-radius:999px;background:rgba(46,127,184,.14);color:var(--sky);font-size:13px;font-weight:800}
+  .pool-count{font-size:13px;font-weight:700;color:var(--ink-soft)}
+  .topic-box{display:flex;align-items:center;justify-content:center;min-height:200px;padding:18px 14px;border-radius:20px;background:var(--surface-2);border:1.5px dashed var(--border);text-align:center;margin-bottom:14px}
+  .topic-text{font-size:clamp(24px,6.6vw,32px);font-weight:900;letter-spacing:-.6px;line-height:1.4;word-break:keep-all;color:var(--ink-soft)}
+  .topic-text.has{color:var(--ink)}
+  .topic-box.spinning{border-style:solid;border-color:var(--accent)}
+  .topic-box.spinning .topic-text{color:var(--ink);opacity:.82}
+  .topic-box.landed{animation:landPulse .45s ease;border-style:solid;border-color:var(--accent)}
+  @keyframes landPulse{0%{transform:scale(.94)}55%{transform:scale(1.03)}100%{transform:scale(1)}}
+  .topic-text.flip{animation:flipIn .11s ease-out}
+  @keyframes flipIn{0%{transform:translateY(12px) scale(.97);opacity:.25}100%{transform:translateY(0) scale(1);opacity:1}}
+  .btn{appearance:none;border:1px solid var(--border);background:var(--surface-2);color:var(--ink);border-radius:999px;min-height:54px;padding:0 20px;font-weight:900;font-size:17px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .08s ease;width:100%}
+  .btn:active{transform:scale(.98)}
+  .btn:disabled{opacity:.55}
+  .btn.primary{background:var(--accent);border-color:transparent;color:#fff;box-shadow:0 8px 20px rgba(232,106,51,.32)}
+  .btn.primary:active{background:var(--accent-press)}
+  .btn.big{min-height:60px;font-size:19px}
+  .seg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .seg-btn{appearance:none;border:1.5px solid var(--border);background:var(--surface-2);border-radius:14px;min-height:48px;font-size:15.5px;font-weight:800;color:var(--ink)}
+  .seg-btn.active{border-color:var(--accent);background:rgba(232,106,51,.16);color:var(--accent)}
+  .seg-btn:disabled{opacity:.55}
+  .timer-card{text-align:center}
+  .timer-card.ready{border-color:var(--accent);box-shadow:0 0 0 3px rgba(232,106,51,.22),var(--shadow)}
+  .timer-card.warn10{border-color:var(--warn);box-shadow:0 0 0 3px rgba(217,147,31,.28),var(--shadow);animation:warnPulse 1s ease-in-out infinite}
+  @keyframes warnPulse{0%,100%{box-shadow:0 0 0 3px rgba(217,147,31,.2),var(--shadow)}50%{box-shadow:0 0 0 9px rgba(217,147,31,.34),var(--shadow)}}
+  .timer-card.done{border-color:var(--sweet)}
+  .timer{font-size:clamp(64px,20vw,104px);font-weight:900;letter-spacing:-2px;line-height:1.05;font-variant-numeric:tabular-nums;margin:10px 0 4px}
+  .timer .unit{font-size:.28em;font-weight:800;letter-spacing:0;color:var(--ink-soft);margin-left:6px}
+  .timer-card.warn10 .timer{color:var(--warn)}
+  .timer-card.done .timer{color:var(--sweet)}
+  .time-track{height:14px;border-radius:999px;background:rgba(27,54,77,.14);overflow:hidden;margin:6px 0 10px}
+  .time-fill{height:100%;width:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--warn),var(--sweet));transition:width .12s linear}
+  .timer-msg{font-size:15px;font-weight:800;color:var(--ink-soft);min-height:24px;margin-bottom:12px}
+  .actions{display:grid;grid-template-columns:1.6fr 1fr;gap:8px}
+  .switch-row{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;font-size:14px;font-weight:800;color:var(--ink-soft);min-height:44px}
+  .switch-row input{width:22px;height:22px;accent-color:var(--accent)}
+  .steps{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;font-weight:900;font-size:15.5px}
+  .steps span{background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:8px 10px}
+  .steps i{font-style:normal;color:var(--accent);font-weight:900}
+  .hint-desc{margin:10px 2px 0;font-size:13.5px;font-weight:600;color:var(--ink-soft);line-height:1.55}
+  .result-card{text-align:center;border:2px solid rgba(232,106,51,.45)}
+  .result-card[hidden]{display:none}
+  .res-label{font-size:15px;font-weight:800;color:var(--accent)}
+  .res-name{font-size:clamp(24px,6.6vw,30px);font-weight:900;letter-spacing:-.6px;margin:4px 0 8px;line-height:1.25}
+  .res-topic{font-size:17px;font-weight:800;background:var(--surface-2);border:1px solid var(--border);border-radius:14px;padding:12px 14px;margin-bottom:12px;word-break:keep-all}
+  .tip{background:rgba(26,156,114,.14);border-radius:14px;padding:12px 14px;font-size:15px;font-weight:700;line-height:1.5;text-align:left}
+  .share-cue{margin-top:12px;padding:10px 12px;border-radius:12px;background:rgba(232,106,51,.14);font-size:14.5px;font-weight:800}
+  .local-note{margin-top:8px;font-size:12px;color:var(--ink-soft);line-height:1.45;font-weight:600}
+  .banner{position:fixed;top:max(14px,env(safe-area-inset-top));left:50%;transform:translate(-50%,-14px);opacity:0;pointer-events:none;z-index:60;background:var(--accent);color:#fff;padding:11px 18px;border-radius:999px;font-weight:900;font-size:16px;box-shadow:0 8px 24px rgba(0,0,0,.22);transition:all .2s ease;max-width:92vw;text-align:center}
+  .banner.show{opacity:1;transform:translate(-50%,0)}
+  .banner.warn{background:var(--warn)}
+  .banner.done{background:var(--sweet)}
+  .modal{position:fixed;inset:0;background:rgba(10,24,40,.5);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:18px;z-index:100}
+  .modal[hidden]{display:none}
+  .modal-card{width:100%;max-width:400px;background:var(--solid);border:1px solid var(--border);border-radius:24px;padding:22px;box-shadow:var(--shadow)}
+  .modal-card h2{margin:0 0 6px;font-size:21px;font-weight:900}
+  .modal-desc{margin:0 0 14px;font-size:14px;color:var(--ink-soft);font-weight:600;line-height:1.5}
+  .name-input{width:100%;min-height:54px;border-radius:16px;border:1.5px solid var(--border);background:var(--surface-2);padding:0 16px;font-size:20px;font-weight:800;outline:none}
+  .name-input:focus{border-color:var(--accent)}
+  .modal-actions{display:flex;gap:8px;margin-top:14px}
+  .modal-actions .btn{flex:1;min-height:50px;font-size:16px;border-radius:999px;background:var(--surface-2)}
+  .modal-actions .btn.primary{background:var(--accent)}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="nav-btn" href="../hub/">← 도구 모음</a>
+  <button class="name-chip" id="nameChip" type="button">👤 이름 입력</button>
+</header>
+
+<div class="banner" id="banner" role="status" aria-live="polite"></div>
+
+<main class="wrap">
+  <div class="head">
+    <h1>🎯 1분 스피치 룰렛</h1>
+    <p>주제를 뽑고, 타이머에 맞춰 바로 말해 보세요. 10초 남으면 마무리 알림이 와요!</p>
+  </div>
+
+  <section class="card" aria-label="주제 카테고리">
+    <div class="card-title">주제 카테고리</div>
+    <div class="chips" id="chips" role="group" aria-label="카테고리 선택">
+      <button class="chip active" data-cat="all" type="button">전체</button>
+      <button class="chip" data-cat="work" type="button">직장·보고</button>
+      <button class="chip" data-cat="interview" type="button">면접·발표</button>
+      <button class="chip" data-cat="daily" type="button">일상·스몰토크</button>
+      <button class="chip" data-cat="event" type="button">행사·건배사</button>
+    </div>
+  </section>
+
+  <section class="card" aria-label="주제 뽑기">
+    <div class="topic-meta">
+      <span class="cat-pill" id="topicCat">주제 카테고리</span>
+      <span class="pool-count" id="poolCount">주제 48개</span>
+    </div>
+    <div class="topic-box" id="topicBox" aria-live="polite">
+      <div class="topic-text" id="topicText">🎲 아래 버튼을 눌러 오늘의 주제를 뽑아 보세요</div>
+    </div>
+    <button class="btn primary big" id="drawBtn" type="button">🎲 주제 뽑기</button>
+  </section>
+
+  <section class="card timer-card" id="timerCard" aria-label="타이머">
+    <div class="seg" role="group" aria-label="타이머 시간 선택">
+      <button class="seg-btn" id="dur30" type="button">30초</button>
+      <button class="seg-btn active" id="dur60" type="button">60초</button>
+      <button class="seg-btn" id="dur90" type="button">90초</button>
+    </div>
+    <div class="timer" id="timerDisplay">60<span class="unit">초</span></div>
+    <div class="time-track"><div class="time-fill" id="timeFill"></div></div>
+    <div class="timer-msg" id="timerMsg">먼저 주제를 뽑아 주세요</div>
+    <div class="actions">
+      <button class="btn primary" id="timerBtn" type="button">▶ 타이머 시작</button>
+      <button class="btn" id="timerReset" type="button">↺ 리셋</button>
+    </div>
+    <label class="switch-row"><input type="checkbox" id="chimeToggle" /> <span>🔔 10초·종료 알림음</span></label>
+  </section>
+
+  <section class="card" aria-label="말하기 구조 힌트">
+    <div class="card-title">💡 말하기 구조 한 줄</div>
+    <div class="steps">
+      <span>결론</span><i>→</i><span>이유 1개</span><i>→</i><span>예시</span><i>→</i><span>마무리</span>
+    </div>
+    <p class="hint-desc">첫 문장은 결론으로! 이유는 하나만, 예시는 내 경험·숫자로, 마지막은 첫 문장을 바꿔 말하며 마무리해요.</p>
+  </section>
+
+  <section class="card result-card" id="resultCard" hidden aria-live="polite">
+    <div class="res-label">🎉 완주!</div>
+    <div class="res-name" id="resName">도전자님 · 60초 완주!</div>
+    <div class="res-topic" id="resTopic">주제: “…”</div>
+    <div class="tip">결론 → 이유 1개 → 예시 → 마무리 순서로 말했다면, 오늘 한 번 더 다른 주제로 도전해 보세요.</div>
+    <div class="share-cue">📸 화면 캡처해서 공유 / 강사님께 보여 주세요</div>
+    <div class="local-note">기록은 이 기기에만 저장돼요 · 여러 명이 각자 폰에서 동시에 플레이할 수 있어요</div>
+  </section>
+</main>
+
+<div class="modal" id="nameModal" hidden role="dialog" aria-modal="true" aria-labelledby="nameModalTitle">
+  <div class="modal-card">
+    <h2 id="nameModalTitle">👤 본인 이름 / 닉네임</h2>
+    <p class="modal-desc">한 번 입력하면 이 브라우저의 스피치 도구 전체에서 그대로 쓰여요.<br>이름은 이 기기에만 저장되고 밖으로 나가지 않아요.</p>
+    <input id="nameInput" class="name-input" type="text" maxlength="16" placeholder="예: 홍길동" autocomplete="nickname" enterkeyhint="done" aria-label="본인 이름 또는 닉네임" />
+    <div class="modal-actions">
+      <button class="btn" id="nameCancel" type="button">취소</button>
+      <button class="btn primary" id="nameSave" type="button">저장</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- Player name (shared key across all speech tools) ---------- */
+  var NAME_KEY = 'speech_player_name';
+  var nameChip = document.getElementById('nameChip');
+  var nameModal = document.getElementById('nameModal');
+  var nameInput = document.getElementById('nameInput');
+  var nameSave = document.getElementById('nameSave');
+  var nameCancel = document.getElementById('nameCancel');
+
+  function getName() {
+    try { return (localStorage.getItem(NAME_KEY) || '').trim(); } catch (e) { return ''; }
+  }
+  function setName(v) {
+    var t = String(v || '').trim().replace(/\s+/g, ' ').slice(0, 16);
+    try { if (t) localStorage.setItem(NAME_KEY, t); else localStorage.removeItem(NAME_KEY); } catch (e) {}
+    return t;
+  }
+  function refreshNameUI() {
+    var n = getName();
+    nameChip.textContent = n ? '👤 ' + n : '👤 이름 입력';
+    nameChip.classList.toggle('set', !!n);
+    if (tState === 'finished') renderResultName();
+  }
+  function openNameModal() {
+    nameInput.value = getName();
+    nameModal.hidden = false;
+    setTimeout(function () { try { nameInput.focus(); nameInput.select(); } catch (e) {} }, 30);
+  }
+  function closeNameModal() { nameModal.hidden = true; }
+  function commitName() { setName(nameInput.value); closeNameModal(); refreshNameUI(); }
+  nameChip.addEventListener('click', openNameModal);
+  nameSave.addEventListener('click', commitName);
+  nameCancel.addEventListener('click', closeNameModal);
+  nameInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); commitName(); } });
+  nameModal.addEventListener('click', function (e) { if (e.target === nameModal) closeNameModal(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !nameModal.hidden) closeNameModal(); });
+
+  /* ---------- Topics (48) ---------- */
+  var CAT_LABEL = { all: '전체', work: '직장·보고', interview: '면접·발표', daily: '일상·스몰토크', event: '행사·건배사' };
+  var TOPICS = [
+    { cat: 'work', text: '이번 주 가장 뿌듯했던 업무 한 가지' },
+    { cat: 'work', text: '내가 일할 때 가장 중요하게 생각하는 원칙' },
+    { cat: 'work', text: '회의 시간을 절반으로 줄이는 방법 한 가지' },
+    { cat: 'work', text: '최근에 고객에게 배운 점 한 가지' },
+    { cat: 'work', text: '내가 맡은 일을 1분 동안 소개한다면' },
+    { cat: 'work', text: '신입에게 꼭 알려 주고 싶은 업무 팁' },
+    { cat: 'work', text: '이번 달 목표를 한 문장으로 말한다면' },
+    { cat: 'work', text: '팀에 제안하고 싶은 작은 아이디어' },
+    { cat: 'work', text: '일이 잘 풀리지 않았던 날의 교훈' },
+    { cat: 'work', text: '“일 잘하는 사람”의 특징 한 가지' },
+    { cat: 'work', text: '재택근무와 출근, 나에게 더 맞는 쪽' },
+    { cat: 'work', text: '회식 자리에서 어색함을 푸는 한 마디' },
+
+    { cat: 'interview', text: '30초 자기소개를 한 문장으로 압축해 보기' },
+    { cat: 'interview', text: '내가 이 자리에 어울리는 이유 한 가지' },
+    { cat: 'interview', text: '가장 어려웠던 과제와 해결 과정' },
+    { cat: 'interview', text: '실패한 경험에서 배운 점' },
+    { cat: 'interview', text: '나만의 강점 하나를 사례로 설명하기' },
+    { cat: 'interview', text: '5년 뒤의 내 모습을 한 문장으로' },
+    { cat: 'interview', text: '지원 동기를 첫 문장으로 말하기' },
+    { cat: 'interview', text: '“나쁜 소식”을 보고하는 상황을 가정해 말하기' },
+    { cat: 'interview', text: '발표 첫 10초 — 청중을 끌어들이는 한 문장' },
+    { cat: 'interview', text: '면접관에게 꼭 되묻고 싶은 질문 하나' },
+    { cat: 'interview', text: '팀워크를 발휘했던 경험 한 가지' },
+    { cat: 'interview', text: '내 약점을 솔직하게 말하고 보완 계획 붙이기' },
+
+    { cat: 'daily', text: '오늘 아침 가장 먼저 한 일' },
+    { cat: 'daily', text: '최근에 재미있게 본 콘텐츠 한 가지' },
+    { cat: 'daily', text: '이번 주말 계획을 세 문장으로' },
+    { cat: 'daily', text: '나를 행복하게 하는 작은 습관' },
+    { cat: 'daily', text: '최근에 맛있게 먹은 음식 한 가지' },
+    { cat: 'daily', text: '오래된 친구에게 안부를 묻는다면' },
+    { cat: 'daily', text: '여행 가고 싶은 도시와 그 이유' },
+    { cat: 'daily', text: '어릴 때 꿈과 지금의 내가 닮은 점' },
+    { cat: 'daily', text: '오늘 하루를 한 단어로 표현한다면' },
+    { cat: 'daily', text: '새로 배워 보고 싶은 취미 하나' },
+    { cat: 'daily', text: '요즘 나를 웃게 한 일 한 가지' },
+    { cat: 'daily', text: '날씨가 바뀔 때 제일 먼저 떠오르는 생각' },
+
+    { cat: 'event', text: '신년회 건배사 — 한 해의 다짐을 담아' },
+    { cat: 'event', text: '팀 회식 건배사 — 고마운 동료에게' },
+    { cat: 'event', text: '결혼식 축사를 1분으로 짧게' },
+    { cat: 'event', text: '환갑 축하 인사 — 한 문장 축복' },
+    { cat: 'event', text: '송년회 인사 — 올 한 해를 돌아보며' },
+    { cat: 'event', text: '신입 환영사 — 첫 출근한 후배에게' },
+    { cat: 'event', text: '수료식 축사 — 함께 달려온 동료에게' },
+    { cat: 'event', text: '동창회 건배사 — 오래된 우정을 위해' },
+    { cat: 'event', text: '프로젝트 런칭 파티 — 첫 마디 인사' },
+    { cat: 'event', text: '가족 모임에서 한 사람씩 칭찬하기' },
+    { cat: 'event', text: '마라톤 완주를 축하하는 인사' },
+    { cat: 'event', text: '은퇴·이별 자리에서 고마움을 전하는 한 마디' }
+  ];
+
+  /* ---------- Elements ---------- */
+  var chips = document.getElementById('chips');
+  var topicBox = document.getElementById('topicBox');
+  var topicText = document.getElementById('topicText');
+  var topicCat = document.getElementById('topicCat');
+  var poolCount = document.getElementById('poolCount');
+  var drawBtn = document.getElementById('drawBtn');
+  var timerCard = document.getElementById('timerCard');
+  var dur30 = document.getElementById('dur30');
+  var dur60 = document.getElementById('dur60');
+  var dur90 = document.getElementById('dur90');
+  var timerDisplay = document.getElementById('timerDisplay');
+  var timeFill = document.getElementById('timeFill');
+  var timerMsg = document.getElementById('timerMsg');
+  var timerBtn = document.getElementById('timerBtn');
+  var timerReset = document.getElementById('timerReset');
+  var chimeToggle = document.getElementById('chimeToggle');
+  var resultCard = document.getElementById('resultCard');
+  var resName = document.getElementById('resName');
+  var resTopic = document.getElementById('resTopic');
+  var banner = document.getElementById('banner');
+
+  /* ---------- State ---------- */
+  var CHIME_KEY = 'speechSuite.roulette.chime.v1';
+  var cat = 'all';
+  var currentTopic = null;
+  var spinning = false;
+  var durSec = 60, remain = 60, tState = 'idle'; // idle | running | paused | finished
+  var endAt = 0, warnedTen = false;
+  var bannerTimer = null;
+
+  function catOf(c) { return CAT_LABEL[c] || c; }
+  function pool() {
+    if (cat === 'all') return TOPICS.slice();
+    var out = [];
+    for (var i = 0; i < TOPICS.length; i++) if (TOPICS[i].cat === cat) out.push(TOPICS[i]);
+    return out;
+  }
+  function updatePoolCount() {
+    poolCount.textContent = '주제 ' + pool().length + '개';
+  }
+
+  function showBanner(msg, kind, ms) {
+    banner.textContent = msg;
+    banner.className = 'banner show' + (kind ? ' ' + kind : '');
+    clearTimeout(bannerTimer);
+    bannerTimer = setTimeout(function () { banner.className = 'banner' + (kind ? ' ' + kind : ''); }, ms || 1800);
+  }
+
+  /* ---------- Sound (optional, Web Audio, no files) ---------- */
+  var audioCtx = null;
+  function chimeOn() { return !!chimeToggle.checked; }
+  function ensureAudio() {
+    if (!audioCtx) {
+      try {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        audioCtx = new AC();
+      } catch (e) { return null; }
+    }
+    if (audioCtx.state === 'suspended') { try { audioCtx.resume(); } catch (e) {} }
+    return audioCtx;
+  }
+  function beep(freq, offset, dur, vol) {
+    var ac = ensureAudio();
+    if (!ac) return;
+    try {
+      var t0 = ac.currentTime + (offset || 0);
+      var osc = ac.createOscillator();
+      var g = ac.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = freq;
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(vol || 0.1, t0 + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      osc.connect(g);
+      g.connect(ac.destination);
+      osc.start(t0);
+      osc.stop(t0 + dur + 0.03);
+    } catch (e) {}
+  }
+  function chimeTen() { beep(880, 0, 0.18, 0.09); beep(659, 0.22, 0.24, 0.09); }
+  function chimeEnd() { beep(659, 0, 0.18, 0.1); beep(784, 0.2, 0.18, 0.1); beep(1046, 0.4, 0.34, 0.1); }
+
+  try { chimeToggle.checked = localStorage.getItem(CHIME_KEY) === '1'; } catch (e) {}
+  chimeToggle.addEventListener('change', function () {
+    try { localStorage.setItem(CHIME_KEY, chimeToggle.checked ? '1' : '0'); } catch (e) {}
+    if (chimeToggle.checked) { ensureAudio(); beep(784, 0, 0.14, 0.08); }
+  });
+
+  /* ---------- Category chips ---------- */
+  chips.addEventListener('click', function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest('.chip') : null;
+    if (!btn || spinning) return;
+    cat = btn.getAttribute('data-cat') || 'all';
+    var all = chips.querySelectorAll('.chip');
+    for (var i = 0; i < all.length; i++) all[i].classList.toggle('active', all[i] === btn);
+    updatePoolCount();
+    if (currentTopic && cat !== 'all' && currentTopic.cat !== cat) {
+      currentTopic = null;
+      topicText.textContent = '🎲 아래 버튼을 눌러 오늘의 주제를 뽑아 보세요';
+      topicText.classList.remove('has');
+      topicCat.textContent = catOf(cat);
+      resetTimer(false);
+      timerMsg.textContent = '먼저 주제를 뽑아 주세요';
+    }
+  });
+
+  /* ---------- Draw (roulette spin) ---------- */
+  function setChipsDisabled(dis) {
+    var all = chips.querySelectorAll('.chip');
+    for (var i = 0; i < all.length; i++) all[i].disabled = dis;
+  }
+
+  drawBtn.addEventListener('click', function () {
+    if (spinning) return;
+    var list = pool();
+    if (!list.length) return;
+    spinning = true;
+    drawBtn.disabled = true;
+    drawBtn.textContent = '🎲 뽑는 중…';
+    setChipsDisabled(true);
+    topicCat.textContent = '…';
+
+    var finalItem = list[Math.floor(Math.random() * list.length)];
+    if (list.length > 1 && currentTopic && finalItem.text === currentTopic.text) {
+      finalItem = list[(list.indexOf(finalItem) + 1) % list.length];
+    }
+    var N = 24;
+    var seq = [];
+    for (var i = 0; i < N - 1; i++) seq.push(list[Math.floor(Math.random() * list.length)]);
+    seq.push(finalItem);
+
+    var spinDur = 2000;
+    var t0 = performance.now();
+    var lastIdx = -1;
+    topicBox.classList.remove('landed');
+    topicBox.classList.add('spinning');
+    topicText.classList.add('has');
+
+    function step(now) {
+      var p = Math.min(1, (now - t0) / spinDur);
+      var eased = 1 - Math.pow(1 - p, 3);
+      var idx = Math.min(N - 1, Math.floor(eased * N));
+      if (idx !== lastIdx) {
+        lastIdx = idx;
+        topicText.textContent = seq[idx].text;
+        topicText.classList.remove('flip');
+        void topicText.offsetWidth;
+        topicText.classList.add('flip');
+      }
+      if (p < 1) { requestAnimationFrame(step); return; }
+
+      currentTopic = finalItem;
+      topicText.textContent = finalItem.text;
+      topicCat.textContent = catOf(finalItem.cat);
+      topicBox.classList.remove('spinning');
+      topicBox.classList.add('landed');
+      setTimeout(function () { topicBox.classList.remove('landed'); }, 500);
+      spinning = false;
+      drawBtn.disabled = false;
+      drawBtn.textContent = '🔁 다른 주제 뽑기';
+      setChipsDisabled(false);
+
+      resetTimer(false);
+      timerMsg.textContent = '준비되면 시작을 눌러 주세요';
+      timerCard.classList.add('ready');
+      setTimeout(function () { timerCard.classList.remove('ready'); }, 1200);
+      if (chimeOn()) beep(784, 0, 0.16, 0.08);
+    }
+    requestAnimationFrame(step);
+  });
+
+  /* ---------- Timer ---------- */
+  function fmtTimer() { return String(Math.ceil(remain)); }
+  function renderTimer() {
+    timerDisplay.textContent = fmtTimer();
+    var unit = document.createElement('span');
+    unit.className = 'unit';
+    unit.textContent = '초';
+    timerDisplay.appendChild(unit);
+    var pct = durSec > 0 ? Math.max(0, Math.min(100, remain / durSec * 100)) : 0;
+    timeFill.style.width = pct + '%';
+  }
+
+  function setDur(sec) {
+    if (tState === 'running' || tState === 'paused') return;
+    durSec = sec;
+    dur30.classList.toggle('active', sec === 30);
+    dur60.classList.toggle('active', sec === 60);
+    dur90.classList.toggle('active', sec === 90);
+    resetTimer(false);
+  }
+  dur30.addEventListener('click', function () { setDur(30); });
+  dur60.addEventListener('click', function () { setDur(60); });
+  dur90.addEventListener('click', function () { setDur(90); });
+
+  function resetTimer(silent) {
+    tState = 'idle';
+    remain = durSec;
+    warnedTen = false;
+    timerCard.classList.remove('warn10', 'done');
+    timerBtn.textContent = '▶ 타이머 시작';
+    timerBtn.className = 'btn primary';
+    renderTimer();
+    if (!silent) {
+      timerMsg.textContent = currentTopic ? '준비되면 시작을 눌러 주세요' : '먼저 주제를 뽑아 주세요';
+      resultCard.hidden = true;
+    }
+  }
+
+  function startTimer() {
+    if (!currentTopic) {
+      showBanner('먼저 주제를 뽑아 주세요!', 'warn', 1600);
+      return;
+    }
+    if (chimeOn()) ensureAudio();
+    tState = 'running';
+    endAt = performance.now() + remain * 1000;
+    timerCard.classList.remove('done', 'warn10');
+    resultCard.hidden = true;
+    timerBtn.textContent = '⏸ 일시정지';
+    timerBtn.className = 'btn';
+    timerMsg.textContent = '지금부터 말해 보세요! 결론부터!';
+  }
+
+  function pauseTimer() {
+    remain = Math.max(0, (endAt - performance.now()) / 1000);
+    tState = 'paused';
+    timerBtn.textContent = '▶ 이어서 하기';
+    timerBtn.className = 'btn primary';
+    timerMsg.textContent = '잠깐 멈춤 — 준비되면 이어서!';
+  }
+
+  function resumeTimer() {
+    tState = 'running';
+    endAt = performance.now() + remain * 1000;
+    timerBtn.textContent = '⏸ 일시정지';
+    timerBtn.className = 'btn';
+    timerMsg.textContent = '이어서 말해 보세요!';
+  }
+
+  function renderResultName() {
+    if (!currentTopic) return;
+    var who = getName() || '도전자';
+    resName.textContent = who + '님 · ' + durSec + '초 완주!';
+    resTopic.textContent = '주제: “' + currentTopic.text + '” (' + catOf(currentTopic.cat) + ')';
+  }
+
+  function finishTimer() {
+    tState = 'finished';
+    remain = 0;
+    renderTimer();
+    timerCard.classList.remove('warn10');
+    timerCard.classList.add('done');
+    timerBtn.textContent = '↻ 다시 하기';
+    timerBtn.className = 'btn primary';
+    timerMsg.textContent = '⏹ 시간 종료! 수고했어요';
+    showBanner('⏹ 시간 종료!', 'done', 2200);
+    if (chimeOn()) chimeEnd();
+    renderResultName();
+    resultCard.hidden = false;
+    try { resultCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {}
+  }
+
+  timerBtn.addEventListener('click', function () {
+    if (tState === 'running') { pauseTimer(); return; }
+    if (tState === 'paused') { resumeTimer(); return; }
+    if (tState === 'finished') { resetTimer(false); startTimer(); return; }
+    startTimer();
+  });
+  timerReset.addEventListener('click', function () { resetTimer(false); });
+
+  setInterval(function () {
+    if (tState !== 'running') return;
+    var now = performance.now();
+    remain = Math.max(0, (endAt - now) / 1000);
+    renderTimer();
+    if (!warnedTen && remain <= 10 && remain > 0) {
+      warnedTen = true;
+      timerCard.classList.add('warn10');
+      showBanner('⏰ 10초 남았어요! 마무리하세요', 'warn', 2600);
+      if (chimeOn()) chimeTen();
+      timerMsg.textContent = '⏰ 10초 남았어요! 이제 마무리하세요';
+    }
+    if (remain <= 0) finishTimer();
+  }, 100);
+
+  updatePoolCount();
+  renderTimer();
+  refreshNameUI();
+})();
+</script>
+</body>
+</html>
