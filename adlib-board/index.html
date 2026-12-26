@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
 <meta name="theme-color" content="#04060D" />
-<title>애드리브 키워드 뽑기 보드 · 스피치 도구</title>
+<title>애드리브 보드 — 예상 못 한 질문, AI엔 없는 순발력 | eeunspeechLab</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Noto+Serif+KR:wght@500;700;900&display=swap" rel="stylesheet" />
 <style>
@@ -137,6 +137,12 @@ a{color:inherit;}
   -webkit-background-clip:text; background-clip:text; color:transparent;
 }
 .head p{margin:0 auto; max-width:460px; font-size:15px; color:var(--ink-dim); font-weight:600; line-height:1.55; letter-spacing:-.1px;}
+/* ---------- AI-era keynote subtitle (champagne / platinum) ---------- */
+.ai-sub{
+  margin:2px auto 10px; max-width:560px;
+  font-family:var(--font-serif); font-size:15px; font-weight:700; letter-spacing:-.1px; line-height:1.45;
+  color:var(--champagne-light); text-shadow:0 0 20px rgba(201,169,110,.28); word-break:keep-all;
+}
 .head .title-icon{
   display:inline-flex; align-items:center; justify-content:center; width:52px; height:52px; margin:0 auto 12px; border-radius:16px;
   background:linear-gradient(160deg, rgba(34,36,158,.55), rgba(27,54,184,.4) 60%, rgba(201,169,110,.18));
@@ -441,6 +447,7 @@ input[type=range]{accent-color:var(--gold);}
 @media (max-width:768px){
   body{padding-bottom:8px;}
   .head::before{display:none;}
+  .head .ai-sub{display:block; margin:2px auto 8px; max-width:none; font-size:12px; line-height:1.4;}
   .topbar{padding:max(6px, env(safe-area-inset-top)) 10px 2px; gap:6px;}
   .topbar .nav-btn{min-height:44px; width:44px; padding:0; font-size:0; gap:0; margin-left:auto;}
   .topbar .nav-btn svg{width:18px; height:18px;}
@@ -564,7 +571,8 @@ input[type=range]{accent-color:var(--gold);}
       <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.6" y="8.6" width="11.4" height="15" rx="2.8" transform="rotate(-9 9.3 16.1)" fill="currentColor" fill-opacity=".14"/><rect x="12.4" y="4.4" width="11.6" height="15.2" rx="2.8" transform="rotate(8 18.2 12)" fill="currentColor" fill-opacity=".2"/><path d="M17 11.2l3.6 3.8M17.2 15.5h.02M20.6 10.4h.02"/></svg>
     </div>
     <div class="eyebrow">Adlib Board · 06</div>
-    <h1>애드리브 키워드 뽑기 보드</h1>
+    <h1>애드리브 보드</h1>
+    <p class="ai-sub">예상 못 한 질문, AI엔 없는 순발력</p>
     <p>키워드를 뽑아 즉흥으로 이야기해 보세요. 스크린에 크게 띄워 놓고 여러 명이 같이 해도 좋아요!</p>
   </div>
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
 <meta name="theme-color" content="#04060D" />
-<title>위기 대응 말실수 레이더 · 고위공직자 AI 스피치</title>
+<title>위기 대응 말실수 레이더 — 알고리즘이 박제하기 전, 말실수 스캔 | eeunspeechLab</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Noto+Serif+KR:wght@500;700;900&display=swap" rel="stylesheet" />
 <style>
@@ -140,6 +140,8 @@ a{color:inherit;}
   word-break:keep-all;
 }
 .head p{margin:0 auto; max-width:620px; font-size:15.5px; color:var(--ink-dim); font-weight:600; line-height:1.6; letter-spacing:-.1px; word-break:keep-all;}
+/* ---------- AI-era keynote subtitle (champagne / platinum) ---------- */
+.ai-sub{margin:-2px auto 10px; max-width:640px; font-family:var(--font-serif); font-size:clamp(14px, 1.58vw, 17.5px); font-weight:700; letter-spacing:-.1px; line-height:1.45; color:var(--champagne-light); text-shadow:0 0 22px rgba(201,169,110,.3); word-break:keep-all;}
 .head .title-icon{
   display:inline-flex; align-items:center; justify-content:center; width:56px; height:56px; margin:0 auto 12px; border-radius:17px;
   background:linear-gradient(160deg, rgba(34,36,158,.55), rgba(27,54,184,.4) 60%, rgba(201,169,110,.18));
@@ -504,6 +506,10 @@ input[type=range]{accent-color:var(--gold);}
   .ai-hook-row{grid-template-columns:1fr 1fr; }
   .ai-hook-row .text-input{grid-column:1 -1;}
 }
+@media (max-width: 768px){
+  .head{flex-wrap:wrap;}
+  .head .ai-sub{display:block; flex:0 0 100%; margin:0; max-width:none; text-align:left; font-family:var(--font); font-size:11.5px; font-weight:700; letter-spacing:.01em; line-height:1.35;}
+}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important;}
 }
@@ -722,6 +728,7 @@ input[type=range]{accent-color:var(--gold);}
       <span class="tag cyan">말실수 레이더 · 5개 위험 축</span>
     </div>
     <h1>위기 대응 말실수 레이더</h1>
+    <p class="ai-sub">알고리즘이 박제하기 전, 말실수 스캔</p>
     <p>사과문 한 문장이 역풍을 부르거나 신뢰를 되찾습니다. <b>책임 회피 · 감정 자극 · 이중 해석 · 수치·팩트 누락 · 부적절한 비유</b> 다섯 축을 실시간으로 스캔합니다.</p>
   </div>
 
@@ -1386,35 +1393,158 @@ var SoundUI = (function () {
    5) SPEECH KIT — Korean SpeechRecognition wrapper
    -------------------------------------------------------------------------- */
 var SpeechKit = (function () {
-  /* Android Chrome hotfix:
+  /* Android Chrome hotfix + duplicate/echo guard:
      - The hardware mic is owned by SpeechRecognition alone. Never call getUserMedia
        while recognition is active (an open gUM stream locks the mic and freezes SR).
      - start() spawns synchronously inside the user's tap handler.
      - onend auto-restarts with a fresh instance (180 ms debounce) and keeps the
-       accumulated final text, so an Android utterance end never loses words. */
+       accumulated final text, so an Android utterance end never loses words.
+     - Android Chrome with continuous=true re-emits cumulative prefixes in isFinal
+       slots (e.g. "간장", "간장", "간장 공장", "간장 공장 공장장은", "간장 공장").
+       Each session's final text is rebuilt from e.results[0..len-1] and merged with
+       mergeTranscript() (word-boundary overlap / repeat dedupe), so a word spoken
+       once is never doubled. On Android we also run discrete utterances
+       (continuous=false) and let onend restart; desktop keeps continuous=true. */
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
   var RESTART_MS = 180;
+  var ECHO_MS = 800;
+
+  function isAndroid() { try { return /Android/i.test(navigator.userAgent || ''); } catch (e) { return false; } }
+  function normWs(s) { return String(s == null ? '' : s).replace(/\s+/g, ' ').trim(); }
+  function hashStr(s) { var h = 5381; for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) >>> 0; return String(h); }
+  function wordsOf(s) { return s ? s.split(' ') : []; }
+  function endsWithPhrase(base, tail) {
+    if (!tail || tail.length > base.length) return false;
+    if (base.slice(base.length - tail.length) !== tail) return false;
+    return base.length === tail.length || base.charAt(base.length - tail.length - 1) === ' ';
+  }
+  /* longest suffix of base that equals a prefix of incoming — WORD boundaries only (min 2 chars).
+     (char-level overlap would corrupt Korean particles: "공장" vs "공장장은") */
+  function overlapWords(base, incoming) {
+    var bw = wordsOf(base), iw = wordsOf(incoming);
+    var max = Math.min(bw.length, iw.length);
+    for (var k = max; k >= 1; k--) {
+      var tailB = bw.slice(bw.length - k).join(' ');
+      var headI = iw.slice(0, k).join(' ');
+      if (tailB === headI && tailB.length >= 2) return tailB;
+    }
+    return '';
+  }
+  /* mergeTranscript(base, incoming) — overlap-deduplicator.
+     - whitespace-normalized comparison
+     - incoming empty / already at the tail (or inside) base → base unchanged
+     - incoming is a cumulative repeat that starts with base → peel the repeated prefix
+     - longest word-boundary suffix/prefix overlap → append only the non-overlapping tail */
+  function mergeTranscript(base, incoming) {
+    base = normWs(base); incoming = normWs(incoming);
+    if (!incoming) return base;
+    if (!base) return incoming;
+    if (base === incoming) return base;
+    if (endsWithPhrase(base, incoming)) return base;
+    if (base.indexOf(incoming) >= 0) return base;
+    if (incoming.length > base.length && incoming.charAt(base.length) === ' ' && incoming.slice(0, base.length) === base) {
+      return mergeTranscript(base, incoming.slice(base.length).replace(/^\s+/, ''));
+    }
+    var ov = overlapWords(base, incoming);
+    if (ov) {
+      var tail = incoming.slice(ov.length).replace(/^\s+/, '');
+      return tail ? base + ' ' + tail : base;
+    }
+    return base + ' ' + incoming;
+  }
+  /* while the SFX mute guard is active: single-char garbage / identical repeated bursts */
+  function isGarbage(s) {
+    var t = normWs(s);
+    if (!t) return false;
+    if (t.length <= 1) return true;
+    var w = t.split(' ');
+    if (w.length > 1) {
+      var same = true;
+      for (var i = 1; i < w.length; i++) if (w[i] !== w[0]) { same = false; break; }
+      if (same) return true;
+    }
+    if (t.length <= 4) {
+      var sameCh = true;
+      for (var j = 1; j < t.length; j++) if (t.charAt(j) !== t.charAt(0)) { sameCh = false; break; }
+      if (sameCh) return true;
+    }
+    return false;
+  }
+  /* interim display: strip anything already confirmed in the final text */
+  function cleanInterim(interim, finalStr) {
+    var i = normWs(interim), f = normWs(finalStr);
+    if (!i) return '';
+    if (!f) return i;
+    if (f === i || f.indexOf(i) >= 0) return '';
+    if (i.length > f.length && i.charAt(f.length) === ' ' && i.slice(0, f.length) === f) return i.slice(f.length).replace(/^\s+/, '');
+    var ov = overlapWords(f, i);
+    if (ov) return i.slice(ov.length).replace(/^\s+/, '');
+    return i;
+  }
+  function sfxGuarded() { try { return !!(window.StudioAudio && StudioAudio.isGuarded && StudioAudio.isGuarded()); } catch (e) { return false; } }
   function supported() { return !!SR; }
+
   function create(opts) {
     opts = opts || {};
     if (!SR) return null;
-    var finalText = '', interimText = '', wantActive = false, ended = false;
+    var accumulatedFinal = '', sessionFinal = '', lastInterim = '';
+    var wantActive = false, ended = false, lastCommitted = null;
     var rec = null, restartTimer = null, endTimer = null;
 
     function clearRestart() { if (restartTimer) { clearTimeout(restartTimer); restartTimer = null; } }
     function clearAll() { clearRestart(); if (endTimer) { clearTimeout(endTimer); endTimer = null; } }
     function fireActivity() { if (opts.onActivity) { try { opts.onActivity(); } catch (e) {} } }
+    function currentFinal() { return mergeTranscript(accumulatedFinal, sessionFinal); }
     function emit() {
-      if (opts.onText) opts.onText(finalText, interimText, (finalText + (interimText ? ' ' + interimText : '')).trim());
+      var ft = currentFinal();
+      var inter = cleanInterim(lastInterim, ft);
+      if (opts.onText) opts.onText(ft, inter, (ft + (inter ? ' ' + inter : '')).trim());
+    }
+    function markCommitted(txt) {
+      var t = normWs(txt);
+      if (!t) return;
+      lastCommitted = { text: t, hash: hashStr(t), ts: Date.now() };
+    }
+    function isEcho(txt) {
+      if (!lastCommitted) return false;
+      if (Date.now() - lastCommitted.ts > ECHO_MS) return false;
+      var t = normWs(txt);
+      return t === lastCommitted.text || hashStr(t) === lastCommitted.hash;
+    }
+    /* Flush ONLY confirmed sessionFinal. Only fall back to lastInterim when sessionFinal is
+       empty AND the interim is not already contained/overlapping the tail of accumulatedFinal. */
+    function commitSession() {
+      if (sessionFinal) {
+        var before = accumulatedFinal;
+        accumulatedFinal = mergeTranscript(accumulatedFinal, sessionFinal);
+        if (accumulatedFinal !== before) markCommitted(sessionFinal);
+        sessionFinal = '';
+        lastInterim = '';
+        return;
+      }
+      if (lastInterim) {
+        var before2 = accumulatedFinal;
+        var merged = mergeTranscript(accumulatedFinal, lastInterim);
+        if (merged !== before2) { accumulatedFinal = merged; markCommitted(lastInterim); }
+      }
+      lastInterim = '';
     }
     function finish() {
       if (ended) return;
       ended = true; clearAll();
-      if (opts.onEnd) opts.onEnd(finalText);
+      emit();
+      if (opts.onEnd) opts.onEnd(currentFinal());
+    }
+    function flushAndFinish() {
+      if (ended) return;
+      commitSession();
+      finish();
     }
     function attach(r) {
       r.lang = opts.lang || 'ko-KR';
-      r.continuous = true;
+      /* Android Chrome: discrete utterances (onend auto-restarts) avoid cumulative-final bursts.
+         Desktop: continuous=true is stable. Both paths share the same dedupe below. */
+      r.continuous = !isAndroid();
       r.interimResults = true;
       r.maxAlternatives = 1;
       r.onstart = function () {
@@ -1427,18 +1557,32 @@ var SpeechKit = (function () {
       r.onresult = function (e) {
         if (rec !== r) return;
         fireActivity();
-        var interim = '';
-        for (var i = e.resultIndex; i < e.results.length; i++) {
-          var res = e.results[i];
-          var piece = (res && res[0] && res[0].transcript) ? res[0].transcript : '';
-          if (res && res.isFinal) {
-            piece = piece.trim();
-            if (piece) finalText += (finalText ? ' ' : '') + piece;
-          } else {
-            interim += piece;
+        var guarded = sfxGuarded();
+        var rebuilt = '', interim = '';
+        try {
+          /* rebuild the session final cleanly from the FULL results list (0..len-1) */
+          var n = (e && e.results) ? e.results.length : 0;
+          for (var i = 0; i < n; i++) {
+            var res = e.results[i];
+            if (!res) continue;
+            var piece = (res[0] && res[0].transcript) ? String(res[0].transcript) : '';
+            if (!piece) continue;
+            if (res.isFinal) {
+              piece = normWs(piece);
+              if (!piece) continue;
+              if (guarded && isGarbage(piece)) continue;
+              rebuilt = mergeTranscript(rebuilt, piece);
+            } else {
+              interim = mergeTranscript(interim, piece);
+            }
           }
+        } catch (err) {}
+        if (guarded && isGarbage(interim)) interim = '';
+        if (rebuilt) {
+          if (isEcho(rebuilt)) rebuilt = '';      /* exact echo arriving within 800ms after onend */
+          else sessionFinal = mergeTranscript(sessionFinal, rebuilt);
         }
-        interimText = interim.trim();
+        lastInterim = interim;
         emit();
       };
       r.onerror = function (e) {
@@ -1453,12 +1597,8 @@ var SpeechKit = (function () {
         if (rec !== r) return;
         rec = null;
         if (wantActive) {
-          /* salvage any trailing interim text before Android drops the utterance */
-          if (interimText) {
-            finalText += (finalText ? ' ' : '') + interimText;
-            interimText = '';
-            emit();
-          }
+          commitSession();
+          emit();
           clearRestart();
           restartTimer = setTimeout(function () {
             restartTimer = null;
@@ -1466,11 +1606,13 @@ var SpeechKit = (function () {
           }, RESTART_MS);
           return;
         }
-        finish();
+        flushAndFinish();
       };
     }
     function spawn() {
       try { rec = new SR(); } catch (e) { wantActive = false; if (opts.onError) opts.onError('unsupported'); return; }
+      /* reset the per-instance buffers cleanly at every new rec.start() instance */
+      sessionFinal = ''; lastInterim = '';
       attach(rec);
       try { rec.start(); } catch (e) {
         rec = null; wantActive = false;
@@ -1483,7 +1625,7 @@ var SpeechKit = (function () {
         if (wantActive) return;
         /* release any held getUserMedia stream before speech recognition takes the mic */
         try { if (window.SpeechMic && SpeechMic.release) SpeechMic.release(); } catch (e) {}
-        finalText = ''; interimText = ''; ended = false; wantActive = true;
+        accumulatedFinal = ''; sessionFinal = ''; lastInterim = ''; lastCommitted = null; ended = false; wantActive = true;
         spawn(); /* synchronous: keeps mobile user-gesture activation */
       },
       stop: function () {
@@ -1492,16 +1634,16 @@ var SpeechKit = (function () {
         try { if (rec) rec.stop(); } catch (e) {}
         /* onend fires asynchronously; guard for engines that stay silent */
         if (endTimer) clearTimeout(endTimer);
-        endTimer = setTimeout(function () { if (!ended) finish(); }, 700);
+        endTimer = setTimeout(function () { flushAndFinish(); }, 700);
       },
       abort: function () { wantActive = false; clearAll(); try { if (rec) rec.abort(); } catch (e) {} rec = null; ended = true; },
       isActive: function () { return wantActive; },
-      getFinal: function () { return finalText; }
+      getFinal: function () { return currentFinal(); }
     };
   }
-  return { supported: supported, create: create, RESTART_MS: RESTART_MS };
+  return { supported: supported, create: create, RESTART_MS: RESTART_MS,
+           mergeTranscript: mergeTranscript, isGarbage: isGarbage, cleanInterim: cleanInterim };
 })();
-
 /* --------------------------------------------------------------------------
    5a) SPEECH DIAG — unmistakable Korean cause/action notice + copy-URL button
    -------------------------------------------------------------------------- */

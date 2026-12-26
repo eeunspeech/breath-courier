@@ -137,6 +137,12 @@ a{color:inherit;}
   -webkit-background-clip:text; background-clip:text; color:transparent;
 }
 .head p{margin:0 auto; max-width:460px; font-size:15px; color:var(--ink-dim); font-weight:600; line-height:1.55; letter-spacing:-.1px;}
+/* ---------- AI-era keynote subtitle (champagne / platinum) ---------- */
+.ai-sub{
+  margin:2px auto 10px; max-width:560px;
+  font-family:var(--font-serif); font-size:15px; font-weight:700; letter-spacing:-.1px; line-height:1.45;
+  color:var(--champagne-light); text-shadow:0 0 20px rgba(201,169,110,.28); word-break:keep-all;
+}
 .head .title-icon{
   display:inline-flex; align-items:center; justify-content:center; width:52px; height:52px; margin:0 auto 12px; border-radius:16px;
   background:linear-gradient(160deg, rgba(34,36,158,.55), rgba(27,54,184,.4) 60%, rgba(201,169,110,.18));
@@ -441,6 +447,7 @@ input[type=range]{accent-color:var(--gold);}
 @media (max-width:768px){
   body{padding-bottom:8px;}
   .head::before{display:none;}
+  .head .ai-sub{display:block; margin:2px auto 8px; max-width:none; font-size:12px; line-height:1.4;}
   .topbar{padding:max(6px, env(safe-area-inset-top)) 10px 2px; gap:6px;}
   .topbar .nav-btn{min-height:44px; width:44px; padding:0; font-size:0; gap:0; margin-left:auto;}
   .topbar .nav-btn svg{width:18px; height:18px;}
@@ -511,8 +518,9 @@ body.host-body{--maxw:1320px; padding-bottom:max(28px, env(safe-area-inset-botto
 .qr-box svg{display:block; width:100%; height:100%;}
 .room-join{flex:1; min-width:0;}
 .room-join .rj-label{font-family:var(--font-mono); font-size:9.5px; font-weight:700; letter-spacing:.18em; color:var(--champagne); text-transform:uppercase;}
-.room-join .rj-mod{display:inline-flex; align-items:center; gap:6px; margin:6px 0 6px; padding:4px 10px; border-radius:999px;
+.room-join .rj-mod{display:inline-flex; align-items:center; gap:6px; margin:6px 0 3px; padding:4px 10px; border-radius:999px;
   font-size:12px; font-weight:800; color:#d7e4ff; background:rgba(79,103,255,.16); border:1px solid rgba(139,155,255,.36);}
+.room-join .rj-sub{margin:0 0 6px; font-family:var(--font-serif); font-size:11.5px; font-weight:700; letter-spacing:-.1px; line-height:1.4; color:var(--champagne-light); text-shadow:0 0 16px rgba(201,169,110,.25); word-break:keep-all;}
 .room-join .rj-url{font-family:var(--font-mono); font-size:10.5px; line-height:1.45; color:var(--ink-dim); word-break:break-all;
   background:rgba(4,10,24,.6); border:1px solid rgba(220,225,238,.1); border-radius:10px; padding:7px 9px; margin-bottom:8px;}
 .rj-actions{display:flex; gap:6px; flex-wrap:wrap;}
@@ -545,13 +553,15 @@ body.host-body{--maxw:1320px; padding-bottom:max(28px, env(safe-area-inset-botto
 .hx-sub-note{font-size:11.5px; font-weight:600; color:var(--ink-faint);}
 .hx-mods{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:7px;}
 .mod-chip{
-  appearance:none; display:flex; align-items:center; gap:8px; min-height:46px; padding:0 12px; border-radius:13px;
+  appearance:none; display:grid; grid-template-columns:auto minmax(0,1fr); column-gap:8px; row-gap:1px; align-items:center; min-height:52px; padding:7px 12px; border-radius:13px;
   border:1px solid rgba(255,255,255,.1); background:linear-gradient(180deg, rgba(255,255,255,.055), rgba(255,255,255,.015));
   color:var(--ink-dim); text-align:left; cursor:pointer; font-family:var(--font);
   transition:transform .18s var(--ease-spring), border-color .2s, background .2s, color .2s;
 }
-.mod-chip i{font-style:normal; font-family:var(--font-mono); font-size:9.5px; font-weight:700; color:var(--ink-faint); flex:0 0 auto;}
+.mod-chip i{grid-row:1 / span 2; font-style:normal; font-family:var(--font-mono); font-size:9.5px; font-weight:700; color:var(--ink-faint); flex:0 0 auto;}
 .mod-chip span{min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:13px; font-weight:800; letter-spacing:-.2px;}
+.mod-chip .mc-sub{font-family:var(--font-serif); font-size:10.5px; font-weight:700; letter-spacing:-.1px; color:var(--champagne); opacity:.85;}
+.mod-chip.on .mc-sub{color:var(--champagne-light); opacity:.95;}
 .mod-chip:active{transform:scale(.97);}
 .mod-chip:hover{border-color:rgba(201,169,110,.42);}
 .mod-chip.on{color:var(--champagne-light); border-color:rgba(201,169,110,.72);
@@ -752,7 +762,8 @@ body.host-body{--maxw:1320px; padding-bottom:max(28px, env(safe-area-inset-botto
         <div class="qr-box" id="qrBox" aria-label="참가자 연결 QR 코드"></div>
         <div class="room-join">
           <div class="rj-label">Join URL</div>
-          <div class="rj-mod" id="joinModule">발음 배틀 게임</div>
+          <div class="rj-mod" id="joinModule">AI는 내 말을 잘 알아들을까?</div>
+          <div class="rj-sub" id="joinSub">음성인식 엔진이 정확히 받아 적는 발음·명료도 정밀 진단</div>
           <div class="rj-url" id="joinUrl">—</div>
           <div class="rj-actions">
             <button id="copyJoin" class="hbtn gold" type="button">
@@ -954,6 +965,8 @@ body.host-body{--maxw:1320px; padding-bottom:max(28px, env(safe-area-inset-botto
     var url = joinUrlNow();
     var info = modInfo(state.joinSlug);
     $('joinModule').textContent = info ? info.label : state.joinSlug;
+    var subEl = $('joinSub');
+    if (subEl) subEl.textContent = info ? (info.sub || '') : '';
     $('joinUrl').textContent = url;
     paintQr(url);
   }
@@ -1005,8 +1018,9 @@ body.host-body{--maxw:1320px; padding-bottom:max(28px, env(safe-area-inset-botto
       b.type = 'button';
       b.setAttribute('data-module', m.slug);
       b.appendChild(el('i', null, ('0' + (i + 1)).slice(-2)));
-      b.appendChild(el('span', null, m.label));
-      b.title = m.label + ' — 누르면 모듈 이동 안내를 전송하고 QR·링크를 이 모듈로 바꿉니다';
+      b.appendChild(el('span', 'mc-title', m.label));
+      if (m.sub) b.appendChild(el('span', 'mc-sub', m.sub));
+      b.title = m.label + (m.sub ? ' — ' + m.sub : '') + ' · 누르면 모듈 이동 안내를 전송하고 QR·링크를 이 모듈로 바꿉니다';
       b.addEventListener('click', function () { selectModule(m.slug, true); });
       grid.appendChild(b);
     });

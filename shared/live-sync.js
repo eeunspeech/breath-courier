@@ -15,16 +15,17 @@
   var ROOM_RE = /^\d{4}$/;
 
   /* ---------- module registry (9 interactive tools) ---------- */
+  /* label = 원제목(main) · sub = AI시대 부제 · short = 관제판 카드용 축약 태그 */
   var MODULES = [
-    { slug: 'diction',       path: 'diction/',       short: '발음 배틀',       label: '발음 배틀 게임' },
-    { slug: 'press-qa',      path: 'press-qa/',      short: '기자회견 Q&A',   label: '60초 기자회견 압박 Q&A' },
-    { slug: 'audit-defense', path: 'audit-defense/', short: '국정감사 디펜스', label: '국정감사 3문장 디펜스' },
-    { slug: 'policy-pitch',  path: 'policy-pitch/',  short: '정책 브리핑',     label: '한 줄 정책 브리핑' },
-    { slug: 'crisis-radar',  path: 'crisis-radar/',  short: '위기 레이더',     label: '위기 대응 말실수 레이더' },
-    { slug: 'anchor-match',  path: 'anchor-match/',  short: '앵커 파형',       label: 'AI 앵커 파형 매칭' },
-    { slug: 'longtone',      path: 'longtone/',      short: '롱톤 타이머',     label: '롱톤 버티기 & 호흡 타이머' },
-    { slug: 'pace-meter',    path: 'pace-meter/',    short: '속말 온도계',     label: '속말·말투 온도계' },
-    { slug: 'index',         path: '',               short: '숨결 배달부',     label: '숨결 배달부 · 호흡 미로' }
+    { slug: 'diction',       path: 'diction/',       short: '발음·명료도',     label: 'AI는 내 말을 잘 알아들을까?', sub: '음성인식 엔진이 정확히 받아 적는 발음·명료도 정밀 진단' },
+    { slug: 'press-qa',      path: 'press-qa/',      short: '기자회견 Q&A',   label: '60초 기자회견 압박 Q&A',      sub: 'AI 헤드라인보다 빠른 60초 해명' },
+    { slug: 'audit-defense', path: 'audit-defense/', short: '국정감사 디펜스', label: '국정감사 3문장 디펜스',        sub: '감정은 빼고, 데이터는 AI처럼' },
+    { slug: 'policy-pitch',  path: 'policy-pitch/',  short: '정책 브리핑',     label: '한 줄 정책 브리핑',           sub: '사람도 AI도 10초 안에 이해하는 말' },
+    { slug: 'crisis-radar',  path: 'crisis-radar/',  short: '위기 레이더',     label: '위기 대응 말실수 레이더',     sub: '알고리즘이 박제하기 전, 말실수 스캔' },
+    { slug: 'anchor-match',  path: 'anchor-match/',  short: '앵커 파형',       label: 'AI 앵커 파형 매칭',           sub: 'AI 앵커를 이기는 사람의 호흡' },
+    { slug: 'longtone',      path: 'longtone/',      short: '롱톤 타이머',     label: '롱톤 버티기 & 호흡 타이머',   sub: '끊기지 않는 말, 끊기지 않는 신뢰' },
+    { slug: 'pace-meter',    path: 'pace-meter/',    short: '속말 온도계',     label: '속말·말투 온도계',            sub: 'AI가 못 따라오는 말속도, 놓치는 청중' },
+    { slug: 'index',         path: '',               short: '숨결 배달부',     label: '숨결 배달부',                 sub: 'AI보다 먼저, 숨부터 고르자' }
   ];
   var MODULE_BY_SLUG = {};
   (function () { for (var i = 0; i < MODULES.length; i++) MODULE_BY_SLUG[MODULES[i].slug] = MODULES[i]; })();

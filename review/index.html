@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
 <meta name="theme-color" content="#04060D" />
-<title>강의 후 복습 1장 치트키 · 스피치 도구</title>
+<title>복습 1장 치트키 — 오늘의 목소리, 내일의 프롬프트 | eeunspeechLab</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Noto+Serif+KR:wght@500;700;900&display=swap" rel="stylesheet" />
 <style>
@@ -137,6 +137,12 @@ a{color:inherit;}
   -webkit-background-clip:text; background-clip:text; color:transparent;
 }
 .head p{margin:0 auto; max-width:460px; font-size:15px; color:var(--ink-dim); font-weight:600; line-height:1.55; letter-spacing:-.1px;}
+/* ---------- AI-era keynote subtitle (champagne / platinum) ---------- */
+.ai-sub{
+  margin:2px auto 10px; max-width:560px;
+  font-family:var(--font-serif); font-size:15px; font-weight:700; letter-spacing:-.1px; line-height:1.45;
+  color:var(--champagne-light); text-shadow:0 0 20px rgba(201,169,110,.28); word-break:keep-all;
+}
 .head .title-icon{
   display:inline-flex; align-items:center; justify-content:center; width:52px; height:52px; margin:0 auto 12px; border-radius:16px;
   background:linear-gradient(160deg, rgba(34,36,158,.55), rgba(27,54,184,.4) 60%, rgba(201,169,110,.18));
@@ -441,6 +447,7 @@ input[type=range]{accent-color:var(--gold);}
 @media (max-width:768px){
   body{padding-bottom:8px;}
   .head::before{display:none;}
+  .head .ai-sub{display:block; margin:2px auto 8px; max-width:none; font-size:12px; line-height:1.4;}
   .topbar{padding:max(6px, env(safe-area-inset-top)) 10px 2px; gap:6px;}
   .topbar .nav-btn{min-height:44px; width:44px; padding:0; font-size:0; gap:0; margin-left:auto;}
   .topbar .nav-btn svg{width:18px; height:18px;}
@@ -543,6 +550,7 @@ input[type=range]{accent-color:var(--gold);}
   .eyebrow{display:flex; margin:0 0 3px; font-size:8pt; color:#8a6a1f; letter-spacing:.28em; text-shadow:none;}
   .eyebrow::before,.eyebrow::after{display:none;}
   .head h1{font-size:22pt; margin:0 0 3px; letter-spacing:-.5px; color:#111 !important; background:none !important; -webkit-text-fill-color:#111; filter:none;}
+  .head .ai-sub{display:block; margin:0 0 2px; max-width:none; text-align:left; font-family:var(--font); font-size:9.6pt; font-weight:700; line-height:1.3; color:#7a5712; text-shadow:none;}
   .head p{font-size:10.5pt; opacity:1; color:#444; margin:0; max-width:none;}
   .card{box-shadow:none !important; border:.8pt solid #c9c9c9 !important; border-radius:5px; padding:9px 12px; margin:0 0 7px; background:#fff !important; backdrop-filter:none; break-inside:avoid; page-break-inside:avoid;}
   .card::before,.card::after{display:none;}
@@ -590,7 +598,8 @@ input[type=range]{accent-color:var(--gold);}
       <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.6h9.2l4.4 4.4v16.4H7z" fill="currentColor" fill-opacity=".14"/><path d="M16 3.8v4.4h4.4"/><path d="M10 14l1.9 1.9 3.6-3.8M10 19.4h6.4"/></svg>
     </div>
     <div class="eyebrow">Review Cheat Sheet · 07</div>
-    <h1>스피치·보이스 1장 치트키</h1>
+    <h1>복습 1장 치트키</h1>
+    <p class="ai-sub">오늘의 목소리, 내일의 프롬프트</p>
     <p>강의 후 3분 복습 — 인쇄해서 책상·대본 옆에 붙여 두세요.</p>
   </div>
 

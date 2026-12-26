@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
 <meta name="theme-color" content="#04060D" />
-<title>발음 배틀 게임 · 스피치 도구</title>
+<title>AI는 내 말을 잘 알아들을까? — 음성인식 엔진이 정확히 받아 적는 발음·명료도 정밀 진단 | eeunspeechLab</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Noto+Serif+KR:wght@500;700;900&display=swap" rel="stylesheet" />
 <style>
@@ -137,6 +137,12 @@ a{color:inherit;}
   -webkit-background-clip:text; background-clip:text; color:transparent;
 }
 .head p{margin:0 auto; max-width:460px; font-size:15px; color:var(--ink-dim); font-weight:600; line-height:1.55; letter-spacing:-.1px;}
+/* ---------- AI-era keynote subtitle (champagne / platinum) ---------- */
+.ai-sub{
+  margin:2px auto 10px; max-width:560px;
+  font-family:var(--font-serif); font-size:15px; font-weight:700; letter-spacing:-.1px; line-height:1.45;
+  color:var(--champagne-light); text-shadow:0 0 20px rgba(201,169,110,.28); word-break:keep-all;
+}
 .head .title-icon{
   display:inline-flex; align-items:center; justify-content:center; width:52px; height:52px; margin:0 auto 12px; border-radius:16px;
   background:linear-gradient(160deg, rgba(34,36,158,.55), rgba(27,54,184,.4) 60%, rgba(201,169,110,.18));
@@ -441,6 +447,7 @@ input[type=range]{accent-color:var(--gold);}
 @media (max-width:768px){
   body{padding-bottom:8px;}
   .head::before{display:none;}
+  .head .ai-sub{display:block; margin:2px auto 8px; max-width:none; font-size:12px; line-height:1.4;}
   .topbar{padding:max(6px, env(safe-area-inset-top)) 10px 2px; gap:6px;}
   .topbar .nav-btn{min-height:44px; width:44px; padding:0; font-size:0; gap:0; margin-left:auto;}
   .topbar .nav-btn svg{width:18px; height:18px;}
@@ -594,9 +601,10 @@ input[type=range]{accent-color:var(--gold);}
   .wrap{padding:0 10px 6px;}
   .head{padding:2px 2px 8px;}
   .head .title-icon{display:none;}
-  .head .eyebrow{display:none;}
+  .head .eyebrow{display:inline-flex; margin:0 0 4px; font-size:9.5px; letter-spacing:.18em;}
   .head h1{font-size:20px; margin:0; letter-spacing:-.5px;}
   .head p{display:none;}
+  .head .ai-sub{display:block; margin:3px auto 0; max-width:none; font-size:11.5px; line-height:1.35;}
 
   /* battle view: question + live transcript + action all inside one screen */
   #viewBattle .battle-top{margin:0 0 6px; gap:6px;}
@@ -662,8 +670,9 @@ input[type=range]{accent-color:var(--gold);}
       <div class="title-icon" aria-hidden="true">
         <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="10.6" y="3.4" width="6.8" height="13" rx="3.4" fill="currentColor" fill-opacity=".2"/><path d="M6.6 13.4a7.4 7.4 0 0 0 14.8 0M14 20.8v3.8M9.8 24.6h8.4"/><path d="M22.4 4l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z" fill="currentColor" stroke="none"/></svg>
       </div>
-      <div class="eyebrow">Pronunciation Battle · 05</div>
-      <h1>발음 배틀 게임</h1>
+      <div class="eyebrow">발음·명료도 진단 · 05</div>
+      <h1>AI는 내 말을 잘 알아들을까?</h1>
+      <p class="ai-sub">음성인식 엔진이 정확히 받아 적는 발음·명료도 정밀 진단</p>
       <p>문장을 소리 내어 읽으면 크롬이 듣고 자동 채점! 초록은 패스, 빨강은 감점이에요.</p>
     </div>
 
@@ -2261,8 +2270,90 @@ document.addEventListener('DOMContentLoaded', function () {
   var autoNextTimer = null;
   var recognitionDelay = null;
   var rec = null;
-  var heardFinal = '', heardInterim = '';
+  var heardFinal = '', heardInterim = '';   /* heardFinal = confirmed text across instances · heardInterim = display interim */
+  var sessionFinal = '';                    /* current SR instance's final rebuilt from ev.results[0..len-1] */
+  var lastCommitted = null;                 /* { text, hash, ts } — ignore exact echo events within 800ms after onend */
   var restarts = 0, emptyRestarts = 0;
+
+  /* ---------- Android Chrome SpeechRecognition duplicate/echo guard ----------
+     Android Chrome with continuous=true re-emits cumulative prefixes in isFinal slots
+     ("간장", "간장", "간장 공장", "간장 공장 공장장은", "간장 공장"). Rebuild each
+     session final from the FULL result list and merge with mergeTranscript() so a word
+     spoken once is never doubled. */
+  var ECHO_MS = 800;
+  function isAndroid() { try { return /Android/i.test(navigator.userAgent || ''); } catch (e) { return false; } }
+  function normWs(s) { return String(s == null ? '' : s).replace(/\s+/g, ' ').trim(); }
+  function hashStr(s) { var h = 5381; for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) >>> 0; return String(h); }
+  function wordsOf(s) { return s ? s.split(' ') : []; }
+  function endsWithPhrase(base, tail) {
+    if (!tail || tail.length > base.length) return false;
+    if (base.slice(base.length - tail.length) !== tail) return false;
+    return base.length === tail.length || base.charAt(base.length - tail.length - 1) === ' ';
+  }
+  /* longest suffix of base that equals a prefix of incoming — WORD boundaries only (min 2 chars) */
+  function overlapWords(base, incoming) {
+    var bw = wordsOf(base), iw = wordsOf(incoming);
+    var max = Math.min(bw.length, iw.length);
+    for (var k = max; k >= 1; k--) {
+      var tailB = bw.slice(bw.length - k).join(' ');
+      var headI = iw.slice(0, k).join(' ');
+      if (tailB === headI && tailB.length >= 2) return tailB;
+    }
+    return '';
+  }
+  function mergeTranscript(base, incoming) {
+    base = normWs(base); incoming = normWs(incoming);
+    if (!incoming) return base;
+    if (!base) return incoming;
+    if (base === incoming) return base;
+    if (endsWithPhrase(base, incoming)) return base;
+    if (base.indexOf(incoming) >= 0) return base;
+    if (incoming.length > base.length && incoming.charAt(base.length) === ' ' && incoming.slice(0, base.length) === base) {
+      return mergeTranscript(base, incoming.slice(base.length).replace(/^\s+/, ''));
+    }
+    var ov = overlapWords(base, incoming);
+    if (ov) {
+      var tail = incoming.slice(ov.length).replace(/^\s+/, '');
+      return tail ? base + ' ' + tail : base;
+    }
+    return base + ' ' + incoming;
+  }
+  /* while the SFX mute guard is active: single-char garbage / identical repeated bursts */
+  function isGarbage(s) {
+    var t = normWs(s);
+    if (!t) return false;
+    if (t.length <= 1) return true;
+    var w = t.split(' ');
+    if (w.length > 1) {
+      var same = true;
+      for (var i = 1; i < w.length; i++) if (w[i] !== w[0]) { same = false; break; }
+      if (same) return true;
+    }
+    if (t.length <= 4) {
+      var sameCh = true;
+      for (var j = 1; j < t.length; j++) if (t.charAt(j) !== t.charAt(0)) { sameCh = false; break; }
+      if (sameCh) return true;
+    }
+    return false;
+  }
+  function cleanInterim(interim, finalStr) {
+    var i = normWs(interim), f = normWs(finalStr);
+    if (!i) return '';
+    if (!f) return i;
+    if (f === i || f.indexOf(i) >= 0) return '';
+    if (i.length > f.length && i.charAt(f.length) === ' ' && i.slice(0, f.length) === f) return i.slice(f.length).replace(/^\s+/, '');
+    var ov = overlapWords(f, i);
+    if (ov) return i.slice(ov.length).replace(/^\s+/, '');
+    return i;
+  }
+  function sfxGuarded() { try { return !!(window.StudioAudio && StudioAudio.isGuarded && StudioAudio.isGuarded()); } catch (e) { return false; } }
+  function markCommitted(txt) { var t = normWs(txt); if (t) lastCommitted = { text: t, hash: hashStr(t), ts: Date.now() }; }
+  function isEcho(txt) {
+    if (!lastCommitted) return false;
+    if (Date.now() - lastCommitted.ts > ECHO_MS) return false;
+    var t = normWs(txt);
+    return t === lastCommitted.text || hashStr(t) === lastCommitted.hash;
+  }
 
   function stopRecognition() {
     if (recognitionDelay) { clearTimeout(recognitionDelay); recognitionDelay = null; }
@@ -2282,9 +2373,13 @@ document.addEventListener('DOMContentLoaded', function () {
     try {
       r.lang = 'ko-KR';
       r.interimResults = true;
-      r.continuous = true;
+      /* Android Chrome: discrete utterances (onend auto-restart) avoid cumulative-final bursts.
+         Desktop: continuous=true is stable. Both paths share the same dedupe below. */
+      r.continuous = !isAndroid();
       r.maxAlternatives = 1;
     } catch (e) {}
+    /* reset the per-instance buffers cleanly at every new rec.start() instance */
+    sessionFinal = ''; heardInterim = '';
     r.onstart = function () {
       if (rec !== r || state !== 'battle' || sentenceGraded) return;
       LiveTranscript.setLive(liveTranscript, true);
@@ -2292,17 +2387,34 @@ document.addEventListener('DOMContentLoaded', function () {
     var gotResult = false;
     r.onresult = function (ev) {
       if (rec !== r || state !== 'battle' || sentenceGraded) return;
-      var interim = '', fin = '';
+      var guarded = sfxGuarded();
+      var rebuilt = '', interim = '';
       try {
-        for (var i = ev.resultIndex; i < ev.results.length; i++) {
+        /* rebuild this session's final cleanly from the FULL results list (0..len-1) */
+        var n = (ev && ev.results) ? ev.results.length : 0;
+        for (var i = 0; i < n; i++) {
           var res = ev.results[i];
-          var txt = (res && res[0]) ? (res[0].transcript || '') : '';
-          if (res.isFinal) fin += ' ' + txt; else interim += txt;
+          if (!res) continue;
+          var txt = (res[0] && res[0].transcript) ? String(res[0].transcript) : '';
+          if (!txt) continue;
+          if (res.isFinal) {
+            txt = normWs(txt);
+            if (!txt) continue;
+            if (guarded && isGarbage(txt)) continue;
+            rebuilt = mergeTranscript(rebuilt, txt);
+          } else {
+            interim = mergeTranscript(interim, txt);
+          }
         }
       } catch (e) {}
-      if (fin.trim()) heardFinal = (heardFinal + ' ' + fin).trim();
-      heardInterim = interim.trim();
-      if (fin.trim() || heardInterim) gotResult = true;
+      if (guarded && isGarbage(interim)) interim = '';
+      if (rebuilt) {
+        if (isEcho(rebuilt)) rebuilt = '';
+        else sessionFinal = mergeTranscript(sessionFinal, rebuilt);
+      }
+      var finalNow = mergeTranscript(heardFinal, sessionFinal);
+      heardInterim = cleanInterim(interim, finalNow);
+      if (rebuilt || heardInterim) gotResult = true;
       updateHearLine();
     };
     r.onerror = function (ev) {
@@ -2317,9 +2429,22 @@ document.addEventListener('DOMContentLoaded', function () {
       if (rec !== r) return;
       rec = null;
       if (state !== 'battle' || sentenceGraded || manualMode) return;
-      /* Android Chrome hotfix: an utterance end is not the end of the sentence.
-         Keep every word heard so far (salvage trailing interim) and restart with a fresh instance. */
-      if (heardInterim) { heardFinal = (heardFinal + ' ' + heardInterim).trim(); heardInterim = ''; updateHearLine(); }
+      /* Android Chrome hotfix + duplicate guard: an utterance end is not the end of the sentence.
+         Flush ONLY confirmed sessionFinal. Only fall back to lastInterim when sessionFinal is
+         empty AND the interim is not already contained/overlapping the tail of heardFinal. */
+      if (sessionFinal) {
+        var before = heardFinal;
+        heardFinal = mergeTranscript(heardFinal, sessionFinal);
+        if (heardFinal !== before) markCommitted(sessionFinal);
+        sessionFinal = ''; heardInterim = '';
+        updateHearLine();
+      } else if (heardInterim) {
+        var before2 = heardFinal;
+        var merged = mergeTranscript(heardFinal, heardInterim);
+        if (merged !== before2) { heardFinal = merged; markCommitted(heardInterim); }
+        heardInterim = '';
+        updateHearLine();
+      }
       restarts++;
       if (!gotResult) emptyRestarts++; else emptyRestarts = 0;
       if (emptyRestarts > 12) { fallbackToManual('silent'); return; }
@@ -2334,7 +2459,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   function startRecognition() {
     stopRecognition();
-    heardFinal = ''; heardInterim = ''; restarts = 0; emptyRestarts = 0;
+    heardFinal = ''; heardInterim = ''; sessionFinal = ''; lastCommitted = null; restarts = 0; emptyRestarts = 0;
     /* Android Chrome hotfix: SpeechRecognition owns the mic alone.
        Release any leftover getUserMedia stream and start synchronously inside the tap handler. */
     if (!manualMode && srSupported && window.SpeechMic && SpeechMic.release) {
@@ -2362,9 +2487,11 @@ document.addEventListener('DOMContentLoaded', function () {
   function updateHearLine() {
     if (state !== 'battle' || sentenceGraded) return;
     if (manualMode) return;
-    var heard = (heardFinal + ' ' + (heardInterim || '')).trim();
+    var finalNow = mergeTranscript(heardFinal, sessionFinal);
+    var interNow = cleanInterim(heardInterim, finalNow);
+    var heard = (finalNow + (interNow ? ' ' + interNow : '')).trim();
     LiveTranscript.setLive(liveTranscript, true);
-    LiveTranscript.paint(liveTranscript, heardFinal, heardInterim, '듣고 있어요 — 문장을 또박또박 읽어 주세요');
+    LiveTranscript.paint(liveTranscript, finalNow, interNow, '듣고 있어요 — 문장을 또박또박 읽어 주세요');
     if (heard) {
       hearLine.textContent = '실시간 인식 중…';
       hearLine.className = 'hear-line live';
@@ -2373,7 +2500,6 @@ document.addEventListener('DOMContentLoaded', function () {
       hearLine.className = 'hear-line live';
     }
   }
-
   function updateFinishButton() {
     if (state !== 'battle') return;
     finishSentenceBtn.textContent = manualMode ? '통과 (수동 채점)' : '다 읽었어요';
@@ -2530,7 +2656,8 @@ document.addEventListener('DOMContentLoaded', function () {
     var nm = normalizeWithMap(text);
     var total = nm.norm.length;
     var matched = 0, acc = 0;
-    var heardRaw = (heardFinal + ' ' + heardInterim).trim();
+    var finalNow = mergeTranscript(heardFinal, sessionFinal);
+    var heardRaw = normWs(finalNow + ' ' + cleanInterim(heardInterim, finalNow));
 
     if (manualMode) {
       matched = total; acc = 1;
