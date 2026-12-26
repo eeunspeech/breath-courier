@@ -295,6 +295,16 @@ input[type=range]{accent-color:var(--gold);}
 .switch-row{display:flex; align-items:center; gap:10px; min-height:44px; font-size:14px; font-weight:800; color:var(--ink-dim); cursor:pointer;}
 .switch-row input{width:22px; height:22px; accent-color:var(--gold);}
 
+/* ---------- Speech recognition diagnostic notice: copy-URL action button ---------- */
+.sd-copy{
+  display:inline-flex; align-items:center; justify-content:center; margin:8px 0 0 8px; min-height:36px; padding:0 14px;
+  border-radius:999px; border:1px solid rgba(220,225,238,.34); background:rgba(255,255,255,.09); color:#fff;
+  font-family:var(--font); font-size:12.5px; font-weight:800; letter-spacing:-.1px; cursor:pointer; vertical-align:middle;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14);
+}
+.sd-copy:active{transform:scale(.96);}
+.notice .sd-copy,.notice-soft .sd-copy{color:inherit; border-color:currentColor; opacity:.92;}
+
 /* ---------- Notices, tips, results ---------- */
 .notice,.notice-soft{
   margin-top:12px; padding:12px 14px; border-radius:16px; font-size:13.5px; font-weight:700; line-height:1.55;
@@ -1376,69 +1386,213 @@ var SoundUI = (function () {
    5) SPEECH KIT — Korean SpeechRecognition wrapper
    -------------------------------------------------------------------------- */
 var SpeechKit = (function () {
+  /* Android Chrome hotfix:
+     - The hardware mic is owned by SpeechRecognition alone. Never call getUserMedia
+       while recognition is active (an open gUM stream locks the mic and freezes SR).
+     - start() spawns synchronously inside the user's tap handler.
+     - onend auto-restarts with a fresh instance (180 ms debounce) and keeps the
+       accumulated final text, so an Android utterance end never loses words. */
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+  var RESTART_MS = 180;
   function supported() { return !!SR; }
   function create(opts) {
     opts = opts || {};
     if (!SR) return null;
-    var rec = new SR();
-    rec.lang = opts.lang || 'ko-KR';
-    rec.continuous = true;
-    rec.interimResults = true;
-    rec.maxAlternatives = 1;
-    var finalText = '', wantActive = false, ended = false, startAt = 0;
+    var finalText = '', interimText = '', wantActive = false, ended = false;
+    var rec = null, restartTimer = null, endTimer = null;
 
-    rec.onstart = function () { startAt = Date.now(); if (opts.onStart) opts.onStart(); };
-    rec.onresult = function (e) {
-      var interim = '';
-      for (var i = e.resultIndex; i < e.results.length; i++) {
-        var r = e.results[i];
-        var piece = (r[0] && r[0].transcript) ? r[0].transcript : '';
-        if (r.isFinal) {
-          piece = piece.trim();
-          if (piece) finalText += (finalText ? ' ' : '') + piece;
-        } else {
-          interim += piece;
-        }
-      }
-      if (opts.onText) opts.onText(finalText, interim.trim(), (finalText + (interim.trim() ? ' ' + interim.trim() : '')).trim());
-    };
-    rec.onerror = function (e) {
-      var err = (e && e.error) ? e.error : 'error';
-      if (err === 'no-speech' || err === 'aborted') return;
-      wantActive = false;
-      if (opts.onError) opts.onError(err);
-    };
-    rec.onend = function () {
-      if (wantActive) {
-        setTimeout(function () { if (wantActive) { try { rec.start(); } catch (e) {} } }, 160);
-        return;
-      }
+    function clearRestart() { if (restartTimer) { clearTimeout(restartTimer); restartTimer = null; } }
+    function clearAll() { clearRestart(); if (endTimer) { clearTimeout(endTimer); endTimer = null; } }
+    function fireActivity() { if (opts.onActivity) { try { opts.onActivity(); } catch (e) {} } }
+    function emit() {
+      if (opts.onText) opts.onText(finalText, interimText, (finalText + (interimText ? ' ' + interimText : '')).trim());
+    }
+    function finish() {
       if (ended) return;
-      ended = true;
+      ended = true; clearAll();
       if (opts.onEnd) opts.onEnd(finalText);
-    };
+    }
+    function attach(r) {
+      r.lang = opts.lang || 'ko-KR';
+      r.continuous = true;
+      r.interimResults = true;
+      r.maxAlternatives = 1;
+      r.onstart = function () {
+        if (rec !== r) return;
+        fireActivity();
+        if (opts.onStart) opts.onStart();
+      };
+      r.onspeechstart = function () { if (rec === r) fireActivity(); };
+      r.onsoundstart = function () { if (rec === r) fireActivity(); };
+      r.onresult = function (e) {
+        if (rec !== r) return;
+        fireActivity();
+        var interim = '';
+        for (var i = e.resultIndex; i < e.results.length; i++) {
+          var res = e.results[i];
+          var piece = (res && res[0] && res[0].transcript) ? res[0].transcript : '';
+          if (res && res.isFinal) {
+            piece = piece.trim();
+            if (piece) finalText += (finalText ? ' ' : '') + piece;
+          } else {
+            interim += piece;
+          }
+        }
+        interimText = interim.trim();
+        emit();
+      };
+      r.onerror = function (e) {
+        if (rec !== r) return;
+        var err = (e && e.error) ? e.error : 'error';
+        /* benign on Android: a quiet moment or our own stop() — keep the session alive */
+        if (err === 'no-speech' || err === 'aborted') return;
+        wantActive = false; clearRestart();
+        if (opts.onError) opts.onError(err);
+      };
+      r.onend = function () {
+        if (rec !== r) return;
+        rec = null;
+        if (wantActive) {
+          /* salvage any trailing interim text before Android drops the utterance */
+          if (interimText) {
+            finalText += (finalText ? ' ' : '') + interimText;
+            interimText = '';
+            emit();
+          }
+          clearRestart();
+          restartTimer = setTimeout(function () {
+            restartTimer = null;
+            if (wantActive && !rec) spawn();
+          }, RESTART_MS);
+          return;
+        }
+        finish();
+      };
+    }
+    function spawn() {
+      try { rec = new SR(); } catch (e) { wantActive = false; if (opts.onError) opts.onError('unsupported'); return; }
+      attach(rec);
+      try { rec.start(); } catch (e) {
+        rec = null; wantActive = false;
+        if (opts.onError) opts.onError('start-failed');
+      }
+    }
 
     return {
       start: function () {
         if (wantActive) return;
-        finalText = ''; ended = false; wantActive = true;
-        try { rec.start(); } catch (e) {}
+        /* release any held getUserMedia stream before speech recognition takes the mic */
+        try { if (window.SpeechMic && SpeechMic.release) SpeechMic.release(); } catch (e) {}
+        finalText = ''; interimText = ''; ended = false; wantActive = true;
+        spawn(); /* synchronous: keeps mobile user-gesture activation */
       },
       stop: function () {
         wantActive = false;
-        try { rec.stop(); } catch (e) {}
+        clearRestart();
+        try { if (rec) rec.stop(); } catch (e) {}
         /* onend fires asynchronously; guard for engines that stay silent */
-        setTimeout(function () {
-          if (!ended) { ended = true; if (opts.onEnd) opts.onEnd(finalText); }
-        }, 700);
+        if (endTimer) clearTimeout(endTimer);
+        endTimer = setTimeout(function () { if (!ended) finish(); }, 700);
       },
-      abort: function () { wantActive = false; ended = true; try { rec.abort(); } catch (e) {} },
+      abort: function () { wantActive = false; clearAll(); try { if (rec) rec.abort(); } catch (e) {} rec = null; ended = true; },
       isActive: function () { return wantActive; },
       getFinal: function () { return finalText; }
     };
   }
-  return { supported: supported, create: create };
+  return { supported: supported, create: create, RESTART_MS: RESTART_MS };
+})();
+
+/* --------------------------------------------------------------------------
+   5a) SPEECH DIAG — unmistakable Korean cause/action notice + copy-URL button
+   -------------------------------------------------------------------------- */
+var SpeechDiag = (function () {
+  function ua() { return String(navigator.userAgent || ''); }
+  function inApp() {
+    var s = ua(), l = s.toLowerCase();
+    if (l.indexOf('kakaotalk') >= 0) return '카카오톡';
+    if (l.indexOf('instagram') >= 0) return '인스타그램';
+    if (l.indexOf('fban') >= 0 || l.indexOf('fbav') >= 0) return '페이스북';
+    if (l.indexOf('naver') >= 0) return '네이버';
+    if (l.indexOf('line/') >= 0) return '라인';
+    if (l.indexOf('everytimeapp') >= 0) return '에브리타임';
+    if (l.indexOf('tiktok') >= 0 || l.indexOf('bytedance') >= 0) return '틱톡';
+    if (l.indexOf('daumapps') >= 0) return '다음';
+    if (/;\s*wv\)/.test(l)) return '앱 내부 브라우저';
+    return '';
+  }
+  function norm(err) {
+    if (err === 'denied') return 'not-allowed';
+    if (err === 'nocapture') return 'audio-capture';
+    return err || 'error';
+  }
+  function short(err) {
+    var e = norm(err);
+    if (e === 'not-allowed' || e === 'service-not-allowed') return '마이크 권한이 차단되어 있습니다.';
+    if (e === 'audio-capture') return '마이크를 잡지 못했습니다.';
+    if (e === 'network') return '음성 인식 서버에 연결하지 못했습니다.';
+    if (e === 'language-not-supported') return '이 기기는 한국어 음성 인식을 지원하지 않습니다.';
+    if (e === 'silent') return '소리가 잘 안 들려 자동 인식을 멈췄습니다.';
+    if (e === 'unsupported') return '이 브라우저는 실시간 음성 인식을 지원하지 않습니다.';
+    return '음성 인식에 문제가 생겼습니다.';
+  }
+  function message(err, extra) {
+    var e = norm(err), app = inApp();
+    var head = app ? ('지금 ' + app + ' 앱 안에서 열려 있어 실시간 음성 인식이 막힙니다. 외부 크롬(Chrome) 앱으로 열어야 실시간 음성 인식이 됩니다. 아래 [주소 복사]를 눌러 주소를 복사한 뒤 크롬 주소창에 붙여넣어 여세요.') : '';
+    var body;
+    if (e === 'not-allowed' || e === 'service-not-allowed') body = '마이크 권한이 차단되어 있습니다. 주소창 왼쪽 자물쇠(사이트 설정) → 마이크 → 허용으로 바꾼 뒤 다시 눌러 주세요.';
+    else if (e === 'audio-capture') body = '마이크를 잡지 못했습니다. 통화·녹음 등 다른 앱이 마이크를 쓰고 있다면 닫고 다시 시도해 주세요.';
+    else if (e === 'network') body = '음성 인식 서버에 연결하지 못했습니다. 인터넷 연결을 확인한 뒤 다시 눌러 주세요.';
+    else if (e === 'language-not-supported') body = '이 기기의 음성 인식이 한국어를 지원하지 않습니다. 크롬(Chrome)에서 다시 시도해 주세요.';
+    else if (e === 'unsupported') body = '이 브라우저는 실시간 음성 인식(SpeechRecognition)을 지원하지 않습니다. 크롬(Chrome) 앱에서 열어 주세요.';
+    else if (e === 'silent') body = '소리가 잘 안 들려 자동 인식을 멈췄어요. 크롬(Chrome)에서 다시 시도해 주세요.';
+    else body = '음성 인식에 문제가 생겼습니다 (' + e + '). 크롬(Chrome)에서 다시 시도해 주세요.';
+    return (head ? head + ' ' : '') + body + (extra ? ' ' + extra : '');
+  }
+  function copyUrl(btn) {
+    var url = location.href;
+    function done(ok) {
+      if (!btn) return;
+      btn.textContent = ok ? '복사됨' : '복사 실패';
+      setTimeout(function () { try { btn.textContent = '주소 복사'; } catch (e) {} }, 2200);
+    }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function () { done(true); }).catch(function () { fallback(); });
+        return;
+      }
+    } catch (e) {}
+    fallback();
+    function fallback() {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = url; ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed'; ta.style.left = '-9999px'; ta.style.top = '0';
+        document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, url.length);
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (e2) {}
+        document.body.removeChild(ta);
+        done(ok);
+      } catch (e3) { done(false); }
+    }
+  }
+  function show(el, err, extra) {
+    if (!el) return;
+    el.hidden = false;
+    el.textContent = '';
+    var span = document.createElement('span');
+    span.textContent = message(err, extra);
+    el.appendChild(span);
+    if (inApp() || norm(err) === 'not-allowed' || norm(err) === 'service-not-allowed') {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'sd-copy';
+      btn.textContent = '주소 복사';
+      btn.setAttribute('aria-label', '현재 페이지 주소 복사');
+      btn.addEventListener('click', function (ev) { ev.preventDefault(); ev.stopPropagation(); copyUrl(btn); });
+      el.appendChild(btn);
+    }
+  }
+  return { inApp: inApp, short: short, message: message, show: show };
 })();
 
 /* --------------------------------------------------------------------------
@@ -1999,7 +2153,7 @@ document.addEventListener('DOMContentLoaded', function () {
   var state = {
     caseIndex: 0, custom: null, mode: 'mic',
     running: false, total: 30, timerStart: 0, elapsed: 0, timedValid: false, lastTickSec: 99,
-    rec: null, recActive: false, listening: false,
+    rec: null, recActive: false, listening: false, lastActivity: 0,
     analysis: null, scanBoost: 0, scanFlashUntil: 0, evaluated: false, lastFlags: []
   };
 
@@ -2461,12 +2615,16 @@ document.addEventListener('DOMContentLoaded', function () {
 
   function startRecognition() {
     LiveTranscript.reset(liveBox, '듣고 있어요 — 발표문을 말씀하시면 여기에 실시간으로 받아 적혀요', '마이크 1회 허용 · 페이지 끝까지 유지');
-    /* one permission per page session: shared MediaStream stays alive for the whole page */
-    try { SpeechMic.ensure({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: false } }).catch(function () {}); } catch (e) {}
+    /* Android Chrome hotfix: SpeechRecognition owns the mic alone.
+       Release any getUserMedia stream first — holding one locks the mic and freezes SR. */
+    try { if (window.SpeechMic && SpeechMic.release) SpeechMic.release(); } catch (e) {}
+    state.lastActivity = U.nowMs();
     state.rec = SpeechKit.create({
-      onStart: function () { state.recActive = true; LiveTranscript.setLive(liveBox, true); },
+      onStart: function () { state.recActive = true; state.lastActivity = U.nowMs(); LiveTranscript.setLive(liveBox, true); },
+      onActivity: function () { state.lastActivity = U.nowMs(); },
       onText: function (finalText, interim, merged) {
         radarText.value = merged;
+        state.lastActivity = U.nowMs();
         LiveTranscript.setLive(liveBox, true);
         LiveTranscript.paint(liveBox, finalText, interim, '듣고 있어요 — 발표문을 말씀하시면 여기에 실시간으로 받아 적혀요');
         renderDiagnosis(analyzeCrisis(merged));
@@ -2474,27 +2632,21 @@ document.addEventListener('DOMContentLoaded', function () {
       onError: function (err) { handleRecError(err); },
       onEnd: function () { state.recActive = false; LiveTranscript.setDone(liveBox); }
     });
-    if (!state.rec) { fallbackToType('이 브라우저는 음성 인식을 지원하지 않습니다.'); return; }
+    if (!state.rec) { fallbackToType(SpeechDiag.short('unsupported'), 'unsupported'); return; }
     state.rec.start();
     state.listening = true;
-    MicLevel.start(function () {}).catch(function () {});
   }
-  function fallbackToType(msg) {
+  function fallbackToType(msg, errCode) {
     if (state.rec) { try { state.rec.abort(); } catch (e) {} state.rec = null; }
     state.recActive = false; state.listening = false;
     try { MicLevel.stop(); } catch (e) {}
     if (liveBox) { LiveTranscript.setDone(liveBox); LiveTranscript.paint(liveBox, radarText.value || '', '', msg); }
-    showNotice(msg + ' ‘직접 입력’ 모드로 전환했습니다. 남은 시간 동안 입력하거나 레이더 스캔을 누르세요.');
+    SpeechDiag.show(radarNotice, errCode || 'error', '‘직접 입력’ 모드로 전환했습니다. 남은 시간 동안 입력하거나 레이더 스캔을 누르세요.');
     switchMode('type');
     if (state.running) { try { radarText.focus(); } catch (e) {} }
   }
   function handleRecError(err) {
-    var msg;
-    if (err === 'not-allowed' || err === 'service-not-allowed') msg = '마이크 권한이 거부되었습니다. 주소창의 마이크 권한을 허용하거나, 직접 입력해 주세요.';
-    else if (err === 'audio-capture') msg = '마이크 장치를 찾을 수 없습니다.';
-    else if (err === 'network') msg = '음성 인식 서비스에 연결할 수 없습니다. (오프라인 환경)';
-    else msg = '음성 인식에 문제가 생겼습니다 (' + err + ').';
-    fallbackToType(msg);
+    fallbackToType(SpeechDiag.short(err), err);
   }
 
   function finishTalk() {
@@ -2670,5 +2822,6 @@ document.addEventListener('DOMContentLoaded', function () {
 })();
 
 </script>
+<script src="../shared/live-sync.js"></script>
 </body>
 </html>

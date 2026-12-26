@@ -287,6 +287,16 @@ input[type=range]{accent-color:var(--gold);}
 .switch-row{display:flex; align-items:center; gap:10px; min-height:44px; font-size:14px; font-weight:800; color:var(--ink-dim); cursor:pointer;}
 .switch-row input{width:22px; height:22px; accent-color:var(--gold);}
 
+/* ---------- Speech recognition diagnostic notice: copy-URL action button ---------- */
+.sd-copy{
+  display:inline-flex; align-items:center; justify-content:center; margin:8px 0 0 8px; min-height:36px; padding:0 14px;
+  border-radius:999px; border:1px solid rgba(220,225,238,.34); background:rgba(255,255,255,.09); color:#fff;
+  font-family:var(--font); font-size:12.5px; font-weight:800; letter-spacing:-.1px; cursor:pointer; vertical-align:middle;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14);
+}
+.sd-copy:active{transform:scale(.96);}
+.notice .sd-copy,.notice-soft .sd-copy{color:inherit; border-color:currentColor; opacity:.92;}
+
 /* ---------- Notices, tips, results ---------- */
 .notice,.notice-soft{
   margin-top:12px; padding:12px 14px; border-radius:16px; font-size:13.5px; font-weight:700; line-height:1.55;
@@ -564,6 +574,32 @@ body{--maxw:880px;}
 .t-radar{--c1:#E53E3E; --c2:#9f1239; --cglow:rgba(229, 62, 62,.55); --tint:rgba(229, 62, 62,.24);}
 .t-anchor{--c1:#2dd4bf; --c2:#0f766e; --cglow:rgba(45,212,191,.5); --tint:rgba(20,184,166,.22);}
 
+/* ---------- Instructor Control Room rail (discreet link card) ---------- */
+.host-rail{position:relative; margin-top:20px; padding-top:18px;}
+.host-rail::before{content:""; position:absolute; top:0; left:8%; right:8%; height:1px;
+  background:linear-gradient(90deg, rgba(201, 169, 110,0), rgba(201, 169, 110,.45) 50%, rgba(201, 169, 110,0));}
+.host-card{position:relative; display:flex; align-items:center; gap:14px; text-decoration:none; color:var(--ink);
+  padding:14px 15px; min-height:86px; border-radius:18px; overflow:hidden; isolation:isolate;
+  background:linear-gradient(155deg, rgba(20,26,52,.82) 0%, rgba(8,13,27,.9) 100%);
+  border:1px dashed rgba(201,169,110,.42);
+  box-shadow:var(--shadow-soft), inset 0 1px 0 rgba(255,255,255,.1);
+  transition:transform .3s var(--ease-spring), border-color .3s, box-shadow .3s;}
+.host-card:hover{border-color:rgba(201,169,110,.85); transform:translateY(-2px);
+  box-shadow:0 26px 54px -22px rgba(0,0,0,.9), 0 0 0 1px rgba(201,169,110,.16);}
+.host-card:active{transform:scale(.985);}
+.host-ico{flex:0 0 auto; width:50px; height:50px; border-radius:15px; display:grid; place-items:center; color:#1d1304;
+  background:linear-gradient(155deg,#E6CFA2,#C9A96E 55%,#8E7445);
+  box-shadow:0 14px 28px -12px rgba(201,169,110,.65), inset 0 1px 0 rgba(255,255,255,.55);}
+.host-ico svg{width:26px; height:26px;}
+.host-body{flex:1; min-width:0; display:flex; flex-direction:column; gap:2px;}
+.host-kicker{font-family:var(--font-mono); font-size:9.5px; font-weight:700; letter-spacing:.22em; color:var(--gold); text-transform:uppercase;}
+.host-title{font-size:17.5px; font-weight:800; letter-spacing:-.45px; color:#fff; line-height:1.3;}
+.host-desc{font-size:13px; font-weight:600; color:var(--ink-dim); line-height:1.45; word-break:keep-all;}
+.host-go{flex:0 0 auto; width:34px; height:34px; border-radius:50%; display:grid; place-items:center; color:var(--gold-3);
+  background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.14); transition:transform .3s var(--ease-spring), background .3s, color .3s;}
+.host-go svg{width:15px; height:15px;}
+.host-card:hover .host-go{transform:translateX(3px); background:linear-gradient(180deg, rgba(201, 169, 110,.9), rgba(232,176,75,.9)); color:#1d1304;}
+@media (min-width:760px){ .host-card{padding:16px 18px;} .host-title{font-size:19px;} }
 .info{display:flex; gap:14px; align-items:flex-start; margin-top:16px; padding:18px}
 .info .info-ic{flex:0 0 auto; width:44px; height:44px; border-radius:14px; display:grid; place-items:center; color:var(--gold-3);
   background:linear-gradient(160deg, rgba(201, 169, 110,.24), rgba(79, 103, 255,.16)); border:1px solid rgba(255,255,255,.14);}
@@ -849,11 +885,29 @@ body{--maxw:880px;}
     </nav>
   </section>
 
+  <section class="host-rail" aria-label="강사 관제판">
+    <a class="host-card" href="../host/">
+      <span class="host-ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4.2" width="18" height="12.4" rx="2.6" fill="currentColor" fill-opacity=".16"/>
+          <path d="M7 8.2h5M7 11.4h3.2M15.4 8.2h1.8M15.4 11.4h1.8"/>
+          <path d="M8.4 20.4h7.2M12 16.8v3.4"/>
+        </svg>
+      </span>
+      <span class="host-body">
+        <span class="host-kicker">INSTRUCTOR CONTROL ROOM</span>
+        <span class="host-title">강사 관제판 · 실시간 제어</span>
+        <span class="host-desc">4자리 방 코드로 참가자를 연결하고, 진행 명령·실시간 필기·1인 스포트라이트를 한 화면에서</span>
+      </span>
+      <span class="host-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5.5l6.5 6.5L9 18.5"/></svg></span>
+    </a>
+  </section>
+
   <section class="card info" aria-label="함께 사용하는 방법">
     <div class="info-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.2" r="3.1"/><path d="M3.2 19.4c.9-3 3.2-4.5 5.8-4.5s4.9 1.5 5.8 4.5"/><circle cx="16.6" cy="9.4" r="2.4" opacity=".8"/><path d="M15.4 14.8c2.6-.3 4.6 1.1 5.4 3.8" opacity=".8"/></svg></div>
     <div>
       <h2>여러 명이 함께 할 때</h2>
-      <p>각자 자기 폰으로 이 페이지를 열면 <strong>동시에 사용</strong>할 수 있어요. 기록은 각자 기기에만 저장되고, 결과는 <strong>화면 캡처해서 강사님께</strong> 보여 주세요. 실시간 순위 공유는 서버 없이 동작하는 구조라 지원하지 않아요.</p>
+      <p>각자 자기 폰으로 이 페이지를 열면 <strong>동시에 사용</strong>할 수 있어요. 기록은 각자 기기에만 저장되고, 결과는 <strong>화면 캡처해서 강사님께</strong> 보여 주세요. 강사가 <strong>강사 관제판</strong>을 열고 방 코드(<strong>?room=</strong>)가 붙은 링크·QR로 진행할 때만 실시간 동기화가 켜지고, 평소에는 서버 없이 기기 안에서만 동작해요.</p>
     </div>
   </section>
 
@@ -1396,6 +1450,99 @@ var SpeechMic = (function () {
   window.addEventListener('pagehide', release);
   window.addEventListener('beforeunload', release);
   return { ensure: ensure, context: context, release: release, supported: supported, hasHint: hasHint, markHint: markHint, note: note, state: state };
+})();
+
+/* --------------------------------------------------------------------------
+   5b) SPEECH DIAG — unmistakable Korean cause/action notice + copy-URL button
+   -------------------------------------------------------------------------- */
+var SpeechDiag = (function () {
+  function ua() { return String(navigator.userAgent || ''); }
+  function inApp() {
+    var s = ua(), l = s.toLowerCase();
+    if (l.indexOf('kakaotalk') >= 0) return '카카오톡';
+    if (l.indexOf('instagram') >= 0) return '인스타그램';
+    if (l.indexOf('fban') >= 0 || l.indexOf('fbav') >= 0) return '페이스북';
+    if (l.indexOf('naver') >= 0) return '네이버';
+    if (l.indexOf('line/') >= 0) return '라인';
+    if (l.indexOf('everytimeapp') >= 0) return '에브리타임';
+    if (l.indexOf('tiktok') >= 0 || l.indexOf('bytedance') >= 0) return '틱톡';
+    if (l.indexOf('daumapps') >= 0) return '다음';
+    if (/;\s*wv\)/.test(l)) return '앱 내부 브라우저';
+    return '';
+  }
+  function norm(err) {
+    if (err === 'denied') return 'not-allowed';
+    if (err === 'nocapture') return 'audio-capture';
+    return err || 'error';
+  }
+  function short(err) {
+    var e = norm(err);
+    if (e === 'not-allowed' || e === 'service-not-allowed') return '마이크 권한이 차단되어 있습니다.';
+    if (e === 'audio-capture') return '마이크를 잡지 못했습니다.';
+    if (e === 'network') return '음성 인식 서버에 연결하지 못했습니다.';
+    if (e === 'language-not-supported') return '이 기기는 한국어 음성 인식을 지원하지 않습니다.';
+    if (e === 'silent') return '소리가 잘 안 들려 자동 인식을 멈췄습니다.';
+    if (e === 'unsupported') return '이 브라우저는 실시간 음성 인식을 지원하지 않습니다.';
+    return '음성 인식에 문제가 생겼습니다.';
+  }
+  function message(err, extra) {
+    var e = norm(err), app = inApp();
+    var head = app ? ('지금 ' + app + ' 앱 안에서 열려 있어 실시간 음성 인식이 막힙니다. 외부 크롬(Chrome) 앱으로 열어야 실시간 음성 인식이 됩니다. 아래 [주소 복사]를 눌러 주소를 복사한 뒤 크롬 주소창에 붙여넣어 여세요.') : '';
+    var body;
+    if (e === 'not-allowed' || e === 'service-not-allowed') body = '마이크 권한이 차단되어 있습니다. 주소창 왼쪽 자물쇠(사이트 설정) → 마이크 → 허용으로 바꾼 뒤 다시 눌러 주세요.';
+    else if (e === 'audio-capture') body = '마이크를 잡지 못했습니다. 통화·녹음 등 다른 앱이 마이크를 쓰고 있다면 닫고 다시 시도해 주세요.';
+    else if (e === 'network') body = '음성 인식 서버에 연결하지 못했습니다. 인터넷 연결을 확인한 뒤 다시 눌러 주세요.';
+    else if (e === 'language-not-supported') body = '이 기기의 음성 인식이 한국어를 지원하지 않습니다. 크롬(Chrome)에서 다시 시도해 주세요.';
+    else if (e === 'unsupported') body = '이 브라우저는 실시간 음성 인식(SpeechRecognition)을 지원하지 않습니다. 크롬(Chrome) 앱에서 열어 주세요.';
+    else if (e === 'silent') body = '소리가 잘 안 들려 자동 인식을 멈췄어요. 크롬(Chrome)에서 다시 시도해 주세요.';
+    else body = '음성 인식에 문제가 생겼습니다 (' + e + '). 크롬(Chrome)에서 다시 시도해 주세요.';
+    return (head ? head + ' ' : '') + body + (extra ? ' ' + extra : '');
+  }
+  function copyUrl(btn) {
+    var url = location.href;
+    function done(ok) {
+      if (!btn) return;
+      btn.textContent = ok ? '복사됨' : '복사 실패';
+      setTimeout(function () { try { btn.textContent = '주소 복사'; } catch (e) {} }, 2200);
+    }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function () { done(true); }).catch(function () { fallback(); });
+        return;
+      }
+    } catch (e) {}
+    fallback();
+    function fallback() {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = url; ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed'; ta.style.left = '-9999px'; ta.style.top = '0';
+        document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, url.length);
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (e2) {}
+        document.body.removeChild(ta);
+        done(ok);
+      } catch (e3) { done(false); }
+    }
+  }
+  function show(el, err, extra) {
+    if (!el) return;
+    el.hidden = false;
+    el.textContent = '';
+    var span = document.createElement('span');
+    span.textContent = message(err, extra);
+    el.appendChild(span);
+    if (inApp() || norm(err) === 'not-allowed' || norm(err) === 'service-not-allowed') {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'sd-copy';
+      btn.textContent = '주소 복사';
+      btn.setAttribute('aria-label', '현재 페이지 주소 복사');
+      btn.addEventListener('click', function (ev) { ev.preventDefault(); ev.stopPropagation(); copyUrl(btn); });
+      el.appendChild(btn);
+    }
+  }
+  return { inApp: inApp, short: short, message: message, show: show };
 })();
 
 /* --------------------------------------------------------------------------
