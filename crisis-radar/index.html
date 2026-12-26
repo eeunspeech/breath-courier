@@ -1,0 +1,2358 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta name="theme-color" content="#050914" />
+<title>위기 대응 말실수 레이더 · 고위공직자 AI 스피치</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<style>
+/* ==========================================================================
+   EXECUTIVE AI SPEECH SUITE · Broadcast Keynote Design System (shared)
+   Obsidian-navy studio backdrop · champagne gold · royal blue · teal cyan
+   ========================================================================== */
+:root{
+  --bg-0:#050914; --bg-1:#0b152a; --bg-2:#071122;
+  --ink:#eef3ff; --ink-dim:#aebbd6; --ink-faint:#7385a6;
+  --gold:#f5c469; --gold-2:#e8b04b; --gold-3:#ffe6b8; --gold-deep:#a77727;
+  --blue:#2563eb; --blue-soft:#7aa2ff; --cyan:#06b6d4; --cyan-soft:#67e8f9;
+  --emerald:#34d399; --crimson:#fb7185; --amber:#fbbf24; --violet:#818cf8;
+  --glass-hi:rgba(255,255,255,.14); --glass-bd:rgba(255,255,255,.11);
+  --glass-1:rgba(22,37,68,.72); --glass-2:rgba(9,17,36,.84);
+  --shadow-deep:0 34px 80px -28px rgba(0,0,0,.85), 0 14px 30px -16px rgba(0,0,0,.65);
+  --shadow-soft:0 14px 36px -16px rgba(0,0,0,.65);
+  --font:"Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  --maxw:1240px;
+  --ease-spring:cubic-bezier(.34,1.56,.64,1);
+  --ease-out:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+[hidden]{display:none !important;}
+html{-webkit-text-size-adjust:100%; overflow-x:hidden;}
+body{
+  margin:0; min-height:100dvh; color:var(--ink); font-size:17px; line-height:1.5;
+  font-family:var(--font);
+  background:
+    radial-gradient(120% 70% at 50% -12%, rgba(37,99,235,.30) 0%, rgba(37,99,235,0) 58%),
+    radial-gradient(90% 60% at 100% 100%, rgba(245,196,105,.10) 0%, rgba(245,196,105,0) 60%),
+    linear-gradient(180deg, var(--bg-0) 0%, var(--bg-1) 46%, var(--bg-2) 100%);
+  padding-bottom:max(34px, env(safe-area-inset-bottom));
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  font-feature-settings:"ss01","tnum";
+}
+body::after{ /* studio vignette */
+  content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
+  background:radial-gradient(130% 95% at 50% 0%, rgba(0,0,0,0) 38%, rgba(2,5,12,.62) 100%);
+}
+canvas#aurora{position:fixed; inset:0; width:100%; height:100%; z-index:0; pointer-events:none; display:block;}
+button,input,select,textarea{font:inherit; color:inherit;}
+button{cursor:pointer;}
+a{color:inherit;}
+::selection{background:rgba(245,196,105,.35); color:#fff;}
+:focus-visible{outline:2px solid var(--gold); outline-offset:2px;}
+
+/* ---------- Top bar ---------- */
+.topbar{
+  position:relative; z-index:5; width:100%; max-width:calc(var(--maxw) + 40px); margin:0 auto;
+  padding:max(16px, env(safe-area-inset-top)) 20px 8px;
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+}
+.topbar-right{display:flex; align-items:center; gap:8px; min-width:0;}
+.brand{display:inline-flex; align-items:center; gap:10px; text-decoration:none; color:var(--ink); min-height:44px;}
+.brand-badge{
+  display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:11px;
+  background:linear-gradient(160deg, #ffe6b8, var(--gold) 45%, var(--gold-2) 80%, #c08c32);
+  box-shadow:0 10px 24px -10px rgba(245,196,105,.7), inset 0 1px 0 rgba(255,255,255,.7);
+  color:#1d1304;
+}
+.brand-badge svg{width:19px; height:19px;}
+.brand-name{font-size:12.5px; font-weight:900; letter-spacing:.32em; color:var(--gold-3); text-transform:uppercase; white-space:nowrap;}
+.nav-btn,.name-chip,.sound-btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:7px;
+  min-height:44px; padding:0 15px; border-radius:999px;
+  border:1px solid rgba(255,255,255,.12);
+  background:linear-gradient(180deg, rgba(30,48,86,.72), rgba(12,22,44,.78));
+  color:var(--ink); font-size:14px; font-weight:800; letter-spacing:-.2px;
+  text-decoration:none; white-space:nowrap; cursor:pointer;
+  backdrop-filter:blur(18px) saturate(150%); -webkit-backdrop-filter:blur(18px) saturate(150%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12), 0 10px 24px -14px rgba(0,0,0,.8);
+  transition:transform .2s var(--ease-spring), border-color .2s, box-shadow .2s;
+}
+.nav-btn:hover,.name-chip:hover,.sound-btn:hover{border-color:rgba(255,255,255,.26);}
+.nav-btn:active,.name-chip:active,.sound-btn:active{transform:scale(.95);}
+.nav-btn svg,.name-chip svg,.sound-btn svg{width:16px; height:16px; flex:0 0 auto;}
+.name-chip{max-width:46vw; overflow:hidden; text-overflow:ellipsis;}
+.name-chip span{overflow:hidden; text-overflow:ellipsis;}
+.name-chip.set{
+  border-color:rgba(245,196,105,.62); color:var(--gold-3);
+  background:linear-gradient(180deg, rgba(245,196,105,.22), rgba(245,196,105,.05));
+  box-shadow:0 0 0 1px rgba(245,196,105,.14), 0 10px 26px -12px rgba(245,196,105,.5), inset 0 1px 0 rgba(255,255,255,.2);
+}
+.sound-btn{width:44px; padding:0; flex:0 0 auto;}
+.sound-btn .ic-on{display:block;} .sound-btn .ic-off{display:none;}
+.sound-btn.off{color:var(--ink-faint);}
+.sound-btn.off .ic-on{display:none;} .sound-btn.off .ic-off{display:block;}
+.sound-btn .waves{opacity:1; transition:opacity .2s;}
+.sound-btn.off .waves{opacity:.15;}
+
+/* ---------- Layout & headings ---------- */
+.wrap{position:relative; z-index:2; width:100%; max-width:var(--maxw); margin:0 auto; padding:0 20px 12px;}
+.head{text-align:center; padding:12px 2px 22px; position:relative;}
+.head::before{
+  content:""; position:absolute; left:50%; top:-34px; width:min(760px,100vw); height:300px; transform:translateX(-50%);
+  background:radial-gradient(50% 50% at 50% 50%, rgba(93,143,255,.24) 0%, rgba(6,182,212,.08) 45%, rgba(0,0,0,0) 72%);
+  pointer-events:none; z-index:-1;
+}
+.eyebrow{
+  display:inline-flex; align-items:center; gap:10px; margin:0 0 12px;
+  font-size:11.5px; font-weight:800; letter-spacing:.34em; text-transform:uppercase;
+  color:var(--gold); text-shadow:0 0 18px rgba(245,196,105,.35);
+}
+.eyebrow::before,.eyebrow::after{content:""; width:26px; height:1px; background:linear-gradient(90deg, transparent, var(--gold));}
+.eyebrow::after{background:linear-gradient(90deg, var(--gold), transparent);}
+.head h1{
+  margin:0 0 10px; font-size:clamp(30px, 4.6vw, 50px); font-weight:800; letter-spacing:-1.8px; line-height:1.14;
+  background:linear-gradient(180deg, #ffffff 8%, #dce6ff 55%, #8ea6d8 100%);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+  filter:drop-shadow(0 2px 24px rgba(110,160,255,.28));
+  word-break:keep-all;
+}
+.head p{margin:0 auto; max-width:620px; font-size:15.5px; color:var(--ink-dim); font-weight:600; line-height:1.6; letter-spacing:-.1px; word-break:keep-all;}
+.head .title-icon{
+  display:inline-flex; align-items:center; justify-content:center; width:56px; height:56px; margin:0 auto 12px; border-radius:17px;
+  background:linear-gradient(160deg, rgba(245,196,105,.24), rgba(37,99,235,.2) 55%, rgba(6,182,212,.16));
+  border:1px solid rgba(255,255,255,.16);
+  box-shadow:0 16px 36px -14px rgba(37,99,235,.55), inset 0 1px 0 rgba(255,255,255,.35);
+  color:var(--gold-3);
+}
+.head .title-icon svg{width:30px; height:30px;}
+
+/* ---------- Glass cards ---------- */
+.card{
+  position:relative; margin-bottom:16px; padding:22px 20px 20px; border-radius:26px;
+  background:linear-gradient(155deg, rgba(26,43,78,.74) 0%, rgba(12,22,44,.82) 46%, rgba(7,13,28,.88) 100%);
+  border:1px solid var(--glass-bd);
+  box-shadow:var(--shadow-deep), inset 0 1px 0 rgba(255,255,255,.11), inset 0 -1px 0 rgba(0,0,0,.4);
+  backdrop-filter:blur(22px) saturate(160%); -webkit-backdrop-filter:blur(22px) saturate(160%);
+  overflow:hidden; isolation:isolate;
+}
+.card::before{
+  content:""; position:absolute; top:0; left:7%; right:7%; height:1px; z-index:1; pointer-events:none;
+  background:linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.42) 50%, rgba(255,255,255,0));
+}
+.card::after{
+  content:""; position:absolute; right:-60px; top:-80px; width:240px; height:240px; z-index:-1; pointer-events:none; border-radius:50%;
+  background:radial-gradient(circle, rgba(37,99,235,.20) 0%, rgba(37,99,235,0) 68%);
+}
+.card.center{text-align:center;}
+.card.gold::before{background:linear-gradient(90deg, rgba(245,196,105,0), rgba(245,196,105,.9) 50%, rgba(245,196,105,0));}
+.card.gold::after{background:radial-gradient(circle, rgba(245,196,105,.16) 0%, rgba(245,196,105,0) 68%);}
+.card.flat::after{display:none;}
+.card-title{
+  display:flex; align-items:center; gap:8px; margin:0 0 14px; font-size:13px; font-weight:800; letter-spacing:.14em;
+  color:var(--gold); text-transform:uppercase;
+}
+.card-title svg{width:16px; height:16px; flex:0 0 auto;}
+.card-title .step-no{
+  display:inline-flex; align-items:center; justify-content:center; width:22px; height:22px; border-radius:7px;
+  background:linear-gradient(180deg, var(--gold-3), var(--gold-2)); color:#211605; font-size:12px; font-weight:900; letter-spacing:0;
+  box-shadow:0 4px 12px -4px rgba(245,196,105,.6), inset 0 1px 0 rgba(255,255,255,.6);
+}
+.card-title small{margin-left:auto; text-transform:none; letter-spacing:0; font-weight:700; color:var(--ink-faint); font-size:12px;}
+.card-title .title-ic{display:inline-flex; color:var(--gold);}
+
+/* ---------- Buttons ---------- */
+.btn{
+  position:relative; overflow:hidden; appearance:none; display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  width:100%; min-height:54px; padding:0 20px; border-radius:999px;
+  border:1px solid rgba(255,255,255,.14);
+  background:linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.025));
+  color:var(--ink); font-weight:800; font-size:17px; letter-spacing:-.25px; text-decoration:none;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16), 0 12px 26px -16px rgba(0,0,0,.75);
+  transition:transform .2s var(--ease-spring), box-shadow .2s, border-color .2s, filter .2s;
+  -webkit-user-select:none; user-select:none;
+}
+.btn svg{width:18px; height:18px; flex:0 0 auto;}
+.btn:hover{border-color:rgba(255,255,255,.28);}
+.btn:active{transform:translateY(1px) scale(.965);}
+.btn:disabled{opacity:.42; filter:saturate(.55); cursor:not-allowed;}
+.btn.primary{
+  color:#1d1304; border-color:rgba(255,236,194,.72);
+  background:linear-gradient(180deg, #fff0cc 0%, #f8cf7e 24%, var(--gold) 52%, var(--gold-2) 82%, #c08c32 100%);
+  box-shadow:0 18px 42px -14px rgba(245,196,105,.6), inset 0 1px 0 rgba(255,255,255,.85), inset 0 -2px 0 rgba(112,72,10,.38);
+  text-shadow:0 1px 0 rgba(255,255,255,.4);
+}
+.btn.primary::after{
+  content:""; position:absolute; top:-70%; bottom:-70%; left:-40%; width:32%; pointer-events:none;
+  background:linear-gradient(100deg, rgba(255,255,255,0), rgba(255,255,255,.62), rgba(255,255,255,0));
+  transform:skewX(-18deg); animation:btnSweep 4.6s cubic-bezier(.4,0,.2,1) infinite;
+}
+@keyframes btnSweep{0%,70%{left:-45%; opacity:0} 74%{opacity:1} 90%{left:125%; opacity:0} 100%{left:125%; opacity:0}}
+.btn.primary:active{filter:brightness(.96);}
+.btn.danger{
+  color:#fff; border-color:rgba(255,205,215,.5);
+  background:linear-gradient(180deg, #ff9aab 0%, #f4526c 40%, #e11d48 78%, #a8103a 100%);
+  box-shadow:0 18px 40px -14px rgba(244,63,94,.55), inset 0 1px 0 rgba(255,255,255,.5), inset 0 -2px 0 rgba(90,6,26,.4);
+}
+.btn.big{min-height:60px; font-size:18.5px; border-radius:22px;}
+.btn.sm{width:auto; flex:0 0 auto; min-height:44px; padding:0 15px; font-size:14px; gap:6px; border-radius:999px;}
+.btn.sm svg{width:15px; height:15px;}
+.btn.ghost{background:rgba(255,255,255,.03);}
+.btn.ghost-gold{background:linear-gradient(180deg, rgba(245,196,105,.16), rgba(245,196,105,.05)); border-color:rgba(245,196,105,.4); color:var(--gold-3);}
+.btn.danger-soft{color:#ffb3bf; border-color:rgba(251,113,133,.42); background:rgba(251,113,133,.10);}
+.btn.white{color:#1d1304; background:linear-gradient(180deg,#ffffff,#dbe4f6); border-color:rgba(255,255,255,.7);}
+
+/* ---------- Segmented controls & chips ---------- */
+.seg{display:grid; gap:8px;}
+.seg.conv3{grid-template-columns:repeat(3,1fr);}
+.seg.conv2{grid-template-columns:repeat(2,1fr);}
+.seg-btn{
+  appearance:none; display:inline-flex; align-items:center; justify-content:center; gap:7px; min-height:52px; padding:4px 6px; border-radius:16px;
+  border:1px solid rgba(255,255,255,.10);
+  background:linear-gradient(180deg, rgba(255,255,255,.065), rgba(255,255,255,.018));
+  color:var(--ink-dim); font-size:15px; font-weight:800; letter-spacing:-.2px; line-height:1.25; word-break:keep-all;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
+  transition:transform .2s var(--ease-spring), border-color .2s, background .2s, color .2s, box-shadow .2s;
+}
+.seg-btn svg{width:17px; height:17px; flex:0 0 auto;}
+.seg-btn:active{transform:scale(.96);}
+.seg-btn.active{
+  color:var(--gold-3); border-color:rgba(245,196,105,.72);
+  background:linear-gradient(180deg, rgba(245,196,105,.30), rgba(245,196,105,.08));
+  box-shadow:0 0 0 1px rgba(245,196,105,.18), 0 12px 26px -14px rgba(245,196,105,.65), inset 0 1px 0 rgba(255,255,255,.28);
+}
+.seg-btn:disabled{opacity:.45;}
+.chips{display:flex; flex-wrap:wrap; gap:8px;}
+.chip{
+  appearance:none; min-height:44px; padding:0 15px; border-radius:999px;
+  border:1px solid rgba(255,255,255,.11); background:rgba(255,255,255,.04);
+  color:var(--ink-dim); font-weight:800; font-size:14px; letter-spacing:-.2px;
+  transition:all .2s var(--ease-spring); white-space:nowrap;
+}
+.chip:active{transform:scale(.95);}
+.chip.active{
+  color:var(--gold-3); border-color:rgba(245,196,105,.72);
+  background:linear-gradient(180deg, rgba(245,196,105,.28), rgba(245,196,105,.07));
+  box-shadow:0 10px 24px -14px rgba(245,196,105,.65), inset 0 1px 0 rgba(255,255,255,.22);
+}
+.chip:disabled{opacity:.45;}
+.chip .chip-n{font-size:11.5px; opacity:.75; margin-left:5px; font-variant-numeric:tabular-nums;}
+
+/* ---------- Forms ---------- */
+.select,.text-input,.name-input,.io-text,.custom-input,.textarea{
+  width:100%; min-height:52px; border-radius:16px; border:1px solid rgba(255,255,255,.13);
+  background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+  padding:0 15px; font-size:16.5px; font-weight:800; color:var(--ink); outline:none;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+  transition:border-color .2s, box-shadow .2s;
+}
+.textarea{min-height:140px; padding:14px 15px; font-size:17px; font-weight:600; line-height:1.65; resize:vertical; letter-spacing:-.1px;}
+.select{appearance:none; padding-right:38px;}
+.select option{background:#0d1830; color:var(--ink);}
+.select:focus,.text-input:focus,.name-input:focus,.io-text:focus,.custom-input:focus,.textarea:focus{border-color:rgba(245,196,105,.75); box-shadow:0 0 0 4px rgba(245,196,105,.14);}
+.name-input{font-size:20px; min-height:56px;}
+.name-input::placeholder,.text-input::placeholder,.io-text::placeholder,.custom-input::placeholder,.textarea::placeholder{color:var(--ink-faint); font-weight:600;}
+input[type=range]{accent-color:var(--gold);}
+.field-label{display:block; margin:2px 2px 6px; font-size:13px; font-weight:800; color:var(--ink-dim); letter-spacing:.02em;}
+.row{display:flex; gap:8px; align-items:center;}
+.row.wrap-row{flex-wrap:wrap; margin-top:8px; gap:8px;}
+.mini-btn{
+  appearance:none; display:inline-flex; align-items:center; justify-content:center; gap:6px; flex:0 0 auto;
+  min-height:44px; padding:0 14px; border-radius:999px; border:1px solid rgba(255,255,255,.13);
+  background:rgba(255,255,255,.05); color:var(--ink); font-size:13.5px; font-weight:800; white-space:nowrap;
+  transition:transform .2s var(--ease-spring), border-color .2s;
+}
+.mini-btn:active{transform:scale(.95);}
+.mini-btn:disabled{opacity:.4;}
+.mini-btn svg{width:15px; height:15px;}
+.mini-btn.gold{border-color:rgba(245,196,105,.45); color:var(--gold-3); background:rgba(245,196,105,.1);}
+.switch-row{display:flex; align-items:center; gap:10px; min-height:44px; font-size:14px; font-weight:800; color:var(--ink-dim); cursor:pointer;}
+.switch-row input{width:22px; height:22px; accent-color:var(--gold);}
+
+/* ---------- Notices, tips, results ---------- */
+.notice,.notice-soft{
+  margin-top:12px; padding:12px 14px; border-radius:16px; font-size:13.5px; font-weight:700; line-height:1.55;
+  background:rgba(251,113,133,.12); border:1px solid rgba(251,113,133,.4); color:#ffd3da; text-align:left;
+}
+.notice[hidden],.notice-soft[hidden]{display:none !important;}
+.notice-soft{background:rgba(37,99,235,.14); border-color:rgba(122,162,255,.34); color:#d7e4ff; margin-top:8px;}
+.notice-soft.warn{background:rgba(251,191,36,.12); border-color:rgba(251,191,36,.4); color:#ffe9b8;}
+.hint,.play-hint{margin:11px 2px 0; font-size:13px; color:var(--ink-faint); line-height:1.6; font-weight:600; text-align:left;}
+.hint b{color:var(--ink-dim);}
+.honest-note{
+  margin:12px 0 0; padding:11px 13px; border-radius:14px; font-size:12.5px; line-height:1.6; font-weight:600;
+  color:var(--ink-dim); background:rgba(37,99,235,.12); border:1px solid rgba(122,162,255,.24); text-align:left;
+}
+.honest-note b{color:var(--ink);}
+.result-card{
+  border-color:rgba(245,196,105,.36);
+  background:linear-gradient(155deg, rgba(44,38,44,.62) 0%, rgba(17,24,44,.86) 45%, rgba(7,13,28,.9) 100%);
+}
+.result-card::before{background:linear-gradient(90deg, rgba(245,196,105,0), rgba(245,196,105,.95) 50%, rgba(245,196,105,0));}
+.result-card::after{background:radial-gradient(circle, rgba(245,196,105,.22) 0%, rgba(245,196,105,0) 68%);}
+.res-label{font-size:12.5px; font-weight:800; letter-spacing:.24em; text-transform:uppercase; color:var(--gold);}
+.res-name{
+  font-size:clamp(23px, 4vw, 31px); font-weight:800; letter-spacing:-.7px; margin:8px 0 10px; line-height:1.25;
+  background:linear-gradient(180deg, #ffffff 10%, #ffe9c2 100%); -webkit-background-clip:text; background-clip:text; color:transparent;
+  word-break:keep-all;
+}
+.stats{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:12px;}
+.stats.two{grid-template-columns:1fr 1fr;}
+.stats.four{grid-template-columns:repeat(4,1fr);}
+.stat{
+  background:linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.015));
+  border:1px solid rgba(255,255,255,.09); border-radius:16px; padding:11px 8px; text-align:center;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
+}
+.stat span{display:block; font-size:12px; color:var(--ink-faint); font-weight:700;}
+.stat b{display:block; font-size:20px; font-weight:800; margin-top:3px; color:var(--ink); font-variant-numeric:tabular-nums; letter-spacing:-.3px;}
+.tip{
+  background:linear-gradient(180deg, rgba(52,211,153,.16), rgba(52,211,153,.06)); border:1px solid rgba(52,211,153,.32);
+  border-radius:16px; padding:12px 14px; font-size:14.5px; font-weight:700; line-height:1.55; text-align:left; color:#d9ffef;
+}
+.share-cue{
+  margin-top:12px; padding:11px 13px; border-radius:16px; font-size:14px; font-weight:800; text-align:center;
+  color:var(--gold-3); background:linear-gradient(180deg, rgba(245,196,105,.16), rgba(245,196,105,.05));
+  border:1px solid rgba(245,196,105,.34); display:flex; align-items:center; justify-content:center; gap:8px;
+}
+.share-cue svg{width:17px; height:17px;}
+.local-note{margin-top:9px; font-size:11.5px; color:var(--ink-faint); line-height:1.5; font-weight:600; text-align:center;}
+.foot{margin:18px 4px 0; text-align:center; font-size:12px; color:var(--ink-faint); line-height:1.65; font-weight:600;}
+.foot a{color:var(--ink-dim); font-weight:800; text-decoration:none;}
+.foot b{color:var(--ink-dim);}
+
+/* ---------- Toast banner ---------- */
+.banner{
+  position:fixed; top:max(14px, env(safe-area-inset-top)); left:50%; z-index:80;
+  transform:translate(-50%,-16px) scale(.96); opacity:0; pointer-events:none;
+  max-width:92vw; padding:12px 20px; border-radius:999px; text-align:center;
+  font-weight:800; font-size:15px; color:#1d1304;
+  background:linear-gradient(180deg, #fff0cc, var(--gold) 55%, var(--gold-2));
+  border:1px solid rgba(255,240,205,.8);
+  box-shadow:0 20px 46px -16px rgba(245,196,105,.65), inset 0 1px 0 rgba(255,255,255,.8);
+  transition:all .26s var(--ease-spring);
+}
+.banner.show{opacity:1; transform:translate(-50%,0) scale(1);}
+.banner.good{background:linear-gradient(180deg,#c9ffe9,#5eead4 55%,#14b8a6); border-color:rgba(220,255,246,.8); color:#04211c;}
+.banner.warn{background:linear-gradient(180deg,#ffe7a8,#fbbf24 55%,#d97706); border-color:rgba(255,236,190,.8); color:#2a1a02;}
+.banner.done{background:linear-gradient(180deg,#c9ffe9,#5eead4 55%,#14b8a6); border-color:rgba(220,255,246,.8); color:#04211c;}
+
+/* ---------- Modal / name dialog ---------- */
+.modal{
+  position:fixed; inset:0; z-index:100; display:flex; align-items:center; justify-content:center; padding:18px;
+  background:rgba(3,7,16,.68); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+  animation:fadeIn .2s ease;
+}
+.modal[hidden]{display:none !important;}
+.modal-card{
+  width:100%; max-width:420px; padding:24px 22px 20px; border-radius:26px; text-align:center;
+  background:linear-gradient(160deg, rgba(28,45,82,.94), rgba(9,17,36,.97));
+  border:1px solid rgba(255,255,255,.14);
+  box-shadow:var(--shadow-deep), inset 0 1px 0 rgba(255,255,255,.18);
+  animation:popIn .34s var(--ease-spring);
+}
+.modal-card h2{margin:0 0 8px; font-size:21px; font-weight:800; letter-spacing:-.5px;}
+.modal-desc{margin:0 0 14px; font-size:13.5px; color:var(--ink-dim); font-weight:600; line-height:1.55;}
+.modal-actions{display:flex; gap:8px; margin-top:14px;}
+.modal-actions .btn{flex:1; min-height:50px; font-size:16px;}
+.title-pick{display:flex; justify-content:center; gap:6px; margin-top:10px;}
+.title-pick .chip{flex:1; padding:0 8px; min-height:42px; font-size:13.5px;}
+.title-pick .chip.active{color:var(--gold-3);}
+@keyframes fadeIn{from{opacity:0}}
+@keyframes popIn{from{opacity:0; transform:perspective(900px) rotateX(10deg) translateY(14px) scale(.94)}}
+@keyframes riseIn{from{opacity:0; transform:translateY(14px)}}
+@keyframes glowPulse{0%,100%{opacity:.55} 50%{opacity:1}}
+
+/* ---------- Optional AI hook drawer (collapsible, understated) ---------- */
+.ai-hook{
+  margin:26px auto 0; max-width:760px; text-align:left; border-radius:18px;
+  border:1px solid rgba(255,255,255,.10); background:rgba(9,17,36,.55);
+  backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+  box-shadow:0 14px 34px -22px rgba(0,0,0,.8);
+}
+.ai-hook summary{
+  list-style:none; cursor:pointer; padding:14px 18px; font-size:13.5px; font-weight:800; color:var(--ink-dim);
+  display:flex; align-items:center; gap:8px; min-height:48px;
+}
+.ai-hook summary::-webkit-details-marker{display:none;}
+.ai-hook summary::after{content:"＋"; margin-left:auto; color:var(--ink-faint); font-weight:800;}
+.ai-hook[open] summary::after{content:"－";}
+.ai-hook summary svg{width:15px; height:15px; color:var(--gold);}
+.ai-hook-body{padding:0 18px 16px;}
+.ai-hook-desc{margin:0 0 10px; font-size:12.5px; color:var(--ink-faint); line-height:1.6; font-weight:600;}
+.ai-hook-row{display:grid; grid-template-columns:160px 1fr auto auto; gap:8px; align-items:center;}
+.ai-hook-row .select,.ai-hook-row .text-input{min-height:46px; font-size:14px; border-radius:12px;}
+.ai-hook-status{margin:10px 0 0; font-size:12.5px; font-weight:700; color:var(--ink-faint);}
+.ai-hook-status.on{color:#6ee7b7;}
+.ai-out{
+  margin-top:12px; padding:14px 16px; border-radius:16px; text-align:left; font-size:14px; font-weight:600; line-height:1.65;
+  background:linear-gradient(180deg, rgba(129,140,248,.14), rgba(129,140,248,.04));
+  border:1px solid rgba(129,140,248,.36); color:#e3e7ff; white-space:pre-wrap; word-break:keep-all;
+}
+.ai-out[hidden]{display:none !important;}
+.ai-out .ai-out-head{display:flex; align-items:center; gap:7px; margin-bottom:7px; font-size:12.5px; font-weight:800; letter-spacing:.12em; color:#c7d2fe; text-transform:uppercase;}
+.ai-out .ai-out-head svg{width:15px; height:15px;}
+
+/* ---------- Shared tiny utilities ---------- */
+.tnum{font-variant-numeric:tabular-nums;}
+.sr-only{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap;}
+.ico{display:inline-flex; align-items:center; justify-content:center;}
+.divider{height:1px; margin:14px 0; background:linear-gradient(90deg, transparent, rgba(255,255,255,.14), transparent);}
+.tag{display:inline-flex; align-items:center; gap:5px; padding:4px 10px; border-radius:999px; font-size:11.5px; font-weight:800; letter-spacing:.02em;
+  border:1px solid rgba(255,255,255,.14); background:rgba(255,255,255,.05); color:var(--ink-dim); white-space:nowrap;}
+.tag.gold{border-color:rgba(245,196,105,.4); background:rgba(245,196,105,.1); color:var(--gold-3);}
+.tag.cyan{border-color:rgba(6,182,212,.45); background:rgba(6,182,212,.12); color:#a5f3fc;}
+.tag.emerald{border-color:rgba(52,211,153,.45); background:rgba(52,211,153,.12); color:#a7f3d0;}
+.tag.crimson{border-color:rgba(251,113,133,.45); background:rgba(251,113,133,.12); color:#fecdd3;}
+.tag.amber{border-color:rgba(251,191,36,.45); background:rgba(251,191,36,.12); color:#fde68a;}
+.tag.violet{border-color:rgba(129,140,248,.45); background:rgba(129,140,248,.12); color:#c7d2fe;}
+
+@media (min-width: 1100px){
+  body{font-size:18px;}
+}
+@media (max-width: 760px){
+  .wrap{padding:0 14px 12px;}
+  .topbar{padding-left:14px; padding-right:14px;}
+  .brand{display:none;}
+  .nav-btn{padding:0 12px; font-size:13px;}
+  .name-chip{max-width:40vw;}
+  .brand-name{display:none;}
+  .card{padding:18px 15px 16px; border-radius:22px;}
+  .ai-hook-row{grid-template-columns:1fr 1fr; }
+  .ai-hook-row .text-input{grid-column:1 / -1;}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important;}
+}
+
+/* ---------- 04 Crisis Radar : High-Tech Broadcast Risk Radar ---------- */
+.hero-tags{display:flex; justify-content:center; gap:8px; flex-wrap:wrap; margin-bottom:14px;}
+.arena{display:grid; grid-template-columns:1fr; gap:0;}
+.arena .col-left,.arena .col-right{min-width:0;}
+@media (min-width:1060px){
+  .arena{grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr); gap:18px; align-items:start;}
+  .arena .col-right{position:sticky; top:14px;}
+}
+.case-grid{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:12px;}
+@media (max-width:560px){ .case-grid{grid-template-columns:1fr;} }
+.case-btn{appearance:none; text-align:left; padding:12px 13px; border-radius:15px; border:1px solid rgba(255,255,255,.11);
+  background:linear-gradient(160deg, rgba(255,255,255,.055), rgba(255,255,255,.015)); color:var(--ink); display:flex; flex-direction:column; gap:3px;
+  transition:all .2s var(--ease-spring); min-height:68px;}
+.case-btn:hover{border-color:rgba(103,232,249,.5);}
+.case-btn:active{transform:scale(.98);}
+.case-btn .c-no{font-size:10.5px; font-weight:900; letter-spacing:.18em; color:var(--cyan-soft);}
+.case-btn .c-title{font-size:15px; font-weight:800; letter-spacing:-.3px; line-height:1.3;}
+.case-btn.active{border-color:rgba(103,232,249,.85); background:linear-gradient(160deg, rgba(6,182,212,.26), rgba(6,182,212,.05) 60%, rgba(37,99,235,.08));
+  box-shadow:0 0 0 1px rgba(103,232,249,.2), 0 16px 30px -18px rgba(6,182,212,.65), inset 0 1px 0 rgba(255,255,255,.2);}
+.case-btn.active .c-title{color:#cffafe;}
+.context-box{padding:13px 15px; border-radius:16px; margin-bottom:10px; background:linear-gradient(160deg, rgba(6,182,212,.14), rgba(5,10,24,.4)); border:1px solid rgba(6,182,212,.32);}
+.context-box .ctx-tag{font-size:10.5px; font-weight:900; letter-spacing:.16em; color:var(--cyan-soft); margin-bottom:5px;}
+.context-box p{margin:0; font-size:14.5px; font-weight:700; line-height:1.6; color:#e6fbff; word-break:keep-all;}
+.radar-timer-row{display:flex; align-items:center; gap:10px; margin:12px 0 10px; flex-wrap:wrap;}
+.radar-time-wrap{display:inline-flex; align-items:baseline; gap:4px; padding:8px 13px; border-radius:14px; border:1px solid rgba(122,162,255,.4);
+  background:linear-gradient(160deg, rgba(37,99,235,.26), rgba(6,182,212,.1) 60%, rgba(5,10,24,.5));}
+#radarTime{font-size:28px; font-weight:800; letter-spacing:-1px; line-height:1; color:#fff; font-variant-numeric:tabular-nums;
+  background:linear-gradient(180deg,#fff 10%,#bfe3ff 70%,#67e8f9 100%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;}
+.radar-time-wrap small{font-size:11px; font-weight:900; letter-spacing:.14em; color:var(--ink-faint);}
+.radar-time-wrap.hot{border-color:rgba(251,113,133,.7);}
+.radar-time-wrap.hot #radarTime{background:linear-gradient(180deg,#fff 10%,#ffd0d6 60%,#fb7185 100%); -webkit-background-clip:text; background-clip:text;}
+.radar-progress{flex:1 1 90px; height:10px; border-radius:99px; overflow:hidden; background:rgba(3,8,20,.75); box-shadow:inset 0 2px 4px rgba(0,0,0,.7);}
+.radar-progress i{display:block; height:100%; width:100%; border-radius:99px; background:linear-gradient(90deg,#2563eb,#22d3ee);}
+.radar-text{min-height:150px; font-weight:700;}
+.action-row{display:grid; grid-template-columns:1.5fr 1fr; gap:8px; margin-top:12px;}
+@media (max-width:520px){ .action-row{grid-template-columns:1fr;} }
+/* radar card */
+.radar-card{overflow:hidden;}
+.radar-stage{position:relative; width:100%; height:400px; margin:2px 0 6px;}
+@media (max-width:560px){ .radar-stage{height:330px;} }
+#radarCanvas{width:100%; height:100%; display:block;}
+.radar-status-row{display:flex; align-items:center; gap:8px; margin-bottom:8px; font-size:11.5px; font-weight:900; letter-spacing:.14em; color:var(--cyan-soft);}
+.radar-status-row .blink{width:8px; height:8px; border-radius:50%; background:#22d3ee; box-shadow:0 0 10px #22d3ee; animation:blink 1.3s ease-in-out infinite;}
+@keyframes blink{0%,100%{opacity:1} 50%{opacity:.25}}
+.radar-status-row.clean{color:#6ee7b7;}
+.radar-status-row.clean .blink{background:#34d399; box-shadow:0 0 10px #34d399;}
+.radar-status-row.risk{color:#fda4af;}
+.radar-status-row.risk .blink{background:#fb7185; box-shadow:0 0 10px #fb7185;}
+.radar-legend{display:grid; grid-template-columns:1fr 1fr; gap:7px;}
+@media (max-width:400px){ .radar-legend{grid-template-columns:1fr;} }
+.rl-item{display:flex; align-items:center; gap:8px; padding:8px 11px; border-radius:12px; border:1px solid rgba(255,255,255,.08); background:rgba(255,255,255,.03); font-size:12.5px; font-weight:800; color:var(--ink-faint); transition:all .25s;}
+.rl-item .rl-dot{width:9px; height:9px; border-radius:50%; background:rgba(255,255,255,.2); flex:0 0 auto;}
+.rl-item .rl-count{margin-left:auto; font-variant-numeric:tabular-nums; font-size:12px; opacity:.75;}
+.rl-item.on{color:var(--ink); border-color:rgba(255,255,255,.16); background:rgba(255,255,255,.055);}
+.rl-item.on .rl-dot{box-shadow:0 0 10px currentColor;}
+.rl-item[data-cat="avoid"].on .rl-dot{background:#fb7185;} .rl-item[data-cat="avoid"].on{color:#ffd3da; border-color:rgba(251,113,133,.4);}
+.rl-item[data-cat="emotion"].on .rl-dot{background:#fbbf24;} .rl-item[data-cat="emotion"].on{color:#fde68a; border-color:rgba(251,191,36,.4);}
+.rl-item[data-cat="ambiguity"].on .rl-dot{background:#818cf8;} .rl-item[data-cat="ambiguity"].on{color:#c7d2fe; border-color:rgba(129,140,248,.42);}
+.rl-item[data-cat="facts"].on .rl-dot{background:#06b6d4;} .rl-item[data-cat="facts"].on{color:#a5f3fc; border-color:rgba(6,182,212,.42);}
+.rl-item[data-cat="metaphor"].on .rl-dot{background:#f472b6;} .rl-item[data-cat="metaphor"].on{color:#fbcfe8; border-color:rgba(244,114,182,.42);}
+/* diagnosis card */
+.diag-top{display:grid; grid-template-columns:1fr; gap:12px; margin-bottom:14px;}
+@media (min-width:860px){ .diag-top{grid-template-columns:1.05fr 1fr; align-items:stretch;} }
+.trust-box{padding:16px 17px; border-radius:18px; border:1px solid rgba(103,232,249,.3); background:linear-gradient(160deg, rgba(6,182,212,.12), rgba(5,10,24,.4)); display:flex; flex-direction:column; gap:6px;}
+.trust-box .tb-label{font-size:11.5px; font-weight:900; letter-spacing:.16em; color:var(--cyan-soft);}
+.trust-num-row{display:flex; align-items:baseline; gap:8px;}
+.trust-num-row b{font-size:52px; font-weight:800; letter-spacing:-2px; line-height:1; font-variant-numeric:tabular-nums;
+  background:linear-gradient(180deg,#fff 10%,#cffafe 90%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;}
+.trust-num-row span{font-size:14px; font-weight:800; color:var(--ink-dim);}
+.trust-bar{height:10px; border-radius:99px; background:rgba(3,8,20,.72); overflow:hidden; box-shadow:inset 0 1px 3px rgba(0,0,0,.7);}
+.trust-bar i{display:block; height:100%; width:100%; border-radius:99px; background:linear-gradient(90deg,#be123c,#fb7185,#fbbf24,#34d399,#22d3ee); transition:width .5s var(--ease-out);}
+.trust-verdict{font-size:13.5px; font-weight:800; color:var(--ink);}
+.trust-stats{display:grid; grid-template-columns:repeat(4,1fr); gap:7px;}
+@media (max-width:520px){ .trust-stats{grid-template-columns:repeat(2,1fr);} }
+.trust-stats div{padding:10px 6px; border-radius:13px; text-align:center; background:rgba(255,255,255,.045); border:1px solid rgba(255,255,255,.08);}
+.trust-stats span{display:block; font-size:10.5px; font-weight:800; color:var(--ink-faint);}
+.trust-stats b{display:block; font-size:17px; font-weight:800; margin-top:3px; font-variant-numeric:tabular-nums;}
+.annotated{padding:16px 17px; border-radius:18px; background:rgba(3,8,20,.45); border:1px solid rgba(255,255,255,.08); font-size:clamp(16px, 1.9vw, 18.5px); font-weight:700; line-height:1.85; letter-spacing:-.2px; color:var(--ink-dim); word-break:keep-all; min-height:100px;}
+.annot-empty{font-size:14px; font-weight:600; color:var(--ink-faint);}
+.annotated mark{border-radius:5px; padding:1px 3px; cursor:pointer; transition:box-shadow .2s, filter .2s; font-weight:800;}
+.annotated mark.risk{color:#ffe4e6; border-bottom:2px solid currentColor;}
+.annotated mark.risk.cat-avoid{background:rgba(251,113,133,.24); color:#ffd3da;}
+.annotated mark.risk.cat-emotion{background:rgba(251,191,36,.24); color:#fde68a;}
+.annotated mark.risk.cat-ambiguity{background:rgba(129,140,248,.26); color:#c7d2fe;}
+.annotated mark.risk.cat-facts{background:rgba(6,182,212,.24); color:#a5f3fc;}
+.annotated mark.risk.cat-metaphor{background:rgba(244,114,182,.24); color:#fbcfe8;}
+.annotated mark.risk:hover, .annotated mark.risk.focus{box-shadow:0 0 0 2px rgba(255,255,255,.55), 0 0 18px rgba(251,113,133,.7); filter:brightness(1.15);}
+.annotated mark.good{background:rgba(52,211,153,.2); color:#c9ffe9; border-bottom:2px solid rgba(52,211,153,.8);}
+.legend-row{display:flex; flex-wrap:wrap; gap:12px; margin:10px 2px 14px; font-size:12px; font-weight:800; color:var(--ink-faint);}
+.legend-row .lg{display:inline-flex; align-items:center; gap:6px;}
+.legend-row .lg i{width:12px; height:12px; border-radius:4px; display:inline-block;}
+.lg-risk{background:rgba(251,113,133,.5);} .lg-good{background:rgba(52,211,153,.5);} .lg-neutral{background:rgba(255,255,255,.14);}
+.flag-list{display:grid; gap:9px;}
+.flag-item{padding:13px 15px; border-radius:16px; border:1px solid rgba(255,255,255,.1); background:rgba(255,255,255,.035); transition:all .25s;}
+.flag-item.focus{border-color:rgba(255,255,255,.42); background:rgba(255,255,255,.075); box-shadow:0 0 0 1px rgba(255,255,255,.18), 0 14px 30px -20px rgba(0,0,0,.8);}
+.flag-item.cat-avoid{border-left:3px solid #fb7185;}
+.flag-item.cat-emotion{border-left:3px solid #fbbf24;}
+.flag-item.cat-ambiguity{border-left:3px solid #818cf8;}
+.flag-item.cat-facts{border-left:3px solid #06b6d4;}
+.flag-item.cat-metaphor{border-left:3px solid #f472b6;}
+.flag-head{display:flex; align-items:center; gap:8px; flex-wrap:wrap; cursor:pointer; min-height:34px;}
+.flag-term{font-size:16.5px; font-weight:800; letter-spacing:-.3px; color:#fff;}
+.flag-term q{quotes:"“" "”";}
+.flag-count{font-size:11.5px; font-weight:800; color:var(--ink-faint);}
+.flag-caret{margin-left:auto; font-size:12px; font-weight:800; color:var(--ink-faint);}
+.flag-body{margin-top:9px; display:grid; gap:7px;}
+.flag-item.collapsed .flag-body{display:none;}
+.flag-why{margin:0; font-size:13.5px; font-weight:600; line-height:1.6; color:var(--ink-dim); word-break:keep-all;}
+.flag-fix{margin:0; padding:10px 12px; border-radius:12px; font-size:13.5px; font-weight:700; line-height:1.6; color:#d9ffef;
+  background:linear-gradient(180deg, rgba(52,211,153,.15), rgba(52,211,153,.05)); border:1px solid rgba(52,211,153,.32); word-break:keep-all;}
+.flag-fix b{display:block; font-size:10.5px; font-weight:900; letter-spacing:.14em; color:#6ee7b7; margin-bottom:4px;}
+.flag-ok{padding:14px 15px; border-radius:16px; font-size:14px; font-weight:700; color:#d9ffef; background:linear-gradient(180deg, rgba(52,211,153,.15), rgba(52,211,153,.05)); border:1px solid rgba(52,211,153,.32);}
+.res-badges{display:flex; flex-wrap:wrap; gap:6px; justify-content:center; margin-bottom:10px;}
+#resultCard .tip{margin-bottom:10px;}
+.tag.pink{border-color:rgba(244,114,182,.45); background:rgba(244,114,182,.12); color:#fbcfe8;}
+</style>
+</head>
+<body>
+<canvas id="aurora" aria-hidden="true"></canvas>
+<header class="topbar">
+  <div class="topbar-left" style="display:flex;align-items:center;gap:10px;min-width:0;">
+    <a class="brand" href="../hub/" aria-label="스피치 도구 모음">
+      <span class="brand-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.1 6.1L20.5 11l-6.4 1.9L12 19l-2.1-6.1L3.5 11l6.4-1.9z"/></svg></span>
+      <span class="brand-name">EXECUTIVE SPEECH STUDIO</span>
+    </a>
+    <a class="nav-btn" href="../hub/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg>도구 모음</a>
+  </div>
+  <div class="topbar-right">
+    <button class="sound-btn" id="soundBtn" type="button" aria-label="효과음 켜기/끄기" aria-pressed="true"></button>
+    <button class="name-chip" id="nameChip" type="button">이름 입력</button>
+  </div>
+</header>
+
+
+<div class="wrap">
+  <div class="head">
+    <div class="hero-tags">
+      <span class="tag gold">04 · 위기 대응</span>
+      <span class="tag cyan">말실수 레이더 · 5개 위험 축</span>
+    </div>
+    <h1>위기 대응 말실수 레이더</h1>
+    <p>사과문 한 문장이 역풍을 부르거나 신뢰를 되찾습니다. <b>책임 회피 · 감정 자극 · 이중 해석 · 수치·팩트 누락 · 부적절한 비유</b> 다섯 축을 실시간으로 스캔합니다.</p>
+  </div>
+
+  <div class="arena">
+    <div class="col-left">
+      <section class="card">
+        <div class="card-title"><span class="step-no">01</span>위기 상황 선택<small>5개 시나리오 + 직접 작성</small></div>
+        <div class="case-grid" id="caseGrid" role="group" aria-label="위기 시나리오"></div>
+        <div class="context-box">
+          <div class="ctx-tag">상황 브리핑 · WHAT HAPPENED</div>
+          <p id="caseContext">—</p>
+        </div>
+        <div class="row wrap-row">
+          <button class="mini-btn" id="loadSampleBtn" type="button">결함 있는 예시 불러오기</button>
+          <button class="mini-btn gold" id="loadModelBtn" type="button">모범 사과문 불러오기</button>
+        </div>
+      </section>
+
+      <section class="card gold">
+        <div class="card-title"><span class="step-no">02</span>발표문 말하기 또는 입력<small id="radarModeHint">…</small></div>
+        <div class="seg conv2" role="group" aria-label="입력 방식">
+          <button class="seg-btn active" id="radarModeMic" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor" fill-opacity=".2"/><path d="M5.8 11.4a6.2 6.2 0 0 0 12.4 0M12 17.6V21M8.6 21h6.8"/></svg>30초 말하기</button>
+          <button class="seg-btn" id="radarModeType" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M7 10h2M11 10h2M15 10h2M7 14h10"/></svg>직접 입력 / 붙여넣기</button>
+        </div>
+        <div class="radar-timer-row">
+          <div class="radar-time-wrap" id="radarTimeWrap"><span id="radarTime">30.0</span><small>초</small></div>
+          <div class="radar-progress"><i id="radarFill"></i></div>
+          <button class="mini-btn gold" id="talkBtn" type="button">● 30초 말하기 시작</button>
+        </div>
+        <label class="sr-only" for="radarText">사과·해명 발표문</label>
+        <textarea id="radarText" class="textarea radar-text" rows="5" placeholder="사과·해명 발표문을 말하거나 붙여넣으세요. 왼쪽의 ‘결함 있는 예시’를 불러와 고쳐 보는 것도 좋습니다." spellcheck="false"></textarea>
+        <div class="notice" id="radarNotice" hidden></div>
+        <div class="action-row">
+          <button class="btn primary big" id="scanBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.6" fill="currentColor" fill-opacity=".14"/><circle cx="12" cy="12" r="4.6"/><path d="M12 12l5.8-4.6"/></svg>레이더 스캔</button>
+          <button class="btn ghost-gold" id="clearBtn" type="button">지우기</button>
+        </div>
+        <p class="hint">말하는 동안과 입력하는 즉시 <b>레이더와 신뢰도 지수</b>가 실시간으로 움직입니다. 모든 분석은 이 브라우저에서만 처리됩니다.</p>
+      </section>
+    </div>
+
+    <div class="col-right">
+      <section class="card radar-card" id="radarCard">
+        <div class="card-title"><span class="step-no">03</span>위험 스캔 레이더<small>5-AXIS RISK RADAR</small></div>
+        <div class="radar-status-row" id="radarStatusRow"><span class="blink"></span><span id="radarStatus">STANDBY — 발표문을 기다리는 중</span></div>
+        <div class="radar-stage"><canvas id="radarCanvas" aria-hidden="true"></canvas></div>
+        <div class="radar-legend" id="radarLegend">
+          <div class="rl-item" data-cat="avoid"><span class="rl-dot"></span><span>책임 회피</span><span class="rl-count" id="rlCount_avoid">0</span></div>
+          <div class="rl-item" data-cat="emotion"><span class="rl-dot"></span><span>감정 자극</span><span class="rl-count" id="rlCount_emotion">0</span></div>
+          <div class="rl-item" data-cat="ambiguity"><span class="rl-dot"></span><span>이중 해석</span><span class="rl-count" id="rlCount_ambiguity">0</span></div>
+          <div class="rl-item" data-cat="facts"><span class="rl-dot"></span><span>수치·팩트 누락</span><span class="rl-count" id="rlCount_facts">0</span></div>
+          <div class="rl-item" data-cat="metaphor"><span class="rl-dot"></span><span>부적절한 비유</span><span class="rl-count" id="rlCount_metaphor">0</span></div>
+        </div>
+      </section>
+
+      <section class="card result-card" id="resultCard" hidden>
+        <div class="res-label">Crisis Response Verdict</div>
+        <div class="res-name" id="resName">—</div>
+        <div class="res-badges" id="resBadges"></div>
+        <div class="tip" id="resTip">—</div>
+        <div class="row wrap-row" style="justify-content:center; margin-top:10px;">
+          <button class="mini-btn gold" id="aiCoachBtn" type="button" hidden>AI 심화 코칭 받기 (선택)</button>
+        </div>
+        <div class="ai-out" id="aiCoachOut" hidden></div>
+        <div class="share-cue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.6h3.2l1.5-2.2h6.6l1.5 2.2H20v10.6H4z"/><circle cx="12" cy="13.6" r="3.4"/></svg>화면 캡처해서 공유 / 강사님께 보여 주세요</div>
+        <div class="local-note">모든 분석은 이 브라우저에서만 처리됩니다 · 음성은 저장되지 않아요</div>
+      </section>
+    </div>
+  </div>
+
+  <section class="card gold" id="diagCard" aria-live="polite">
+    <div class="card-title"><span class="step-no">04</span>문장 정밀 진단 · 위험 표현 하나씩 처방<small id="diagCount">0 detected</small></div>
+    <div class="diag-top">
+      <div class="trust-box">
+        <span class="tb-label">국민·언론 신뢰도 지수 (0~100)</span>
+        <div class="trust-num-row"><b id="trustIndex">—</b><span>/ 100</span></div>
+        <div class="trust-bar"><i id="trustBar"></i></div>
+        <div class="trust-verdict" id="trustVerdict">발표문을 입력하면 신뢰도 지수가 나타납니다.</div>
+      </div>
+      <div class="trust-stats">
+        <div><span>위험 표현</span><b id="statRisk">0</b></div>
+        <div><span>책임·공감 표현</span><b id="statGood">0</b></div>
+        <div><span>수치 포함</span><b id="statNum">—</b></div>
+        <div><span>시점 명시</span><b id="statTime">—</b></div>
+      </div>
+    </div>
+    <div class="annotated" id="annotated"><span class="annot-empty">발표문을 입력하거나 위의 예시를 불러오면, 문장이 위험(붉게)·책임·공감(초록)으로 표시됩니다. 표시된 단어를 누르면 아래 처방으로 안내합니다.</span></div>
+    <div class="legend-row">
+      <span class="lg"><i class="lg-risk"></i>위험 표현 — 누르면 처방</span>
+      <span class="lg"><i class="lg-good"></i>책임·공감 표현</span>
+      <span class="lg"><i class="lg-neutral"></i>중립</span>
+    </div>
+    <div class="flag-list" id="flagList"><div class="flag-ok">아직 스캔한 문장이 없습니다. 예시 문장을 불러오거나 발표문을 입력해 보세요.</div></div>
+  </section>
+
+  <details class="ai-hook" id="aiHook">
+  <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.4L19 10l-5.2 1.6L12 17l-1.8-5.4L5 10l5.2-1.6z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg>고급: 실시간 AI 엔진 연결 (선택)</summary>
+  <div class="ai-hook-body">
+    <p class="ai-hook-desc">기본 분석은 이 브라우저 안에서 무료로 100% 동작합니다. 원하실 때만 본인 명의의 Google Gemini 또는 OpenAI API 키를 입력하면, 결과 화면에 <b>‘AI 심화 코칭’</b> 버튼이 추가로 나타납니다. 키는 이 브라우저의 저장소에만 보관되며, 버튼을 직접 누를 때만 해당 AI 서비스로 질문이 전송됩니다. 비워 두면 외부 통신은 전혀 없습니다.</p>
+    <div class="ai-hook-row">
+      <select id="aiProvider" class="select" aria-label="AI 엔진 선택">
+        <option value="gemini">Google Gemini</option>
+        <option value="openai">OpenAI</option>
+      </select>
+      <input id="aiKey" class="text-input" type="password" autocomplete="off" spellcheck="false" placeholder="API 키 붙여넣기" aria-label="API 키" />
+      <button id="aiSave" class="mini-btn gold" type="button">저장</button>
+      <button id="aiClear" class="mini-btn" type="button">지우기</button>
+    </div>
+    <p class="ai-hook-status" id="aiStatus">상태: 연결 안 됨 — 로컬 분석만 사용 중</p>
+  </div>
+</details>
+
+  <p class="foot">입력한 이름과 기록은 <b>이 기기에만</b> 저장됩니다 · 스피치 도구 모음 <a href="../hub/">허브로 돌아가기</a></p>
+</div>
+
+<div class="banner" id="banner" role="status" aria-live="polite"></div>
+
+<div class="modal" id="nameModal" hidden role="dialog" aria-modal="true" aria-labelledby="nameModalTitle">
+  <div class="modal-card">
+    <h2 id="nameModalTitle">본인 이름 / 닉네임</h2>
+    <p class="modal-desc">한 번 입력하면 이 브라우저의 스피치 도구 전체에서 그대로 쓰여요.<br>이름은 이 기기에만 저장되고 밖으로 나가지 않아요.</p>
+    <input id="nameInput" class="name-input" type="text" maxlength="16" placeholder="예: 홍길동" autocomplete="nickname" enterkeyhint="done" aria-label="본인 이름 또는 닉네임" />
+    <div class="title-pick" id="nameTitlePick" role="group" aria-label="결과 카드 호칭">
+      <button type="button" class="chip" data-title="국장님">국장님</button>
+      <button type="button" class="chip" data-title="대표님">대표님</button>
+      <button type="button" class="chip" data-title="">이름만</button>
+    </div>
+    <div class="modal-actions">
+      <button class="btn ghost" id="nameCancel" type="button">취소</button>
+      <button class="btn primary" id="nameSave" type="button">저장</button>
+    </div>
+  </div>
+</div>
+
+
+<script>
+/* ==========================================================================
+   EXECUTIVE AI SPEECH SUITE · shared runtime
+   1) StudioAudio — warm broadcast-studio Web Audio engine (no files, no 404s)
+   2) Aurora — slow volumetric aurora / dust-mote canvas backdrop
+   3) SpeechName — shared player name + title (localStorage `speech_player_name`)
+   4) SoundUI — topbar mute toggle (default ON)
+   5) SpeechKit — Korean SpeechRecognition wrapper with safe restart/fallback
+   6) MicLevel — Web Audio AnalyserNode RMS / frequency helper
+   7) AIHook — optional client-only Gemini/OpenAI key drawer (off by default)
+   8) U — tiny text / math helpers
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1) STUDIO AUDIO
+   -------------------------------------------------------------------------- */
+var StudioAudio = (function () {
+  var ctx = null, master = null, comp = null, dryBus = null, conv = null, wetBus = null, noiseBuf = null;
+  var enabled = true, muteUntil = 0;
+  var SOUND_KEY = 'speechSuite.sound.v1';
+  try { if (localStorage.getItem(SOUND_KEY) === '0') enabled = false; } catch (e) {}
+
+  function now() { return performance.now(); }
+  function arm(ms) { muteUntil = Math.max(muteUntil, now() + (ms || 0)); }
+  function disarm() { muteUntil = 0; }
+  function isGuarded() { return now() < muteUntil; }
+
+  /* short warm hall impulse, generated in memory (~0.95 s tail) */
+  function makeImpulse(c, seconds, decay) {
+    var len = Math.max(1, Math.floor(c.sampleRate * seconds));
+    var buf = c.createBuffer(2, len, c.sampleRate);
+    for (var ch = 0; ch < 2; ch++) {
+      var d = buf.getChannelData(ch);
+      var lp = 0;
+      for (var i = 0; i < len; i++) {
+        var t = i / len;
+        var env = Math.pow(1 - t, decay);
+        var w = Math.random() * 2 - 1;
+        lp += 0.32 * (w - lp);
+        var early = 0;
+        if (i < c.sampleRate * 0.045 && Math.random() < 0.0035) {
+          early = (Math.random() * 2 - 1) * 0.7 * (1 - i / (c.sampleRate * 0.045));
+        }
+        d[i] = (lp * 1.4 + early) * env;
+      }
+    }
+    return buf;
+  }
+
+  function ensure() {
+    if (ctx) {
+      if (ctx.state === 'suspended') { try { ctx.resume(); } catch (e) {} }
+      return ctx;
+    }
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    try {
+      ctx = new AC();
+      master = ctx.createGain(); master.gain.value = 0.92;
+      comp = ctx.createDynamicsCompressor();
+      if (comp.threshold) comp.threshold.value = -16;
+      if (comp.knee) comp.knee.value = 26;
+      if (comp.ratio) comp.ratio.value = 5;
+      if (comp.attack) comp.attack.value = 0.004;
+      if (comp.release) comp.release.value = 0.28;
+      dryBus = ctx.createGain(); dryBus.gain.value = 1.0;
+      wetBus = ctx.createGain(); wetBus.gain.value = 0.9;
+      conv = ctx.createConvolver();
+      try { conv.normalize = true; } catch (e) {}
+      conv.buffer = makeImpulse(ctx, 0.95, 2.8);
+      dryBus.connect(master);
+      conv.connect(wetBus); wetBus.connect(master);
+      master.connect(comp); comp.connect(ctx.destination);
+      noiseBuf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * 0.8), ctx.sampleRate);
+      var nd = noiseBuf.getChannelData(0);
+      for (var i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
+      if (ctx.state === 'suspended') { try { ctx.resume(); } catch (e) {} }
+    } catch (e) { ctx = null; }
+    return ctx;
+  }
+
+  /* layered instrument partials: fundamental + octave/fifth + detuned shimmer */
+  var KINDS = {
+    bell:    { cut: 7.0, attack: 0.005, p: [ {m:1,g:1,d:1}, {m:2,g:.34,d:.62}, {m:3,g:.12,d:.42}, {m:4.02,g:.05,d:.28}, {m:1,det:6,g:.26,d:1}, {m:1,det:-6,g:.2,d:1} ] },
+    marimba: { cut: 5.0, attack: 0.004, p: [ {m:1,g:1,d:1}, {m:4,g:.13,d:.3}, {m:9.1,g:.025,d:.14}, {m:2,g:.08,d:.55} ] },
+    pad:     { cut: 3.2, attack: 0.11,  p: [ {m:1,g:.85,t:'sine',d:1}, {m:1,g:.34,t:'triangle',det:6,d:1}, {m:1,g:.34,t:'triangle',det:-7,d:1}, {m:2,g:.16,d:.75}, {m:1.5,g:.08,d:.8} ] },
+    shimmer: { cut: 9.0, attack: 0.003, p: [ {m:1,g:.7,d:1}, {m:2,g:.25,d:.6}, {m:3.01,g:.12,d:.4} ] },
+    sub:     { cut: 2.2, attack: 0.004, p: [ {m:1,g:1,d:1,bend:.5,bd:.8}, {m:2,g:.22,d:.6,bend:.55,bd:.7} ] },
+    glass:   { cut: 8.0, attack: 0.004, p: [ {m:1,g:.8,d:1}, {m:2.76,g:.2,d:.5}, {m:5.4,g:.08,d:.28}, {m:1,det:8,g:.22,d:1} ] },
+    horn:    { cut: 2.6, attack: 0.03, p: [ {m:1,g:1,t:'sawtooth',d:1}, {m:1,g:.4,det:5,d:1}, {m:1.5,g:.18,d:.8}, {m:0.5,g:.3,d:.9} ] }
+  };
+
+  function note(freq, t0, dur, vol, kind, wet) {
+    if (!ctx || !isFinite(freq) || freq <= 0) return;
+    var spec = KINDS[kind || 'bell'] || KINDS.bell;
+    var out = ctx.createGain(); out.gain.value = 1;
+    out.connect(dryBus);
+    if (wet && wet > 0) {
+      var send = ctx.createGain(); send.gain.value = wet;
+      out.connect(send); send.connect(conv);
+    }
+    var lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.Q.value = 0.6;
+    var c0 = Math.min(15000, Math.max(1200, freq * spec.cut * 2.6));
+    var c1 = Math.min(15000, Math.max(320, freq * spec.cut));
+    lp.frequency.setValueAtTime(c0, t0);
+    lp.frequency.exponentialRampToValueAtTime(c1, t0 + Math.max(0.08, dur * 0.75));
+    lp.connect(out);
+    for (var i = 0; i < spec.p.length; i++) {
+      var p = spec.p[i];
+      var o = ctx.createOscillator();
+      o.type = p.t || 'sine';
+      o.frequency.setValueAtTime(freq * p.m, t0);
+      if (p.bend) o.frequency.exponentialRampToValueAtTime(Math.max(20, freq * p.m * p.bend), t0 + dur * (p.bd || 0.6));
+      if (p.det) o.detune.setValueAtTime(p.det, t0);
+      var g = ctx.createGain();
+      var peak = Math.max(0.0002, vol * p.g);
+      var end = t0 + Math.max(spec.attack + 0.04, dur * (p.d || 1));
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.linearRampToValueAtTime(peak, t0 + Math.min(spec.attack, dur * 0.5));
+      g.gain.exponentialRampToValueAtTime(0.0001, end);
+      o.connect(g); g.connect(lp);
+      o.start(t0); o.stop(end + 0.05);
+    }
+  }
+
+  function noise(t0, dur, vol, ftype, freq, q, wet) {
+    if (!ctx || !noiseBuf) return;
+    var src = ctx.createBufferSource(); src.buffer = noiseBuf;
+    var f = ctx.createBiquadFilter(); f.type = ftype || 'bandpass'; f.frequency.value = freq || 2000; f.Q.value = q || 1;
+    var g = ctx.createGain();
+    g.gain.setValueAtTime(Math.max(0.0002, vol), t0);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    src.connect(f); f.connect(g); g.connect(dryBus);
+    if (wet) { var s = ctx.createGain(); s.gain.value = wet; g.connect(s); s.connect(conv); }
+    src.start(t0, Math.random() * 0.4); src.stop(t0 + dur + 0.03);
+  }
+
+  function sweep(t0, dur, vol, f0, f1, q) {
+    if (!ctx || !noiseBuf) return;
+    var src = ctx.createBufferSource(); src.buffer = noiseBuf;
+    var f = ctx.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = q || 1.1;
+    f.frequency.setValueAtTime(f0, t0);
+    f.frequency.exponentialRampToValueAtTime(f1, t0 + dur);
+    var g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.linearRampToValueAtTime(Math.max(0.0002, vol), t0 + dur * 0.3);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    src.connect(f); f.connect(g); g.connect(dryBus);
+    src.start(t0, Math.random() * 0.4); src.stop(t0 + dur + 0.04);
+  }
+
+  function ready() { if (!enabled) return false; return !!ensure(); }
+  function vibrate(pat) { if (enabled && navigator.vibrate) { try { navigator.vibrate(pat); } catch (e) {} } }
+  function M(n) { return 440 * Math.pow(2, (n - 69) / 12); }
+  function arp(freqs, t, step, dur, vol, kind, wet) {
+    for (var i = 0; i < freqs.length; i++) note(freqs[i], t + i * step, dur, vol, kind || 'bell', wet === undefined ? 0.28 : wet);
+  }
+
+  /* ---- public sound design ---- */
+  function tap() {
+    if (!ready()) return; var t = ctx.currentTime + 0.004;
+    noise(t, 0.028, 0.10, 'bandpass', 2600, 1.4, 0);
+    note(659.25, t, 0.075, 0.10, 'marimba', 0);
+    arm(130); vibrate(6);
+  }
+  function count(step) {
+    if (!ready()) return; var t = ctx.currentTime + 0.005;
+    var seq = [523.25, 659.25, 783.99, 1046.5];
+    var i = Math.max(0, Math.min(3, step | 0));
+    note(seq[i], t, i === 3 ? 0.95 : 0.30, 0.30, i === 3 ? 'bell' : 'marimba', 0.22);
+    if (i === 3) note(seq[3] * 1.5, t + 0.02, 0.8, 0.10, 'glass', 0.3);
+    arm(i === 3 ? 720 : 320); vibrate(i === 3 ? 30 : 12);
+  }
+  function go() { count(3); }
+  function tick() {
+    if (!ready()) return; var t = ctx.currentTime + 0.002;
+    noise(t, 0.018, 0.09, 'bandpass', 3600, 2.2, 0);
+    note(1250, t, 0.035, 0.05, 'marimba', 0);
+    arm(60);
+  }
+  function tickRise(step) {
+    if (!ready()) return; var t = ctx.currentTime + 0.004;
+    var f = 880 * Math.pow(2, Math.min(12, Math.max(0, step | 0)) / 24);
+    noise(t, 0.02, 0.08, 'bandpass', 4200, 2.4, 0);
+    note(f, t, 0.07, 0.11, 'marimba', 0.12);
+    arm(80);
+  }
+  function ring() {
+    if (!ready()) return; var t = ctx.currentTime + 0.005;
+    arp([M(76), M(80), M(83), M(87), M(90)], t, 0.045, 0.6, 0.14, 'bell', 0.3);
+    arm(540); vibrate(14);
+  }
+  function pass() {
+    if (!ready()) return; var t = ctx.currentTime + 0.005;
+    arp([M(72), M(76), M(79), M(84)], t, 0.065, 0.55, 0.17, 'bell', 0.3);
+    arm(580); vibrate(18);
+  }
+  function perfect() {
+    if (!ready()) return; var t = ctx.currentTime + 0.005;
+    arp([M(67), M(72), M(76), M(79), M(83), M(86), M(88)], t, 0.045, 0.7, 0.14, 'bell', 0.38);
+    note(M(96), t + 0.33, 0.9, 0.07, 'glass', 0.45);
+    arm(820); vibrate([15, 25, 30]);
+  }
+  function bump() {
+    if (!ready()) return; var t = ctx.currentTime + 0.004;
+    note(M(33), t, 0.22, 0.34, 'sub', 0);
+    noise(t, 0.14, 0.20, 'lowpass', 240, 0.8, 0);
+    note(M(58), t + 0.01, 0.11, 0.05, 'marimba', 0);
+    arm(280); vibrate([55, 30, 55]);
+  }
+  function rest() {
+    if (!ready()) return; var t = ctx.currentTime + 0.005;
+    note(M(69), t, 1.1, 0.13, 'pad', 0.35);
+    note(M(76), t + 0.05, 1.1, 0.09, 'pad', 0.35);
+    note(M(81), t + 0.10, 0.8, 0.05, 'glass', 0.3);
+    arm(680);
+  }
+  function chime10() {
+    if (!ready()) return; var t = ctx.currentTime + 0.005;
+    note(M(81), t, 0.42, 0.22, 'bell', 0.25);
+    note(M(76), t + 0.2, 0.62, 0.22, 'bell', 0.25);
+    arm(620); vibrate([20, 40, 20]);
+  }
+  function chimeEnd() {
+    if (!ready()) return; var t = ctx.currentTime + 0.005;
+    arp([M(76), M(80), M(83), M(88)], t, 0.11, 1.0, 0.20, 'bell', 0.4);
+    note(M(52), t, 1.5, 0.11, 'pad', 0.4); note(M(59), t, 1.5, 0.08, 'pad', 0.4);
+    arm(1150); vibrate([40, 60, 60]);
+  }
+  function reveal() {
+    if (!ready()) return; var t = ctx.currentTime + 0.005;
+    note(M(50), t, 1.2, 0.20, 'pad', 0.4);
+    note(M(62), t, 1.2, 0.12, 'pad', 0.4);
+    arp([M(74), M(78), M(81), M(86), M(90), M(93)], t + 0.02, 0.05, 0.85, 0.10, 'glass', 0.42);
+    noise(t, 0.02, 0.12, 'highpass', 5000, 1, 0.3);
+    arm(940); vibrate([25, 35, 60]);
+  }
+  function whoosh() {
+    if (!ready()) return; var t = ctx.currentTime + 0.004;
+    sweep(t, 0.2, 0.07, 700, 2600, 1.1);
+    arm(240);
+  }
+  function ping(freq, dur, vol, kind, wet, guardMs) {
+    if (!ready()) return; var t = ctx.currentTime + 0.005;
+    note(freq || 880, t, dur || 0.4, vol || 0.18, kind || 'bell', wet === undefined ? 0.25 : wet);
+    if (guardMs) arm(guardMs);
+  }
+  /* newsroom gavel / broadcast sting: low thud + stamped brass chord */
+  function gavel() {
+    if (!ready()) return; var t = ctx.currentTime + 0.004;
+    note(M(30), t, 0.30, 0.40, 'sub', 0.12);
+    noise(t, 0.07, 0.26, 'lowpass', 520, 0.9, 0.18);
+    note(M(62), t + 0.01, 0.42, 0.10, 'marimba', 0.25);
+    note(M(69), t + 0.01, 0.5, 0.08, 'pad', 0.35);
+    arm(420); vibrate([35, 22, 35]);
+  }
+  /* on-air alert pulse (two-tone broadcast tone) */
+  function alert() {
+    if (!ready()) return; var t = ctx.currentTime + 0.004;
+    note(M(76), t, 0.16, 0.15, 'horn', 0.18);
+    note(M(71), t + 0.16, 0.24, 0.15, 'horn', 0.22);
+    arm(340); vibrate([22, 40, 22]);
+  }
+  /* subtle typewriter/glass accept */
+  function stamp() {
+    if (!ready()) return; var t = ctx.currentTime + 0.004;
+    noise(t, 0.05, 0.15, 'lowpass', 900, 1, 0.2);
+    note(M(57), t, 0.22, 0.22, 'sub', 0.12);
+    note(M(81), t + 0.02, 0.35, 0.07, 'glass', 0.3);
+    arm(260); vibrate(14);
+  }
+  function win() {
+    if (!ready()) return; var t = ctx.currentTime + 0.01;
+    var chord = [53, 60, 65, 69, 72, 79];
+    for (var i = 0; i < chord.length; i++) note(M(chord[i]), t, 2.0, i < 2 ? 0.14 : 0.10, 'pad', 0.45);
+    var fl = [72, 77, 81, 84, 89, 93, 96];
+    for (var j = 0; j < fl.length; j++) note(M(fl[j]), t + 0.24 + j * 0.085, 0.9, 0.11, 'bell', 0.42);
+    note(M(101), t + 0.95, 1.4, 0.05, 'glass', 0.5);
+    arm(1950); vibrate([70, 40, 70, 40, 150]);
+  }
+  function stageClear() {
+    if (!ready()) return; var t = ctx.currentTime + 0.008;
+    var chord = [48, 55, 60, 64, 67, 74];
+    for (var i = 0; i < chord.length; i++) note(M(chord[i]), t, 1.5, i < 2 ? 0.12 : 0.09, 'pad', 0.4);
+    arp([M(72), M(76), M(79), M(84), M(86)], t + 0.05, 0.06, 0.6, 0.13, 'bell', 0.35);
+    arm(1450); vibrate([45, 35, 90]);
+  }
+  function result(rank) {
+    if (!ready()) return; var t = ctx.currentTime + 0.008;
+    var i, j;
+    if (rank === 'S') {
+      var ch = [48, 55, 60, 64, 67, 71, 74];
+      for (i = 0; i < ch.length; i++) note(M(ch[i]), t, 2.2, i < 2 ? 0.13 : 0.09, 'pad', 0.48);
+      var arpS = [72, 74, 76, 79, 83, 84, 88, 91, 96];
+      for (j = 0; j < arpS.length; j++) note(M(arpS[j]), t + 0.16 + j * 0.075, 0.95, 0.11, 'bell', 0.45);
+      note(M(103), t + 0.92, 1.6, 0.045, 'glass', 0.5);
+      arm(2050); vibrate([70, 40, 70, 40, 180]);
+    } else if (rank === 'A') {
+      var chA = [55, 60, 64, 67, 74];
+      for (i = 0; i < chA.length; i++) note(M(chA[i]), t, 1.7, 0.11, 'pad', 0.42);
+      arp([M(72), M(76), M(79), M(84), M(88)], t + 0.06, 0.07, 0.7, 0.12, 'bell', 0.4);
+      arm(1550); vibrate([50, 40, 100]);
+    } else if (rank === 'B') {
+      var chB = [57, 60, 64, 67];
+      for (i = 0; i < chB.length; i++) note(M(chB[i]), t, 1.3, 0.10, 'pad', 0.35);
+      arp([M(69), M(72), M(76), M(79)], t + 0.05, 0.08, 0.55, 0.11, 'bell', 0.35);
+      arm(1250); vibrate(40);
+    } else {
+      var chC = [55, 59, 62];
+      for (i = 0; i < chC.length; i++) note(M(chC[i]), t, 1.2, 0.09, 'pad', 0.3);
+      arp([M(67), M(71), M(74)], t + 0.05, 0.09, 0.5, 0.10, 'marimba', 0.3);
+      arm(1100); vibrate(30);
+    }
+  }
+
+  function setEnabled(v) {
+    enabled = !!v;
+    try { localStorage.setItem(SOUND_KEY, enabled ? '1' : '0'); } catch (e) {}
+    if (enabled) ensure();
+  }
+  function unlock() { if (enabled) ensure(); }
+  function isEnabled() { return enabled; }
+
+  return {
+    unlock: unlock, tap: tap, count: count, go: go, tick: tick, tickRise: tickRise, ring: ring, pass: pass, perfect: perfect,
+    bump: bump, rest: rest, chime10: chime10, chimeEnd: chimeEnd, reveal: reveal, whoosh: whoosh, ping: ping,
+    win: win, stageClear: stageClear, result: result, gavel: gavel, alert: alert, stamp: stamp,
+    setEnabled: setEnabled, isEnabled: isEnabled, isGuarded: isGuarded, arm: arm, disarm: disarm,
+    tone: note, noise: noise, ensure: ensure, getContext: function () { return ctx; }
+  };
+})();
+
+/* --------------------------------------------------------------------------
+   2) AURORA — slow volumetric studio backdrop + drifting light motes
+   -------------------------------------------------------------------------- */
+var Aurora = (function () {
+  function init(canvas) {
+    var c = canvas.getContext('2d');
+    var W = 0, H = 0, DPR = 1, t = 0, lastDraw = 0;
+    var motes = [];
+    var blobs = [
+      { x: .14, y: .10, r: .62, col: [37, 99, 235], a: .30, sx: .10, sy: .07, ph: 0.0 },
+      { x: .88, y: .22, r: .52, col: [6, 182, 212], a: .20, sx: .08, sy: .11, ph: 2.1 },
+      { x: .52, y: 1.02, r: .74, col: [245, 196, 105], a: .15, sx: .06, sy: .05, ph: 4.4 },
+      { x: .06, y: .84, r: .46, col: [99, 102, 241], a: .17, sx: .09, sy: .06, ph: 1.2 }
+    ];
+    function resize() {
+      W = window.innerWidth; H = window.innerHeight;
+      DPR = Math.min(window.devicePixelRatio || 1, 3, Math.sqrt(3840 * 2160 / Math.max(1, W * H)));
+      canvas.width = Math.floor(W * DPR); canvas.height = Math.floor(H * DPR);
+      c.setTransform(DPR, 0, 0, DPR, 0, 0);
+    }
+    function spawn() {
+      motes.length = 0;
+      var n = Math.max(14, Math.min(52, Math.round(W / 26)));
+      for (var i = 0; i < n; i++) {
+        motes.push({ x: Math.random() * W, y: Math.random() * H, r: .4 + Math.random() * 1.7, s: .25 + Math.random() * .7, a: .10 + Math.random() * .4, ph: Math.random() * 6.28 });
+      }
+    }
+    resize(); spawn();
+    window.addEventListener('resize', function () { resize(); spawn(); });
+    function frame(ts) {
+      requestAnimationFrame(frame);
+      if (ts - lastDraw < 40) return;            /* gentle ~25fps backdrop, saves battery */
+      var dt = lastDraw ? Math.min(0.12, (ts - lastDraw) / 1000) : 0.04;
+      lastDraw = ts; t += dt;
+      c.clearRect(0, 0, W, H);
+      c.globalCompositeOperation = 'screen';
+      for (var i = 0; i < blobs.length; i++) {
+        var b = blobs[i];
+        var cx = (b.x + Math.sin(t * b.sx + b.ph) * .12) * W;
+        var cy = (b.y + Math.cos(t * b.sy + b.ph) * .08) * H;
+        var R = b.r * Math.max(W, H);
+        var g = c.createRadialGradient(cx, cy, 0, cx, cy, R);
+        var pulse = .82 + .18 * Math.sin(t * .3 + b.ph);
+        g.addColorStop(0, 'rgba(' + b.col[0] + ',' + b.col[1] + ',' + b.col[2] + ',' + (b.a * pulse).toFixed(3) + ')');
+        g.addColorStop(.45, 'rgba(' + b.col[0] + ',' + b.col[1] + ',' + b.col[2] + ',' + (b.a * pulse * .32).toFixed(3) + ')');
+        g.addColorStop(1, 'rgba(0,0,0,0)');
+        c.fillStyle = g; c.fillRect(0, 0, W, H);
+      }
+      c.globalCompositeOperation = 'source-over';
+      for (var k = 0; k < motes.length; k++) {
+        var m = motes[k];
+        m.y -= m.s * dt * 13; m.x += Math.sin(t * .5 + m.ph) * dt * 9;
+        if (m.y < -6) { m.y = H + 6; m.x = Math.random() * W; }
+        c.globalAlpha = m.a * (.5 + .5 * Math.sin(t * 2 + m.ph));
+        c.fillStyle = '#ffe9bf';
+        c.beginPath(); c.arc(m.x, m.y, m.r, 0, 6.2832); c.fill();
+      }
+      c.globalAlpha = 1;
+    }
+    requestAnimationFrame(frame);
+  }
+  return { init: init };
+})();
+
+/* --------------------------------------------------------------------------
+   3) SPEECH NAME — shared player name + honorific title
+      localStorage key: speech_player_name (shared across every tool)
+   -------------------------------------------------------------------------- */
+var SpeechName = (function () {
+  var KEY = 'speech_player_name';
+  var TKEY = 'speech_player_title';
+  var listeners = [];
+  var draftTitle = '';
+
+  var ICON_USER = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.6 20c1.2-3.7 4-5.5 7.4-5.5s6.2 1.8 7.4 5.5"/></svg>';
+
+  function getName() { try { return (localStorage.getItem(KEY) || '').trim(); } catch (e) { return ''; } }
+  function getTitle() { try { return (localStorage.getItem(TKEY) || '').trim(); } catch (e) { return ''; } }
+  function setName(v) {
+    var t = String(v || '').trim().replace(/\s+/g, ' ').slice(0, 16);
+    try { if (t) localStorage.setItem(KEY, t); else localStorage.removeItem(KEY); } catch (e) {}
+    return t;
+  }
+  function setTitle(v) {
+    var t = String(v || '').trim().slice(0, 6);
+    try { if (t) localStorage.setItem(TKEY, t); else localStorage.removeItem(TKEY); } catch (e) {}
+    return t;
+  }
+  /* "홍길동 국장님" — or '' when no name saved */
+  function display() {
+    var n = getName(); if (!n) return '';
+    var t = getTitle();
+    return t ? (n + ' ' + t) : n;
+  }
+  function paint() {
+    var chip = document.getElementById('nameChip');
+    if (!chip) return;
+    var n = getName(), t = getTitle();
+    chip.textContent = '';
+    chip.insertAdjacentHTML('afterbegin', ICON_USER);
+    var sp = document.createElement('span');
+    sp.textContent = n ? (t ? n + ' ' + t : n) : '이름 입력';
+    chip.appendChild(sp);
+    chip.classList.toggle('set', !!n);
+    chip.setAttribute('aria-label', n ? ('이름: ' + display() + ' · 바꾸기') : '이름 입력');
+  }
+  function paintTitlePick() {
+    var pick = document.getElementById('nameTitlePick');
+    if (!pick) return;
+    var btns = pick.querySelectorAll('[data-title]');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].classList.toggle('active', (btns[i].getAttribute('data-title') || '') === draftTitle);
+    }
+  }
+  function open() {
+    var modal = document.getElementById('nameModal');
+    var input = document.getElementById('nameInput');
+    if (!modal || !input) return;
+    input.value = getName();
+    draftTitle = getTitle();
+    paintTitlePick();
+    modal.hidden = false;
+    setTimeout(function () { try { input.focus(); input.select(); } catch (e) {} }, 30);
+  }
+  function close() { var modal = document.getElementById('nameModal'); if (modal) modal.hidden = true; }
+  function commit() {
+    var input = document.getElementById('nameInput');
+    setName(input ? input.value : '');
+    setTitle(draftTitle);
+    close();
+    paint();
+    for (var i = 0; i < listeners.length; i++) { try { listeners[i](display()); } catch (e) {} }
+  }
+  function init(onChange) {
+    if (typeof onChange === 'function') listeners.push(onChange);
+    var chip = document.getElementById('nameChip');
+    var modal = document.getElementById('nameModal');
+    var input = document.getElementById('nameInput');
+    var save = document.getElementById('nameSave');
+    var cancel = document.getElementById('nameCancel');
+    var pick = document.getElementById('nameTitlePick');
+    if (chip) chip.addEventListener('click', open);
+    if (save) save.addEventListener('click', commit);
+    if (cancel) cancel.addEventListener('click', close);
+    if (input) input.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); commit(); } });
+    if (pick) {
+      pick.addEventListener('click', function (e) {
+        var b = e.target.closest ? e.target.closest('[data-title]') : null;
+        if (!b) return;
+        draftTitle = b.getAttribute('data-title') || '';
+        StudioAudio.tap();
+        paintTitlePick();
+      });
+    }
+    if (modal) modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal && !modal.hidden) close(); });
+    paint();
+  }
+  return { init: init, getName: getName, getTitle: getTitle, setName: setName, setTitle: setTitle, display: display, refresh: paint, open: open, close: close, onChange: function (fn) { listeners.push(fn); } };
+})();
+
+/* --------------------------------------------------------------------------
+   4) SOUND UI — topbar mute toggle (default ON, shared preference)
+   -------------------------------------------------------------------------- */
+var SoundUI = (function () {
+  var ON = '<svg class="ic-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L12 5.4v13.2l-4.8-4.1H4z" fill="currentColor" fill-opacity=".18"/><path class="waves" d="M15.4 9a4.4 4.4 0 0 1 0 6"/><path class="waves" d="M18 6.4a8 8 0 0 1 0 11.2"/></svg>';
+  var OFF = '<svg class="ic-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L12 5.4v13.2l-4.8-4.1H4z" fill="currentColor" fill-opacity=".12"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>';
+  function paint(btn) {
+    if (!btn) return;
+    var on = StudioAudio.isEnabled();
+    btn.classList.toggle('off', !on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.setAttribute('aria-label', on ? '효과음 켜짐 · 누르면 끄기' : '효과음 꺼짐 · 누르면 켜기');
+    btn.title = on ? '효과음 켜짐' : '효과음 꺼짐';
+  }
+  function init() {
+    var btn = document.getElementById('soundBtn');
+    if (!btn) return;
+    btn.innerHTML = ON + OFF;
+    paint(btn);
+    btn.addEventListener('click', function () {
+      var next = !StudioAudio.isEnabled();
+      StudioAudio.setEnabled(next);
+      paint(btn);
+      if (next) StudioAudio.ring(); else StudioAudio.unlock();
+    });
+  }
+  return { init: init, paint: paint };
+})();
+
+/* --------------------------------------------------------------------------
+   5) SPEECH KIT — Korean SpeechRecognition wrapper
+   -------------------------------------------------------------------------- */
+var SpeechKit = (function () {
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+  function supported() { return !!SR; }
+  function create(opts) {
+    opts = opts || {};
+    if (!SR) return null;
+    var rec = new SR();
+    rec.lang = opts.lang || 'ko-KR';
+    rec.continuous = true;
+    rec.interimResults = true;
+    rec.maxAlternatives = 1;
+    var finalText = '', wantActive = false, ended = false, startAt = 0;
+
+    rec.onstart = function () { startAt = Date.now(); if (opts.onStart) opts.onStart(); };
+    rec.onresult = function (e) {
+      var interim = '';
+      for (var i = e.resultIndex; i < e.results.length; i++) {
+        var r = e.results[i];
+        var piece = (r[0] && r[0].transcript) ? r[0].transcript : '';
+        if (r.isFinal) {
+          piece = piece.trim();
+          if (piece) finalText += (finalText ? ' ' : '') + piece;
+        } else {
+          interim += piece;
+        }
+      }
+      if (opts.onText) opts.onText(finalText, interim.trim(), (finalText + (interim.trim() ? ' ' + interim.trim() : '')).trim());
+    };
+    rec.onerror = function (e) {
+      var err = (e && e.error) ? e.error : 'error';
+      if (err === 'no-speech' || err === 'aborted') return;
+      wantActive = false;
+      if (opts.onError) opts.onError(err);
+    };
+    rec.onend = function () {
+      if (wantActive) {
+        setTimeout(function () { if (wantActive) { try { rec.start(); } catch (e) {} } }, 160);
+        return;
+      }
+      if (ended) return;
+      ended = true;
+      if (opts.onEnd) opts.onEnd(finalText);
+    };
+
+    return {
+      start: function () {
+        if (wantActive) return;
+        finalText = ''; ended = false; wantActive = true;
+        try { rec.start(); } catch (e) {}
+      },
+      stop: function () {
+        wantActive = false;
+        try { rec.stop(); } catch (e) {}
+        /* onend fires asynchronously; guard for engines that stay silent */
+        setTimeout(function () {
+          if (!ended) { ended = true; if (opts.onEnd) opts.onEnd(finalText); }
+        }, 700);
+      },
+      abort: function () { wantActive = false; ended = true; try { rec.abort(); } catch (e) {} },
+      isActive: function () { return wantActive; },
+      getFinal: function () { return finalText; }
+    };
+  }
+  return { supported: supported, create: create };
+})();
+
+/* --------------------------------------------------------------------------
+   6) MIC LEVEL — Web Audio AnalyserNode RMS + optional frequency bands
+   -------------------------------------------------------------------------- */
+var MicLevel = (function () {
+  var ctx = null, analyser = null, stream = null, fbuf = null, bbuf = null, raf = 0;
+  var active = false, smooth = 0, lastRms = 0, onLevel = null, freqArr = null;
+
+  function loop() {
+    if (!active) return;
+    raf = requestAnimationFrame(loop);
+    if (!analyser) return;
+    var rms = 0;
+    if (analyser.getFloatTimeDomainData && fbuf) {
+      analyser.getFloatTimeDomainData(fbuf);
+      var s = 0; for (var i = 0; i < fbuf.length; i++) s += fbuf[i] * fbuf[i];
+      rms = Math.sqrt(s / fbuf.length);
+    } else if (analyser.getByteTimeDomainData && bbuf) {
+      analyser.getByteTimeDomainData(bbuf);
+      var s2 = 0; for (var j = 0; j < bbuf.length; j++) { var v = (bbuf[j] - 128) / 128; s2 += v * v; }
+      rms = Math.sqrt(s2 / bbuf.length);
+    }
+    lastRms = rms;
+    smooth = smooth * 0.78 + rms * 0.22;
+    if (onLevel) {
+      try { onLevel(StudioAudio.isGuarded() ? 0 : smooth, lastRms); } catch (e) {}
+    }
+  }
+
+  function start(cb) {
+    onLevel = cb || null;
+    if (active) return Promise.resolve(true);
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return Promise.reject(new Error('mic-unsupported'));
+    return navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: false } })
+      .then(function (st) {
+        stream = st;
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) throw new Error('audio-unsupported');
+        ctx = new AC();
+        var src = ctx.createMediaStreamSource(st);
+        analyser = ctx.createAnalyser();
+        analyser.fftSize = 1024;
+        analyser.smoothingTimeConstant = 0.6;
+        src.connect(analyser);
+        fbuf = new Float32Array(analyser.fftSize);
+        bbuf = new Uint8Array(analyser.fftSize);
+        freqArr = new Uint8Array(analyser.frequencyBinCount);
+        active = true; smooth = 0; lastRms = 0;
+        if (ctx.state === 'suspended') { try { ctx.resume(); } catch (e) {} }
+        loop();
+        return true;
+      });
+  }
+  function stop() {
+    active = false;
+    if (raf) cancelAnimationFrame(raf);
+    raf = 0; onLevel = null;
+    try { if (stream) stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {}
+    try { if (ctx) ctx.close(); } catch (e) {}
+    stream = null; ctx = null; analyser = null; smooth = 0; lastRms = 0;
+  }
+  function getFreq() {
+    if (!analyser || !freqArr) return null;
+    try { analyser.getByteFrequencyData(freqArr); } catch (e) { return null; }
+    return freqArr;
+  }
+  return {
+    start: start, stop: stop, getFreq: getFreq,
+    level: function () { return smooth; }, rms: function () { return lastRms; },
+    isActive: function () { return active; }
+  };
+})();
+
+/* --------------------------------------------------------------------------
+   7) AI HOOK — optional, client-only Gemini/OpenAI key (off by default)
+      Key is stored only in this browser's localStorage. Never sent anywhere
+      unless the user clicks the optional "AI 심화 코칭" button themselves.
+   -------------------------------------------------------------------------- */
+var AIHook = (function () {
+  var KEY = 'speech_ai_hook_v1';
+  var listeners = [];
+  function get() {
+    try { var d = JSON.parse(localStorage.getItem(KEY) || 'null'); if (d && d.key) return d; } catch (e) {}
+    return null;
+  }
+  function readStatus() {
+    var c = get();
+    var el = document.getElementById('aiStatus');
+    if (!el) return;
+    if (c) {
+      el.textContent = '상태: 연결됨 — ' + (c.provider === 'openai' ? 'OpenAI' : 'Google Gemini') + ' (키는 이 브라우저에만 저장됨)';
+      el.classList.add('on');
+    } else {
+      el.textContent = '상태: 연결 안 됨 — 로컬 분석만 사용 중';
+      el.classList.remove('on');
+    }
+  }
+  function paint() {
+    var c = get();
+    var prov = document.getElementById('aiProvider');
+    var keyEl = document.getElementById('aiKey');
+    if (prov && c) prov.value = c.provider;
+    if (keyEl) keyEl.value = c ? c.key : '';
+    readStatus();
+    for (var i = 0; i < listeners.length; i++) { try { listeners[i](available()); } catch (e) {} }
+  }
+  function available() { return !!get(); }
+  function init() {
+    var save = document.getElementById('aiSave');
+    var clr = document.getElementById('aiClear');
+    if (save) save.addEventListener('click', function () {
+      var p = document.getElementById('aiProvider');
+      var k = document.getElementById('aiKey');
+      var v = (k && k.value ? k.value.trim() : '');
+      if (!v) { U.showBanner('API 키를 입력해 주세요', 'warn'); return; }
+      try { localStorage.setItem(KEY, JSON.stringify({ provider: p ? p.value : 'gemini', key: v })); } catch (e) {}
+      StudioAudio.ping(880, 0.3, 0.14, 'bell', 0.2);
+      paint();
+      U.showBanner('AI 키를 이 브라우저에만 저장했습니다', 'good');
+    });
+    if (clr) clr.addEventListener('click', function () {
+      try { localStorage.removeItem(KEY); } catch (e) {}
+      paint();
+      U.showBanner('AI 키를 지웠습니다 — 로컬 분석만 사용합니다', '');
+    });
+    paint();
+  }
+  function onAvailability(fn) { listeners.push(fn); }
+
+  function ask(prompt) {
+    var c = get();
+    if (!c) return Promise.reject(new Error('no-key'));
+    var p;
+    if (c.provider === 'openai') {
+      p = fetch('https://api.openai.com/v1/chat/completions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + c.key },
+        body: JSON.stringify({ model: 'gpt-4o-mini', temperature: 0.5, messages: [{ role: 'user', content: prompt }] })
+      }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(function (d) { return (d.choices && d.choices[0] && d.choices[0].message && d.choices[0].message.content) || ''; });
+    } else {
+      p = fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=' + encodeURIComponent(c.key), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+      }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(function (d) {
+          try { return d.candidates[0].content.parts.map(function (x) { return x.text || ''; }).join(''); } catch (e) { return ''; }
+        });
+    }
+    return p.then(function (txt) {
+      if (!txt) throw new Error('empty');
+      return txt;
+    });
+  }
+
+  /* bind a "AI 심화 코칭 (선택)" button — hidden unless a key is saved */
+  function bindCoach(btnId, outId, buildPrompt) {
+    var btn = document.getElementById(btnId);
+    var out = document.getElementById(outId);
+    if (!btn || !out) return;
+    function sync() { btn.hidden = !available(); }
+    onAvailability(sync); sync();
+    btn.addEventListener('click', function () {
+      if (!available()) return;
+      btn.disabled = true;
+      out.hidden = false;
+      out.textContent = 'AI 코칭을 생성하는 중입니다…';
+      StudioAudio.tap();
+      var pr;
+      try { pr = ask(buildPrompt()); } catch (e) { pr = Promise.reject(e); }
+      pr.then(function (txt) {
+        out.textContent = '';
+        var head = document.createElement('div'); head.className = 'ai-out-head';
+        head.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.4L19 10l-5.2 1.6L12 17l-1.8-5.4L5 10l5.2-1.6z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg>AI 심화 코칭 (사용자 선택 · 실시간 LLM)';
+        out.appendChild(head);
+        var body = document.createElement('div'); body.textContent = txt; out.appendChild(body);
+        btn.disabled = false;
+      }).catch(function (err) {
+        out.textContent = 'AI 코칭을 받지 못했습니다 (' + (err && err.message ? err.message : '오류') + '). 키와 네트워크를 확인하거나, 로컬 분석 결과를 그대로 활용해 주세요.';
+        btn.disabled = false;
+      });
+    });
+  }
+
+  return { init: init, get: get, available: available, ask: ask, paint: paint, onAvailability: onAvailability, bindCoach: bindCoach, readStatus: readStatus };
+})();
+
+/* --------------------------------------------------------------------------
+   8) U — shared tiny helpers
+   -------------------------------------------------------------------------- */
+var U = (function () {
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  /* Korean syllable-ish count: Hangul + alphanumerics */
+  function sylCount(text) {
+    var t = String(text || '').replace(/\[[^\]]*\]/g, '');
+    var m = t.match(/[\uAC00-\uD7A3]|[A-Za-z0-9]/g);
+    return m ? m.length : 0;
+  }
+  function splitSentences(text) {
+    var t = String(text || '').replace(/\n+/g, '. ');
+    var out = [], cur = '';
+    for (var i = 0; i < t.length; i++) {
+      var ch = t.charAt(i);
+      cur += ch;
+      var isEnd = ('。！？!?'.indexOf(ch) >= 0) || (ch === '.' && (i + 1 >= t.length || /\s/.test(t.charAt(i + 1))));
+      if (isEnd) { out.push(cur); cur = ''; }
+    }
+    if (cur.trim()) out.push(cur);
+    var res = [];
+    for (var j = 0; j < out.length; j++) {
+      var s = out[j].replace(/^[\s·•\-–—]+/, '').replace(/\s+$/, '').trim();
+      if (s.replace(/[.\s!?。！？]/g, '').length > 1) res.push(s);
+    }
+    return res;
+  }
+  function escRe(s) { return String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+  function showBanner(msg, cls) {
+    var b = document.getElementById('banner');
+    if (!b) return;
+    b.textContent = msg;
+    b.className = 'banner show' + (cls ? ' ' + cls : '');
+    clearTimeout(showBanner._t);
+    showBanner._t = setTimeout(function () { b.className = 'banner'; }, 2600);
+  }
+  function rankOf(score) {
+    if (score >= 90) return 'S';
+    if (score >= 80) return 'A';
+    if (score >= 68) return 'B';
+    return 'C';
+  }
+  function rankColor(rank) {
+    return rank === 'S' ? '#ffe6b8' : rank === 'A' ? '#f5c469' : rank === 'B' ? '#67e8f9' : '#fb7185';
+  }
+  function fitCanvas(canvas) {
+    var dpr = Math.min(window.devicePixelRatio || 1, 3);
+    var rect = canvas.getBoundingClientRect();
+    var w = Math.max(1, Math.round(rect.width)), h = Math.max(1, Math.round(rect.height));
+    if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+      canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+    }
+    var c = canvas.getContext('2d');
+    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx: c, w: w, h: h, dpr: dpr };
+  }
+  function nowMs() { return (window.performance && performance.now) ? performance.now() : Date.now(); }
+  return { $: $, esc: esc, clamp: clamp, sylCount: sylCount, splitSentences: splitSentences, escRe: escRe, showBanner: showBanner, rankOf: rankOf, rankColor: rankColor, fitCanvas: fitCanvas, nowMs: nowMs };
+})();
+
+document.addEventListener('DOMContentLoaded', function () {
+  var av = document.getElementById('aurora');
+  if (av) { try { Aurora.init(av); } catch (e) {} }
+  SoundUI.init();
+  SpeechName.init();
+  AIHook.init();
+  document.addEventListener('pointerdown', function once() { StudioAudio.unlock(); document.removeEventListener('pointerdown', once); }, { passive: true });
+});
+
+/* ==========================================================================
+   04 · 위기 대응 말실수 레이더 — crisis-radar page runtime
+   ========================================================================== */
+(function () {
+  'use strict';
+  var $ = U.$;
+
+  var CATS = [
+    { id: 'avoid', label: '책임 회피', color: '#fb7185', tag: 'crimson' },
+    { id: 'emotion', label: '감정 자극', color: '#fbbf24', tag: 'amber' },
+    { id: 'ambiguity', label: '이중 해석', color: '#818cf8', tag: 'violet' },
+    { id: 'facts', label: '수치·팩트 누락', color: '#06b6d4', tag: 'cyan' },
+    { id: 'metaphor', label: '부적절한 비유', color: '#f472b6', tag: 'pink' }
+  ];
+  function catInfo(id) { for (var i = 0; i < CATS.length; i++) if (CATS[i].id === id) return CATS[i]; return CATS[0]; }
+
+  var CASES = [
+    {
+      id: 'outage', no: '01', title: '서비스 대규모 장애',
+      context: '결제·예약 시스템이 6시간 동안 멈췄습니다. 지금 첫 공식 입장을 발표해야 합니다.',
+      sample: '어제 오후부터 일부 시스템에 불편이 있었습니다. 아마도 서버 증설 과정에서 생긴 일시적 오류로 보이며, 담당 부서에서 확인 중입니다. 큰 문제는 아니고, 일부 고객님께만 영향이 있던 것으로 알고 있습니다. 일단 긍정적으로 검토 중이며, 자세한 내용은 추후 다시 말씀드리겠습니다.',
+      model: '어제 오후 2시부터 6시간 동안 결제가 멈춰 국민 여러분께 큰 불편을 드렸습니다. 진심으로 사과드립니다. 원인은 서버 증설 작업 중 점검 절차를 건너뛴 데 있었습니다. 오늘 안으로 24시간 비상 대응 체계를 가동하고, 일주일 안에 원인 보고서를 투명하게 공개하겠습니다.'
+    },
+    {
+      id: 'safety', no: '02', title: '현장 안전사고',
+      context: '공사 현장에서 작업자 2명이 다치는 사고가 났습니다. 현장 책임자로서 브리핑을 해야 합니다.',
+      sample: '이번 사고는 예기치 못한 상황이었습니다. 현장에서는 원래 안전 수칙을 지키고 있었고, 담당자가 확인 중에 있습니다. 일부 작업자분들의 부주의가 아니었나 생각합니다. 조사 결과를 기다려 주시면 말씀드리겠습니다.',
+      model: '오늘 오전 10시, 저희 현장에서 작업자 두 분이 다치셨습니다. 책임을 통감합니다. 즉시 작업을 중단했고, 병원 치료와 가족 지원을 끝까지 하겠습니다. 오늘 중으로 사고 경위를 조사해 일주일 안에 결과와 재발 방지 대책을 공개하겠습니다.'
+    },
+    {
+      id: 'ethics', no: '03', title: '임직원 윤리 논란',
+      context: '임원이 협력업체에서 고가 선물을 받았다는 보도가 나왔습니다. 해명이 필요합니다.',
+      sample: '해당 건은 개인적인 친분에 따른 것이었고, 대가성은 전혀 없습니다. 일단 사실관계를 확인 중이며, 문제가 있다면 그때 다시 말씀드리겠습니다. 어떤 일이 있어도 회사가 관리 감독을 못 했을 리는 없습니다.',
+      model: '보도된 내용을 확인했습니다. 먼저 관리 감독을 충분히 하지 못한 책임을 통감합니다. 해당 임원은 오늘부터 업무에서 배제했고, 외부 기관에 조사를 의뢰했습니다. 일주일 안에 조사 결과와 징계 기준을 투명하게 공개하겠습니다.'
+    },
+    {
+      id: 'budget', no: '04', title: '예산 유용 의혹',
+      context: '사업 예산 32억 원이 목적 외로 쓰였다는 의혹이 제기됐습니다. 어떻게 답하시겠습니까?',
+      sample: '그 예산은 원래 그런 용도로 쓰일 수 있는 돈이었습니다. 솔직히 일부 착오가 있었을 뿐, 횡령은 아닙니다. 예전에도 비슷한 방식으로 집행해 왔고, 담당자가 정리하고 있습니다. 아마도 오해일 거라고 생각합니다.',
+      model: '32억 원 중 4억 8천만 원이 목적 외로 집행된 사실을 확인했습니다. 변명하지 않겠습니다. 즉시 집행을 중단하고 회수 절차에 들어갔습니다. 이번 주 안에 전수 조사를 마치고, 다음 주 국회에 결과를 제출하겠습니다.'
+    },
+    {
+      id: 'breach', no: '05', title: '고객 데이터 유출',
+      context: '고객 18만 명의 개인정보가 유출된 것이 확인됐습니다. 고객에게 직접 설명해야 합니다.',
+      sample: '일부 고객 정보가 유출된 것으로 파악되고 있습니다. 아마도 외부 해킹일 가능성이 있고, 아직 정확한 규모는 확인 중입니다. 크게 걱정하실 필요는 없고, 비밀번호를 바꾸시면 대부분 괜찮을 겁니다.',
+      model: '고객 18만 명의 이름과 연락처가 유출된 것을 확인했습니다. 진심으로 사과드립니다. 즉시 해당 접속을 차단했고, 오늘 중으로 모든 고객께 개별 안내 문자를 보내드립니다. 일주일 안에 원인과 재발 방지 대책을 투명하게 공개하겠습니다.'
+    }
+  ];
+
+  /* ---------------- risk lexicon ---------------- */
+  var RISK = [
+    /* 책임 회피 */
+    { cat: 'avoid', re: /아마도/g, w: 2, why: '“아마도”는 확인하지 않은 추측으로, “확인도 안 했다”는 기사로 이어집니다.', fix: '“원인은 ○○로 확인됐습니다.”처럼 확인된 사실만 말하십시오.' },
+    { cat: 'avoid', re: /것으로\s*(보입니다|보이며|보인다|알고\s*있습니다|파악됩니다|파악되고\s*있습니다)/g, term: '것으로 보입니다', w: 2, why: '“것으로 보입니다”는 추측 표현입니다. 위기 상황에서는 ‘확인 결과’만이 방어가 됩니다.', fix: '“확인 결과 ○○입니다.”로 단언하십시오.' },
+    { cat: 'avoid', re: /파악되고\s*있습니다|파악됩니다/g, term: '파악되고 있습니다', w: 2, why: '“파악되고 있습니다”는 규모조차 모른다는 인상을 줍니다.', fix: '“현재 확인된 피해는 ○○명입니다.”처럼 숫자로 말하십시오.' },
+    { cat: 'avoid', re: /확인\s*중/g, term: '확인 중', w: 2, why: '“확인 중”은 이미 확인한 사실까지 흐립니다.', fix: '“확인된 내용은 ○○이고, 나머지는 ○○까지 확인해 말씀드리겠습니다.”' },
+    { cat: 'avoid', re: /담당\s*(부서|자)(가|는|에서|의)?/g, term: '담당 부서', w: 2, why: '“담당 부서”에게 미루는 순간 책임자로서의 신뢰가 떨어집니다.', fix: '“제가 직접 확인하고 책임지겠습니다.”' },
+    { cat: 'avoid', re: /일부(의|만|는)?/g, term: '일부', w: 1.5, why: '“일부”는 피해 규모를 축소해 보이게 합니다.', fix: '“고객 18만 명”처럼 규모를 숫자로 밝히십시오.' },
+    { cat: 'avoid', re: /큰\s*문제는\s*아니(고|며|라|라는|었습니다)?/g, term: '큰 문제는 아니', w: 2.5, why: '“큰 문제는 아니다”는 피해를 축소하는 표현으로, 분노를 키웁니다.', fix: '“국민 여러분께 큰 불편을 드렸습니다.”로 피해를 인정하십시오.' },
+    { cat: 'avoid', re: /걱정하실\s*필요는\s*없/g, term: '걱정하실 필요는 없', w: 2.5, why: '“걱정하실 필요는 없다”는 피해자에게 하지 말아야 할 말입니다.', fix: '“우려하시는 부분에 대해 지금 확인된 내용을 말씀드리겠습니다.”' },
+    { cat: 'avoid', re: /기다려\s*주시면|기다려\s*주십시오|기다려\s*주세요/g, term: '기다려 주시면', w: 1.5, why: '“기다려 달라”는 말은 답을 미루는 표현입니다.', fix: '“지금 확인된 내용부터 말씀드리겠습니다.”' },
+    { cat: 'avoid', re: /다시\s*말씀드리겠습니다|다시\s*말씀드리/g, term: '다시 말씀드리겠습니다', w: 1.5, why: '“다시 말씀드리겠습니다”는 지금 답하지 않겠다는 뜻으로 읽힙니다.', fix: '오늘 발표에서 확인된 사실과 조치부터 모두 말하십시오.' },
+    { cat: 'avoid', re: /예전에도|예전부터/g, term: '예전에도', w: 1.5, why: '“예전에도”는 관행이라는 변명으로 들립니다.', fix: '“이번에 바로잡겠습니다.”로 현재형으로 말하십시오.' },
+    { cat: 'avoid', re: /원래/g, term: '원래', w: 1.5, why: '“원래”는 개선 의지가 없다는 뜻으로 들립니다.', fix: '“원래의 기준이 이랬지만, 이번에 바꾸겠습니다.”' },
+    { cat: 'avoid', re: /어쩔\s*수\s*없/g, term: '어쩔 수 없', w: 2, why: '“어쩔 수 없었다”는 체념은 무책임으로 읽힙니다.', fix: '“막을 수 있었던 부분은 제가 책임지겠습니다.”' },
+    { cat: 'avoid', re: /불가피/g, term: '불가피', w: 1.5, why: '“불가피했다”는 변명으로 들립니다.', fix: '“막을 수 있었던 부분을 먼저 인정합니다.”' },
+    { cat: 'avoid', re: /개인적인\s*친분|친분/g, term: '개인적인 친분', w: 1.5, why: '“개인적 친분”은 사실관계 확인 전의 변명으로 들립니다.', fix: '“사실관계를 확인해 바로 말씀드리겠습니다.”' },
+    { cat: 'avoid', re: /오해/g, term: '오해', w: 1.5, why: '“오해”는 국민이 잘못 이해했다는 식의 표현입니다.', fix: '“저희 설명이 부족했습니다.”' },
+    { cat: 'avoid', re: /착오/g, term: '착오', w: 1.5, why: '“착오”는 잘못을 가볍게 축소하는 말입니다.', fix: '“저희 잘못이었습니다. 즉시 바로잡겠습니다.”' },
+    { cat: 'avoid', re: /그때|추후|나중에/g, term: '그때', w: 1, why: '“그때 다시”는 답을 뒤로 미루는 표현입니다.', fix: '오늘 밝힐 수 있는 범위와 기한을 함께 말하십시오.' },
+    { cat: 'avoid', re: /정리하고\s*있습니다|정리\s*중/g, term: '정리하고 있습니다', w: 1.5, why: '“정리 중”은 이미 드러난 사실마저 흐립니다.', fix: '“확인된 내용은 ○○입니다.”' },
+    { cat: 'avoid', re: /횡령은\s*아닙니다|횡령은\s*아니/g, term: '횡령은 아닙니다', w: 1.5, why: '부인만 앞세우면 의혹이 더 커집니다.', fix: '“목적 외 집행이 확인됐습니다. 즉시 회수하겠습니다.”' },
+    { cat: 'avoid', re: /못\s*했을\s*리는\s*없/g, term: '못 했을 리는 없', w: 1.5, why: '강한 부정은 오히려 의혹을 키웁니다.', fix: '“관리 감독을 충분히 하지 못한 책임을 통감합니다.”' },
+    { cat: 'avoid', re: /대가성은\s*전혀\s*없/g, term: '대가성은 전혀 없', w: 1, why: '사실관계 확인 전 단정은 역풍을 부릅니다.', fix: '“확인 결과를 ○○까지 투명하게 공개하겠습니다.”' },
+
+    /* 감정 자극 */
+    { cat: 'emotion', re: /부주의/g, term: '부주의', w: 2, why: '피해자 탓으로 들려 국민의 반감을 삽니다.', fix: '“저희 관리 책임이었습니다.”' },
+    { cat: 'emotion', re: /말도\s*안/g, term: '말도 안', w: 2, why: '감정 표현은 상황을 더 자극합니다.', fix: '“사실과 다릅니다. 근거는 ○○입니다.”로 차분하게.' },
+    { cat: 'emotion', re: /터무니없/g, term: '터무니없', w: 2, why: '감정 표현은 상황을 더 자극합니다.', fix: '“확인된 사실만 말씀드리겠습니다.”' },
+    { cat: 'emotion', re: /황당/g, term: '황당', w: 2, why: '감정 표현은 상황을 더 자극합니다.', fix: '“확인된 사실만 말씀드리겠습니다.”' },
+    { cat: 'emotion', re: /참담/g, term: '참담', w: 1.5, why: '감정적 단어는 역풍의 빌미가 됩니다.', fix: '사실과 대책만 담담히 말하십시오.' },
+    { cat: 'emotion', re: /한심/g, term: '한심', w: 2, why: '상대를 깎아내리는 말은 곧 역공의 재료가 됩니다.', fix: '“지적을 겸허히 받아들이겠습니다.”' },
+    { cat: 'emotion', re: /어이가/g, term: '어이가', w: 2, why: '감정 표현은 상황을 더 자극합니다.', fix: '“그렇게 보실 수 있습니다. 다만 사실은 ○○입니다.”' },
+    { cat: 'emotion', re: /억울|분통|짜증|화가\s*나/g, term: '억울', w: 1.5, why: '억울함 호소는 해명이 아니라 하소연으로 들립니다.', fix: '근거 자료로 반박하십시오.' },
+    { cat: 'emotion', re: /거짓|가짜|루머|음모|정치적\s*공세|악의/g, term: '음모·정쟁 표현', w: 1.5, why: '음모·정쟁 프레임은 여론을 더 악화시킵니다.', fix: '“사실관계와 조치만 말씀드리겠습니다.”' },
+    { cat: 'emotion', re: /과민|흥분|감정적|오버/g, term: '과민', w: 1.5, why: '국민의 반응을 평가하는 표현은 금기입니다.', fix: '“우려가 크다는 점을 충분히 이해합니다.”' },
+    { cat: 'emotion', re: /무책임|관심\s*종자|어그로/g, term: '무책임', w: 1.5, why: '상대를 향한 공격은 곧 역풍으로 돌아옵니다.', fix: '“저희 조치가 부족했습니다.”' },
+
+    /* 이중 해석 */
+    { cat: 'ambiguity', re: /원칙적으로/g, term: '원칙적으로', w: 1.5, why: '“원칙적으로” 뒤에는 예외가 붙기 마련입니다.', fix: '원칙과 예외를 숫자로 나눠 말하십시오.' },
+    { cat: 'ambiguity', re: /검토\s*(하겠|중|해\s*보겠)/g, term: '검토하겠', w: 1.5, why: '“검토”는 기한이 없으면 결정을 미루겠다는 뜻으로 읽힙니다.', fix: '“○○까지 확정해 발표하겠습니다.”' },
+    { cat: 'ambiguity', re: /노력하겠|최선을\s*다하겠/g, term: '노력하겠', w: 1.5, why: '“노력”은 결과를 약속하지 않습니다.', fix: '“○○까지 ○○를 하겠습니다”라는 행동과 기한으로 바꾸십시오.' },
+    { cat: 'ambiguity', re: /가능한\s*범위|가능하면/g, term: '가능한 범위', w: 1.5, why: '“가능한 범위”는 책임의 한계를 미리 그어 둡니다.', fix: '“최선의 범위가 아니라 ○○까지 하겠습니다.”' },
+    { cat: 'ambiguity', re: /대체로|대부분|거의|어느\s*정도/g, term: '대부분', w: 1, why: '“대부분”은 정확한 피해 규모를 흐립니다.', fix: '숫자로 정확히 밝히십시오.' },
+    { cat: 'ambiguity', re: /긍정적으로\s*(검토|고려)/g, term: '긍정적 검토', w: 2, why: '“긍정적 검토”는 결정을 유보한 표현입니다.', fix: '“찬성합니다” 또는 “○○하겠습니다”로 입장을 밝히십시오.' },
+    { cat: 'ambiguity', re: /논의해\s*보겠|협의해\s*보겠/g, term: '논의해 보겠', w: 1.5, why: '누구와 언제인지가 빠지면 회피로 들립니다.', fix: '“○○과 ○○까지 협의해 확정하겠습니다.”' },
+    { cat: 'ambiguity', re: /상황에\s*따라|유동적|탄력적/g, term: '상황에 따라', w: 1.5, why: '“상황에 따라”는 기준이 없다는 뜻으로 읽힙니다.', fix: '기준과 시점을 숫자로 못 박으십시오.' },
+    { cat: 'ambiguity', re: /할\s*수\s*있으면|할\s*수도/g, term: '할 수 있으면', w: 1.5, why: '조건부 표현은 책임 회피로 비칩니다.', fix: '“반드시 ○○하겠습니다.”' },
+    { cat: 'ambiguity', re: /관련\s*기관과\s*협의|관계\s*기관과\s*협의/g, term: '관련 기관과 협의', w: 1.5, why: '“협의”만 말하면 누가 결정하는지가 사라집니다.', fix: '“○○ 기관과 ○○까지 협의해 결과를 공개하겠습니다.”' },
+    { cat: 'ambiguity', re: /고려\s*중|생각\s*중/g, term: '고려 중', w: 1.5, why: '“고려 중”은 결정을 미루겠다는 신호입니다.', fix: '기한과 기준을 함께 밝히십시오.' },
+    { cat: 'ambiguity', re: /세부\s*내용은|자세한\s*내용은/g, term: '세부 내용은', w: 1.5, why: '“세부 내용은 추후”는 핵심을 비워 둡니다.', fix: '지금 공개할 수 있는 핵심 수치부터 말하십시오.' },
+    { cat: 'ambiguity', re: /일단/g, term: '일단', w: 1, why: '“일단”은 우선순위 없이 뒤로 미루는 말로 들립니다.', fix: '“우선 ○○부터 하겠습니다.”로 순서를 명시하십시오.' },
+
+    /* 수치·팩트 누락 (단어) */
+    { cat: 'facts', re: /많은\s*(고객|시민|국민|분들|피해|고객님)/g, term: '많은 고객', w: 1.5, why: '“많은”은 규모를 흐리는 표현입니다.', fix: '“고객 18만 명”처럼 숫자로 말하십시오.' },
+    { cat: 'facts', re: /다수|상당수|여러\s*(명|곳|건|고객)/g, term: '다수', w: 1.5, why: '“다수”는 규모를 흐리는 표현입니다.', fix: '정확한 수치로 말하십시오.' },
+
+    /* 부적절한 비유 */
+    { cat: 'metaphor', re: /전쟁(터)?/g, term: '전쟁', w: 1.5, why: '과격한 비유는 사안을 과장하고 불안을 키웁니다.', fix: '담담한 사실 언어로 바꾸십시오.' },
+    { cat: 'metaphor', re: /폭탄/g, term: '폭탄', w: 1.5, why: '과격한 비유는 사안을 과장합니다.', fix: '사실과 수치로 말하십시오.' },
+    { cat: 'metaphor', re: /지옥/g, term: '지옥', w: 2, why: '과격한 비유는 사안을 과장합니다.', fix: '사실과 수치로 말하십시오.' },
+    { cat: 'metaphor', re: /재앙/g, term: '재앙', w: 1.5, why: '과장된 단어는 공포를 키웁니다.', fix: '피해 규모와 조치로 말하십시오.' },
+    { cat: 'metaphor', re: /코미디|연극/g, term: '코미디', w: 1.5, why: '조롱하는 비유는 진정성을 의심받게 합니다.', fix: '사과와 대책만 담담히 말하십시오.' },
+    { cat: 'metaphor', re: /쇼(로|처럼|가|를|입니다)/g, term: '쇼', w: 1.5, why: '“쇼”라는 표현은 진정성을 의심받게 합니다.', fix: '구체적 조치로 보여 주십시오.' },
+    { cat: 'metaphor', re: /장난(이|처럼|으로|입니다|치고)/g, term: '장난', w: 1.5, why: '가벼운 비유는 사안의 무게를 떨어뜨립니다.', fix: '사안의 중대성을 인정하는 표현으로 바꾸십시오.' },
+    { cat: 'metaphor', re: /게임(이|처럼|으로)/g, term: '게임', w: 1, why: '가벼운 비유는 신뢰를 깎습니다.', fix: '사실과 조치로 말하십시오.' },
+    { cat: 'metaphor', re: /홍역|초토화|화룡점정|사상\s*초유|역대급/g, term: '과장 표현', w: 1.5, why: '과장된 수식어는 오히려 신뢰를 깎습니다.', fix: '수치와 사실만 남기십시오.' },
+    { cat: 'metaphor', re: /완벽하게|100%|완전히/g, term: '완벽하게', w: 1, why: '“완벽하게”는 검증할 수 없는 단정입니다.', fix: '“현재까지 ○○% 확인됐습니다”처럼 측정 가능한 수치로.' },
+    { cat: 'metaphor', re: /절대(로)?|결코/g, term: '절대', w: 1, why: '단정 부정은 역공의 재료가 됩니다.', fix: '“데이터로 보여 드리겠습니다.”' }
+  ];
+
+  /* ---------------- empathetic / accountable lexicon (emerald) ---------------- */
+  var GOOD = [
+    { re: /진심으로\s*사과(드립|드리|합)/g, term: '진심으로 사과' },
+    { re: /사과드립|사과합|사과드리|사과의\s*말씀/g, term: '사과드립니다' },
+    { re: /고개\s*숙/g, term: '고개 숙여' },
+    { re: /송구/g, term: '송구합니다' },
+    { re: /책임을\s*통감|통감/g, term: '책임을 통감' },
+    { re: /책임지겠|책임이\s*있|제\s*책임|저의\s*책임|책임입니다/g, term: '책임지겠습니다' },
+    { re: /즉시|바로|당장/g, term: '즉시' },
+    { re: /오늘\s*(안|중|부터)|이번\s*주\s*(안|내|까지)|다음\s*주|일주일\s*(안|내|뒤|까지)?|2주\s*(안|내|뒤|까지)?|한\s*달\s*(안|내|뒤|까지)?|당일/g, term: '기한 명시' },
+    { re: /재발\s*방지|재발하지\s*않|재발\s*없/g, term: '재발 방지' },
+    { re: /투명하게|투명한/g, term: '투명하게' },
+    { re: /공개하겠|공개합니다|공개할/g, term: '공개하겠습니다' },
+    { re: /확인했습니다|확인했고|확인됐|확인되었|확인한/g, term: '확인했습니다' },
+    { re: /변명하지\s*않|변명\s*없/g, term: '변명하지 않겠습니다' },
+    { re: /전수\s*조사|조사(에|를)\s*(들어|의뢰|착수)|조사하겠|외부\s*기관/g, term: '조사 실시' },
+    { re: /회수|환급|보상|치료|지원하겠|지원을|차단|중단|배제|접수|안내\s*문자|개별\s*안내|비상\s*대응|병원\s*치료|가족\s*지원/g, term: '구체적 조치' },
+    { re: /끝까지|최우선/g, term: '끝까지' },
+    { re: /원인\s*보고서|경위를?\s*조사|결과와\s*(대책|재발)/g, term: '원인·대책 공개' }
+  ];
+
+  var state = {
+    caseIndex: 0, custom: null, mode: 'mic',
+    running: false, total: 30, timerStart: 0, elapsed: 0, timedValid: false, lastTickSec: 99,
+    rec: null, recActive: false, listening: false,
+    analysis: null, scanBoost: 0, scanFlashUntil: 0, evaluated: false, lastFlags: []
+  };
+
+  /* dom */
+  var caseGrid, caseContext, loadSampleBtn, loadModelBtn;
+  var radarModeMic, radarModeType, radarModeHint, radarTime, radarTimeWrap, radarFill, talkBtn, radarText, radarNotice, scanBtn, clearBtn;
+  var radarStatusRow, radarStatus, radarCanvas, radarLegend;
+  var trustIndex, trustBar, trustVerdict, statRisk, statGood, statNum, statTime, annotated, flagList, diagCount;
+  var resultCard, resName, resBadges, resTip;
+
+  function initDom() {
+    caseGrid = $('caseGrid'); caseContext = $('caseContext'); loadSampleBtn = $('loadSampleBtn'); loadModelBtn = $('loadModelBtn');
+    radarModeMic = $('radarModeMic'); radarModeType = $('radarModeType'); radarModeHint = $('radarModeHint');
+    radarTime = $('radarTime'); radarTimeWrap = $('radarTimeWrap'); radarFill = $('radarFill'); talkBtn = $('talkBtn');
+    radarText = $('radarText'); radarNotice = $('radarNotice'); scanBtn = $('scanBtn'); clearBtn = $('clearBtn');
+    radarStatusRow = $('radarStatusRow'); radarStatus = $('radarStatus'); radarCanvas = $('radarCanvas'); radarLegend = $('radarLegend');
+    trustIndex = $('trustIndex'); trustBar = $('trustBar'); trustVerdict = $('trustVerdict');
+    statRisk = $('statRisk'); statGood = $('statGood'); statNum = $('statNum'); statTime = $('statTime');
+    annotated = $('annotated'); flagList = $('flagList'); diagCount = $('diagCount');
+    resultCard = $('resultCard'); resName = $('resName'); resBadges = $('resBadges'); resTip = $('resTip');
+  }
+
+  function currentCase() {
+    if (state.caseIndex === -1) return state.custom || { id: 'custom', title: '직접 작성', context: '상황 설명 없이 자유롭게 발표문을 쓰거나 말해 보세요.', sample: '', model: '' };
+    return CASES[state.caseIndex] || CASES[0];
+  }
+
+  /* ---------------- matching ---------------- */
+  function matchRisk(text) {
+    var out = [];
+    for (var i = 0; i < RISK.length; i++) {
+      var r = RISK[i]; r.re.lastIndex = 0; var m;
+      while ((m = r.re.exec(text))) {
+        out.push({ start: m.index, end: m.index + m[0].length, text: m[0], term: r.term || m[0], cat: r.cat, w: r.w, why: r.why, fix: r.fix });
+        if (m.index === r.re.lastIndex) r.re.lastIndex++;
+      }
+    }
+    out.sort(function (a, b) { return a.start - b.start || (b.end - b.start) - (a.end - a.start); });
+    var res = [], lastEnd = -1;
+    for (var k = 0; k < out.length; k++) if (out[k].start >= lastEnd) { res.push(out[k]); lastEnd = out[k].end; }
+    return res;
+  }
+  function matchGood(text, blocked) {
+    var out = [];
+    for (var i = 0; i < GOOD.length; i++) {
+      var g = GOOD[i]; g.re.lastIndex = 0; var m;
+      while ((m = g.re.exec(text))) {
+        var st = m.index, en = m.index + m[0].length, ok = true;
+        for (var b = 0; b < blocked.length; b++) if (!(en <= blocked[b].start || st >= blocked[b].end)) { ok = false; break; }
+        if (ok) out.push({ start: st, end: en, text: m[0], term: g.term });
+        if (m.index === g.re.lastIndex) g.re.lastIndex++;
+      }
+    }
+    out.sort(function (a, b) { return a.start - b.start || (b.end - b.start) - (a.end - a.start); });
+    var res = [], lastEnd = -1;
+    for (var k = 0; k < out.length; k++) if (out[k].start >= lastEnd) { res.push(out[k]); lastEnd = out[k].end; }
+    return res;
+  }
+
+  /* ---------------- analysis ---------------- */
+  function analyzeCrisis(text) {
+    var t = String(text || '').trim();
+    var res = {
+      empty: !t, trust: 0, rank: 'C', label: '',
+      riskMatches: [], goodMatches: [], notes: [], flags: [],
+      catStats: { avoid: { count: 0, w: 0 }, emotion: { count: 0, w: 0 }, ambiguity: { count: 0, w: 0 }, facts: { count: 0, w: 0 }, metaphor: { count: 0, w: 0 } },
+      totalRisk: 0, goodCount: 0,
+      hasNumber: false, hasScale: false, hasTime: false, hasCause: false,
+      topFix: ''
+    };
+    if (!t) return res;
+
+    var risk = matchRisk(t);
+    var good = matchGood(t, risk);
+
+    /* facts absence checks */
+    var hasNumber = /\d/.test(t);
+    var hasScale = /\d[\d,.]*\s*(명|건|곳|가구|대|개|원|억|조|%|％|퍼센트|분|시간)/.test(t) || /(한|두|세|네|다섯|여섯|일곱|여덟|아홉|열)\s*(명|분|건|곳|가구|대|시간)/.test(t);
+    var hasTime = /(오늘|어제|방금|오전|오후|[0-9]+\s*시|내일|이번\s*주|다음\s*주|일주일|2주|3일|한\s*달|한달|즉시|당장|지금|당일|이달)/.test(t);
+    var hasCause = /(원인|때문|인해|과정에서|작업\s*중|오류|누락|점검|부족|실수|경위|해킹)/.test(t);
+
+    var notes = [];
+    if (!hasScale) notes.push({ cat: 'facts', key: 'scale', term: '피해 규모 누락', w: 1.5, why: '피해 규모가 숫자로 제시되지 않아 “어느 정도인지 모르겠다”는 인상을 줍니다.', fix: '“고객 18만 명”, “6시간”, “32억 원 중 4억 8천만 원”처럼 규모를 숫자로 밝히십시오.' });
+    if (!hasTime) notes.push({ cat: 'facts', key: 'time', term: '시점 누락', w: 1.5, why: '언제 발생했고 언제까지 조치하는지가 없습니다.', fix: '“어제 오후 2시부터 6시간”, “오늘 중”, “일주일 안에”처럼 시점을 못 박으십시오.' });
+    if (!hasCause) notes.push({ cat: 'facts', key: 'cause', term: '원인 설명 누락', w: 1.5, why: '왜 일어났는지에 대한 한 문장이 없으면 “원인도 모르는구나”로 읽힙니다.', fix: '“원인은 ○○ 때문이었습니다”로 한 문장 넣으십시오.' });
+
+    /* category stats */
+    var cs = res.catStats, i;
+    for (i = 0; i < risk.length; i++) { cs[risk[i].cat].count++; cs[risk[i].cat].w += risk[i].w; }
+    for (i = 0; i < notes.length; i++) { cs.facts.count++; cs.facts.w += notes[i].w; }
+
+    var wSum = 0;
+    for (i = 0; i < risk.length; i++) wSum += risk[i].w;
+    for (i = 0; i < notes.length; i++) wSum += notes[i].w;
+    var penalty = wSum * 3.3;
+    var bonus = Math.min(18, good.length * 3.5);
+    var trust = U.clamp(Math.round(100 - penalty + bonus), 0, 100);
+    var label = trust >= 85 ? '신뢰 회복 — 이대로 발표하십시오.'
+      : trust >= 70 ? '양호 — 표현 몇 곳만 다듬으면 됩니다.'
+      : trust >= 50 ? '주의 — 기사 제목이 될 표현이 있습니다.'
+      : '위험 — 그대로 나가면 역풍입니다.';
+
+    /* group risk + notes into flags (in reading order) */
+    var flags = [], groupMap = {}, termToFlag = {};
+    for (i = 0; i < risk.length; i++) {
+      var m = risk[i];
+      var key = m.cat + '|' + m.term;
+      if (groupMap[key] === undefined) {
+        groupMap[key] = flags.length;
+        termToFlag[m.term] = flags.length;
+        flags.push({ term: m.term, cat: m.cat, w: m.w, why: m.why, fix: m.fix, count: 0, first: m.start });
+      }
+      flags[groupMap[key]].count++;
+      m.flagIndex = groupMap[key];
+    }
+    for (i = 0; i < notes.length; i++) {
+      flags.push({ term: notes[i].term, cat: 'facts', w: notes[i].w, why: notes[i].why, fix: notes[i].fix, count: 1, first: 1e9 - 100 + i, isNote: true, flagIndex: flags.length });
+    }
+    /* assign flagIndex for notes */
+    for (i = 0; i < flags.length; i++) flags[i].idx = i;
+
+    res.empty = false; res.trust = trust; res.rank = U.rankOf(trust); res.label = label;
+    res.riskMatches = risk; res.goodMatches = good; res.notes = notes; res.flags = flags;
+    res.totalRisk = risk.length; res.goodCount = good.length;
+    res.hasNumber = hasNumber; res.hasScale = hasScale; res.hasTime = hasTime; res.hasCause = hasCause;
+    res.topFix = flags.length ? flags[0] : null;
+    res.topCat = mostActiveCat(cs);
+    return res;
+  }
+
+  function mostActiveCat(cs) {
+    var best = null, bw = 0;
+    for (var k in cs) if (cs[k].w > bw) { bw = cs[k].w; best = k; }
+    return best;
+  }
+
+  /* ---------------- diagnosis rendering ---------------- */
+  function buildAnnotated(text, a) {
+    var marks = [];
+    var i;
+    for (i = 0; i < a.riskMatches.length; i++) {
+      var m = a.riskMatches[i];
+      marks.push({ start: m.start, end: m.end, cls: 'risk cat-' + m.cat, f: m.flagIndex, title: m.why + ' → ' + m.fix });
+    }
+    for (i = 0; i < a.goodMatches.length; i++) {
+      var g = a.goodMatches[i];
+      marks.push({ start: g.start, end: g.end, cls: 'good', f: -1, title: '책임·공감 표현 — ' + g.term });
+    }
+    marks.sort(function (x, y) { return x.start - y.start || (y.end - y.start) - (x.end - x.start); });
+    var out = '', pos = 0;
+    for (i = 0; i < marks.length; i++) {
+      var k = marks[i];
+      if (k.start < pos) continue;
+      out += U.esc(text.slice(pos, k.start));
+      out += '<mark class="' + k.cls + '"' + (k.f >= 0 ? ' data-f="' + k.f + '"' : '') + ' title="' + U.esc(k.title) + '">' + U.esc(text.slice(k.start, k.end)) + '</mark>';
+      pos = k.end;
+    }
+    out += U.esc(text.slice(pos));
+    return out;
+  }
+
+  function renderFlags(a) {
+    flagList.innerHTML = '';
+    if (a.empty) {
+      flagList.innerHTML = '<div class="flag-ok">아직 스캔한 문장이 없습니다. 예시 문장을 불러오거나 발표문을 입력해 보세요.</div>';
+      return;
+    }
+    if (!a.flags.length) {
+      flagList.innerHTML = '<div class="flag-ok">위험 표현이 감지되지 않았습니다. 책임·공감 표현 ' + a.goodCount + '곳이 신뢰를 받치고 있습니다.</div>';
+      return;
+    }
+    a.flags.forEach(function (f, i) {
+      var ci = catInfo(f.cat);
+      var item = document.createElement('div');
+      item.className = 'flag-item cat-' + f.cat;
+      item.id = 'flag-' + i;
+      item.setAttribute('data-f', String(i));
+      item.innerHTML =
+        '<div class="flag-head" role="button" tabindex="0" aria-expanded="true">' +
+          '<span class="flag-term"><q>' + U.esc(f.term) + '</q></span>' +
+          '<span class="tag ' + ci.tag + '">' + U.esc(ci.label) + '</span>' +
+          (f.count > 1 ? '<span class="flag-count">×' + f.count + '</span>' : '') +
+          (f.isNote ? '<span class="flag-count">문장 점검</span>' : '') +
+          '<span class="flag-caret">접기 ▴</span>' +
+        '</div>' +
+        '<div class="flag-body">' +
+          '<p class="flag-why">' + U.esc(f.why) + '</p>' +
+          '<p class="flag-fix"><b>GOLDEN REPLACEMENT · 골든 리플레이스먼트</b>' + U.esc(f.fix) + '</p>' +
+        '</div>';
+      flagList.appendChild(item);
+    });
+  }
+
+  function renderDiagnosis(a) {
+    state.analysis = a;
+    state.lastFlags = a.flags || [];
+
+    if (a.empty) {
+      trustIndex.textContent = '—';
+      trustBar.style.width = '0%';
+      trustVerdict.textContent = '발표문을 입력하면 신뢰도 지수가 나타납니다.';
+      statRisk.textContent = '0'; statGood.textContent = '0'; statNum.textContent = '—'; statTime.textContent = '—';
+      annotated.innerHTML = '<span class="annot-empty">발표문을 입력하거나 위의 예시를 불러오면, 문장이 위험(붉게)·책임·공감(초록)으로 표시됩니다. 표시된 단어를 누르면 아래 처방으로 안내합니다.</span>';
+      diagCount.textContent = '0 detected';
+      renderFlags(a);
+      updateRadarMeta(a);
+      return;
+    }
+
+    trustIndex.textContent = String(a.trust);
+    trustBar.style.width = a.trust + '%';
+    trustVerdict.textContent = a.label;
+    statRisk.textContent = String(a.totalRisk + a.notes.length);
+    statGood.textContent = String(a.goodCount);
+    statNum.textContent = a.hasScale ? 'OK' : '없음';
+    statTime.textContent = a.hasTime ? 'OK' : '없음';
+    annotated.innerHTML = buildAnnotated(radarText.value, a);
+    var activeCats = 0;
+    for (var k in a.catStats) if (a.catStats[k].count > 0) activeCats++;
+    diagCount.textContent = activeCats ? (activeCats + ' / 5 축 감지 · ' + (a.totalRisk + a.notes.length) + '건') : 'CLEAN · 0 detected';
+    renderFlags(a);
+    updateRadarMeta(a);
+    if (trustIndex) trustIndex.style.color = '';
+  }
+
+  function updateRadarMeta(a) {
+    /* legend */
+    CATS.forEach(function (c) {
+      var el = radarLegend.querySelector('.rl-item[data-cat="' + c.id + '"]');
+      var cnt = document.getElementById('rlCount_' + c.id);
+      if (!el || !cnt) return;
+      var n = a && !a.empty ? a.catStats[c.id].count : 0;
+      cnt.textContent = String(n);
+      el.classList.toggle('on', n > 0);
+    });
+    /* status row */
+    if (state.running) { setRadarStatus('LIVE SCAN — 듣는 중…', 'risk'); return; }
+    if (!a || a.empty) { setRadarStatus('STANDBY — 발표문을 기다리는 중', ''); return; }
+    var cats = 0, total = 0;
+    CATS.forEach(function (c) { cats += a.catStats[c.id].count > 0 ? 1 : 0; total += a.catStats[c.id].count; });
+    if (!cats) setRadarStatus('CLEAN — 위험 신호 없음 · 신뢰도 ' + a.trust, 'clean');
+    else setRadarStatus('DETECTED — ' + cats + '개 축 · ' + total + '건 감지', 'risk');
+  }
+  function setRadarStatus(txt, cls) {
+    radarStatus.textContent = txt;
+    radarStatusRow.className = 'radar-status-row' + (cls ? ' ' + cls : '');
+  }
+
+  /* ---------------- radar canvas ---------------- */
+  function drawRadar(ts, dt) {
+    var f = U.fitCanvas(radarCanvas); var c = f.ctx, w = f.w, h = f.h;
+    c.clearRect(0, 0, w, h);
+    var cx = w / 2, cy = h / 2;
+    var R = Math.min(w * 0.5 - 62, h * 0.5 - 30);
+    if (R < 60) R = 60;
+    var t = ts / 1000;
+    var a = state.analysis;
+
+    /* sweep angle */
+    var speed = 1.15 + state.scanBoost * 7.5;
+    state.sweep = ((state.sweep || 0) + dt * speed) % (Math.PI * 2);
+    state.scanBoost = Math.max(0, state.scanBoost - dt * 2.2);
+
+    /* backdrop disc */
+    var disc = c.createRadialGradient(cx, cy, 0, cx, cy, R);
+    disc.addColorStop(0, 'rgba(6,182,212,.16)');
+    disc.addColorStop(0.65, 'rgba(37,99,235,.08)');
+    disc.addColorStop(1, 'rgba(5,10,24,0)');
+    c.fillStyle = disc; c.beginPath(); c.arc(cx, cy, R, 0, Math.PI * 2); c.fill();
+
+    /* rings */
+    [0.34, 0.67, 1].forEach(function (k, idx) {
+      c.strokeStyle = idx === 2 ? 'rgba(103,232,249,.42)' : 'rgba(103,232,249,.16)';
+      c.lineWidth = idx === 2 ? 1.6 : 1;
+      c.beginPath(); c.arc(cx, cy, R * k, 0, Math.PI * 2); c.stroke();
+    });
+    /* crosshair + diagonal */
+    c.strokeStyle = 'rgba(103,232,249,.10)'; c.lineWidth = 1;
+    c.beginPath(); c.moveTo(cx - R, cy); c.lineTo(cx + R, cy); c.moveTo(cx, cy - R); c.lineTo(cx, cy + R); c.stroke();
+    c.beginPath(); c.moveTo(cx - R * 0.707, cy - R * 0.707); c.lineTo(cx + R * 0.707, cy + R * 0.707); c.moveTo(cx + R * 0.707, cy - R * 0.707); c.lineTo(cx - R * 0.707, cy + R * 0.707); c.stroke();
+
+    /* degree ticks */
+    for (var tg = 0; tg < 72; tg++) {
+      var ang = (tg / 72) * Math.PI * 2;
+      var major = tg % 6 === 0;
+      c.strokeStyle = major ? 'rgba(165,243,252,.32)' : 'rgba(165,243,252,.12)';
+      c.lineWidth = major ? 1.4 : 1;
+      c.beginPath();
+      c.moveTo(cx + Math.cos(ang) * (R - (major ? 8 : 4)), cy + Math.sin(ang) * (R - (major ? 8 : 4)));
+      c.lineTo(cx + Math.cos(ang) * R, cy + Math.sin(ang) * R);
+      c.stroke();
+    }
+
+    /* sweep wedge trail */
+    var sweepAng = state.sweep - Math.PI / 2;
+    var trail = 30;
+    for (var k = 0; k < trail; k++) {
+      var a1 = sweepAng - k * 0.034, a0 = a1 - 0.036;
+      c.beginPath(); c.moveTo(cx, cy); c.arc(cx, cy, R, a0, a1); c.closePath();
+      c.fillStyle = 'rgba(34,211,238,' + (0.20 * Math.pow(1 - k / trail, 1.6)).toFixed(4) + ')';
+      c.fill();
+    }
+    /* leading line */
+    c.strokeStyle = 'rgba(165,243,252,.95)'; c.lineWidth = 2; c.lineCap = 'round';
+    c.shadowColor = '#22d3ee'; c.shadowBlur = 14;
+    c.beginPath(); c.moveTo(cx, cy); c.lineTo(cx + Math.cos(sweepAng) * R, cy + Math.sin(sweepAng) * R); c.stroke();
+    c.shadowBlur = 0;
+
+    /* category nodes + blips + labels */
+    for (var i = 0; i < CATS.length; i++) {
+      var cat = CATS[i];
+      var angN = -Math.PI / 2 + (i * Math.PI * 2) / 5;
+      var st = a && !a.empty ? a.catStats[cat.id] : { count: 0, w: 0 };
+      var active = st.count > 0;
+      var sev = U.clamp(st.w / 5, 0, 1);
+      var nx = cx + Math.cos(angN) * R, ny = cy + Math.sin(angN) * R;
+
+      /* blips inside radar for active categories */
+      if (active) {
+        var pulse = 0.55 + 0.45 * Math.sin(t * 4.2 + i * 1.3);
+        var radii = [0.46, 0.68, 0.86];
+        for (var b = 0; b < radii.length; b++) {
+          if (b > 0 && sev < (b === 1 ? 0.3 : 0.62)) continue;
+          var bx = cx + Math.cos(angN + (b - 1) * 0.11) * R * radii[b];
+          var by = cy + Math.sin(angN + (b - 1) * 0.11) * R * radii[b];
+          c.fillStyle = cat.color;
+          c.globalAlpha = 0.35 + 0.45 * pulse;
+          c.shadowColor = cat.color; c.shadowBlur = 12;
+          c.beginPath(); c.arc(bx, by, 4.2 + b * 0.9, 0, Math.PI * 2); c.fill();
+          c.globalAlpha = 0.22 + 0.25 * (1 - pulse);
+          c.beginPath(); c.arc(bx, by, 10 + b * 2 + 5 * pulse, 0, Math.PI * 2); c.strokeStyle = cat.color; c.lineWidth = 1.4; c.stroke();
+          c.globalAlpha = 1; c.shadowBlur = 0;
+        }
+      }
+
+      /* node dot on ring */
+      c.beginPath(); c.arc(nx, ny, active ? 6.5 : 4.5, 0, Math.PI * 2);
+      c.fillStyle = active ? cat.color : 'rgba(255,255,255,.25)';
+      if (active) { c.shadowColor = cat.color; c.shadowBlur = 14; }
+      c.fill(); c.shadowBlur = 0;
+      if (active) { c.strokeStyle = 'rgba(255,255,255,.85)'; c.lineWidth = 1.6; c.stroke(); }
+
+      /* label */
+      var lx = cx + Math.cos(angN) * (R + 16), ly = cy + Math.sin(angN) * (R + 16);
+      var cosv = Math.cos(angN);
+      c.font = '800 12px Pretendard, "Apple SD Gothic Neo", sans-serif';
+      c.textBaseline = 'middle';
+      c.fillStyle = active ? '#ffffff' : 'rgba(174,187,214,.7)';
+      var label = cat.label + (active ? ' ' + st.count : '');
+      if (Math.abs(cosv) < 0.25) { c.textAlign = 'center'; ly += Math.sin(angN) < 0 ? -6 : 8; }
+      else if (cosv > 0) { c.textAlign = 'left'; }
+      else { c.textAlign = 'right'; }
+      c.fillText(label, lx, ly);
+    }
+
+    /* center core */
+    c.fillStyle = 'rgba(8,16,32,.9)';
+    c.beginPath(); c.arc(cx, cy, 16, 0, Math.PI * 2); c.fill();
+    c.strokeStyle = 'rgba(103,232,249,.7)'; c.lineWidth = 2; c.stroke();
+    c.fillStyle = '#67e8f9'; c.beginPath(); c.arc(cx, cy, 3.6, 0, Math.PI * 2); c.fill();
+    /* center label */
+    c.font = '900 10px Pretendard, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillStyle = 'rgba(165,243,252,.75)';
+    c.fillText(a && !a.empty ? ('TRUST ' + a.trust) : 'SCAN', cx, cy + 30);
+  }
+
+  /* ---------------- flow ---------------- */
+  function renderCases() {
+    caseGrid.innerHTML = '';
+    CASES.forEach(function (c, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'case-btn' + (state.caseIndex === i ? ' active' : '');
+      b.setAttribute('data-ci', String(i));
+      b.innerHTML = '<span class="c-no">CASE ' + c.no + '</span><span class="c-title">' + U.esc(c.title) + '</span>';
+      caseGrid.appendChild(b);
+    });
+    var cb = document.createElement('button');
+    cb.type = 'button';
+    cb.className = 'case-btn' + (state.caseIndex === -1 ? ' active' : '');
+    cb.setAttribute('data-ci', 'custom');
+    cb.innerHTML = '<span class="c-no">CUSTOM</span><span class="c-title">＋ 직접 작성</span>';
+    caseGrid.appendChild(cb);
+  }
+  function renderContext() {
+    var c = currentCase();
+    caseContext.textContent = c.context;
+    var custom = state.caseIndex === -1;
+    loadSampleBtn.disabled = custom || !c.sample;
+    loadModelBtn.disabled = custom || !c.model;
+  }
+
+  function selectCase(i) {
+    state.caseIndex = i;
+    renderCases(); renderContext();
+    radarText.value = '';
+    stopRunning();
+    resultCard.hidden = true; state.evaluated = false;
+    renderDiagnosis(analyzeCrisis(''));
+    StudioAudio.tap();
+  }
+
+  function loadText(t) {
+    radarText.value = t;
+    stopRunning();
+    var a = analyzeCrisis(t);
+    renderDiagnosis(a);
+    StudioAudio.pass();
+  }
+
+  function hideNotice() { radarNotice.hidden = true; radarNotice.textContent = ''; }
+  function showNotice(msg) { radarNotice.textContent = msg; radarNotice.hidden = false; }
+
+  function switchMode(m) {
+    state.mode = m;
+    radarModeMic.classList.toggle('active', m === 'mic');
+    radarModeType.classList.toggle('active', m === 'type');
+    radarModeHint.textContent = m === 'mic' ? 'SpeechRecognition · 30초' : '타이핑·붙여넣기 · 실시간 스캔';
+    if (m === 'type' && state.running) { try { radarText.focus(); } catch (e) {} }
+  }
+
+  function stopRunning() {
+    state.running = false; state.timedValid = false; state.elapsed = 0;
+    if (state.rec) { try { state.rec.stop(); } catch (e) {} state.rec = null; }
+    state.recActive = false; state.listening = false;
+    try { MicLevel.stop(); } catch (e) {}
+    talkBtn.textContent = '● 30초 말하기 시작';
+    radarTimeWrap.classList.remove('hot');
+  }
+
+  function startTalk() {
+    if (state.running) { finishTalk(); return; }
+    state.timerStart = U.nowMs(); state.total = 30; state.running = true; state.timedValid = false; state.elapsed = 0; state.lastTickSec = 99;
+    hideNotice();
+    resultCard.hidden = true;
+    talkBtn.textContent = '■ 멈추고 스캔';
+    StudioAudio.go();
+    if (state.mode === 'mic') {
+      if (!SpeechKit.supported()) {
+        showNotice('이 브라우저는 음성 인식을 지원하지 않습니다. 직접 입력 모드로 전환했습니다. 30초 동안 입력해 보세요.');
+        switchMode('type');
+        try { radarText.focus(); } catch (e) {}
+      } else {
+        radarText.value = '';
+        startRecognition();
+      }
+    } else { try { radarText.focus(); } catch (e) {} }
+    renderDiagnosis(analyzeCrisis(radarText.value));
+  }
+
+  function startRecognition() {
+    state.rec = SpeechKit.create({
+      onStart: function () { state.recActive = true; },
+      onText: function (finalText, interim, merged) {
+        radarText.value = merged;
+        renderDiagnosis(analyzeCrisis(merged));
+      },
+      onError: function (err) { handleRecError(err); },
+      onEnd: function () { state.recActive = false; }
+    });
+    if (!state.rec) { fallbackToType('이 브라우저는 음성 인식을 지원하지 않습니다.'); return; }
+    state.rec.start();
+    state.listening = true;
+    MicLevel.start(function () {}).catch(function () {});
+  }
+  function fallbackToType(msg) {
+    if (state.rec) { try { state.rec.abort(); } catch (e) {} state.rec = null; }
+    state.recActive = false; state.listening = false;
+    try { MicLevel.stop(); } catch (e) {}
+    showNotice(msg + ' ‘직접 입력’ 모드로 전환했습니다. 남은 시간 동안 입력하거나 레이더 스캔을 누르세요.');
+    switchMode('type');
+    if (state.running) { try { radarText.focus(); } catch (e) {} }
+  }
+  function handleRecError(err) {
+    var msg;
+    if (err === 'not-allowed' || err === 'service-not-allowed') msg = '마이크 권한이 거부되었습니다. 주소창의 마이크 권한을 허용하거나, 직접 입력해 주세요.';
+    else if (err === 'audio-capture') msg = '마이크 장치를 찾을 수 없습니다.';
+    else if (err === 'network') msg = '음성 인식 서비스에 연결할 수 없습니다. (오프라인 환경)';
+    else msg = '음성 인식에 문제가 생겼습니다 (' + err + ').';
+    fallbackToType(msg);
+  }
+
+  function finishTalk() {
+    if (!state.running) { doScan(); return; }
+    var elapsed = Math.min(state.total, (U.nowMs() - state.timerStart) / 1000);
+    state.elapsed = elapsed; state.timedValid = true;
+    talkBtn.textContent = '● 30초 말하기 시작';
+    var hadRec = !!state.rec;
+    state.running = false;
+    if (state.rec) { try { state.rec.stop(); } catch (e) {} }
+    state.recActive = false; state.listening = false;
+    try { MicLevel.stop(); } catch (e) {}
+    if (hadRec) { setTimeout(function () { state.rec = null; doScan(); }, 280); }
+    else { state.rec = null; doScan(); }
+  }
+
+  function doScan() {
+    var text = radarText.value.trim();
+    if (!text) { U.showBanner('발표문을 먼저 입력하거나 말해 주세요', 'warn'); return; }
+    var a = analyzeCrisis(text);
+    renderDiagnosis(a);
+    state.evaluated = true;
+    state.scanBoost = 1;
+    StudioAudio.alert();
+    setRadarStatus('SCANNING…', '');
+    setTimeout(function () {
+      updateRadarMeta(state.analysis || a);
+      showResult(a);
+      StudioAudio.result(a.rank);
+    }, 720);
+    if (window.innerWidth < 1060) { try { resultCard.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} }
+  }
+
+  function showResult(a) {
+    resultCard.hidden = false;
+    var dn = SpeechName.display();
+    resName.textContent = (dn || '도전자') + ' · ' + a.trust + '점 (' + a.rank + '등급)';
+    var cats = 0;
+    CATS.forEach(function (c) { cats += a.catStats[c.id].count > 0 ? 1 : 0; });
+    var badges = [];
+    badges.push('<span class="tag ' + (a.trust >= 85 ? 'emerald' : a.trust >= 50 ? 'amber' : 'crimson') + '">신뢰도 ' + a.trust + '</span>');
+    badges.push('<span class="tag ' + (a.totalRisk === 0 ? 'emerald' : 'crimson') + '">위험 표현 ' + a.totalRisk + '</span>');
+    badges.push('<span class="tag ' + (a.notes.length === 0 ? 'emerald' : 'amber') + '">팩트 누락 ' + a.notes.length + '</span>');
+    badges.push('<span class="tag emerald">책임·공감 ' + a.goodCount + '</span>');
+    badges.push('<span class="tag ' + (cats ? 'violet' : 'emerald') + '">감지 축 ' + cats + ' / 5</span>');
+    resBadges.innerHTML = badges.join('');
+    var tips = [];
+    a.flags.slice(0, 3).forEach(function (f) { tips.push('‘' + f.term + '’ → ' + f.fix); });
+    if (!tips.length) tips.push('위험 표현이 없습니다. “사과 → 사실 → 조치 → 기한”의 순서를 유지해 발표하십시오.');
+    resTip.innerHTML = tips.map(function (x) { return '· ' + U.esc(x); }).join('<br>');
+    var out = $('aiCoachOut'); if (out) { out.hidden = true; out.textContent = ''; }
+  }
+
+  /* ---------------- loop ---------------- */
+  var lastTs = 0;
+  function loop(ts) {
+    requestAnimationFrame(loop);
+    var dt = lastTs ? Math.min(0.1, (ts - lastTs) / 1000) : 0.016;
+    lastTs = ts;
+    drawRadar(ts, dt);
+
+    if (state.running) {
+      var remain = Math.max(0, state.total - (U.nowMs() - state.timerStart) / 1000);
+      var txt = remain.toFixed(1);
+      if (radarTime.textContent !== txt) radarTime.textContent = txt;
+      radarFill.style.width = U.clamp((remain / state.total) * 100, 0, 100) + '%';
+      radarTimeWrap.classList.toggle('hot', remain <= 5.05);
+      var secInt = Math.ceil(remain);
+      if (secInt !== state.lastTickSec) {
+        state.lastTickSec = secInt;
+        if (remain <= 5.05 && remain > 0 && state.mode === 'type') StudioAudio.tickRise(5 - secInt);
+      }
+      if (remain <= 0) finishTalk();
+    } else if (state.timedValid) {
+      var rt = Math.max(0, state.total - state.elapsed).toFixed(1);
+      if (radarTime.textContent !== rt) radarTime.textContent = rt;
+      radarFill.style.width = U.clamp(((state.total - state.elapsed) / state.total) * 100, 0, 100) + '%';
+    } else {
+      if (radarTime.textContent !== '30.0') radarTime.textContent = '30.0';
+      radarFill.style.width = '100%';
+    }
+  }
+
+  /* ---------------- AI coach ---------------- */
+  function buildAiPrompt() {
+    var a = state.analysis; if (!a) return '';
+    var c = currentCase();
+    return '당신은 25년 경력의 방송 앵커 출신 위기 커뮤니케이션 코치입니다. 아래 위기 상황과 제 발표문을 평가하고, 더 나은 사과·해명문을 써 주세요.\n\n' +
+      '[상황] ' + c.context + '\n' +
+      '[내 발표문] ' + (radarText.value || '') + '\n' +
+      '[로컬 진단] 신뢰도 ' + a.trust + '점(' + a.rank + '등급) · 위험 표현 ' + a.totalRisk + ' · 책임·공감 ' + a.goodCount + ' · 감지: ' + (a.flags.map(function (f) { return f.term; }).join(', ') || '없음') + '\n\n' +
+      '요청: 1) “사과 → 사실·수치 → 조치 → 기한·재발 방지” 순서의 30초 모범 발표문 1개. 2) 내 문장에서 가장 위험한 표현 2개와 교체 문장. 3) 기자가 쓸 만한 악성 헤드라인 1줄과 대응 헤드라인 1줄. 한국어로 간결하게 답하세요.';
+  }
+
+  /* ---------------- focus / toggle helpers ---------------- */
+  function focusFlag(idx) {
+    var items = flagList.querySelectorAll('.flag-item');
+    for (var i = 0; i < items.length; i++) items[i].classList.remove('focus');
+    var el = document.getElementById('flag-' + idx);
+    if (!el) return;
+    el.classList.add('focus');
+    el.classList.remove('collapsed');
+    var caret = el.querySelector('.flag-caret'); if (caret) caret.textContent = '접기 ▴';
+    var head = el.querySelector('.flag-head'); if (head) head.setAttribute('aria-expanded', 'true');
+    try { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+    StudioAudio.tap();
+  }
+
+  function bind() {
+    caseGrid.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-ci]') : null;
+      if (!b) return;
+      var v = b.getAttribute('data-ci');
+      if (v === 'custom') selectCase(-1); else selectCase(parseInt(v, 10) || 0);
+    });
+    loadSampleBtn.addEventListener('click', function () { var c = currentCase(); if (c.sample) loadText(c.sample); });
+    loadModelBtn.addEventListener('click', function () { var c = currentCase(); if (c.model) loadText(c.model); });
+    radarModeMic.addEventListener('click', function () { if (!state.running) { StudioAudio.tap(); switchMode('mic'); } });
+    radarModeType.addEventListener('click', function () { if (!state.running) { StudioAudio.tap(); switchMode('type'); } });
+    radarText.addEventListener('input', function () {
+      resultCard.hidden = true;
+      renderDiagnosis(analyzeCrisis(radarText.value));
+    });
+    talkBtn.addEventListener('click', function () { StudioAudio.tap(); startTalk(); });
+    scanBtn.addEventListener('click', function () { StudioAudio.tap(); if (state.running) finishTalk(); else doScan(); });
+    clearBtn.addEventListener('click', function () {
+      StudioAudio.tap();
+      radarText.value = '';
+      stopRunning();
+      resultCard.hidden = true; state.evaluated = false;
+      renderDiagnosis(analyzeCrisis(''));
+    });
+    annotated.addEventListener('click', function (e) {
+      var mk = e.target.closest ? e.target.closest('mark.risk') : null;
+      if (!mk) return;
+      var f = mk.getAttribute('data-f');
+      if (f !== null && f !== '') focusFlag(parseInt(f, 10));
+    });
+    flagList.addEventListener('click', function (e) {
+      var head = e.target.closest ? e.target.closest('.flag-head') : null;
+      if (!head) return;
+      var item = head.closest('.flag-item');
+      if (!item) return;
+      var collapsed = item.classList.toggle('collapsed');
+      head.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+      var caret = head.querySelector('.flag-caret'); if (caret) caret.textContent = collapsed ? '펼치기 ▾' : '접기 ▴';
+      StudioAudio.tap();
+    });
+    flagList.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      var head = e.target.closest ? e.target.closest('.flag-head') : null;
+      if (!head) return;
+      e.preventDefault(); head.click();
+    });
+    SpeechName.onChange(function () { if (state.evaluated && state.analysis) showResult(state.analysis); });
+    AIHook.bindCoach('aiCoachBtn', 'aiCoachOut', buildAiPrompt);
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    initDom();
+    renderCases(); renderContext();
+    switchMode('mic');
+    bind();
+    if (!SpeechKit.supported()) {
+      showNotice('이 브라우저는 음성 인식(SpeechRecognition)을 지원하지 않습니다. ‘직접 입력’ 모드로도 동일하게 스캔됩니다.');
+      switchMode('type');
+    }
+    renderDiagnosis(analyzeCrisis(''));
+    requestAnimationFrame(loop);
+  });
+})();
+
+</script>
+</body>
+</html>

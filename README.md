@@ -1,8 +1,8 @@
-# 스피치 스튜디오 — 강의용 QR 도구 7종 + 허브
+# 스피치 스튜디오 — 강의용 QR 도구 12종 + 허브
 
-스마트폰 크롬·사파리에서 QR로 바로 여는 **스피치·발음·호흡 강의용 도구 8페이지**(7종 도구 + 전체 허브)입니다.
+스마트폰 크롬·사파리에서 QR로 바로 여는 **스피치·발음·호흡 강의용 도구 13페이지** — 기본 7종 + **고위 공직자·임원용 AI 스피치 5종(EXECUTIVE AI LAB)** + 전체 허브입니다.
 모든 페이지는 단일 `index.html` 파일이고, 서버·광고·추적·외부 라이브러리가 없습니다. 마이크 소리와 기록은 기기 안에서만 처리되고 밖으로 전송되지 않습니다.
-(한국어 서체 Pretendard Variable 웹폰트만 CDN에서 불러오며, 네트워크가 없으면 기기 기본 글꼴로 즉시 표시됩니다.)
+(한국어 서체 Pretendard Variable 웹폰트만 CDN에서 불러오며, 네트워크가 없으면 기기 기본 글꼴로 즉시 표시됩니다. 고위 공직자 AI 5종의 "AI 심화 코칭(선택)"은 사용자가 자기 명의 API 키를 넣고 버튼을 누를 때만 호출되며, 기본 상태는 100% 로컬 무료 분석입니다.)
 
 **디자인**: 4K/HiDPI 브로드캐스트 스튜디오 컨셉 — 옵시디언 네이비 배경, 볼류메트릭 오로라, 샴페인 골드·로열 블루·틸 포인트, 프로스트 글래스 카드, 커스텀 인라인 SVG 아이콘. 모든 `<canvas>`는 `devicePixelRatio`(최대 3×)로 선명하게 렌더링합니다.
 **효과음**: 외부 파일 없이 Web Audio API로 합성하는 스튜디오 사운드 엔진(DynamicsCompressor 마스터 버스 + 배음 합성 + 메모리 내 컨볼루션 리버브). 모든 도구에 효과음 켜기/끄기 버튼이 있으며, 마이크를 쓰는 도구는 효과음이 마이크로 다시 들어가지 않도록 `muteUntil` 가드가 동작합니다.
@@ -12,13 +12,22 @@
 | 도구 | 주소 |
 |---|---|
 | 스피치 강의 도구 모음 (허브) | https://eeunspeech.github.io/breath-courier/hub/ |
-| 숨결 배달부 — 마이크 호흡 미로 | https://eeunspeech.github.io/breath-courier/ |
-| 롱톤 버티기 & 호흡 타이머 | https://eeunspeech.github.io/breath-courier/longtone/ |
-| 속말·말투 온도계 | https://eeunspeech.github.io/breath-courier/pace-meter/ |
-| 1분 스피치 랜덤 주제 룰렛 | https://eeunspeech.github.io/breath-courier/roulette/ |
-| 발음 배틀 게임 (음성 채점·기관별 편집) | https://eeunspeech.github.io/breath-courier/diction/ |
-| 애드리브 키워드 뽑기 보드 | https://eeunspeech.github.io/breath-courier/adlib-board/ |
-| 강의 후 복습 1장 치트키 | https://eeunspeech.github.io/breath-courier/review/ |
+| 01 숨결 배달부 — 마이크 호흡 미로 | https://eeunspeech.github.io/breath-courier/ |
+| 02 롱톤 버티기 & 호흡 타이머 | https://eeunspeech.github.io/breath-courier/longtone/ |
+| 03 속말·말투 온도계 | https://eeunspeech.github.io/breath-courier/pace-meter/ |
+| 04 1분 스피치 랜덤 주제 룰렛 | https://eeunspeech.github.io/breath-courier/roulette/ |
+| 05 발음 배틀 게임 (음성 채점·기관별 편집) | https://eeunspeech.github.io/breath-courier/diction/ |
+| 06 애드리브 키워드 뽑기 보드 | https://eeunspeech.github.io/breath-courier/adlib-board/ |
+| 07 강의 후 복습 1장 치트키 | https://eeunspeech.github.io/breath-courier/review/ |
+| 08 60초 기자회견 압박 Q&A | https://eeunspeech.github.io/breath-courier/press-qa/ |
+| 09 국정감사 3문장 디펜스 | https://eeunspeech.github.io/breath-courier/audit-defense/ |
+| 10 한 줄 정책 브리핑 (엘리베이터 피치) | https://eeunspeech.github.io/breath-courier/policy-pitch/ |
+| 11 위기 대응 말실수 레이더 | https://eeunspeech.github.io/breath-courier/crisis-radar/ |
+| 12 AI 앵커 파형 매칭 | https://eeunspeech.github.io/breath-courier/anchor-match/ |
+
+## 고위 공직자·임원용 AI 스피치 5종 (EXECUTIVE AI LAB)
+
+허브 하단 **EXECUTIVE AI LAB · 고위 공직자·임원용 AI 스피치 5종** 섹션에서 연결됩니다.
 
 ## 도구 소개
 
@@ -30,6 +39,16 @@
 - **애드리브 키워드 뽑기 보드** — 감정·직장 상황·사물·반전 조건 키워드 뽑기 + 우리 반/조 단어 추가 + 10초/30초 즉흥 연결 타이머. 3D 카드 플립 리빌, 금빛 카운트다운 아크. 넓은 화면(프로젝터)에서 크게 보이도록 최적화, 전체 화면 버튼 포함.
 - **강의 후 복습 1장 치트키** — 3분 호흡·입 풀기 루틴, 첫 5초 오프닝 체크리스트(기기에 저장, 진행률 링), 말하기 전 셀프 점검 4항목, 강사 소개/문의 자리. A4 한 장으로 인쇄·PDF 저장 가능(인쇄 시 흰 바탕의 1페이지 핸드아웃으로 전환).
 
+### EXECUTIVE AI LAB — 고위 공직자·임원용 AI 스피치 5종
+
+- **08 60초 기자회견 압박 Q&A** (`press-qa/`) — 5개 분야 22개 날카로운 기자 질문 + 직접 질문, 60초 방송 링 타이머, PREP 답변 분석(결론·근거·일정·책임), 27종 회피 표현 인라인 하이라이트, S/A/B/C 등급과 ‘내일 아침 신문 1면 헤드라인’ 카드.
+- **09 국정감사 3문장 디펜스** (`audit-defense/`) — 4개 시나리오 × 3라운드(1차 질의→2차 추궁→3차 마무리) 12문항, 방어 냉정도 온도계(마이크 목소리 RMS·말속도·방어/과열 표현), 라운드별 45초 타이머, 1줄 모범 반박 멘트, 최종 국감 방어 리포트(인정→원인·수치→기한·책임).
+- **10 한 줄 정책 브리핑** (`policy-pitch/`) — 관청어 투성이 정책 원문 6종 + 직접 입력, 15초 엘리베이터 타이머, 관청어 사전 39종 하이라이트·평문 치환 칩, 시민 명료도·임팩트·간결성 점수, 모범 리라이팅 2안 비교.
+- **11 위기 대응 말실수 레이더** (`crisis-radar/`) — 회전 스위프 5축 레이더(책임 회피·감정 자극·이중 해석·수치·팩트 누락·부적절한 비유), 위기 시나리오 5종 + 직접 입력, 30초 말하기 분석, 국민·언론 신뢰도 지수(0~100), 위험 표현별 처방·교체 문장.
+- **12 AI 앵커 파형 매칭** (`anchor-match/`) — AI 앵커 목표 파형 vs 내 목소리 실시간 파형 오실로스코프, 시그니처 연설 5종(`[0.8초 쉼]` 마커·강세 단어), 휴지 타이밍·호흡·강세 다이내믹·발화 시간 3지표 매칭 점수와 코칭.
+
+(5종 모두 단일 HTML·오프라인 로컬 분석 무료. 이름·호칭은 기존 7종과 같은 `speech_player_name` 키를 공유합니다. 선택형 ‘AI 심화 코칭’은 사용자가 자기 API 키를 저장하고 버튼을 누를 때만 호출되며, 기본 상태에서는 외부 네트워크 호출이 전혀 없습니다.)
+
 ## 공통 기능
 
 - **본인 이름 / 닉네임**을 한 번 입력하면 이 브라우저의 모든 도구에 그대로 쓰입니다(`localStorage` 키 `speech_player_name`). 결과·완료 화면에 `이름님 · 점수/기록`으로 표시됩니다.
@@ -40,7 +59,7 @@
 
 ## 기술
 
-- 단일 HTML 파일 8개(인라인 CSS·JS), 외부 라이브러리·광고·추적 없음. 한국어 웹폰트 CDN(jsDelivr, Pretendard) 1건만 외부 요청이며 실패해도 기본 글꼴로 정상 표시됩니다.
+- 단일 HTML 파일 13개(인라인 CSS·JS), 외부 라이브러리·광고·추적 없음. 한국어 웹폰트 CDN(jsDelivr, Pretendard) 1건만 외부 요청이며 실패해도 기본 글꼴로 정상 표시됩니다. (고위 공직자 AI 5종은 선택형 AI 훅 엔드포인트 리터럴만 코드에 포함되어 있고, 사용자가 키를 넣고 버튼을 누르기 전에는 호출되지 않습니다.)
 - 마이크 입력은 Web Audio API로 소리 크기/간격을 기기 안에서만 분석하며, 녹음 파일을 저장하거나 전송하지 않습니다.
 - 모든 그래픽은 `<canvas>`의 HiDPI(최대 3×) 스케일링으로 4K·레티나 화면에서도 선명하게 그립니다.
 - 기록·문장 팩·체크리스트는 브라우저 `localStorage`에만 저장됩니다.
