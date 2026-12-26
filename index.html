@@ -1,0 +1,796 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
+<title>숨결 배달부 (마이크 전용)</title>
+<style>
+  :root {
+    --sky-top: #4ba3e3;
+    --sky-mid: #90ccf4;
+    --sky-bot: #ffe0b5;
+    --cloud-fill: rgba(255, 255, 255, 0.94);
+    --wall-main: #2d5d7b;
+    --wall-hi: #4b8bb0;
+    --ink: #1b364d;
+    --ink-soft: #43647f;
+    --surface: rgba(255, 255, 255, 0.9);
+    --surface-border: rgba(27, 54, 77, 0.12);
+    --accent: #e86a33;
+    --accent-press: #cc5220;
+    --sweet: #1ea87a;
+    --warn: #e09f2d;
+    --danger: #d94c4c;
+    --rest-bg: rgba(30, 168, 122, 0.18);
+    --shadow: 0 12px 32px rgba(27, 54, 77, 0.18);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --sky-top: #13223b;
+      --sky-mid: #1f3c63;
+      --sky-bot: #473957;
+      --cloud-fill: rgba(210, 224, 245, 0.18);
+      --wall-main: #102033;
+      --wall-hi: #30557d;
+      --ink: #f2f6fb;
+      --ink-soft: #b8c9de;
+      --surface: rgba(16, 30, 50, 0.86);
+      --surface-border: rgba(255, 255, 255, 0.14);
+      --accent: #ff8c52;
+      --accent-press: #e6733b;
+      --sweet: #3ad4a0;
+      --warn: #f5b94c;
+      --danger: #ff6e6e;
+      --rest-bg: rgba(58, 212, 160, 0.2);
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+  html, body {
+    margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", Pretendard, sans-serif;
+    color: var(--ink);
+    background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 56%, var(--sky-bot) 100%);
+  }
+  .app { position: relative; width: 100%; height: 100dvh; overflow: hidden; }
+  canvas#game { display: block; width: 100%; height: 100%; }
+
+  /* HUD */
+  .hud {
+    position: absolute; top: max(12px, env(safe-area-inset-top)); left: 12px; right: 12px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    pointer-events: none; z-index: 10;
+  }
+  .hud.hidden { display: none; }
+  .pill-group { display: flex; align-items: center; gap: 8px; }
+  .hud-pill {
+    background: var(--surface); border: 1px solid var(--surface-border);
+    backdrop-filter: blur(10px); border-radius: 999px;
+    padding: 7px 14px; font-size: 14px; font-weight: 700;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+    display: flex; align-items: center; gap: 6px; white-space: nowrap;
+  }
+  .hud-pill .val { font-size: 18px; font-weight: 900; }
+  .hud-pill.safe .val { color: var(--sweet); }
+  .hud-pill.warn .val { color: var(--warn); }
+  .hud-pill.danger .val { color: var(--danger); }
+  .hud-btn {
+    pointer-events: auto; appearance: none; border: 1px solid var(--surface-border);
+    background: var(--surface); color: var(--ink); border-radius: 999px;
+    min-height: 40px; padding: 0 14px; font-size: 13px; font-weight: 700; cursor: pointer;
+  }
+
+  .progress-wrap {
+    position: absolute; top: calc(max(12px, env(safe-area-inset-top)) + 48px);
+    left: 16px; right: 16px; height: 8px; background: rgba(255,255,255,0.42);
+    border-radius: 999px; overflow: hidden; pointer-events: none; z-index: 10;
+  }
+  .progress-wrap.hidden { display: none; }
+  .progress-bar {
+    height: 100%; width: 0%;
+    background: linear-gradient(90deg, var(--sweet), #6ae6b8, var(--accent));
+    border-radius: 999px;
+  }
+
+  .banner {
+    position: absolute; top: calc(max(12px, env(safe-area-inset-top)) + 68px);
+    left: 50%; transform: translateX(-50%);
+    background: rgba(30, 168, 122, 0.94); color: #fff;
+    padding: 8px 18px; border-radius: 999px; font-size: 17px; font-weight: 800;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.16);
+    opacity: 0; transition: opacity 0.22s ease; pointer-events: none; z-index: 12; white-space: nowrap;
+  }
+  .banner.show { opacity: 1; }
+  .banner.bump { background: rgba(217, 76, 76, 0.94); }
+
+  /* Bottom live breath meter during play */
+  .controls-bar {
+    position: absolute; left: 14px; right: 14px; bottom: max(18px, env(safe-area-inset-bottom));
+    display: flex; justify-content: center; pointer-events: none; z-index: 15;
+  }
+  .controls-bar.hidden { display: none; }
+  .gauge-card {
+    background: var(--surface); border: 1px solid var(--surface-border);
+    backdrop-filter: blur(12px); border-radius: 20px; padding: 12px 16px;
+    box-shadow: var(--shadow); width: 100%; max-width: 440px;
+  }
+  .gauge-label {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 13px; font-weight: 800; margin-bottom: 8px;
+  }
+  .mic-dot {
+    display: inline-block; width: 9px; height: 9px; border-radius: 50%;
+    background: var(--sweet); margin-right: 6px;
+    box-shadow: 0 0 0 4px rgba(30, 168, 122, 0.22);
+  }
+  .gauge-track {
+    position: relative; height: 20px; border-radius: 999px;
+    background: rgba(27, 54, 77, 0.14); overflow: hidden;
+  }
+  .gauge-sweet {
+    position: absolute; left: 32%; width: 36%; top: 0; bottom: 0;
+    background: rgba(30, 168, 122, 0.3);
+    border-left: 2px solid var(--sweet); border-right: 2px solid var(--sweet);
+  }
+  .gauge-fill {
+    position: absolute; left: 0; top: 0; bottom: 0; width: 0%;
+    border-radius: 999px; background: var(--accent);
+  }
+  .gauge-hint { margin-top: 6px; font-size: 12px; color: var(--ink-soft); text-align: center; font-weight: 600; }
+
+  /* Overlays */
+  .overlay {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    padding: 20px 16px max(24px, env(safe-area-inset-bottom)); z-index: 30; overflow-y: auto;
+  }
+  .overlay.hidden { display: none; }
+  .panel {
+    width: 100%; max-width: 440px; background: var(--surface);
+    border: 1px solid var(--surface-border); backdrop-filter: blur(16px);
+    border-radius: 28px; padding: 26px 22px 22px; box-shadow: var(--shadow); text-align: center;
+  }
+  .logo { width: 76px; height: 76px; margin: 0 auto 8px; }
+  h1 { font-size: 32px; font-weight: 900; margin: 0 0 6px; letter-spacing: -0.5px; }
+  .subtitle { margin: 0 0 16px; font-size: 15px; line-height: 1.5; color: var(--ink-soft); }
+
+  .mic-box {
+    background: rgba(30, 168, 122, 0.1);
+    border: 1.5px solid rgba(30, 168, 122, 0.35);
+    border-radius: 16px; padding: 14px; margin-bottom: 14px; text-align: left;
+  }
+  .mic-box-head {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 14px; font-weight: 800; margin-bottom: 8px;
+  }
+  .test-track {
+    position: relative; height: 14px; border-radius: 999px;
+    background: rgba(27, 54, 77, 0.14); overflow: hidden; margin-bottom: 10px;
+  }
+  .test-fill {
+    height: 100%; width: 0%; background: var(--sweet); border-radius: 999px;
+  }
+  .sens-row {
+    display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; color: var(--ink-soft);
+  }
+  .sens-row input[type="range"] { flex: 1; accent-color: var(--accent); }
+
+  .seg-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+  .seg-btn {
+    appearance: none; border: 1.5px solid var(--surface-border);
+    background: rgba(255,255,255,0.45); color: var(--ink);
+    border-radius: 14px; min-height: 44px; font-size: 14px; font-weight: 700; cursor: pointer;
+  }
+  @media (prefers-color-scheme: dark) { .seg-btn { background: rgba(255,255,255,0.06); } }
+  .seg-btn.selected { border-color: var(--sweet); background: rgba(30, 168, 122, 0.18); }
+
+  .notice {
+    display: none; margin: 0 0 12px; padding: 10px 12px; border-radius: 12px;
+    background: rgba(217, 76, 76, 0.14); color: var(--ink);
+    font-size: 13px; line-height: 1.45; text-align: left; font-weight: 600;
+  }
+  .notice.show { display: block; }
+
+  .primary-btn {
+    appearance: none; border: none; width: 100%; min-height: 54px;
+    border-radius: 16px; background: var(--accent); color: #fff;
+    font-size: 20px; font-weight: 900; cursor: pointer;
+    box-shadow: 0 8px 20px rgba(232, 106, 51, 0.34);
+  }
+  .primary-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+  .secondary-btn {
+    appearance: none; border: 1.5px solid var(--surface-border); background: transparent;
+    color: var(--ink); width: 100%; min-height: 46px; border-radius: 14px;
+    font-size: 15px; font-weight: 700; cursor: pointer; margin-top: 8px;
+  }
+
+  .guide-line {
+    margin-top: 12px; font-size: 12.5px; color: var(--ink-soft); line-height: 1.5; text-align: left;
+  }
+
+  .grade-chip {
+    display: inline-block; padding: 6px 16px; border-radius: 999px;
+    background: rgba(30, 168, 122, 0.18); color: var(--sweet);
+    font-size: 18px; font-weight: 900; margin-bottom: 6px;
+  }
+  .big-score { font-size: 56px; font-weight: 900; line-height: 1.05; margin: 4px 0 12px; }
+  .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+  .stat-box {
+    background: rgba(255,255,255,0.45); border: 1px solid var(--surface-border);
+    border-radius: 14px; padding: 10px 6px;
+  }
+  @media (prefers-color-scheme: dark) { .stat-box { background: rgba(255,255,255,0.06); } }
+  .stat-k { font-size: 12px; color: var(--ink-soft); font-weight: 600; }
+  .stat-v { font-size: 20px; font-weight: 900; margin-top: 2px; }
+  .tip-box {
+    background: rgba(30, 168, 122, 0.14); border-radius: 14px; padding: 12px 14px;
+    font-size: 14px; line-height: 1.5; margin-bottom: 16px; text-align: left; font-weight: 700;
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <canvas id="game"></canvas>
+
+  <!-- Playing HUD -->
+  <div class="hud hidden" id="hud">
+    <div class="pill-group">
+      <div class="hud-pill safe" id="safetyPill">안전도 <span class="val" id="safetyVal">100%</span></div>
+      <div class="hud-pill">남은 <span class="val" id="timeVal">20s</span></div>
+    </div>
+    <button class="hud-btn" id="quitBtn" type="button">그만하기</button>
+  </div>
+  <div class="progress-wrap hidden" id="progressWrap"><div class="progress-bar" id="progressBar"></div></div>
+  <div class="banner" id="banner">들숨 쉼터! 잠깐 숨 고르세요</div>
+
+  <!-- Live breath gauge -->
+  <div class="controls-bar hidden" id="controlsBar">
+    <div class="gauge-card">
+      <div class="gauge-label">
+        <span><span class="mic-dot"></span>마이크 호흡 세기</span>
+        <span id="gaugeStatus">후~ 불어 보세요</span>
+      </div>
+      <div class="gauge-track">
+        <div class="gauge-sweet"></div>
+        <div class="gauge-fill" id="gaugeFill"></div>
+      </div>
+      <div class="gauge-hint">초록 구간 세기로 부드럽게 불면 스르르 떠요 · 멈추면 내려가요</div>
+    </div>
+  </div>
+
+  <!-- Start Screen -->
+  <div class="overlay" id="startOverlay">
+    <div class="panel">
+      <svg class="logo" viewBox="0 0 96 96" aria-hidden="true">
+        <ellipse cx="48" cy="36" rx="26" ry="28" fill="#e86a33"/>
+        <path d="M48 8 C34 16, 30 48, 48 64 C66 48, 62 16, 48 8Z" fill="#ffd166"/>
+        <line x1="39" y1="63" x2="41" y2="73" stroke="#5b4333" stroke-width="2"/>
+        <line x1="57" y1="63" x2="55" y2="73" stroke="#5b4333" stroke-width="2"/>
+        <rect x="34" y="72" width="28" height="17" rx="3" fill="#fffaf0" stroke="#8a5a36" stroke-width="2"/>
+        <path d="M35 73 L48 82 L61 73" fill="none" stroke="#c96a42" stroke-width="2"/>
+        <circle cx="48" cy="81" r="3" fill="#e86a33"/>
+      </svg>
+      <h1>숨결 배달부</h1>
+      <p class="subtitle">버튼 없이 <strong>마이크에 `후~` 불어서</strong> 열기구를 띄워요.<br>소중한 편지를 구불구불한 미로 끝까지 옮겨 주세요!</p>
+
+      <div class="notice" id="micNotice"></div>
+
+      <div class="mic-box">
+        <div class="mic-box-head">
+          <span id="micStateLabel">🎤 마이크 준비 전</span>
+          <button class="hud-btn" id="micTestBtn" type="button" style="min-height:34px;font-size:12px;">마이크 켜기</button>
+        </div>
+        <div class="test-track"><div class="test-fill" id="testFill"></div></div>
+        <div class="sens-row">
+          <span>민감도</span>
+          <input type="range" id="sensSlider" min="1" max="5" step="1" value="3" />
+          <span id="sensVal">3</span>
+        </div>
+      </div>
+
+      <div class="seg-row">
+        <button class="seg-btn" id="dur15Btn" type="button">15초 입문</button>
+        <button class="seg-btn selected" id="dur20Btn" type="button">20초 기본</button>
+      </div>
+
+      <button class="primary-btn" id="startBtn" type="button">마이크 켜고 배달 출발</button>
+
+      <div class="guide-line">
+        • <strong>사용 팁</strong>: 폰 하단 마이크 쪽에 가까이 대고 입술을 모아 <strong>후~</strong> 또는 <strong>스~</strong> 불면 바람 소리가 정확하게 잡혀요.<br>
+        • <strong>브라우저 안내</strong>: 카카오톡 내 창에서는 마이크가 막힐 수 있으니 <strong>크롬</strong>이나 <strong>사파리</strong>로 열어 주세요.
+      </div>
+    </div>
+  </div>
+
+  <!-- Result Screen -->
+  <div class="overlay hidden" id="resultOverlay">
+    <div class="panel">
+      <div class="grade-chip" id="resultGrade">A등급 · 안정적인 진행자</div>
+      <div class="big-score" id="resultScore">92%</div>
+      <div class="stats-grid">
+        <div class="stat-box"><div class="stat-k">호흡 안정</div><div class="stat-v" id="statSmooth">88점</div></div>
+        <div class="stat-box"><div class="stat-k">벽 스침</div><div class="stat-v" id="statBumps">1회</div></div>
+        <div class="stat-box"><div class="stat-k">최고 안전도</div><div class="stat-v" id="statBest">92%</div></div>
+      </div>
+      <div class="tip-box" id="resultTip">말도 이 게임처럼 세게가 아니라 일정하게 밀어줘야 끝까지 갑니다.</div>
+      <button class="primary-btn" id="retryBtn" type="button">다시 배달하기</button>
+      <button class="secondary-btn" id="homeBtn" type="button">처음 화면으로</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const canvas = document.getElementById('game');
+  const ctx = canvas.getContext('2d');
+
+  const hud = document.getElementById('hud');
+  const progressWrap = document.getElementById('progressWrap');
+  const progressBar = document.getElementById('progressBar');
+  const safetyPill = document.getElementById('safetyPill');
+  const safetyVal = document.getElementById('safetyVal');
+  const timeVal = document.getElementById('timeVal');
+  const quitBtn = document.getElementById('quitBtn');
+  const banner = document.getElementById('banner');
+  const controlsBar = document.getElementById('controlsBar');
+  const gaugeFill = document.getElementById('gaugeFill');
+  const gaugeStatus = document.getElementById('gaugeStatus');
+
+  const startOverlay = document.getElementById('startOverlay');
+  const micNotice = document.getElementById('micNotice');
+  const micStateLabel = document.getElementById('micStateLabel');
+  const micTestBtn = document.getElementById('micTestBtn');
+  const testFill = document.getElementById('testFill');
+  const sensSlider = document.getElementById('sensSlider');
+  const sensVal = document.getElementById('sensVal');
+  const dur15Btn = document.getElementById('dur15Btn');
+  const dur20Btn = document.getElementById('dur20Btn');
+  const startBtn = document.getElementById('startBtn');
+
+  const resultOverlay = document.getElementById('resultOverlay');
+  const resultGrade = document.getElementById('resultGrade');
+  const resultScore = document.getElementById('resultScore');
+  const statSmooth = document.getElementById('statSmooth');
+  const statBumps = document.getElementById('statBumps');
+  const statBest = document.getElementById('statBest');
+  const resultTip = document.getElementById('resultTip');
+  const retryBtn = document.getElementById('retryBtn');
+  const homeBtn = document.getElementById('homeBtn');
+
+  const LS_BEST = 'bc_mic_best_safety';
+  const readBest = () => { try { return parseInt(localStorage.getItem(LS_BEST) || '0', 10) || 0; } catch { return 0; } };
+  const saveBest = (v) => { try { if (v > readBest()) localStorage.setItem(LS_BEST, String(v)); } catch {} };
+
+  let W = 390, H = 760, DPR = 1;
+  let state = 'start';
+  let courseDuration = 20;
+  let sensitivity = 3;
+  let elapsed = 0, lastTs = 0;
+
+  let balloonY = 0.5, balloonVy = 0;
+  let safety = 100, bumps = 0, bumpCooldown = 0, shakeTime = 0;
+  let breathLevel = 0, sweetTicks = 0, totalTicks = 0, inRestPrev = false;
+  let bannerTimer = 0;
+  let particles = [], rings = [], bgClouds = [];
+
+  // Mic audio
+  let audioCtx = null, analyser = null, micStream = null, timeData = null, freqData = null, micReady = false;
+
+  function resize() {
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    canvas.width = Math.floor(W * DPR); canvas.height = Math.floor(H * DPR);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  for (let i = 0; i < 8; i++) {
+    bgClouds.push({ x: Math.random() * 1400, y: 0.1 + Math.random() * 0.72, s: 0.6 + Math.random() * 0.9, v: 14 + Math.random() * 18 });
+  }
+
+  sensSlider.addEventListener('input', () => {
+    sensitivity = parseInt(sensSlider.value, 10);
+    sensVal.textContent = String(sensitivity);
+  });
+  dur15Btn.addEventListener('click', () => { courseDuration = 15; dur15Btn.classList.add('selected'); dur20Btn.classList.remove('selected'); });
+  dur20Btn.addEventListener('click', () => { courseDuration = 20; dur20Btn.classList.add('selected'); dur15Btn.classList.remove('selected'); });
+
+  const restZones = [{ start: 0.30, end: 0.39 }, { start: 0.64, end: 0.73 }];
+  const isRest = (p) => restZones.some(z => p >= z.start && p <= z.end);
+
+  function courseProfile(p) {
+    const intro = Math.min(1, p / 0.08);
+    const wave = Math.sin(p * Math.PI * 2.5 - 0.3) * 0.14 + Math.sin(p * Math.PI * 5.2 + 0.8) * 0.07;
+    const center = 0.48 + wave * intro;
+    let gap = courseDuration === 15 ? 0.34 : 0.30;
+    if (p < 0.1 || p > 0.93) gap += 0.08;
+    if (isRest(p)) gap += 0.09;
+    return { center, gap: Math.min(0.46, gap) };
+  }
+
+  function seedRings() {
+    rings = [];
+    const count = courseDuration === 15 ? 9 : 12;
+    for (let i = 1; i <= count; i++) {
+      const p = i / (count + 1);
+      rings.push({ p, y: courseProfile(p).center, got: false });
+    }
+  }
+
+  function playBounds() {
+    const top = Math.max(76, H * 0.12);
+    const bot = Math.max(top + 220, H - Math.max(130, H * 0.19));
+    return { top, bot, span: bot - top };
+  }
+
+  function showBanner(text, isBump = false, ms = 1400) {
+    banner.textContent = text;
+    banner.classList.toggle('bump', isBump);
+    banner.classList.add('show');
+    clearTimeout(bannerTimer);
+    bannerTimer = setTimeout(() => banner.classList.remove('show'), ms);
+  }
+
+  function spawnPuff(x, y, color, count = 8) {
+    for (let i = 0; i < count; i++) {
+      const a = Math.random() * Math.PI * 2;
+      const sp = 35 + Math.random() * 85;
+      particles.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, r: 4 + Math.random() * 6, life: 0.5, age: 0, color });
+    }
+  }
+
+  async function ensureMic() {
+    if (micReady && audioCtx && audioCtx.state !== 'closed') {
+      if (audioCtx.state === 'suspended') await audioCtx.resume();
+      return true;
+    }
+    micNotice.classList.remove('show');
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      micNotice.textContent = '이 창에서는 마이크가 차단돼 있어요. 크롬(Chrome)이나 사파리(Safari) 브라우저로 이 파일을 열어 주세요!';
+      micNotice.classList.add('show');
+      micStateLabel.textContent = '마이크 사용 불가';
+      return false;
+    }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({
+        audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false }
+      });
+      const AudioCtor = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new AudioCtor();
+      if (audioCtx.state === 'suspended') await audioCtx.resume();
+      const src = audioCtx.createMediaStreamSource(stream);
+      analyser = audioCtx.createAnalyser();
+      analyser.fftSize = 512;
+      analyser.smoothingTimeConstant = 0.65;
+      src.connect(analyser);
+      micStream = stream;
+      timeData = new Uint8Array(analyser.fftSize);
+      freqData = new Uint8Array(analyser.frequencyBinCount);
+      micReady = true;
+      micStateLabel.textContent = '🎤 마이크 연결됨 · 후~ 불어 보세요!';
+      micTestBtn.textContent = '테스트 중';
+      startBtn.textContent = '배달 출발';
+      return true;
+    } catch (e) {
+      micNotice.textContent = '마이크 권한이 거부됐어요. 브라우저 주소창 왼쪽 아이콘에서 마이크를 "허용"으로 바꾼 뒤 다시 눌러 주세요!';
+      micNotice.classList.add('show');
+      micStateLabel.textContent = '권한 필요';
+      return false;
+    }
+  }
+
+  function readBreathLevel() {
+    if (!analyser || !timeData || !freqData) return 0;
+    analyser.getByteTimeDomainData(timeData);
+    analyser.getByteFrequencyData(freqData);
+
+    // 1) Time-domain RMS
+    let sumSq = 0;
+    for (let i = 0; i < timeData.length; i++) {
+      const d = (timeData[i] - 128) / 128;
+      sumSq += d * d;
+    }
+    const rms = Math.sqrt(sumSq / timeData.length);
+
+    // 2) Airflow band energy ("후~" / "스~" energy spread)
+    let lowMid = 0;
+    const endBin = Math.min(freqData.length, 48);
+    for (let i = 2; i < endBin; i++) lowMid += freqData[i];
+    const band = lowMid / ((endBin - 2) * 255);
+
+    const combined = rms * 0.65 + band * 0.55;
+    // Sensitivity 1 (strict/noisy room) .. 5 (very sensitive/quiet room)
+    const threshold = 0.048 - (sensitivity - 1) * 0.008;
+    const span = 0.24 - (sensitivity - 1) * 0.025;
+    return Math.max(0, Math.min(1, (combined - threshold) / span));
+  }
+
+  micTestBtn.addEventListener('click', ensureMic);
+
+  async function startGame() {
+    const ok = await ensureMic();
+    if (!ok) return;
+
+    state = 'playing';
+    elapsed = 0; balloonY = 0.48; balloonVy = 0;
+    safety = 100; bumps = 0; bumpCooldown = 0; shakeTime = 0;
+    breathLevel = 0; sweetTicks = 0; totalTicks = 0; inRestPrev = false;
+    particles = [];
+    seedRings();
+
+    startOverlay.classList.add('hidden');
+    resultOverlay.classList.add('hidden');
+    hud.classList.remove('hidden');
+    progressWrap.classList.remove('hidden');
+    controlsBar.classList.remove('hidden');
+    showBanner('후~ 불어서 열기구를 띄워 주세요!', false, 1500);
+  }
+
+  function finishGame() {
+    state = 'result';
+    hud.classList.add('hidden');
+    progressWrap.classList.add('hidden');
+    controlsBar.classList.add('hidden');
+    banner.classList.remove('show');
+
+    const finalSafety = Math.max(0, Math.round(safety));
+    const smoothScore = totalTicks > 0 ? Math.min(100, Math.round((sweetTicks / totalTicks) * 145)) : 80;
+    saveBest(finalSafety);
+
+    let grade = 'S등급 · 명품 아나운서 숨결';
+    let tip = '힘을 빼고 길게 밀어내는 호흡이 완벽해요! 발표 오프닝 멘트도 이 호흡 그대로 가면 됩니다.';
+    if (finalSafety < 60) {
+      grade = 'C등급 · 숨 고르기 한 판 더!';
+      tip = '처음엔 누구나 세게 불거나 끊겨요. 들숨 쉼터(초록 구간)에서 잠깐 쉬고 다시 이어가 보세요!';
+    } else if (finalSafety < 80) {
+      grade = 'B등급 · 조금만 더 부드럽게';
+      tip = '좋아요! 위아래 흔들림만 살짝 줄이면 완벽해집니다. 말도 세기보다 일정함이 신뢰감을 만들어요.';
+    } else if (finalSafety < 94) {
+      grade = 'A등급 · 안정적인 진행자';
+      tip = '아주 안정적인 호흡이에요. 발표 직전 15초만 이 리듬으로 숨을 뱉어도 목소리 떨림이 확 줄어요.';
+    }
+
+    resultGrade.textContent = grade;
+    resultScore.textContent = `${finalSafety}%`;
+    statSmooth.textContent = `${smoothScore}점`;
+    statBumps.textContent = `${bumps}회`;
+    statBest.textContent = `${readBest()}%`;
+    resultTip.textContent = tip;
+    resultOverlay.classList.remove('hidden');
+  }
+
+  function goHome() {
+    state = 'start';
+    hud.classList.add('hidden');
+    progressWrap.classList.add('hidden');
+    controlsBar.classList.add('hidden');
+    resultOverlay.classList.add('hidden');
+    banner.classList.remove('show');
+    startOverlay.classList.remove('hidden');
+  }
+
+  startBtn.addEventListener('click', startGame);
+  retryBtn.addEventListener('click', startGame);
+  homeBtn.addEventListener('click', goHome);
+  quitBtn.addEventListener('click', goHome);
+
+  function update(dt) {
+    for (const c of bgClouds) {
+      c.x -= c.v * dt * (state === 'playing' ? 1.5 : 0.6);
+      if (c.x < -160) c.x = W + 160;
+    }
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const pt = particles[i]; pt.age += dt; pt.x += pt.vx * dt; pt.y += pt.vy * dt;
+      if (pt.age >= pt.life) particles.splice(i, 1);
+    }
+    if (shakeTime > 0) shakeTime = Math.max(0, shakeTime - dt);
+    if (bumpCooldown > 0) bumpCooldown = Math.max(0, bumpCooldown - dt);
+
+    const raw = micReady ? readBreathLevel() : 0;
+    breathLevel += (raw - breathLevel) * Math.min(1, dt * 11);
+
+    if (state !== 'playing') {
+      elapsed += dt;
+      if (micReady) {
+        testFill.style.width = `${Math.round(breathLevel * 100)}%`;
+        testFill.style.background = breathLevel > 0.68 ? '#d94c4c' : (breathLevel >= 0.32 ? '#1ea87a' : '#e86a33');
+      }
+      balloonY = 0.44 + Math.sin(elapsed * 1.4) * 0.04 - breathLevel * 0.14;
+      return;
+    }
+
+    elapsed += dt;
+    const p = Math.min(1, elapsed / courseDuration);
+    const remaining = Math.max(0, courseDuration - elapsed);
+
+    const inRest = isRest(p);
+    if (inRest && !inRestPrev) showBanner('들숨 쉼터! 숨 잠깐 고르세요', false, 1600);
+    inRestPrev = inRest;
+
+    const gravity = inRest ? 0.24 : 0.50;
+    const lift = breathLevel * (inRest ? 0.72 : 1.05);
+    balloonVy += (gravity - lift) * dt;
+    balloonVy *= Math.pow(0.28, dt);
+    balloonY += balloonVy * dt;
+
+    if (balloonY < 0.06) { balloonY = 0.06; balloonVy = Math.abs(balloonVy) * 0.35; }
+    if (balloonY > 0.94) { balloonY = 0.94; balloonVy = -Math.abs(balloonVy) * 0.35; }
+
+    const prof = courseProfile(p);
+    const halfGap = prof.gap / 2;
+    const { top, span } = playBounds();
+    const px = W < 520 ? W * 0.26 : W * 0.28;
+    const py = top + balloonY * span;
+
+    const topLimit = prof.center - halfGap + 0.048;
+    const botLimit = prof.center + halfGap - 0.048;
+
+    if (balloonY < topLimit) {
+      balloonY = topLimit; balloonVy = Math.max(0.06, Math.abs(balloonVy) * 0.4);
+      if (bumpCooldown <= 0) {
+        bumps++; safety = Math.max(10, safety - 8); bumpCooldown = 0.6; shakeTime = 0.22;
+        spawnPuff(px, py - 18, '#ffd1d1', 9); showBanner('살짝만 덜 세게 불어요!', true, 900);
+      }
+    } else if (balloonY > botLimit) {
+      balloonY = botLimit; balloonVy = -Math.max(0.06, Math.abs(balloonVy) * 0.4);
+      if (bumpCooldown <= 0) {
+        bumps++; safety = Math.max(10, safety - 8); bumpCooldown = 0.6; shakeTime = 0.22;
+        spawnPuff(px, py + 24, '#ffd1d1', 9); showBanner('후~ 더 불어 주세요!', true, 900);
+      }
+    }
+
+    totalTicks++;
+    if (Math.abs(balloonY - prof.center) < halfGap * 0.55) sweetTicks++;
+
+    for (const r of rings) {
+      if (!r.got && Math.abs(r.p - p) < 0.025 && Math.abs(r.y - balloonY) < 0.11) {
+        r.got = true; safety = Math.min(100, safety + 1); spawnPuff(px + 12, py, '#ffe28a', 10);
+      }
+    }
+
+    const sInt = Math.round(safety);
+    safetyVal.textContent = `${sInt}%`;
+    safetyPill.classList.toggle('safe', sInt >= 80);
+    safetyPill.classList.toggle('warn', sInt >= 55 && sInt < 80);
+    safetyPill.classList.toggle('danger', sInt < 55);
+    timeVal.textContent = `${Math.ceil(remaining)}s`;
+    progressBar.style.width = `${Math.round(p * 100)}%`;
+
+    gaugeFill.style.width = `${Math.round(breathLevel * 100)}%`;
+    if (breathLevel < 0.1) { gaugeStatus.textContent = inRest ? '들숨 쉼터' : '숨 멈춤'; gaugeFill.style.background = '#7fa6c7'; }
+    else if (breathLevel >= 0.32 && breathLevel <= 0.68) { gaugeStatus.textContent = '안정 숨결!'; gaugeFill.style.background = '#1ea87a'; }
+    else if (breathLevel > 0.68) { gaugeStatus.textContent = '너무 세요!'; gaugeFill.style.background = '#d94c4c'; }
+    else { gaugeStatus.textContent = '부드럽게 후~'; gaugeFill.style.background = '#e86a33'; }
+
+    if (p >= 1) finishGame();
+  }
+
+  function drawCloud(x, y, s) {
+    ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+    ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--cloud-fill').trim();
+    ctx.beginPath();
+    ctx.arc(0, 0, 26, 0, Math.PI * 2); ctx.arc(24, -10, 22, 0, Math.PI * 2);
+    ctx.arc(50, -2, 24, 0, Math.PI * 2); ctx.arc(26, 12, 20, 0, Math.PI * 2);
+    ctx.fill(); ctx.restore();
+  }
+
+  function drawBalloon(x, y, bLevel, sway) {
+    ctx.save(); ctx.translate(x, y); ctx.rotate(sway);
+    if (bLevel > 0.12) {
+      const auraR = 26 + bLevel * 20;
+      const g = ctx.createRadialGradient(0, -6, 8, 0, -6, auraR);
+      g.addColorStop(0, 'rgba(255, 220, 130, 0.42)'); g.addColorStop(1, 'rgba(255, 220, 130, 0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, -6, auraR, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.strokeStyle = '#6c4b36'; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(-7, 12); ctx.lineTo(-6, 22); ctx.moveTo(7, 12); ctx.lineTo(6, 22); ctx.stroke();
+    if (bLevel > 0.08) {
+      ctx.fillStyle = bLevel > 0.68 ? '#ff595e' : '#ffd166';
+      ctx.beginPath(); ctx.ellipse(0, 16, 3.5 + bLevel * 2, 4 + bLevel * 6, 0, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.fillStyle = '#e86a33'; ctx.beginPath(); ctx.ellipse(0, -8, 19, 21, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#ffd166'; ctx.beginPath(); ctx.ellipse(0, -8, 9, 21, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,0.45)'; ctx.beginPath(); ctx.ellipse(-8, -14, 3.5, 7, 0.35, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#fff9ee'; ctx.strokeStyle = '#8a5a36'; ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.roundRect(-12, 21, 24, 15, 3); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = '#d16b43'; ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.moveTo(-11, 22); ctx.lineTo(0, 30); ctx.lineTo(11, 22); ctx.stroke();
+    ctx.fillStyle = '#e86a33'; ctx.beginPath(); ctx.arc(0, 29, 2.7, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  }
+
+  function render() {
+    ctx.clearRect(0, 0, W, H);
+    for (const c of bgClouds) drawCloud(c.x, c.y * H, c.s);
+    const { top, bot, span } = playBounds();
+    const px = W < 520 ? W * 0.26 : W * 0.28;
+    const pNow = state === 'playing' ? Math.min(1, elapsed / courseDuration) : 0;
+    const worldScale = Math.max(W * 1.45, courseDuration * 130);
+
+    ctx.save();
+    if (shakeTime > 0) {
+      const amt = shakeTime * 22;
+      ctx.translate((Math.random() - 0.5) * amt, (Math.random() - 0.5) * amt);
+    }
+
+    if (state === 'playing') {
+      const wallMain = getComputedStyle(document.documentElement).getPropertyValue('--wall-main').trim();
+      const wallHi = getComputedStyle(document.documentElement).getPropertyValue('--wall-hi').trim();
+      const restBg = getComputedStyle(document.documentElement).getPropertyValue('--rest-bg').trim();
+
+      for (const z of restZones) {
+        const x1 = px + (z.start - pNow) * worldScale;
+        const x2 = px + (z.end - pNow) * worldScale;
+        if (x2 < -20 || x1 > W + 20) continue;
+        ctx.fillStyle = restBg; ctx.fillRect(x1, top, x2 - x1, span);
+        ctx.fillStyle = 'rgba(30, 168, 122, 0.9)'; ctx.font = '700 13px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('들숨 쉼터', (x1 + x2) / 2, top + 20);
+      }
+
+      const step = 18, topPts = [], botPts = [];
+      for (let x = -step; x <= W + step; x += step) {
+        const pc = Math.max(0, Math.min(1, pNow + (x - px) / worldScale));
+        const prof = courseProfile(pc);
+        topPts.push([x, top + (prof.center - prof.gap / 2) * span]);
+        botPts.push([x, top + (prof.center + prof.gap / 2) * span]);
+      }
+
+      ctx.save(); ctx.setLineDash([8, 10]); ctx.strokeStyle = 'rgba(255,255,255,0.42)'; ctx.lineWidth = 2;
+      ctx.beginPath();
+      for (let i = 0; i < topPts.length; i++) {
+        const cy = (topPts[i][1] + botPts[i][1]) / 2;
+        i ? ctx.lineTo(topPts[i][0], cy) : ctx.moveTo(topPts[i][0], cy);
+      }
+      ctx.stroke(); ctx.restore();
+
+      const finX = px + (1 - pNow) * worldScale;
+      if (finX > -40 && finX < W + 80) {
+        ctx.save(); ctx.strokeStyle = '#ffd166'; ctx.lineWidth = 6; ctx.setLineDash([12, 10]);
+        ctx.beginPath(); ctx.moveTo(finX, top); ctx.lineTo(finX, bot); ctx.stroke();
+        ctx.setLineDash([]); ctx.fillStyle = '#e86a33'; ctx.font = '900 19px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('도착 우체통', finX, top + 28); ctx.restore();
+      }
+
+      ctx.fillStyle = wallMain; ctx.beginPath(); ctx.moveTo(-20, 0);
+      topPts.forEach(([x, y]) => ctx.lineTo(x, y)); ctx.lineTo(W + 20, 0); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = wallHi; ctx.lineWidth = 4; ctx.beginPath();
+      topPts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke();
+
+      ctx.fillStyle = wallMain; ctx.beginPath(); ctx.moveTo(-20, H);
+      botPts.forEach(([x, y]) => ctx.lineTo(x, y)); ctx.lineTo(W + 20, H); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = wallHi; ctx.lineWidth = 4; ctx.beginPath();
+      botPts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke();
+
+      for (const r of rings) {
+        if (r.got) continue;
+        const rx = px + (r.p - pNow) * worldScale;
+        if (rx < -30 || rx > W + 30) continue;
+        ctx.save(); ctx.strokeStyle = 'rgba(255,226,138,0.92)'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.ellipse(rx, top + r.y * span, 9, 18, 0, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+      }
+
+      drawBalloon(px, top + balloonY * span, breathLevel, balloonVy * 0.25);
+    } else {
+      drawBalloon(W * 0.5, top + balloonY * span * 0.55, 0.25 + breathLevel * 0.65, Math.sin(elapsed * 1.1) * 0.06);
+    }
+
+    for (const pt of particles) {
+      const a = 1 - pt.age / pt.life;
+      ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = pt.color;
+      ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.r * a, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+    }
+    ctx.restore();
+  }
+
+  function loop(ts) {
+    if (!lastTs) lastTs = ts;
+    const dt = Math.min(0.05, (ts - lastTs) / 1000);
+    lastTs = ts;
+    update(dt); render();
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
