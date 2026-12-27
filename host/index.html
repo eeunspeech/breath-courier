@@ -551,16 +551,16 @@ body.host-body{--maxw:1320px; padding-bottom:max(28px, env(safe-area-inset-botto
 .hx-mod-head{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin:16px 2px 8px;}
 .hx-sub{font-family:var(--font-mono); font-size:10px; font-weight:700; letter-spacing:.18em; color:var(--champagne); text-transform:uppercase;}
 .hx-sub-note{font-size:11.5px; font-weight:600; color:var(--ink-faint);}
-.hx-mods{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:7px;}
+.hx-mods{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:6px;}
 .mod-chip{
-  appearance:none; display:grid; grid-template-columns:auto minmax(0,1fr); column-gap:8px; row-gap:1px; align-items:center; min-height:52px; padding:7px 12px; border-radius:13px;
+  appearance:none; display:grid; grid-template-columns:auto minmax(0,1fr); column-gap:7px; row-gap:1px; align-items:center; min-height:50px; padding:6px 10px; border-radius:13px;
   border:1px solid rgba(255,255,255,.1); background:linear-gradient(180deg, rgba(255,255,255,.055), rgba(255,255,255,.015));
   color:var(--ink-dim); text-align:left; cursor:pointer; font-family:var(--font);
   transition:transform .18s var(--ease-spring), border-color .2s, background .2s, color .2s;
 }
-.mod-chip i{grid-row:1 / span 2; font-style:normal; font-family:var(--font-mono); font-size:9.5px; font-weight:700; color:var(--ink-faint); flex:0 0 auto;}
-.mod-chip span{min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:13px; font-weight:800; letter-spacing:-.2px;}
-.mod-chip .mc-sub{font-family:var(--font-serif); font-size:10.5px; font-weight:700; letter-spacing:-.1px; color:var(--champagne); opacity:.85;}
+.mod-chip i{grid-row:1 / span 2; font-style:normal; font-family:var(--font-mono); font-size:9px; font-weight:700; color:var(--ink-faint); flex:0 0 auto;}
+.mod-chip span{min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:12.5px; font-weight:800; letter-spacing:-.25px;}
+.mod-chip .mc-sub{font-family:var(--font-serif); font-size:10px; font-weight:700; letter-spacing:-.1px; color:var(--champagne); opacity:.85;}
 .mod-chip.on .mc-sub{color:var(--champagne-light); opacity:.95;}
 .mod-chip:active{transform:scale(.97);}
 .mod-chip:hover{border-color:rgba(201,169,110,.42);}
@@ -604,6 +604,14 @@ body.host-body{--maxw:1320px; padding-bottom:max(28px, env(safe-area-inset-botto
   color:var(--ink-faint); background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1);}
 .pcard[data-status="live"] .pstatus{color:#04261f; background:linear-gradient(180deg,#c9ffe9,#5eead4 60%,#14b8a6); border-color:rgba(220,255,246,.8);}
 .pcard[data-status="done"] .pstatus{color:var(--champagne-light); border-color:rgba(201,169,110,.44); background:rgba(201,169,110,.1);}
+.pcard[data-status="paused"] .pstatus{color:#ffe9b8; border-color:rgba(217,164,65,.45); background:rgba(217,164,65,.14);}
+.pcard[data-status="paused"] .pdot{background:var(--amber); box-shadow:0 0 8px var(--amber);}
+.prank{flex:0 0 auto; padding:2px 7px; border-radius:999px; font-family:var(--font-mono); font-size:9px; font-weight:800; letter-spacing:.02em;
+  color:var(--champagne-light); background:rgba(201,169,110,.14); border:1px solid rgba(201,169,110,.4); white-space:nowrap;}
+.prank.r1{color:#2a1a02; background:linear-gradient(180deg,#F3E5C8,#E6CFA2 55%,#C9A96E); border-color:rgba(255,243,214,.85);}
+.pcard.is-first{border-color:rgba(201,169,110,.7); box-shadow:0 18px 46px -16px rgba(201,169,110,.45), 0 0 0 1px rgba(201,169,110,.22), inset 0 1px 0 rgba(255,255,255,.12);}
+.pdetail{font-size:11.5px; font-weight:700; color:var(--champagne-light); opacity:.9; line-height:1.35; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-height:0;}
+.pdetail:empty{display:none;}
 .pquestion{font-size:12.5px; font-weight:700; color:var(--ink-dim); line-height:1.45; overflow:hidden; display:-webkit-box; -webkit-line-clamp:1; -webkit-box-orient:vertical; word-break:keep-all; min-height:1.45em;}
 .ptranscript{
   padding:9px 11px; border-radius:12px; min-height:58px; font-size:13.5px; font-weight:600; line-height:1.45; color:#F8FAFC; word-break:keep-all;
@@ -612,10 +620,16 @@ body.host-body{--maxw:1320px; padding-bottom:max(28px, env(safe-area-inset-botto
 }
 .ptranscript .pi{color:#7dd3fc;}
 .ptranscript .pe{color:var(--ink-faint); font-weight:600; font-size:12px;}
-.pmetrics{display:flex; align-items:center; gap:12px; font-family:var(--font-mono); font-size:11px; color:var(--ink-dim);}
+.pmetrics{display:flex; align-items:center; gap:12px; font-family:var(--font-mono); font-size:11px; color:var(--ink-dim); flex-wrap:wrap;}
 .pmetrics .pm{display:inline-flex; align-items:center; gap:5px; font-variant-numeric:tabular-nums;}
 .pmetrics .pm i{font-style:normal; font-family:var(--font); font-size:10.5px; font-weight:700; color:var(--ink-faint);}
-.pmetrics .pm b{font-weight:800; color:var(--ink);}
+.pmetrics .pm b{font-weight:800; color:var(--ink); font-size:13px;}
+.pmetrics .pm .psuf{font-family:var(--font); font-size:10px; font-weight:800; color:var(--ink-faint); margin-left:-3px;}
+.pdelta{display:inline-flex; align-items:center; min-height:17px; padding:0 5px; border-radius:999px; font-family:var(--font-mono); font-size:9.5px; font-weight:800; white-space:nowrap;}
+.pdelta.up{color:#9df3d5; background:rgba(16,185,129,.16); border:1px solid rgba(16,185,129,.42);}
+.pdelta.down{color:#ffc2ca; background:rgba(229,62,62,.14); border:1px solid rgba(229,62,62,.4);}
+.pdelta.up{animation:deltaPop .45s var(--ease-spring);}
+@keyframes deltaPop{0%{transform:scale(.6)}100%{transform:scale(1)}}
 .rmsbar{display:inline-block; width:56px; height:5px; border-radius:3px; background:rgba(255,255,255,.09); overflow:hidden; vertical-align:middle;}
 .rmsbar span{display:block; height:100%; border-radius:3px; background:linear-gradient(90deg,#4F67FF,#A9B6FF); transition:width .25s linear;}
 .pactions{display:flex; align-items:center; gap:8px; margin-top:2px;}
@@ -631,6 +645,43 @@ body.host-body{--maxw:1320px; padding-bottom:max(28px, env(safe-area-inset-botto
 .ponair{font-family:var(--font-mono); font-size:9.5px; font-weight:800; letter-spacing:.08em; color:#ffb3bf; white-space:nowrap;}
 
 .hx-foot{margin:16px 4px 0; text-align:center; font-size:11.5px; line-height:1.7; color:var(--ink-faint); font-weight:600;}
+
+/* ---------- Round result · podium & ranking ---------- */
+.hx-rank{margin-top:14px; padding:18px 18px 16px; border-color:rgba(201,169,110,.44);
+  background:linear-gradient(155deg, rgba(44,38,44,.62) 0%, rgba(17,24,44,.86) 45%, rgba(7,13,28,.9) 100%);}
+.hx-rank::before{background:linear-gradient(90deg, rgba(201,169,110,0), rgba(201,169,110,.95) 50%, rgba(201,169,110,0));}
+.hx-rank[hidden]{display:none !important;}
+.hx-rank-head{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px;}
+.hx-rank-head .card-title{margin:0;}
+.rank-trigger{margin-left:auto; font-family:var(--font-mono); font-size:10px; font-weight:800; letter-spacing:.14em; color:var(--champagne-light); padding:3px 9px; border-radius:999px; background:rgba(201,169,110,.14); border:1px solid rgba(201,169,110,.42);}
+.rank-winner{display:flex; align-items:center; gap:14px; padding:14px 16px; border-radius:18px; margin-bottom:12px;
+  background:linear-gradient(135deg, rgba(243,229,200,.95) 0%, rgba(230,207,162,.92) 45%, rgba(201,169,110,.9) 100%); color:#1d1304;
+  box-shadow:0 16px 36px -16px rgba(201,169,110,.65), inset 0 1px 0 rgba(255,255,255,.7);}
+.rw-crown{font-size:34px; line-height:1; flex:0 0 auto; filter:drop-shadow(0 4px 8px rgba(0,0,0,.25));}
+.rw-body{display:flex; flex-direction:column; min-width:0; flex:1;}
+.rw-label{font-family:var(--font-mono); font-size:10px; font-weight:800; letter-spacing:.24em; text-transform:uppercase; opacity:.65;}
+.rw-name{font-size:clamp(24px,3.4vw,34px); font-weight:900; letter-spacing:-1px; line-height:1.12; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.rw-score{flex:0 0 auto; font-family:var(--font-mono); font-size:clamp(22px,3vw,30px); font-weight:800; letter-spacing:-.5px; white-space:nowrap;}
+.rw-score small{font-family:var(--font); font-size:12px; font-weight:800; margin-left:3px; opacity:.7;}
+.rank-list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:6px;}
+.rank-row{display:flex; align-items:center; gap:10px; padding:8px 12px; border-radius:12px; background:rgba(255,255,255,.045); border:1px solid rgba(255,255,255,.08);}
+.rank-row .rr-no{flex:0 0 auto; width:30px; text-align:center; font-family:var(--font-mono); font-size:13px; font-weight:800; color:var(--champagne-light);}
+.rank-row .rr-name{flex:1; min-width:0; font-size:14.5px; font-weight:800; color:#fff; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.rank-row .rr-meta{font-family:var(--font-mono); font-size:10.5px; font-weight:700; color:var(--ink-faint); white-space:nowrap;}
+.rank-row .rr-score{flex:0 0 auto; font-family:var(--font-mono); font-size:14px; font-weight:800; color:var(--ink); white-space:nowrap;}
+.rank-row.r1{background:linear-gradient(90deg, rgba(201,169,110,.26), rgba(201,169,110,.06)); border-color:rgba(201,169,110,.6);}
+.rank-row.r2{background:linear-gradient(90deg, rgba(220,225,238,.14), rgba(220,225,238,.03)); border-color:rgba(220,225,238,.3);}
+.rank-row.r3{background:linear-gradient(90deg, rgba(176,124,73,.18), rgba(176,124,73,.04)); border-color:rgba(176,124,73,.42);}
+.rank-row.unscored{opacity:.72;}
+.rank-row.unscored .rr-score{color:var(--ink-faint);}
+.rank-rule{margin:11px 2px 0; font-size:11.5px; line-height:1.6; color:var(--ink-faint); font-weight:600;}
+.rank-rule b{color:var(--ink-dim);}
+.rank-empty{font-size:13px; color:var(--ink-dim); font-weight:600; padding:6px 2px;}
+@media (max-width:820px){
+  .rw-crown{font-size:28px;}
+  .rank-winner{gap:10px; padding:12px 13px;}
+  .hx-rank{padding:15px 14px 13px;}
+}
 
 /* firebase modal */
 .fb-card{max-width:580px !important; text-align:left !important; padding:24px 24px 20px !important;}
@@ -677,7 +728,11 @@ body.host-body{--maxw:1320px; padding-bottom:max(28px, env(safe-area-inset-botto
   .hx-ctrl .card-title{flex-wrap:wrap; row-gap:3px;}
   .hx-ctrl .card-title small{margin-left:0; width:100%; white-space:normal;}
   .hx-room,.hx-ctrl,.hx-parts{padding:15px 14px 14px;}
-  .hx-mods{grid-template-columns:repeat(2, minmax(0,1fr));}
+  .hx-mods{grid-template-columns:repeat(2, minmax(0,1fr)); gap:6px;}
+  .mod-chip{min-height:46px; padding:5px 9px; column-gap:6px;}
+  .mod-chip i{font-size:8.5px;}
+  .mod-chip span{font-size:12px;}
+  .mod-chip .mc-sub{font-size:9.2px;}
   .hx-cards{grid-template-columns:1fr;}
   .room-qr-wrap{flex-direction:row;}
   .qr-box{width:128px; height:128px;}
@@ -792,6 +847,23 @@ body.host-body{--maxw:1320px; padding-bottom:max(28px, env(safe-area-inset-botto
     </section>
   </div>
 
+  <section class="card hx-rank" id="rankCard" hidden aria-labelledby="rankTitle" aria-live="polite">
+    <div class="hx-rank-head">
+      <div class="card-title"><span class="step-no">🏆</span><span id="rankTitle">라운드 순위 · RANKING</span></div>
+      <span class="rank-trigger" id="rankTrigger">라운드 종료</span>
+    </div>
+    <div class="rank-winner" id="rankWinner">
+      <span class="rw-crown" aria-hidden="true">🥇</span>
+      <div class="rw-body">
+        <span class="rw-label">1등 · WINNER</span>
+        <b class="rw-name" id="rankWinName">—</b>
+      </div>
+      <span class="rw-score"><span id="rankWinScore">—</span><small id="rankWinUnit"></small></span>
+    </div>
+    <ol class="rank-list" id="rankList"></ol>
+    <p class="rank-rule">동점이면 <b>같은 점수에 먼저 도달한 참가자</b>가 앞섭니다 · 점수 기록이 없는 참가자는 순위에서 제외 · 점수 기준: <b id="rankMetric">—</b></p>
+  </section>
+
   <section class="card hx-parts" aria-labelledby="partsTitle">
     <div class="hx-parts-head">
       <div class="card-title"><span class="step-no">03</span><span id="partsTitle">참가자 현황 · LIVE GRID</span><span class="count-badge" id="partCount">0</span></div>
@@ -861,6 +933,7 @@ body.host-body{--maxw:1320px; padding-bottom:max(28px, env(safe-area-inset-botto
     cfg: LS.resolveConfig(Q),
     spotlightId: null,
     participants: {},
+    round: { active: false, trigger: '', module: '', at: 0, scored: [], unscored: [], winner: null, total: 0, sentSig: '' },
     demoOn: false,
     demoTick: 0
   };
@@ -891,7 +964,184 @@ body.host-body{--maxw:1320px; padding-bottom:max(28px, env(safe-area-inset-botto
   }
   function modInfo(slug) { return LS.MODULE_BY_SLUG[slug] || null; }
   function modShort(slug) { var i = modInfo(slug); return i ? i.short : (slug || '—'); }
-  var STATUS_LABEL = { waiting: '대기', live: 'LIVE', done: '완료' };
+  var STATUS_LABEL = { waiting: '대기', live: 'LIVE', done: '완료', paused: '일시정지' };
+  var TRIGGER_LABEL = { auto: '전원 완료', stop: '강사 종료(STOP)' };
+
+  function numOrNull(v) {
+    if (v === null || v === undefined || v === '') return null;
+    var n = Number(v);
+    return isFinite(n) ? Math.round(n * 10) / 10 : null;
+  }
+
+  /* ---------- round aggregation (same ?room, current module, real participants first) ---------- */
+  function ingestState(st, isDemo) {
+    if (!st || !st.id) return;
+    var id = String(st.id);
+    var now = Date.now();
+    var prev = state.participants[id] || null;
+    var score = numOrNull(st.score);
+    var rec = {
+      id: id,
+      name: String(st.name || '연사').slice(0, 24),
+      module: String(st.module || ''),
+      status: st.status || 'waiting',
+      question: String(st.question || ''),
+      detail: String(st.detail || ''),
+      transcriptFinal: String(st.transcriptFinal || ''),
+      transcriptInterim: String(st.transcriptInterim || ''),
+      score: score,
+      timerSec: numOrNull(st.timerSec),
+      rms: Number(st.rms) || 0,
+      ts: st.ts || now,
+      seenAt: now,
+      demo: isDemo === undefined ? !!st.demo : !!isDemo,
+      delta: 0, deltaAt: 0, reachedAt: 0
+    };
+    if (prev) {
+      rec.delta = prev.delta || 0; rec.deltaAt = prev.deltaAt || 0; rec.reachedAt = prev.reachedAt || 0;
+      if (score !== null) {
+        var ps = prev.score;
+        if (ps === null || ps === undefined) { rec.reachedAt = rec.ts; }
+        else if (score !== ps) { rec.delta = Math.round((score - ps) * 10) / 10; rec.deltaAt = now; rec.reachedAt = rec.ts; }
+        if (!rec.reachedAt) rec.reachedAt = rec.ts;
+      } else { rec.delta = 0; rec.deltaAt = 0; rec.reachedAt = 0; }
+    } else if (score !== null) {
+      rec.reachedAt = rec.ts;
+    }
+    state.participants[id] = rec;
+  }
+
+  function roundPool() {
+    var now = Date.now();
+    var all = Object.keys(state.participants).map(function (k) { return state.participants[k]; });
+    all = all.filter(function (p) { return p.demo || !(p.seenAt && now - p.seenAt > 60000); });
+    var reals = all.filter(function (p) { return !p.demo; });
+    if (reals.length) {
+      /* 실참가자가 있으면 데모는 제외하고, 현재 선택한 모듈의 실참가자만 이번 라운드로 집계 */
+      return reals.filter(function (p) { return !p.module || p.module === state.joinSlug; });
+    }
+    return all.filter(function (p) { return p.demo; });
+  }
+
+  function buildRanking() {
+    var pool = roundPool();
+    var rows = pool.map(function (p) {
+      return { id: p.id, name: p.name, demo: !!p.demo, status: p.status, score: p.score,
+               reachedAt: p.reachedAt || 0, ts: p.ts || 0, detail: p.detail || '', module: p.module };
+    });
+    var scored = rows.filter(function (r) { return typeof r.score === 'number' && isFinite(r.score); });
+    scored.sort(function (a, b) {
+      if (b.score !== a.score) return b.score - a.score;
+      var ar = a.reachedAt || Infinity, br = b.reachedAt || Infinity;
+      if (ar !== br) return ar - br;               /* 동점이면 같은 점수에 먼저 도달한 참가자 우선 */
+      if ((a.ts || 0) !== (b.ts || 0)) return (a.ts || 0) - (b.ts || 0);
+      return String(a.name).localeCompare(String(b.name));
+    });
+    scored.forEach(function (r, i) { r.rank = i + 1; });
+    var un = rows.filter(function (r) { return typeof r.score !== 'number' || !isFinite(r.score); });
+    un.sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); });
+    return { scored: scored, unscored: un, winner: scored[0] || null, total: rows.length };
+  }
+
+  function broadcastRoundResult() {
+    if (!room) return;
+    var info = modInfo(state.round.module || state.joinSlug) || {};
+    var w = state.round.winner;
+    var payload = {
+      ts: Date.now(),
+      module: state.round.module || state.joinSlug,
+      metric: info.scoreLabel || '점수',
+      suffix: info.suffix || '',
+      total: state.round.total || 0,
+      winner: w ? { id: w.id, name: w.name, score: w.score, suffix: info.suffix || '', demo: !!w.demo } : null,
+      top: (state.round.scored || []).slice(0, 3).map(function (x) { return { id: x.id, name: x.name, score: x.score }; })
+    };
+    var sig = JSON.stringify([payload.module, payload.winner && [payload.winner.id, payload.winner.score, payload.winner.name], payload.total]);
+    if (state.round.sentSig === sig) return;
+    state.round.sentSig = sig;
+    room.send({ kind: 'RESULT', result: payload });
+  }
+
+  function refreshRound() {
+    if (!state.round.active) { renderRank(); return; }
+    var r = buildRanking();
+    state.round.scored = r.scored; state.round.unscored = r.unscored;
+    state.round.winner = r.winner; state.round.total = r.total;
+    broadcastRoundResult();
+    renderRank();
+  }
+
+  function showRoundResult(trigger) {
+    state.round.active = true;
+    state.round.trigger = trigger || 'stop';
+    state.round.module = state.joinSlug;
+    state.round.at = Date.now();
+    state.round.sentSig = '';
+    refreshRound();
+    renderParticipants();
+  }
+
+  function clearRound(announce) {
+    state.round.active = false; state.round.trigger = ''; state.round.module = '';
+    state.round.scored = []; state.round.unscored = []; state.round.winner = null; state.round.total = 0; state.round.sentSig = '';
+    state.round.suppressUntil = Date.now() + 2500;   /* 리셋 직후 참가자 상태가 갱신되기 전 자동 재팝업 방지 */
+    Object.keys(state.participants).forEach(function (k) {
+      var p = state.participants[k];
+      p.reachedAt = 0; p.delta = 0; p.deltaAt = 0;
+    });
+    if (announce && room) room.send({ kind: 'RESULT', result: null });
+    renderRank();
+  }
+
+  function renderRank() {
+    var card = $('rankCard');
+    if (!card) return;
+    if (!state.round.active) { card.hidden = true; return; }
+    card.hidden = false;
+    var info = modInfo(state.round.module || state.joinSlug) || modInfo(state.joinSlug) || {};
+    $('rankTrigger').textContent = TRIGGER_LABEL[state.round.trigger] || '라운드 종료';
+    $('rankMetric').textContent = (info.short || info.label || state.joinSlug) + ' · ' + (info.scoreLabel || '점수') + (info.suffix ? (' (' + info.suffix + ')') : '');
+    var win = state.round.winner;
+    var winner = $('rankWinner'), list = $('rankList');
+    list.textContent = '';
+    if (win) {
+      winner.hidden = false;
+      $('rankWinName').textContent = win.name + (win.demo ? ' (DEMO)' : '');
+      $('rankWinScore').textContent = String(win.score);
+      $('rankWinUnit').textContent = info.suffix || '점';
+    } else {
+      winner.hidden = true;
+    }
+    var scored = state.round.scored || [], un = state.round.unscored || [];
+    if (!scored.length && !un.length) {
+      list.appendChild(el('li', 'rank-empty', '현재 모듈 참가자가 없습니다 — 참가자가 ?room 링크를 열고 입장해야 순위가 집계됩니다.'));
+    }
+    scored.forEach(function (r, i) {
+      var li = el('li', 'rank-row r' + (i + 1));
+      var medal = i === 0 ? '🥇' : (i === 1 ? '🥈' : (i === 2 ? '🥉' : (i + 1) + '위'));
+      li.appendChild(el('span', 'rr-no', medal));
+      li.appendChild(el('span', 'rr-name', r.name + (r.demo ? ' (DEMO)' : '')));
+      var meta = [];
+      if (r.detail) meta.push(r.detail);
+      if (r.reachedAt) {
+        try {
+          var d = new Date(r.reachedAt);
+          meta.push(('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2) + ':' + ('0' + d.getSeconds()).slice(-2) + ' 도달');
+        } catch (e) {}
+      }
+      if (meta.length) { var me = el('span', 'rr-meta', meta.join(' · ')); li.appendChild(me); }
+      li.appendChild(el('span', 'rr-score', String(r.score) + (info.suffix || '')));
+      list.appendChild(li);
+    });
+    un.forEach(function (r) {
+      var li = el('li', 'rank-row unscored');
+      li.appendChild(el('span', 'rr-no', '–'));
+      li.appendChild(el('span', 'rr-name', r.name + (r.demo ? ' (DEMO)' : '')));
+      li.appendChild(el('span', 'rr-meta', (STATUS_LABEL[r.status] || r.status || '대기')));
+      li.appendChild(el('span', 'rr-score', '기록 없음'));
+      list.appendChild(li);
+    });
+  }
 
   /* ---------------- URL ---------------- */
   function syncHostUrl() {
@@ -920,6 +1170,8 @@ body.host-body{--maxw:1320px; padding-bottom:max(28px, env(safe-area-inset-botto
     hbTimer = setInterval(function () { if (room) room.send({ kind: 'HOST', ts: Date.now() }); }, 3000);
     state.spotlightId = null;
     state.participants = {};
+    state.round.active = false; state.round.trigger = ''; state.round.module = '';
+    state.round.scored = []; state.round.unscored = []; state.round.winner = null; state.round.total = 0; state.round.sentSig = '';
     paintMode();
     renderParticipants();
   }
@@ -931,22 +1183,7 @@ body.host-body{--maxw:1320px; padding-bottom:max(28px, env(safe-area-inset-botto
       if (!st || !st.id) return;
       /* Firebase keeps the last state of a room; ignore entries left over from an earlier session */
       if (st.ts && Date.now() - Number(st.ts) > 60000) return;
-      var id = String(st.id);
-      state.participants[id] = {
-        id: id,
-        name: String(st.name || '연사').slice(0, 24),
-        module: String(st.module || ''),
-        status: st.status || 'waiting',
-        question: String(st.question || ''),
-        transcriptFinal: String(st.transcriptFinal || ''),
-        transcriptInterim: String(st.transcriptInterim || ''),
-        score: (st.score === null || st.score === undefined) ? null : st.score,
-        timerSec: (st.timerSec === null || st.timerSec === undefined) ? null : st.timerSec,
-        rms: Number(st.rms) || 0,
-        ts: st.ts || msg.ts || Date.now(),
-        seenAt: Date.now(),
-        demo: !!st.demo
-      };
+      ingestState(st, !!st.demo);
       queueRender();
     }
   }
@@ -1017,20 +1254,24 @@ body.host-body{--maxw:1320px; padding-bottom:max(28px, env(safe-area-inset-botto
     var grid = $('modGrid');
     grid.textContent = '';
     LS.MODULES.forEach(function (m, i) {
+      var no = m.no ? ('0' + m.no).slice(-2) : ('0' + (i + 1)).slice(-2);
       var b = el('button', 'mod-chip' + (m.slug === state.joinSlug ? ' on' : ''));
       b.type = 'button';
       b.setAttribute('data-module', m.slug);
-      b.appendChild(el('i', null, ('0' + (i + 1)).slice(-2)));
-      b.appendChild(el('span', 'mc-title', m.label));
+      b.setAttribute('data-no', no);
+      b.appendChild(el('i', null, no));
+      b.appendChild(el('span', 'mc-title', m.short || m.label));
       if (m.sub) b.appendChild(el('span', 'mc-sub', m.sub));
-      b.title = m.label + (m.sub ? ' — ' + m.sub : '') + ' · 누르면 모듈 이동 안내를 전송하고 QR·링크를 이 모듈로 바꿉니다';
+      b.title = no + ' ' + m.label + (m.sub ? ' — ' + m.sub : '') + ' · 누르면 모듈 이동 안내를 전송하고 QR·링크를 이 모듈로 바꿉니다';
       b.addEventListener('click', function () { selectModule(m.slug, true); });
       grid.appendChild(b);
     });
   }
   function selectModule(slug, broadcast) {
     if (!modInfo(slug)) return;
+    var changed = slug !== state.joinSlug;
     state.joinSlug = slug;
+    if (changed) clearRound(true);            /* 새 모듈 = 새 라운드: 순위표·도달 기록 초기화 */
     var chips = document.querySelectorAll('#modGrid .mod-chip');
     for (var i = 0; i < chips.length; i++) chips[i].classList.toggle('on', chips[i].getAttribute('data-module') === slug);
     paintJoin();
@@ -1040,6 +1281,7 @@ body.host-body{--maxw:1320px; padding-bottom:max(28px, env(safe-area-inset-botto
       setLog('모듈 이동 전송 → ' + (info ? info.short : slug));
       toast('참가자 화면에 ‘' + (info ? info.label : slug) + '’ 이동 안내를 보냈습니다');
     }
+    if (changed) renderParticipants();
   }
 
   /* ---------------- commands ---------------- */
@@ -1053,7 +1295,10 @@ body.host-body{--maxw:1320px; padding-bottom:max(28px, env(safe-area-inset-botto
   }
   function sendCmd(cmd) {
     if (!room) return;
+    if (cmd === 'RESET') clearRound(true);                                /* 새 라운드: 순위표·도달 기록 초기화 */
+    else if (cmd === 'START' && state.round.active) clearRound(true);     /* 완료 뒤 다시 시작 = 새 라운드 */
     room.send({ kind: 'CMD', cmd: cmd, ts: Date.now() });
+    if (cmd === 'STOP') showRoundResult('stop');                          /* 일시정지·종료 → 순위표·우승 배너 */
     var n = 0;
     Object.keys(state.participants).forEach(function (k) { if (state.participants[k].seenAt && Date.now() - state.participants[k].seenAt < 15000) n++; });
     setLog(CMD_LABEL[cmd] + ' 전송 · 참가자 ' + n + '명');
@@ -1136,7 +1381,7 @@ body.host-body{--maxw:1320px; padding-bottom:max(28px, env(safe-area-inset-botto
     if (!state.demoOn) return;
     state.demoTick += 1;
     var list = buildDemoStates();
-    list.forEach(function (st) { state.participants[st.id] = st; });
+    list.forEach(function (st) { st.demo = true; ingestState(st, true); });
     sendMocks(list);
     queueRender();
   }
@@ -1175,6 +1420,21 @@ body.host-body{--maxw:1320px; padding-bottom:max(28px, env(safe-area-inset-botto
     var grid = $('partGrid');
     if (!grid) return;
     var now = Date.now();
+    /* 라운드 종료 자동 판정: 이 모듈의 참가자가 2명 이상이고 전원 완료(done)될 때 우승 배너 */
+    if (!state.round.active && now > (state.round.suppressUntil || 0)) {
+      var pool = roundPool();
+      if (pool.length >= 2 && pool.every(function (p) { return p.status === 'done'; })) {
+        state.round.active = true;
+        state.round.trigger = 'auto';
+        state.round.module = state.joinSlug;
+        state.round.at = now;
+        state.round.sentSig = '';
+      }
+    }
+    if (state.round.active) refreshRound();
+    var rankById = {};
+    if (state.round.active) (state.round.scored || []).forEach(function (r) { rankById[r.id] = r.rank; });
+
     var list = Object.keys(state.participants).map(function (k) { return state.participants[k]; });
     list.sort(function (a, b) {
       if (!!a.demo !== !!b.demo) return a.demo ? 1 : -1;
@@ -1183,19 +1443,24 @@ body.host-body{--maxw:1320px; padding-bottom:max(28px, env(safe-area-inset-botto
     $('partCount').textContent = String(list.length);
     $('emptyState').hidden = list.length > 0;
     grid.textContent = '';
-    list.forEach(function (p) { grid.appendChild(buildCard(p, now)); });
+    list.forEach(function (p) { grid.appendChild(buildCard(p, now, rankById[p.id] || 0)); });
   }
 
-  function buildCard(p, now) {
+  function buildCard(p, now, rank) {
     var onair = state.spotlightId === p.id;
     var offline = now - (p.seenAt || now) > 18000;
-    var card = el('article', 'pcard' + (onair ? ' onair' : '') + (offline ? ' offline' : ''));
+    var card = el('article', 'pcard' + (onair ? ' onair' : '') + (offline ? ' offline' : '') + (rank === 1 ? ' is-first' : ''));
     card.setAttribute('data-id', p.id);
     card.setAttribute('data-status', p.status);
+    if (rank) card.setAttribute('data-rank', String(rank));
 
     var top = el('div', 'pcard-top');
     top.appendChild(el('span', 'pdot'));
     top.appendChild(el('span', 'pname', p.name));
+    if (rank) {
+      var rk = el('span', 'prank' + (rank === 1 ? ' r1' : ''), rank === 1 ? '🥇 1위' : (rank + '위'));
+      top.appendChild(rk);
+    }
     if (p.demo) top.appendChild(el('span', 'ptag demo', 'DEMO'));
     else top.appendChild(el('span', 'ptag', 'LIVE'));
     top.appendChild(el('span', 'pmod', modShort(p.module)));
@@ -1203,6 +1468,7 @@ body.host-body{--maxw:1320px; padding-bottom:max(28px, env(safe-area-inset-botto
     card.appendChild(top);
 
     card.appendChild(el('div', 'pquestion', p.question || '—'));
+    card.appendChild(el('div', 'pdetail', p.detail || ''));
 
     var tr = el('div', 'ptranscript');
     var txt = (p.transcriptFinal || '') + (p.transcriptInterim ? ' ' + p.transcriptInterim : '');
@@ -1214,9 +1480,17 @@ body.host-body{--maxw:1320px; padding-bottom:max(28px, env(safe-area-inset-botto
     }
     card.appendChild(tr);
 
+    var info = modInfo(p.module) || {};
     var met = el('div', 'pmetrics');
     var m1 = el('span', 'pm'); m1.appendChild(el('i', null, '타이머')); m1.appendChild(el('b', null, fmtTimer(p.timerSec))); met.appendChild(m1);
-    var m2 = el('span', 'pm'); m2.appendChild(el('i', null, '점수')); m2.appendChild(el('b', null, p.score === null || p.score === undefined ? '—' : String(p.score))); met.appendChild(m2);
+    var m2 = el('span', 'pm'); m2.appendChild(el('i', null, info.scoreLabel || '점수'));
+    m2.appendChild(el('b', null, (p.score === null || p.score === undefined) ? '—' : String(p.score)));
+    if (p.score !== null && p.score !== undefined && info.suffix) m2.appendChild(el('span', 'psuf', info.suffix));
+    if (p.delta && (now - (p.deltaAt || 0) < 6000)) {
+      var up = p.delta > 0;
+      m2.appendChild(el('span', 'pdelta ' + (up ? 'up' : 'down'), (up ? '▲ ' : '▼ ') + Math.abs(p.delta)));
+    }
+    met.appendChild(m2);
     var m3 = el('span', 'pm');
     m3.appendChild(el('i', null, '음량'));
     var bar = el('span', 'rmsbar');
