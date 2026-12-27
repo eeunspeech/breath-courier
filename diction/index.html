@@ -527,6 +527,10 @@ input[type=range]{accent-color:var(--gold);}
   color:var(--gold-3); background:rgba(201, 169, 110,.14); border:1px solid rgba(201, 169, 110,.42); white-space:nowrap;}
 .idx-pill{font-size:14px; font-weight:800; color:var(--ink); font-variant-numeric:tabular-nums; margin-right:auto; white-space:nowrap;}
 .battle-card{padding-top:16px;}
+/* 2026-12-27 — LIVE 인식 창 확대 (발음 배틀 전용 · 다른 도구 공통 스타일은 유지) */
+#viewBattle .live-transcript{margin-top:12px; padding:14px 16px 16px;}
+#viewBattle .lt-text{min-height:6.5em; max-height:10em; font-size:19px; line-height:1.5;}
+#viewBattle .lt-text .lt-placeholder{font-size:15px;}
 .timer-row{display:flex; align-items:center; gap:12px; margin-bottom:6px;}
 .stage-timer{flex:0 0 auto; font-size:34px; font-weight:800; min-width:102px; letter-spacing:-1px; color:#34D399; font-variant-numeric:tabular-nums; text-shadow:0 0 18px rgba(16, 185, 129,.4);}
 .stage-timer .unit{font-size:.4em; font-weight:800; color:var(--ink-faint); margin-left:2px; text-shadow:none;}
@@ -537,7 +541,7 @@ input[type=range]{accent-color:var(--gold);}
 .time-fill{height:100%; width:100%; border-radius:999px; background:linear-gradient(90deg,#10B981,#6EE7B7); box-shadow:0 0 10px rgba(16, 185, 129,.5); transition:width .1s linear;}
 .time-fill.warn{background:linear-gradient(90deg,#B07A2E,#D9A441);}
 .time-fill.danger{background:linear-gradient(90deg,#C81E1E,#E53E3E);}
-.sentence-wrap{display:flex; align-items:center; justify-content:center; min-height:176px; padding:12px 2px 6px;}
+.sentence-wrap{display:flex; align-items:center; justify-content:center; min-height:150px; padding:8px 2px 4px;}
 .sentence{font-size:clamp(24px, 6.6vw, 33px); font-weight:800; line-height:1.68; letter-spacing:-.5px; word-break:keep-all; text-align:center;}
 .sentence .d-ok{background:rgba(16, 185, 129,.2); border-bottom:4px solid #10B981; border-radius:6px; padding:0 2px;
   -webkit-box-decoration-break:clone; box-decoration-break:clone; box-shadow:0 6px 20px -8px rgba(16, 185, 129,.55); animation:okPop .42s var(--ease-spring) both;}
@@ -615,12 +619,12 @@ input[type=range]{accent-color:var(--gold);}
   #battleCard{padding:10px 12px 12px; border-radius:20px; margin-bottom:0;}
   #viewBattle .timer-row{margin-bottom:4px; gap:10px;}
   #viewBattle .stage-timer{font-size:26px; min-width:70px;}
-  #viewBattle .sentence-wrap{min-height:92px; padding:2px 0 2px;}
+  #viewBattle .sentence-wrap{min-height:76px; padding:0;}
   .sentence{font-size:clamp(19px, 5.7vw, 23px); line-height:1.52;}
-  #voiceWave{height:24px; margin:0;}
-  #viewBattle .live-transcript{margin-top:6px; padding:7px 10px 8px; border-radius:15px;}
-  #viewBattle .lt-head{margin-bottom:4px;}
-  #viewBattle .lt-text{font-size:16.5px; line-height:1.36; min-height:2.7em; max-height:2.75em;}
+  #voiceWave{height:18px; margin:0;}
+  #viewBattle .live-transcript{margin-top:8px; padding:10px 12px 12px; border-radius:15px;}
+  #viewBattle .lt-head{margin-bottom:6px;}
+  #viewBattle .lt-text{font-size:18px; line-height:1.48; min-height:6.2em; max-height:9.5em;}
   #viewBattle .lt-guide{font-size:10px;}
   #viewBattle .hear-line{min-height:15px; font-size:11.5px; margin-top:2px;}
   #feedback{padding:7px 8px; margin-top:5px; border-radius:12px;}

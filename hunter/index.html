@@ -1,596 +1,1650 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#05080f" />
-  <title>독침 쏘기 · 원브레스 헌터 | STUDIO QR</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&display=swap" rel="stylesheet" />
-  <!-- Primary ISO/IEC 18004 QR Library -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
-  <style>
-    :root {
-      --bg-obsidian: #05080f;
-      --accent-emerald: #10b981;
-      --accent-bright: #34d399;
-      --accent-gold: #fbbf24;
-      --accent-gold-soft: #fef08a;
-    }
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no" />
+<meta name="theme-color" content="#04060D" />
+<title>독침 쏘기 · 원브레스 헌터 — AI는 계산하고, 나는 한 호흡에 쏜다 | eeunspeechLab</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Noto+Serif+KR:wght@500;700;900&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg-obsidian:#04060D; --bg-studio:#080D1B; --ink:#EEF2FB; --ink-dim:#B6C0D6; --ink-faint:#7D8AA6;
+  --sapphire:#4F67FF; --sapphire-deep:#1B36B8; --sapphire-royal:#22249E;
+  --champagne:#C9A96E; --champagne-light:#E6CFA2; --champagne-dim:#8E7445;
+  --emerald:#10B981; --emerald-light:#34D399; --cyan:#22D3EE; --cyan-light:#67E8F9;
+  --violet:#6E7BFF; --violet-light:#A78BFA; --danger:#E53E3E;
+  --font:"Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  --font-serif:"Noto Serif KR", "Nanum Myeongjo", Georgia, serif;
+  --font-mono:"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --maxw:1000px;
+  --ease-out:cubic-bezier(.22,1,.36,1);
+  --ease-spring:cubic-bezier(.34,1.56,.64,1);
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+html{-webkit-text-size-adjust:100%; overflow-x:hidden;}
+body{
+  margin:0; min-height:100dvh; display:flex; flex-direction:column; color:var(--ink); font-size:16px; line-height:1.45; font-family:var(--font);
+  background-color:var(--bg-obsidian);
+  background-image:
+    radial-gradient(ellipse 68% 48% at 50% -6%, rgba(42,57,214,.26), transparent 72%),
+    radial-gradient(ellipse 44% 40% at 88% 92%, rgba(201,169,110,.10), transparent 66%),
+    radial-gradient(ellipse 46% 42% at 8% 72%, rgba(34,36,158,.16), transparent 70%),
+    linear-gradient(180deg, #04060D 0%, #070B17 55%, #04060D 100%);
+  background-attachment:fixed;
+  padding-bottom:max(12px, env(safe-area-inset-bottom));
+  overflow-x:hidden; -webkit-font-smoothing:antialiased; font-feature-settings:"ss01","tnum";
+}
+body::before{content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
+  background-image:linear-gradient(rgba(220,225,238,.025) 1px, transparent 1px),linear-gradient(90deg, rgba(220,225,238,.025) 1px, transparent 1px);
+  background-size:48px 48px;
+  -webkit-mask-image:radial-gradient(ellipse 85% 75% at 50% 25%, #000 35%, transparent 100%);
+  mask-image:radial-gradient(ellipse 85% 75% at 50% 25%, #000 35%, transparent 100%);
+}
+body::after{content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
+  background:linear-gradient(115deg, transparent 22%, rgba(79,103,255,.055) 45%, rgba(220,225,238,.03) 50%, transparent 72%),
+             radial-gradient(130% 95% at 50% 0%, rgba(0,0,0,0) 42%, rgba(2,4,10,.66) 100%);
+}
+canvas#aurora{position:fixed; inset:0; width:100%; height:100%; z-index:0; pointer-events:none; display:block;}
+button,input{font:inherit; color:inherit;}
+button{cursor:pointer;}
+a{color:inherit;}
+[hidden]{display:none !important;}
+::selection{background:rgba(201,169,110,.35); color:#fff;}
+:focus-visible{outline:2px solid var(--champagne); outline-offset:2px;}
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+/* ---------- top bar ---------- */
+.topbar{position:relative; z-index:8; width:100%; max-width:calc(var(--maxw) + 32px); margin:0 auto;
+  padding:max(10px, env(safe-area-inset-top)) 16px 4px; display:flex; align-items:center; justify-content:space-between; gap:8px;}
+.nav-btn,.name-chip,.sound-btn{display:inline-flex; align-items:center; justify-content:center; gap:7px; min-height:42px; padding:0 13px; border-radius:13px;
+  border:1px solid rgba(220,225,238,.13); background:linear-gradient(180deg, rgba(18,28,52,.78), rgba(8,13,27,.86)); color:var(--ink);
+  font-size:13px; font-weight:800; letter-spacing:-.1px; text-decoration:none; white-space:nowrap;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10), 0 12px 28px -18px rgba(0,0,0,.9);
+  transition:transform .2s var(--ease-out), border-color .2s, box-shadow .2s;}
+.nav-btn:hover,.name-chip:hover,.sound-btn:hover{border-color:rgba(201,169,110,.5);}
+.nav-btn:active,.name-chip:active,.sound-btn:active{transform:scale(.95);}
+.nav-btn svg,.name-chip svg,.sound-btn svg{width:16px; height:16px; flex:0 0 auto;}
+.topbar-right{display:flex; align-items:center; gap:6px; min-width:0;}
+.name-chip{max-width:34vw; overflow:hidden; text-overflow:ellipsis;}
+.name-chip span{overflow:hidden; text-overflow:ellipsis;}
+.name-chip.set{border-color:rgba(201,169,110,.62); color:var(--champagne-light);
+  background:linear-gradient(180deg, rgba(201,169,110,.2), rgba(201,169,110,.05));
+  box-shadow:0 0 0 1px rgba(201,169,110,.14), 0 10px 26px -12px rgba(201,169,110,.45), inset 0 1px 0 rgba(255,255,255,.16);}
+.sound-btn{width:42px; padding:0; flex:0 0 auto;}
+.sound-btn .ic-on{display:block;} .sound-btn .ic-off{display:none;}
+.sound-btn.off{color:var(--ink-faint);}
+.sound-btn.off .ic-on{display:none;} .sound-btn.off .ic-off{display:block;}
+.sound-btn .waves{opacity:1; transition:opacity .2s;}
+.sound-btn.off .waves{opacity:.15;}
 
-    html, body {
-      margin: 0;
-      padding: 0;
-      min-height: 100%;
-      background-color: var(--bg-obsidian);
-      color: #f8fafc;
-      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Noto Sans KR', sans-serif;
-      -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
-    }
+/* ---------- layout & header ---------- */
+.wrap{position:relative; z-index:3; width:100%; max-width:var(--maxw); margin:0 auto; padding:0 16px 8px; display:flex; flex-direction:column;}
+.head{text-align:center; padding:2px 2px 10px;}
+.eyebrow{display:inline-flex; align-items:center; gap:8px; margin:0 0 4px; font-family:var(--font-mono); font-size:10px; font-weight:700; letter-spacing:.22em; color:var(--champagne); text-transform:uppercase;}
+.eyebrow::before,.eyebrow::after{content:""; width:18px; height:1px; background:linear-gradient(90deg, transparent, var(--champagne));}
+.eyebrow::after{background:linear-gradient(90deg, var(--champagne), transparent);}
+.head h1{margin:0; font-size:clamp(22px, 4.2vw, 34px); font-weight:800; letter-spacing:-1px; line-height:1.16;
+  background:linear-gradient(135deg,#F3E5C8 0%,#C9A96E 55%,#9B7E46 100%); -webkit-background-clip:text; background-clip:text; color:transparent;}
+.ai-sub{margin:3px auto 0; max-width:620px; font-family:var(--font-serif); font-size:clamp(11.5px, 2vw, 15px); font-weight:700; letter-spacing:-.1px; line-height:1.42; color:var(--champagne-light); text-shadow:0 0 20px rgba(201,169,110,.26); word-break:keep-all;}
 
-    /* Studio Volumetric Backdrop */
-    .studio-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      background:
-        radial-gradient(circle at 50% 12%, rgba(16, 185, 129, 0.22) 0%, transparent 52%),
-        radial-gradient(circle at 85% 20%, rgba(251, 191, 36, 0.12) 0%, transparent 45%),
-        radial-gradient(circle at 15% 82%, rgba(34, 211, 238, 0.12) 0%, transparent 48%),
-        linear-gradient(165deg, #09181b 0%, #050911 58%, #04070d 100%);
-    }
+/* ---------- mode selector ---------- */
+.mode-row{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; width:100%; max-width:700px; margin:0 auto 10px;}
+.seg-btn{appearance:none; min-height:38px; padding:3px 5px; border-radius:13px; border:1px solid rgba(255,255,255,.10);
+  background:linear-gradient(180deg, rgba(255,255,255,.065), rgba(255,255,255,.018)); color:var(--ink-dim);
+  font-size:13px; font-weight:800; letter-spacing:-.25px; line-height:1.2; word-break:keep-all; white-space:nowrap;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
+  transition:transform .2s var(--ease-spring), border-color .2s, background .2s, color .2s, box-shadow .2s;}
+.seg-btn:active{transform:scale(.96);}
+.seg-btn.active{color:var(--champagne-light); border-color:rgba(201,169,110,.72);
+  background:linear-gradient(180deg, rgba(201,169,110,.30), rgba(201,169,110,.08));
+  box-shadow:0 0 0 1px rgba(201,169,110,.18), 0 10px 24px -14px rgba(201,169,110,.65), inset 0 1px 0 rgba(255,255,255,.24);}
 
-    .studio-grid {
-      position: fixed;
-      inset: 0;
-      z-index: 1;
-      pointer-events: none;
-      background-image:
-        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-      background-size: 44px 44px;
-      mask-image: radial-gradient(circle at 50% 45%, black 35%, transparent 90%);
-    }
+/* ---------- stage ---------- */
+.stage-shell{position:relative; width:100%; height:clamp(300px, 48vh, 460px); flex:0 0 auto; border-radius:24px; overflow:hidden; isolation:isolate;
+  background:linear-gradient(160deg, rgba(8,14,32,.96), rgba(4,7,17,.98));
+  border:1px solid rgba(220,225,238,.14);
+  box-shadow:0 24px 60px -20px rgba(0,0,0,.9), 0 0 0 1px rgba(79,103,255,.10), inset 0 1px 0 rgba(255,255,255,.12);
+  cursor:crosshair; touch-action:manipulation; outline:none; margin-bottom:8px;}
+.stage-shell::before{content:""; position:absolute; inset:0; z-index:0; pointer-events:none;
+  background:radial-gradient(ellipse 60% 58% at 50% 32%, rgba(79,103,255,.16), transparent 70%),radial-gradient(ellipse 48% 42% at 82% 88%, rgba(201,169,110,.10), transparent 72%);}
+.stage-frame{position:absolute; inset:0; z-index:4; pointer-events:none; border-radius:inherit; border:1.5px solid transparent; transition:border-color .18s, box-shadow .18s;}
+.stage-shell.rim-pulse .stage-frame{border-color:rgba(230,207,162,.85); box-shadow:inset 0 0 28px rgba(230,207,162,.36), inset 0 0 70px rgba(79,103,255,.20);}
+.stage-shell[data-tier="2"].rim-pulse .stage-frame{border-color:rgba(103,232,249,.9); box-shadow:inset 0 0 32px rgba(34,211,238,.38), inset 0 0 80px rgba(34,211,238,.18);}
+.stage-shell[data-tier="3"].rim-pulse .stage-frame{border-color:rgba(167,139,250,.92); box-shadow:inset 0 0 34px rgba(110,123,255,.42), inset 0 0 90px rgba(110,123,255,.20);}
+.stage-shell[data-tier="4"].rim-pulse .stage-frame{border-color:rgba(230,207,162,.98); box-shadow:inset 0 0 40px rgba(201,169,110,.50), inset 0 0 110px rgba(201,169,110,.25);}
+#stageCanvas{position:absolute; inset:0; z-index:1; width:100%; height:100%; display:block;}
+.stage-hud{position:absolute; z-index:3; top:10px; left:10px; right:10px; display:flex; align-items:flex-start; justify-content:space-between; gap:8px; pointer-events:none;}
+.combo-box{display:flex; align-items:baseline; gap:7px; padding:6px 10px 7px; border-radius:14px; background:rgba(4,7,17,.62); border:1px solid rgba(220,225,238,.14); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); box-shadow:inset 0 1px 0 rgba(255,255,255,.08);}
+.combo-box span{font-family:var(--font-mono); font-size:8px; font-weight:800; letter-spacing:.14em; color:var(--champagne);}
+.combo-box b{font-family:var(--font-mono); font-size:24px; font-weight:800; line-height:1; color:#fff; text-shadow:0 0 18px rgba(79,103,255,.55);}
+.combo-box small{font-size:9.5px; font-weight:800; color:var(--ink-dim); letter-spacing:-.15px; white-space:nowrap;}
+.stage-shell[data-tier="2"] .combo-box small{color:var(--cyan-light);}
+.stage-shell[data-tier="3"] .combo-box small{color:var(--violet-light);}
+.stage-shell[data-tier="4"] .combo-box small{color:var(--champagne-light);}
+.hud-pill{display:flex; align-items:baseline; gap:6px; padding:6px 10px; border-radius:14px; background:rgba(4,7,17,.62); border:1px solid rgba(220,225,238,.14); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); box-shadow:inset 0 1px 0 rgba(255,255,255,.08);}
+.hud-pill span{font-size:8.5px; font-weight:800; color:var(--ink-faint); white-space:nowrap;}
+.hud-pill b{font-family:var(--font-mono); font-size:14px; font-weight:800; color:var(--champagne-light); white-space:nowrap;}
+.stage-stats{position:absolute; z-index:3; left:50%; bottom:9px; transform:translateX(-50%); display:flex; align-items:center; gap:5px; padding:4px 6px; border-radius:999px; background:rgba(4,7,17,.58); border:1px solid rgba(220,225,238,.11); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); pointer-events:none; white-space:nowrap;}
+.stage-stats span{font-size:9.5px; font-weight:700; color:var(--ink-faint); padding:0 3px;}
+.stage-stats b{font-family:var(--font-mono); font-size:10.5px; font-weight:800; color:var(--ink); margin-left:2px;}
+.stage-hint{position:absolute; z-index:3; left:50%; bottom:39px; transform:translateX(-50%); width:max-content; max-width:90%; text-align:center; font-size:10.5px; font-weight:700; color:var(--ink-dim); padding:4px 10px; border-radius:999px; background:rgba(4,7,17,.52); border:1px solid rgba(220,225,238,.08); transition:opacity .2s; pointer-events:none;}
+.stage-hint b{color:var(--champagne-light);}
+.stage-shell[data-phase="live"] .stage-hint{opacity:0;}
+.stage-shell[data-phase="ended"] .stage-hint{opacity:0;}
 
-    /* Frosted Glass Card */
-    .glass-card {
-      background: rgba(10, 18, 28, 0.64);
-      backdrop-filter: blur(26px) saturate(165%);
-      -webkit-backdrop-filter: blur(26px) saturate(165%);
-      border: 1px solid rgba(255, 255, 255, 0.11);
-      border-top: 1px solid rgba(255, 255, 255, 0.26);
-      box-shadow:
-        0 30px 80px rgba(0, 0, 0, 0.68),
-        0 0 0 1px rgba(16, 185, 129, 0.08),
-        inset 0 1px 0 rgba(255, 255, 255, 0.12);
-    }
+/* ---------- breath console ---------- */
+.console-card{position:relative; width:100%; padding:8px 10px 9px; margin-bottom:7px; border-radius:17px; flex:0 0 auto;
+  background:linear-gradient(160deg, rgba(15,23,44,.74), rgba(8,13,27,.88)); border:1px solid rgba(220,225,238,.11);
+  box-shadow:0 16px 36px -18px rgba(0,0,0,.8), inset 0 1px 0 rgba(255,255,255,.10);}
+.meter-head{display:flex; align-items:center; justify-content:space-between; gap:8px; min-height:22px;}
+.mic-indicator{display:inline-flex; align-items:center; gap:6px; min-width:0; font-size:11px; font-weight:800; color:var(--ink-dim);}
+.mic-indicator i{width:7px; height:7px; border-radius:50%; background:#64748b; flex:0 0 auto;}
+.mic-indicator.cal i{background:var(--champagne); box-shadow:0 0 9px rgba(201,169,110,.8); animation:blink 0.85s ease-in-out infinite;}
+.mic-indicator.live i{background:var(--emerald-light); box-shadow:0 0 10px rgba(52,211,153,.9); animation:blink 1.35s ease-in-out infinite;}
+.mic-indicator.live b{color:#b8f5df;}
+@keyframes blink{50%{opacity:.35}}
+.mic-indicator b{overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.mini-mic{appearance:none; min-height:28px; padding:0 9px; border-radius:999px; border:1px solid rgba(255,255,255,.14); background:rgba(255,255,255,.05); color:var(--ink-dim); font-size:10px; font-weight:800; white-space:nowrap;}
+.mini-mic.on{color:var(--champagne-light); border-color:rgba(201,169,110,.5); background:rgba(201,169,110,.12);}
+.spectrum{position:relative; height:26px; margin:4px 0 4px; border-radius:9px; overflow:hidden; background:rgba(3,7,17,.78); border:1px solid rgba(255,255,255,.07); box-shadow:inset 0 2px 5px rgba(0,0,0,.55);}
+#specCanvas{position:absolute; inset:0; width:100%; height:100%; display:block;}
+.thresh-mark{position:absolute; top:0; bottom:0; left:64%; width:1.5px; background:rgba(255,255,255,.82); box-shadow:0 0 8px rgba(255,255,255,.75); pointer-events:none;}
+.thresh-mark span{position:absolute; top:2px; left:4px; width:max-content; white-space:nowrap; font-family:var(--font-mono); font-size:7px; font-weight:700; color:rgba(255,255,255,.72); letter-spacing:.05em;}
+.sens-line{display:flex; align-items:center; gap:7px; min-height:24px; font-size:10.5px; font-weight:800; color:var(--ink-dim);}
+.sens-line label{white-space:nowrap;}
+.sens-line input[type=range]{flex:1; min-width:48px; height:18px; accent-color:var(--champagne); margin:0;}
+.sens-line output{min-width:17px; text-align:center; font-family:var(--font-mono); font-size:11px; font-weight:800; color:var(--champagne-light);}
+.sens-hint{font-size:9px; font-weight:700; color:var(--ink-faint); white-space:nowrap;}
+.controls{display:grid; grid-template-columns:1.05fr .95fr; gap:8px; width:100%; flex:0 0 auto;}
+.btn{position:relative; overflow:hidden; appearance:none; display:inline-flex; align-items:center; justify-content:center; gap:7px; width:100%; min-height:48px; padding:0 14px; border-radius:16px;
+  border:1px solid rgba(255,255,255,.14); background:linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.025)); color:var(--ink); font-weight:800; font-size:15px; letter-spacing:-.25px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16), 0 12px 26px -16px rgba(0,0,0,.75);
+  transition:transform .2s var(--ease-spring), box-shadow .2s, border-color .2s, filter .2s; -webkit-user-select:none; user-select:none;}
+.btn svg{width:17px; height:17px; flex:0 0 auto;}
+.btn:active{transform:translateY(1px) scale(.965);}
+.btn:disabled{opacity:.42; filter:saturate(.55); cursor:not-allowed;}
+.btn.primary{color:#060913; border-color:rgba(255,243,214,.5); background:linear-gradient(135deg,#E6CFA2 0%,#C9A96E 58%,#A48449 100%); box-shadow:0 8px 24px -6px rgba(201,169,110,.4), inset 0 1px 0 rgba(255,255,255,.55);}
+.btn.primary::after{content:""; position:absolute; top:-70%; bottom:-70%; left:-40%; width:32%; pointer-events:none; background:linear-gradient(100deg, rgba(255,255,255,0), rgba(255,255,255,.4), rgba(255,255,255,0)); transform:skewX(-18deg); animation:btnSweep 6.4s cubic-bezier(.4,0,.2,1) infinite;}
+@keyframes btnSweep{0%,86%{left:-45%; opacity:0} 89%{opacity:1} 96%{left:125%; opacity:0} 100%{left:125%; opacity:0}}
+.btn.fire-btn{color:#F8FAFC; border-color:rgba(129,148,255,.45); background:linear-gradient(135deg,#3B52E6 0%,#22249E 100%); box-shadow:0 8px 24px -6px rgba(34,36,158,.65), inset 0 1px 0 rgba(255,255,255,.25);}
+.btn.ghost{background:rgba(255,255,255,.03);}
+.notice{margin-top:8px; padding:10px 13px; border-radius:14px; background:rgba(229,62,62,.13); border:1px solid rgba(229,62,62,.42); color:#ffd6dd; font-size:12px; font-weight:700; line-height:1.5; text-align:left; flex:0 0 auto;}
 
-    .glass-dock {
-      background: rgba(9, 16, 26, 0.72);
-      backdrop-filter: blur(22px) saturate(160%);
-      -webkit-backdrop-filter: blur(22px) saturate(160%);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-top: 1px solid rgba(255, 255, 255, 0.22);
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
-    }
+/* ---------- result overlay ---------- */
+.result-overlay{position:fixed; inset:0; z-index:90; display:flex; align-items:center; justify-content:center; padding:16px; overflow-y:auto; background:rgba(2,4,10,.80); backdrop-filter:blur(16px) saturate(130%); -webkit-backdrop-filter:blur(16px) saturate(130%); animation:fadeIn .22s ease;}
+@keyframes fadeIn{from{opacity:0}}
+.result-panel{position:relative; width:100%; max-width:440px; padding:22px 20px 18px; border-radius:26px; text-align:center; overflow:hidden; isolation:isolate;
+  background:linear-gradient(155deg, rgba(28,32,58,.94) 0%, rgba(11,19,42,.97) 50%, rgba(7,12,28,.99) 100%); border:1px solid rgba(201,169,110,.32);
+  box-shadow:0 34px 80px -24px rgba(0,0,0,.95), 0 0 0 1px rgba(79,103,255,.12), inset 0 1px 0 rgba(255,255,255,.16);}
+.result-panel::before{content:""; position:absolute; top:0; left:8%; right:8%; height:1px; background:linear-gradient(90deg, transparent, rgba(201,169,110,.9), transparent);}
+.result-panel::after{content:""; position:absolute; z-index:-1; right:-70px; top:-90px; width:250px; height:250px; border-radius:50%; background:radial-gradient(circle, rgba(201,169,110,.2), transparent 70%);}
+.res-eyebrow{font-family:var(--font-mono); font-size:9.5px; font-weight:800; letter-spacing:.26em; color:var(--champagne); text-transform:uppercase; margin-bottom:12px;}
+.res-head{display:flex; align-items:center; justify-content:center; gap:14px; text-align:left; margin-bottom:14px;}
+.res-rank{width:72px; height:72px; flex:0 0 auto; border-radius:50%; display:grid; place-items:center; font-family:var(--font-mono); font-size:38px; font-weight:800; color:#1d1304;
+  background:linear-gradient(160deg,#F7EDD6,#C9A96E 58%,#A48449); border:2px solid rgba(255,246,222,.8);
+  box-shadow:0 0 0 4px rgba(201,169,110,.14), 0 16px 34px -14px rgba(201,169,110,.8), inset 0 2px 0 rgba(255,255,255,.65);}
+.res-rank.rank-practice{font-size:30px; background:linear-gradient(160deg,rgba(79,103,255,.8),rgba(34,36,158,.9)); color:#EEF2FB; border-color:rgba(139,155,255,.55); box-shadow:0 0 0 4px rgba(79,103,255,.16), 0 16px 34px -14px rgba(79,103,255,.7);}
+.res-headtext{min-width:0;}
+.res-headtext h2{margin:0 0 3px; font-size:18px; font-weight:800; letter-spacing:-.4px; color:#fff; line-height:1.24;}
+.res-name{font-size:13.5px; font-weight:800; color:var(--champagne-light); line-height:1.4; word-break:keep-all;}
+.res-stats{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:11px;}
+.res-stat{padding:10px 8px; border-radius:15px; background:linear-gradient(180deg, rgba(255,255,255,.075), rgba(255,255,255,.018)); border:1px solid rgba(255,255,255,.09); box-shadow:inset 0 1px 0 rgba(255,255,255,.08);}
+.res-stat span{display:block; font-size:10.5px; font-weight:800; color:var(--ink-faint);}
+.res-stat b{display:block; margin-top:2px; font-family:var(--font-mono); font-size:20px; font-weight:800; color:var(--ink); letter-spacing:-.4px;}
+.tip{padding:10px 12px; border-radius:14px; text-align:left; font-size:12px; font-weight:700; line-height:1.55; color:#d9ffef; background:rgba(16,185,129,.11); border:1px solid rgba(16,185,129,.32); margin-bottom:9px; word-break:keep-all;}
+.share-cue{display:flex; align-items:center; justify-content:center; gap:7px; padding:8px 10px; border-radius:13px; background:rgba(201,169,110,.11); border:1px solid rgba(201,169,110,.32); color:var(--champagne-light); font-size:11.5px; font-weight:800; margin-bottom:12px;}
+.res-actions{display:grid; grid-template-columns:1fr 1fr; gap:8px;}
+.res-actions .btn{min-height:48px;}
 
-    /* Corner Scanning Brackets Outside QR Quiet Zone */
-    .qr-bracket {
-      position: absolute;
-      width: 22px;
-      height: 22px;
-      border-color: rgba(52, 211, 153, 0.8);
-      pointer-events: none;
-      transition: all 0.3s ease;
-    }
-    .qr-bracket.tl { top: -8px; left: -8px; border-top-width: 3px; border-left-width: 3px; border-top-left-radius: 10px; }
-    .qr-bracket.tr { top: -8px; right: -8px; border-top-width: 3px; border-right-width: 3px; border-top-right-radius: 10px; }
-    .qr-bracket.bl { bottom: -8px; left: -8px; border-bottom-width: 3px; border-left-width: 3px; border-bottom-left-radius: 10px; }
-    .qr-bracket.br { bottom: -8px; right: -8px; border-bottom-width: 3px; border-right-width: 3px; border-bottom-right-radius: 10px; }
+/* ---------- name modal ---------- */
+.modal{position:fixed; inset:0; z-index:120; display:flex; align-items:center; justify-content:center; padding:18px; background:rgba(3,7,16,.68); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); animation:fadeIn .2s ease;}
+.modal-card{width:100%; max-width:420px; padding:24px 22px 20px; border-radius:26px; text-align:center; background:linear-gradient(160deg, rgba(15,23,44,.94), rgba(9,17,36,.97)); border:1px solid rgba(255,255,255,.14); box-shadow:0 20px 50px -15px rgba(0,0,0,.8), inset 0 1px 0 rgba(255,255,255,.18); animation:popIn .34s var(--ease-spring);}
+@keyframes popIn{from{opacity:0; transform:perspective(900px) rotateX(10deg) translateY(14px) scale(.94)}}
+.modal-card h2{margin:0 0 8px; font-size:21px; font-weight:800; letter-spacing:-.5px;}
+.modal-desc{margin:0 0 14px; font-size:13.5px; color:var(--ink-dim); font-weight:600; line-height:1.55;}
+.name-input{width:100%; min-height:56px; border-radius:16px; border:1px solid rgba(255,255,255,.13); background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02)); padding:0 15px; font-size:20px; font-weight:800; color:var(--ink); outline:none;}
+.name-input:focus{border-color:rgba(201,169,110,.75); box-shadow:0 0 0 4px rgba(201,169,110,.14);}
+.modal-actions{display:flex; gap:8px; margin-top:14px;}
+.modal-actions .btn{flex:1; min-height:50px; font-size:16px;}
+.sr-only{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap;}
 
-    /* Screen Projection (Fullscreen) Mode */
-    body.projection-mode #main-stage {
-      padding: 16px;
-      justify-content: center;
-    }
-    body.projection-mode #qr-card {
-      max-width: 560px;
-      padding: 32px 32px 28px;
-    }
-    body.projection-mode #qr-canvas {
-      width: min(56vh, 380px) !important;
-      height: min(56vh, 380px) !important;
-    }
-    body.projection-mode #toolbar-dock {
-      opacity: 0.28;
-      transform: translateY(4px);
-      transition: opacity 0.25s ease, transform 0.25s ease;
-    }
-    body.projection-mode #toolbar-dock:hover {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Projection mode fit on narrow phones: keep the enlarged QR inside the card */
-    @media (max-width: 639px) {
-      body.projection-mode #qr-card { padding: 22px 14px 20px; }
-      body.projection-mode #qr-canvas {
-        width: min(56vh, 380px, 74vw) !important;
-        height: min(56vh, 380px, 74vw) !important;
-      }
-    }
-
-    /* AI-era subtitle line (champagne serif) */
-    .ai-sub-line {
-      margin: 7px 0 0;
-      font-family: 'Noto Serif KR', Georgia, 'Times New Roman', serif;
-      font-size: 13.5px;
-      font-weight: 600;
-      letter-spacing: -0.1px;
-      line-height: 1.4;
-      color: #f3e3bf;
-      text-shadow: 0 0 18px rgba(251, 191, 36, 0.28);
-    }
-    .ai-sub-line::before {
-      content: "";
-      display: inline-block;
-      width: 16px;
-      height: 1px;
-      margin-right: 7px;
-      vertical-align: middle;
-      background: linear-gradient(90deg, #fbbf24, rgba(251, 191, 36, 0));
-    }
-
-    /* Toast Notification */
-    #toast {
-      transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    #toast.hidden-toast {
-      opacity: 0;
-      transform: translate(-50%, -12px) scale(0.95);
-      pointer-events: none;
-    }
-  </style>
+/* ---------- mobile one-screen (390x844) ---------- */
+@media (max-width:768px){
+  html,body{height:100%; overflow:hidden;}
+  body{min-height:100dvh; padding-bottom:0;}
+  .topbar{padding:max(6px, env(safe-area-inset-top)) 10px 2px; gap:6px;}
+  .nav-btn{min-height:40px; width:40px; padding:0; font-size:0; gap:0;}
+  .nav-btn svg{width:18px; height:18px;}
+  .name-chip,.sound-btn{min-height:40px; font-size:12px; padding:0 9px;}
+  .sound-btn{width:40px; padding:0;}
+  .wrap{flex:1 1 auto; min-height:0; padding:0 10px max(5px, env(safe-area-inset-bottom));}
+  .head{padding:1px 2px 6px;}
+  .eyebrow{font-size:8.5px; letter-spacing:.18em; margin-bottom:2px; gap:6px;}
+  .eyebrow::before,.eyebrow::after{width:12px;}
+  .head h1{font-size:20px; letter-spacing:-.6px;}
+  .ai-sub{font-size:11px; margin-top:2px; line-height:1.35;}
+  .mode-row{gap:5px; margin-bottom:6px;}
+  .seg-btn{min-height:36px; padding:2px 2px; border-radius:11px; font-size:11px; letter-spacing:-.45px;}
+  .stage-shell{height:auto; flex:1 1 auto; min-height:220px; margin-bottom:6px; border-radius:20px;}
+  .stage-hud{top:8px; left:8px; right:8px;}
+  .combo-box{padding:5px 8px 6px; gap:5px; border-radius:12px;}
+  .combo-box span{font-size:7px;}
+  .combo-box b{font-size:21px;}
+  .combo-box small{font-size:8.5px;}
+  .hud-pill{padding:5px 8px; gap:4px; border-radius:12px;}
+  .hud-pill span{font-size:7.5px;}
+  .hud-pill b{font-size:12.5px;}
+  .stage-stats{bottom:7px; gap:1px; padding:3px 4px;}
+  .stage-stats span{font-size:8.5px; padding:0 2px;}
+  .stage-stats b{font-size:9.5px;}
+  .stage-hint{bottom:33px; font-size:9.5px; padding:3px 8px;}
+  .console-card{padding:6px 9px 7px; margin-bottom:6px; border-radius:15px;}
+  .meter-head{min-height:20px;}
+  .mic-indicator{font-size:10.5px;}
+  .mini-mic{min-height:27px; font-size:9.5px; padding:0 8px;}
+  .spectrum{height:23px; margin:3px 0; border-radius:8px;}
+  .thresh-mark span{font-size:6.5px; top:1px;}
+  .sens-line{min-height:22px; font-size:10px; gap:6px;}
+  .sens-line output{font-size:10px; min-width:15px;}
+  .sens-hint{font-size:8.5px;}
+  .controls{gap:7px;}
+  .btn{min-height:45px; font-size:14px; border-radius:15px; padding:0 10px;}
+  .notice{margin-top:5px; padding:8px 10px; font-size:11px;}
+  .result-panel{padding:18px 16px 15px; border-radius:22px;}
+  .res-rank{width:62px; height:62px; font-size:32px;}
+  .res-head{gap:12px; margin-bottom:11px;}
+  .res-headtext h2{font-size:16.5px;}
+  .res-name{font-size:12.5px;}
+  .res-stat{padding:8px 6px; border-radius:13px;}
+  .res-stat b{font-size:18px;}
+  .tip{font-size:11.5px; padding:9px 10px;}
+  .share-cue{font-size:11px; padding:7px 8px; margin-bottom:10px;}
+  .res-actions .btn{min-height:46px; font-size:14px;}
+}
+@media (max-width:360px){
+  .seg-btn{font-size:10px;}
+  .combo-box small{display:none;}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important;}
+}
+</style>
 </head>
-<body class="min-h-screen flex flex-col">
-  <!-- Background Layers -->
-  <div class="studio-backdrop"></div>
-  <div class="studio-grid"></div>
+<body>
+<canvas id="aurora" aria-hidden="true"></canvas>
 
-  <!-- Toast Confirmation -->
-  <div id="toast" class="hidden-toast fixed top-5 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full glass-dock border-emerald-400/40 text-sm font-bold text-emerald-200 whitespace-nowrap shadow-2xl">
-    링크가 복사되었습니다
+<header class="topbar">
+  <a class="nav-btn" href="../hub/" aria-label="스피치 도구 모음으로 돌아가기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg>도구 모음</a>
+  <div class="topbar-right">
+    <button class="sound-btn" id="soundBtn" type="button" aria-label="효과음 켜기/끄기" aria-pressed="true"></button>
+    <button class="name-chip" id="nameChip" type="button">이름 입력</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="head">
+    <div class="eyebrow">13 · 호흡 · 연타</div>
+    <h1>독침 쏘기 · 원브레스 헌터</h1>
+    <p class="ai-sub">AI는 계산하고, 나는 한 호흡에 쏜다</p>
   </div>
 
-  <!-- Main Stage -->
-  <main id="main-stage" class="relative z-10 flex-1 w-full flex flex-col items-center justify-center px-4 py-6 sm:py-8 gap-4">
+  <div class="mode-row" role="group" aria-label="게임 모드">
+    <button class="seg-btn active" id="modeOne" data-mode="one" type="button">원브레스 챌린지</button>
+    <button class="seg-btn" id="modeTimed" data-mode="timed" type="button">60초 헌팅</button>
+    <button class="seg-btn" id="modeFree" data-mode="free" type="button">자유 호흡연습</button>
+  </div>
 
-    <!-- Studio QR Presentation Card -->
-    <section id="qr-card" class="glass-card w-full max-w-[440px] rounded-[30px] p-6 sm:p-8 flex flex-col items-center text-center transition-all duration-300">
+  <section class="stage-shell" id="stageShell" data-phase="idle" data-mode="one" data-tier="0" aria-label="원브레스 헌터 게임 무대">
+    <div class="stage-frame" aria-hidden="true"></div>
+    <canvas id="stageCanvas" aria-label="표적이 날아다니는 원브레스 헌터 무대. 눌러서 발사할 수 있습니다."></canvas>
+    <div class="stage-hud">
+      <div class="combo-box"><span>COMBO</span><b id="comboValue">0</b><small id="tierLabel">READY · 첫 ‘훗!’</small></div>
+      <div class="hud-pill"><span id="timerLabel">대기</span><b id="timerValue">—</b></div>
+    </div>
+    <div class="stage-stats" aria-hidden="true">
+      <span>버스트 <b id="burstValue">0</b></span>
+      <span>처치 <b id="clearedValue">0</b></span>
+      <span>최고 <b id="maxValue">0</b></span>
+      <span>점수 <b id="scoreValue">0</b></span>
+    </div>
+    <div class="stage-hint" id="stageHint">화면을 누르거나 <b>터치 발사</b>로 바로 쏠 수 있어요</div>
+    <div class="sr-only" id="liveStatus" aria-live="polite"></div>
+  </section>
 
-      <!-- Top Studio Badge -->
-      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-400/30 mb-4">
-        <span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399] animate-pulse"></span>
-        <span class="text-[11px] font-extrabold tracking-[0.12em] text-emerald-200">LIVE INTERACTIVE GAME · STUDIO EDITION</span>
+  <section class="console-card" aria-label="호흡 감지기">
+    <div class="meter-head">
+      <span class="mic-indicator" id="micIndicator"><i></i><b id="micStatus">마이크 꺼짐</b></span>
+      <button class="mini-mic" id="micToggle" type="button">마이크 켜기</button>
+    </div>
+    <div class="spectrum" aria-label="실시간 호흡 스펙트럼">
+      <canvas id="specCanvas" aria-hidden="true"></canvas>
+      <div class="thresh-mark" aria-hidden="true"><span>기준</span></div>
+    </div>
+    <div class="sens-line">
+      <label for="sensSlider">호흡 민감도</label>
+      <input id="sensSlider" type="range" min="1" max="5" step="1" value="3" />
+      <output id="sensVal" for="sensSlider">3</output>
+      <span class="sens-hint">1 차분 · 5 예민</span>
+    </div>
+  </section>
+
+  <div class="controls">
+    <button class="btn primary" id="mainBtn" type="button">마이크 켜고 시작</button>
+    <button class="btn fire-btn" id="fireBtn" type="button">터치 발사</button>
+  </div>
+  <div class="notice" id="micNotice" hidden></div>
+</main>
+
+<div class="result-overlay" id="resultOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="resTitle">
+  <div class="result-panel">
+    <div class="res-eyebrow" id="resEyebrow">RESULT · 세션 종료</div>
+    <div class="res-head">
+      <div class="res-rank" id="resRank">A</div>
+      <div class="res-headtext">
+        <h2 id="resTitle">원브레스 챌린지</h2>
+        <div class="res-name" id="resName">연사님 · 원브레스 챌린지</div>
       </div>
+    </div>
+    <div class="res-stats">
+      <div class="res-stat"><span>총 버스트</span><b id="resBursts">0</b></div>
+      <div class="res-stat"><span>처치한 표적</span><b id="resCleared">0</b></div>
+      <div class="res-stat"><span>최고 콤보</span><b id="resCombo">0</b></div>
+      <div class="res-stat"><span>최종 점수</span><b id="resScore">0</b></div>
+    </div>
+    <div class="tip" id="resTip"></div>
+    <div class="share-cue"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.6h3.2l1.5-2.2h6.6l1.5 2.2H20v10.6H4z"/><circle cx="12" cy="13.6" r="3.4"/></svg>화면 캡처해서 공유 / 강사님께 보여 주세요</div>
+    <div class="res-actions">
+      <button class="btn primary" id="againBtn" type="button">다시 측정</button>
+      <button class="btn ghost" id="modeBtn" type="button">모드 변경</button>
+    </div>
+  </div>
+</div>
 
-      <!-- Title & Subtitle -->
-      <h1 class="text-2xl sm:text-[28px] font-black tracking-tight text-white leading-tight">
-        독침 쏘기 · <span class="bg-gradient-to-r from-emerald-300 via-cyan-300 to-amber-300 bg-clip-text text-transparent">원브레스 헌터</span>
-      </h1>
-      <p class="ai-sub-line">AI는 계산하고, 나는 한 호흡에 쏜다</p>
-      <p class="mt-2 text-sm sm:text-[15px] font-medium text-slate-300/85">
-        스마트폰 카메라로 QR을 스캔해 바로 플레이하세요
-      </p>
+<div class="modal" id="nameModal" hidden role="dialog" aria-modal="true" aria-labelledby="nameModalTitle">
+  <div class="modal-card">
+    <h2 id="nameModalTitle">본인 이름 / 닉네임</h2>
+    <p class="modal-desc">한 번 입력하면 이 브라우저의 스피치 도구 전체에서 그대로 쓰여요.<br>이름은 이 기기에만 저장되고 밖으로 나가지 않아요.</p>
+    <input id="nameInput" class="name-input" type="text" maxlength="16" placeholder="예: 홍길동" autocomplete="nickname" enterkeyhint="done" aria-label="본인 이름 또는 닉네임" />
+    <div class="modal-actions">
+      <button class="btn ghost" id="nameCancel" type="button">취소</button>
+      <button class="btn primary" id="nameSave" type="button">저장</button>
+    </div>
+  </div>
+</div>
 
-      <!-- High-Contrast White QR Frame with External Corner Brackets -->
-      <div class="relative my-6 p-1">
-        <div class="qr-bracket tl"></div>
-        <div class="qr-bracket tr"></div>
-        <div class="qr-bracket bl"></div>
-        <div class="qr-bracket br"></div>
+<script>
+/* ==========================================================================
+   STUDIO RUNTIME · aurora backdrop · shared name · sound toggle
+   ========================================================================== */
+var Aurora = (function () {
+  function init(canvas) {
+    var c = canvas.getContext('2d');
+    var W = 0, H = 0, DPR = 1, t = 0, last = 0, motes = [];
+    var blobs = [
+      { x: .14, y: .10, r: .62, col: [79, 103, 255], a: .24, sx: .10, sy: .07, ph: 0 },
+      { x: .88, y: .22, r: .52, col: [34, 36, 158], a: .23, sx: .08, sy: .11, ph: 2.1 },
+      { x: .52, y: 1.02, r: .74, col: [201, 169, 110], a: .11, sx: .06, sy: .05, ph: 4.4 },
+      { x: .06, y: .84, r: .46, col: [16, 185, 129], a: .10, sx: .09, sy: .06, ph: 1.2 }
+    ];
+    function resize() {
+      W = window.innerWidth; H = window.innerHeight;
+      DPR = Math.min(window.devicePixelRatio || 1, 3, Math.sqrt(3840 * 2160 / Math.max(1, W * H)));
+      canvas.width = Math.floor(W * DPR); canvas.height = Math.floor(H * DPR);
+      c.setTransform(DPR, 0, 0, DPR, 0, 0);
+    }
+    function spawn() {
+      motes.length = 0;
+      var n = Math.max(14, Math.min(44, Math.round(W / 28)));
+      for (var i = 0; i < n; i++) motes.push({ x: Math.random() * W, y: Math.random() * H, r: .4 + Math.random() * 1.6, s: .25 + Math.random() * .7, a: .10 + Math.random() * .38, ph: Math.random() * 6.28 });
+    }
+    resize(); spawn();
+    window.addEventListener('resize', function () { resize(); spawn(); });
+    function frame(ts) {
+      requestAnimationFrame(frame);
+      if (ts - last < 42) return;
+      var dt = last ? Math.min(.12, (ts - last) / 1000) : .04;
+      last = ts; t += dt;
+      c.clearRect(0, 0, W, H);
+      c.globalCompositeOperation = 'screen';
+      for (var i = 0; i < blobs.length; i++) {
+        var b = blobs[i];
+        var cx = (b.x + Math.sin(t * b.sx + b.ph) * .12) * W;
+        var cy = (b.y + Math.cos(t * b.sy + b.ph) * .08) * H;
+        var R = b.r * Math.max(W, H);
+        var g = c.createRadialGradient(cx, cy, 0, cx, cy, R);
+        var pulse = .82 + .18 * Math.sin(t * .3 + b.ph);
+        g.addColorStop(0, 'rgba(' + b.col[0] + ',' + b.col[1] + ',' + b.col[2] + ',' + (b.a * pulse).toFixed(3) + ')');
+        g.addColorStop(.45, 'rgba(' + b.col[0] + ',' + b.col[1] + ',' + b.col[2] + ',' + (b.a * pulse * .32).toFixed(3) + ')');
+        g.addColorStop(1, 'rgba(0,0,0,0)');
+        c.fillStyle = g; c.fillRect(0, 0, W, H);
+      }
+      c.globalCompositeOperation = 'source-over';
+      for (var k = 0; k < motes.length; k++) {
+        var m = motes[k];
+        m.y -= m.s * dt * 13; m.x += Math.sin(t * .5 + m.ph) * dt * 9;
+        if (m.y < -6) { m.y = H + 6; m.x = Math.random() * W; }
+        c.globalAlpha = m.a * (.5 + .5 * Math.sin(t * 2 + m.ph));
+        c.fillStyle = '#E6CFA2';
+        c.beginPath(); c.arc(m.x, m.y, m.r, 0, 6.2832); c.fill();
+      }
+      c.globalAlpha = 1;
+    }
+    requestAnimationFrame(frame);
+  }
+  return { init: init };
+})();
 
-        <!-- Pure White High-Contrast Tile -->
-        <div class="bg-white rounded-[22px] p-3 sm:p-4 shadow-[0_16px_45px_rgba(0,0,0,0.55)] flex items-center justify-center">
-          <canvas id="qr-canvas" class="block rounded-lg w-[236px] h-[236px] sm:w-[264px] sm:h-[264px]" aria-label="게임 접속 QR 코드"></canvas>
-        </div>
-      </div>
+var SpeechName = (function () {
+  var KEY = 'speech_player_name';
+  var cb = null;
+  var ICON_USER = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.6 20c1.2-3.7 4-5.5 7.4-5.5s6.2 1.8 7.4 5.5"/></svg>';
+  function getName() { try { return (localStorage.getItem(KEY) || '').trim(); } catch (e) { return ''; } }
+  function setName(v) {
+    var t = String(v || '').trim().replace(/\s+/g, ' ').slice(0, 16);
+    try { if (t) localStorage.setItem(KEY, t); else localStorage.removeItem(KEY); } catch (e) {}
+    return t;
+  }
+  function paint() {
+    var chip = document.querySelector('#nameChip');
+    if (!chip) return;
+    var n = getName();
+    chip.textContent = '';
+    chip.insertAdjacentHTML('afterbegin', ICON_USER);
+    var sp = document.createElement('span');
+    sp.textContent = n ? n : '이름 입력';
+    chip.appendChild(sp);
+    chip.classList.toggle('set', !!n);
+    chip.setAttribute('aria-label', n ? ('이름: ' + n + ' · 바꾸기') : '이름 입력');
+  }
+  function open() {
+    var modal = document.querySelector('#nameModal'), input = document.querySelector('#nameInput');
+    if (!modal || !input) return;
+    input.value = getName(); modal.hidden = false;
+    setTimeout(function () { try { input.focus(); input.select(); } catch (e) {} }, 30);
+  }
+  function close() { var modal = document.querySelector('#nameModal'); if (modal) modal.hidden = true; }
+  function commit() {
+    var input = document.querySelector('#nameInput');
+    setName(input ? input.value : '');
+    close(); paint();
+    if (cb) { try { cb(getName()); } catch (e) {} }
+  }
+  function init(onChange) {
+    cb = onChange || null;
+    var chip = document.querySelector('#nameChip'), modal = document.querySelector('#nameModal'), input = document.querySelector('#nameInput');
+    var save = document.querySelector('#nameSave'), cancel = document.querySelector('#nameCancel');
+    if (chip) chip.addEventListener('click', open);
+    if (save) save.addEventListener('click', commit);
+    if (cancel) cancel.addEventListener('click', close);
+    if (input) input.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); commit(); } });
+    if (modal) modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal && !modal.hidden) close(); });
+    paint();
+  }
+  return { init: init, getName: getName, setName: setName, refresh: paint, open: open, close: close };
+})();
 
-      <!-- Displayed URL Pill + One-Click Copy -->
-      <div class="w-full flex items-center justify-between gap-2 px-3.5 py-2 rounded-2xl bg-slate-950/65 border border-white/10">
-        <span id="url-display" class="text-xs sm:text-[13px] font-semibold text-slate-200 truncate select-all text-left">
-          https://share.gemini.google/rVOXMgnA9716
-        </span>
-        <button id="btn-copy" type="button" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/35 text-emerald-200 text-xs font-bold transition active:scale-95 cursor-pointer">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-          <span>복사</span>
-        </button>
-      </div>
+/* ==========================================================================
+   HUNTER AUDIO — studio 4-layer burst SFX (whoosh · sub · ascending chime · tick)
+   master DynamicsCompressorNode + short procedural convolution reverb
+   ========================================================================== */
+var HunterAudio = (function () {
+  var ctx = null, master = null, comp = null, dry = null, wet = null, conv = null, noiseBuf = null;
+  var enabled = true, muteUntil = 0;
+  var SOUND_KEY = 'speechSuite.sound.v1';
+  try { if (localStorage.getItem(SOUND_KEY) === '0') enabled = false; } catch (e) {}
+  function now() { return performance.now(); }
+  function arm(ms) { muteUntil = Math.max(muteUntil, now() + (ms || 0)); }
+  function isGuarded() { return now() < muteUntil; }
+  function guardLeft() { return Math.max(0, muteUntil - now()); }
 
-      <!-- Inline URL Editor (Toggleable) -->
-      <div id="url-editor" class="hidden w-full mt-3 p-3 rounded-2xl bg-slate-900/90 border border-amber-400/35 text-left">
-        <label for="url-input" class="block text-[11px] font-bold text-amber-300 mb-1.5">대상 링크 수정 (실시간 QR 재생성)</label>
-        <div class="flex gap-2">
-          <input id="url-input" type="url" value="https://share.gemini.google/rVOXMgnA9716"
-            class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-slate-950 border border-white/15 text-xs sm:text-sm text-white focus:outline-none focus:border-emerald-400"
-            placeholder="https://..." />
-          <button id="btn-apply-url" type="button" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold transition active:scale-95 cursor-pointer">
-            적용
-          </button>
-        </div>
-      </div>
+  function makeImpulse(c, seconds, decay) {
+    var len = Math.max(1, Math.floor(c.sampleRate * seconds));
+    var buf = c.createBuffer(2, len, c.sampleRate);
+    for (var ch = 0; ch < 2; ch++) {
+      var d = buf.getChannelData(ch), lp = 0;
+      for (var i = 0; i < len; i++) {
+        var t = i / len, env = Math.pow(1 - t, decay), w = Math.random() * 2 - 1;
+        lp += 0.34 * (w - lp);
+        d[i] = lp * env * (i < c.sampleRate * 0.03 ? 0.7 : 1);
+      }
+    }
+    return buf;
+  }
 
-      <!-- 3-Step Quick Play Guide Chips -->
-      <div class="w-full mt-5 pt-4 border-t border-white/10 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 text-[11.5px] sm:text-xs font-bold">
-        <span class="px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-slate-200">1. QR 스캔</span>
-        <span class="text-emerald-400/70">→</span>
-        <span class="px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-slate-200">2. 마이크 허용</span>
-        <span class="text-emerald-400/70">→</span>
-        <span class="px-2.5 py-1 rounded-full bg-amber-400/15 border border-amber-300/35 text-amber-200">3. "훗!" 불어서 발사</span>
-      </div>
-    </section>
+  function ensure() {
+    if (ctx && ctx.state !== 'closed' && master) {
+      if (ctx.state === 'suspended') { try { ctx.resume(); } catch (e) {} }
+      return ctx;
+    }
+    if (window.__persistentAudioCtx && window.__persistentAudioCtx.state !== 'closed' && !master) {
+      ctx = window.__persistentAudioCtx;
+    } else {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      try { ctx = new AC(); window.__persistentAudioCtx = ctx; } catch (e) { ctx = null; return null; }
+    }
+    try {
+      master = ctx.createGain(); master.gain.value = enabled ? 0.92 : 0.0;
+      comp = ctx.createDynamicsCompressor();
+      if (comp.threshold) comp.threshold.value = -16;
+      if (comp.knee) comp.knee.value = 24;
+      if (comp.ratio) comp.ratio.value = 5;
+      if (comp.attack) comp.attack.value = 0.003;
+      if (comp.release) comp.release.value = 0.25;
+      dry = ctx.createGain(); dry.gain.value = 1.0;
+      conv = ctx.createConvolver();
+      try { conv.normalize = true; } catch (e) {}
+      conv.buffer = makeImpulse(ctx, 0.9, 2.8);
+      wet = ctx.createGain(); wet.gain.value = 0.72;
+      dry.connect(master); conv.connect(wet); wet.connect(master);
+      master.connect(comp); comp.connect(ctx.destination);
+      noiseBuf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * 0.9), ctx.sampleRate);
+      var nd = noiseBuf.getChannelData(0);
+      for (var i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
+      if (ctx.state === 'suspended') { try { ctx.resume(); } catch (e) {} }
+    } catch (e) { ctx = null; master = null; }
+    return ctx;
+  }
+  function connectOut(node, wetAmt) {
+    node.connect(dry);
+    if (wetAmt && wetAmt > 0) {
+      var s = ctx.createGain(); s.gain.value = wetAmt;
+      node.connect(s); s.connect(conv);
+    }
+  }
+  function ready() { if (!enabled) return false; return !!ensure(); }
+  function vibrate(pat) { try { if (navigator.vibrate) navigator.vibrate(pat); } catch (e) {} }
 
-    <!-- Floating Action Toolbar -->
-    <nav id="toolbar-dock" class="glass-dock w-full max-w-[620px] rounded-2xl p-2 flex flex-wrap items-center justify-center gap-2">
-      <button id="btn-dl-qr" type="button" class="flex-1 min-w-[115px] inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white text-xs sm:text-[13px] font-bold transition active:scale-95 cursor-pointer">
-        <svg class="w-4 h-4 text-emerald-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-        <span class="whitespace-nowrap">QR 이미지 저장</span>
-      </button>
+  function noiseBurst(t0, dur, vol, f0, f1, q, type, wetAmt) {
+    var src = ctx.createBufferSource(); src.buffer = noiseBuf;
+    var off = Math.random() * Math.max(0, noiseBuf.duration - dur - 0.02);
+    var f = ctx.createBiquadFilter(); f.type = type || 'bandpass'; f.Q.value = q || 0.9;
+    f.frequency.setValueAtTime(f0, t0);
+    f.frequency.exponentialRampToValueAtTime(Math.max(80, f1), t0 + dur);
+    var g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.linearRampToValueAtTime(vol, t0 + Math.min(0.018, dur * 0.2));
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    src.connect(f); f.connect(g); connectOut(g, wetAmt || 0.12);
+    src.start(t0, off, dur + 0.02); src.stop(t0 + dur + 0.03);
+  }
+  function tone(t0, freq0, freq1, dur, vol, type, wetAmt) {
+    var o = ctx.createOscillator(); o.type = type || 'sine';
+    o.frequency.setValueAtTime(Math.max(20, freq0), t0);
+    if (freq1 && freq1 !== freq0) o.frequency.exponentialRampToValueAtTime(Math.max(20, freq1), t0 + dur);
+    var g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.linearRampToValueAtTime(vol, t0 + 0.004);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g); connectOut(g, wetAmt || 0.18);
+    o.start(t0); o.stop(t0 + dur + 0.02);
+  }
+  function chime(t0, combo) {
+    var scale = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24, 26];
+    var idx = Math.max(0, (combo | 0) - 1) % scale.length;
+    var oct = Math.floor(Math.max(0, (combo | 0) - 1) / scale.length) % 2;
+    var f = 392 * Math.pow(2, (scale[idx] + oct * 12) / 12);
+    tone(t0, f, f, 0.44, 0.075, 'sine', 0.32);
+    tone(t0 + 0.004, f * 2, f * 2, 0.26, 0.028, 'triangle', 0.26);
+    tone(t0 + 0.008, f * 3.01, f * 3.01, 0.18, 0.012, 'sine', 0.2);
+  }
+  function burst(combo, tier) {
+    if (!ready()) return;
+    var t0 = ctx.currentTime + 0.006, v = 1 + (tier - 1) * 0.06;
+    arm(460);
+    // 1. air-pressure blowpipe whoosh
+    noiseBurst(t0, 0.24, 0.16 * v, 2300, 420, 0.85, 'bandpass', 0.14);
+    noiseBurst(t0, 0.11, 0.065 * v, 5200, 1800, 1.1, 'highpass', 0.08);
+    // 2. crisp sub-bass hit
+    tone(t0 + 0.01, 128, 42, 0.24, 0.26 * v, 'sine', 0.08);
+    tone(t0 + 0.012, 256, 86, 0.15, 0.08 * v, 'triangle', 0.08);
+    // 3. ascending harmonic chime keyed to combo
+    chime(t0 + 0.015, combo);
+    // 4. subtle UI tick
+    tone(t0, 2600, 1800, 0.026, 0.035, 'sine', 0.04);
+    if (tier >= 3) noiseBurst(t0 + 0.01, 0.34, 0.075, 3200, 720, 1.2, 'bandpass', 0.3);
+    if (tier >= 4) {
+      // fever shockwave: warm champagne sweep + open fifth
+      noiseBurst(t0 + 0.015, 0.48, 0.11, 260, 2600, 0.7, 'bandpass', 0.34);
+      tone(t0 + 0.02, 261.63, 261.63, 0.62, 0.075, 'triangle', 0.4);
+      tone(t0 + 0.026, 392.0, 392.0, 0.56, 0.06, 'triangle', 0.4);
+      tone(t0 + 0.032, 523.25, 523.25, 0.5, 0.045, 'sine', 0.36);
+    }
+    var patterns = { 1: [14], 2: [14, 18, 16], 3: [18, 22, 18], 4: [22, 26, 28, 30] };
+    vibrate(patterns[tier] || [14]);
+  }
+  function ui() {
+    if (!ready()) return;
+    var t0 = ctx.currentTime + 0.004;
+    tone(t0, 1900, 1500, 0.035, 0.03, 'sine', 0.05);
+  }
+  function result(rank) {
+    if (!ready()) return;
+    var t0 = ctx.currentTime + 0.02;
+    var seq = (rank === 'S' || rank === 'A') ? [392, 523.25, 659.25, 783.99] : [330, 392, 493.88];
+    for (var i = 0; i < seq.length; i++) {
+      tone(t0 + i * 0.085, seq[i], seq[i], 0.6, 0.055, 'sine', 0.35);
+      tone(t0 + i * 0.085 + 0.006, seq[i] * 2, seq[i] * 2, 0.34, 0.018, 'triangle', 0.28);
+    }
+  }
+  function setEnabled(v) {
+    enabled = !!v;
+    try { localStorage.setItem(SOUND_KEY, enabled ? '1' : '0'); } catch (e) {}
+    if (ensure() && master) {
+      try { master.gain.setTargetAtTime(enabled ? 0.92 : 0.0, ctx.currentTime, 0.02); } catch (e) { master.gain.value = enabled ? 0.92 : 0; }
+    }
+  }
+  function unlock() { if (enabled) ensure(); }
+  return { context: ensure, burst: burst, ui: ui, result: result, arm: arm, isGuarded: isGuarded, guardLeft: guardLeft, setEnabled: setEnabled, isEnabled: function () { return enabled; }, unlock: unlock };
+})();
 
-      <button id="btn-dl-card" type="button" class="flex-1 min-w-[130px] inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 text-xs sm:text-[13px] font-extrabold shadow-lg shadow-emerald-500/25 transition active:scale-95 cursor-pointer">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-        <span class="whitespace-nowrap">스튜디오 카드 저장</span>
-      </button>
+var SoundUI = (function () {
+  var ON = '<svg class="ic-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L12 5.4v13.2l-4.8-4.1H4z" fill="currentColor" fill-opacity=".18"/><path class="waves" d="M15.4 9a4.4 4.4 0 0 1 0 6"/><path class="waves" d="M18 6.4a8 8 0 0 1 0 11.2"/></svg>';
+  var OFF = '<svg class="ic-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L12 5.4v13.2l-4.8-4.1H4z" fill="currentColor" fill-opacity=".12"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>';
+  function paint(btn) {
+    if (!btn) return;
+    var on = HunterAudio.isEnabled();
+    btn.classList.toggle('off', !on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.setAttribute('aria-label', on ? '효과음 켜짐 · 누르면 끄기' : '효과음 꺼짐 · 누르면 켜기');
+  }
+  function init() {
+    var btn = document.querySelector('#soundBtn');
+    if (!btn) return;
+    btn.innerHTML = ON + OFF; paint(btn);
+    btn.addEventListener('click', function () {
+      var next = !HunterAudio.isEnabled();
+      HunterAudio.setEnabled(next); paint(btn);
+      if (next) HunterAudio.ui();
+    });
+  }
+  return { init: init };
+})();
 
-      <button id="btn-projection" type="button" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-slate-200 text-xs sm:text-[13px] font-bold transition active:scale-95 cursor-pointer">
-        <svg class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
-        <span class="whitespace-nowrap" id="projection-label">스크린 송출</span>
-      </button>
+/* ==========================================================================
+   HUNTER MIC — one persistent MediaStream + AudioContext for the page lifetime
+   dual-band "훗!" detection: RMS energy + 1.5–8 kHz air-turbulence ratio
+   ========================================================================== */
+var HunterMic = (function () {
+  var stream = null, source = null, analyser = null, timeBuf = null, freqBuf = null, u8Buf = null;
+  var pending = null, error = '', calibrating = false, calibStart = 0;
+  var calibRms = [], calibHf = [], noiseFloor = 0.012, hfFloor = 0.018;
+  var lastMeasure = { rms: 0, low: 0, high: 0, score: 0, trigger: false, calibrating: false, bands: null };
+  var THRESH = [0, 0.085, 0.068, 0.052, 0.040, 0.030];
+  var HF_THRESH = [0, 0.215, 0.180, 0.148, 0.118, 0.092];
 
-      <button id="btn-toggle-edit" type="button" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-slate-200 text-xs sm:text-[13px] font-bold transition active:scale-95 cursor-pointer">
-        <svg class="w-4 h-4 text-cyan-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-        <span class="whitespace-nowrap">링크 수정</span>
-      </button>
-    </nav>
-  </main>
-
-  <script>
-    /* =========================================================================
-       1. CONFIGURATION & STATE
-    ========================================================================= */
-    let currentUrl = 'https://share.gemini.google/rVOXMgnA9716';
-    let toastTimer = null;
-
-    const qrCanvas = document.getElementById('qr-canvas');
-    const urlDisplay = document.getElementById('url-display');
-    const urlEditor = document.getElementById('url-editor');
-    const urlInput = document.getElementById('url-input');
-    const toastEl = document.getElementById('toast');
-    const projectionLabel = document.getElementById('projection-label');
-
-    /* =========================================================================
-       2. ISO/IEC 18004 QR CODE ENGINE (WITH SECONDARY CDN FALLBACK)
-    ========================================================================= */
-    function ensureQrLibrary() {
-      return new Promise((resolve, reject) => {
-        if (typeof window.qrcode === 'function') return resolve();
-        const s = document.createElement('script');
-        s.src = 'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js';
-        s.onload = () => (typeof window.qrcode === 'function' ? resolve() : reject(new Error('QR library load failed')));
-        s.onerror = () => reject(new Error('Secondary QR CDN failed'));
-        document.head.appendChild(s);
+  function supported() { return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia); }
+  function liveStream(s) {
+    if (!s || typeof s.getAudioTracks !== 'function') return false;
+    var t = null; try { t = s.getAudioTracks(); } catch (e) { t = null; }
+    if (!t || !t.length) return false;
+    for (var i = 0; i < t.length; i++) if (t[i] && t[i].readyState === 'live') return true;
+    return false;
+  }
+  function isOnline() { return !!analyser && liveStream(stream); }
+  function start() {
+    if (liveStream(stream)) { window.__sharedMicStream = stream; return Promise.resolve(stream); }
+    if (liveStream(window.__sharedMicStream)) { stream = window.__sharedMicStream; attach(); return Promise.resolve(stream); }
+    if (pending) return pending;
+    if (!supported()) { error = 'unsupported'; return Promise.reject(new Error('unsupported')); }
+    pending = navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } })
+      .then(function (s) {
+        pending = null; stream = s; window.__sharedMicStream = s; error = '';
+        attach();
+        return s;
+      }).catch(function (err) {
+        pending = null; error = (err && err.name) ? err.name : 'error'; throw err;
       });
+    return pending;
+  }
+  function attach() {
+    var c = HunterAudio.context();
+    if (!c) throw new Error('audio-context');
+    if (c.state === 'suspended') { try { var p = c.resume(); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
+    try { if (source) source.disconnect(); } catch (e) {}
+    source = c.createMediaStreamSource(stream);
+    analyser = c.createAnalyser();
+    analyser.fftSize = 2048;
+    analyser.smoothingTimeConstant = 0.18;
+    analyser.minDecibels = -90;
+    analyser.maxDecibels = -10;
+    source.connect(analyser);
+    timeBuf = new Float32Array(analyser.fftSize);
+    freqBuf = new Uint8Array(analyser.frequencyBinCount);
+    u8Buf = new Uint8Array(analyser.fftSize);
+    calibrating = true; calibStart = performance.now(); calibRms = []; calibHf = [];
+  }
+  function stop() {
+    try { if (source) source.disconnect(); } catch (e) {}
+    try {
+      var s = stream || window.__sharedMicStream;
+      if (s && typeof s.getTracks === 'function') s.getTracks().forEach(function (t) { try { t.stop(); } catch (e) {} });
+    } catch (e) {}
+    stream = null; window.__sharedMicStream = null; source = null; analyser = null; pending = null; calibrating = false; error = '';
+  }
+  function measure(sens) {
+    sens = Math.max(1, Math.min(5, sens || 3));
+    var res = { rms: 0, low: 0, high: 0, score: 0, trigger: false, calibrating: calibrating, bands: null };
+    if (!analyser || !timeBuf || !freqBuf) { lastMeasure = res; return res; }
+    var i, sq = 0, n = timeBuf.length, rms = 0;
+    try { analyser.getFloatTimeDomainData(timeBuf); } catch (e) { /* older engine fallback below */ }
+    for (i = 0; i < n; i++) { var v = timeBuf[i] || 0; sq += v * v; }
+    rms = Math.sqrt(sq / n);
+
+    try { analyser.getByteFrequencyData(freqBuf); } catch (e) {}
+    var sr = (HunterAudio.context() && HunterAudio.context().sampleRate) || 48000;
+    var binHz = sr / analyser.fftSize;
+    var lowSum = 0, lowN = 0, highSum = 0, highN = 0;
+    for (i = 0; i < freqBuf.length; i++) {
+      var hz = i * binHz;
+      if (hz >= 80 && hz < 1500) { lowSum += freqBuf[i]; lowN++; }
+      else if (hz >= 1500 && hz <= 8000) { highSum += freqBuf[i]; highN++; }
     }
+    var low = lowN ? (lowSum / lowN) / 255 : 0;
+    var high = highN ? (highSum / highN) / 255 : 0;
 
-    function createQrMatrix(text) {
-      // Error Correction Level 'H' (30% recovery) for effortless scanning; fallback to 'M' for very long URLs
-      const ecLevel = text.length > 120 ? 'M' : 'H';
-      const qr = window.qrcode(0, ecLevel);
-      qr.addData(text, 'Byte');
-      qr.make();
-      return qr;
-    }
-
-    /**
-     * Draws a razor-sharp, pure black (#000000) on pure white (#FFFFFF) ISO QR code
-     * with a generous quiet zone (at least 4 modules) onto any target canvas.
-     */
-    function drawQrToCanvas(canvas, text, pixelSize, quietModules = 4) {
-      const qr = createQrMatrix(text);
-      const count = qr.getModuleCount();
-      const totalModules = count + quietModules * 2;
-      const cellSize = Math.floor(pixelSize / totalModules);
-      const actualSize = cellSize * totalModules;
-      const offset = Math.floor((pixelSize - actualSize) / 2);
-
-      canvas.width = pixelSize;
-      canvas.height = pixelSize;
-      const ctx = canvas.getContext('2d');
-      ctx.imageSmoothingEnabled = false;
-
-      // Pure white background & quiet zone
-      ctx.fillStyle = '#FFFFFF';
-      ctx.fillRect(0, 0, pixelSize, pixelSize);
-
-      // Pure black crisp square modules
-      ctx.fillStyle = '#000000';
-      for (let r = 0; r < count; r++) {
-        for (let c = 0; c < count; c++) {
-          if (qr.isDark(r, c)) {
-            ctx.fillRect(
-              offset + (c + quietModules) * cellSize,
-              offset + (r + quietModules) * cellSize,
-              cellSize,
-              cellSize
-            );
-          }
-        }
+    if (calibrating) {
+      calibRms.push(rms); calibHf.push(high);
+      if (performance.now() - calibStart >= 600) {
+        calibRms.sort(function (a, b) { return a - b; });
+        calibHf.sort(function (a, b) { return a - b; });
+        var q = Math.max(0, Math.min(calibRms.length - 1, Math.floor(calibRms.length * 0.72)));
+        noiseFloor = Math.max(0.004, Math.min(0.06, calibRms[q] || 0.012));
+        hfFloor = Math.max(0.008, Math.min(0.12, calibHf[q] || 0.018));
+        calibrating = false;
       }
     }
+    var baseRms = Math.max(0, rms - noiseFloor);
+    var airDelta = Math.max(0, high - hfFloor);
+    var rmsGate = Math.max(THRESH[sens], noiseFloor * 2.25 + 0.010);
+    var hfGate = Math.max(HF_THRESH[sens], hfFloor * 2.0 + 0.020);
+    var ratio = high / (low + 0.018);
+    var ratioGate = ratio > 0.42 || (high > hfGate * 1.55 && baseRms > rmsGate * 1.15);
+    var trigger = (!calibrating) && baseRms > rmsGate && airDelta > hfGate && ratioGate;
+    var score = Math.max(0, Math.min(1.55, (baseRms / rmsGate) * 0.55 + (airDelta / hfGate) * 0.45));
+    if (calibrating) score = Math.min(score, 0.45);
 
-    async function renderMainQr() {
-      try {
-        await ensureQrLibrary();
-        // Render internal canvas at 1024x1024 HiDPI/4K resolution
-        drawQrToCanvas(qrCanvas, currentUrl, 1024, 4);
-        urlDisplay.textContent = currentUrl;
-      } catch (err) {
-        showToast('⚠️ QR 라이브러리 로드에 실패했습니다. 새로고침해 주세요.');
-        console.error(err);
+    var bands = new Array(30);
+    for (var b = 0; b < 30; b++) {
+      var f = 60 * Math.pow(9500 / 60, b / 29);
+      var idx = Math.max(0, Math.min(freqBuf.length - 1, Math.round(f / binHz)));
+      bands[b] = Math.min(1, (freqBuf[idx] || 0) / 185);
+    }
+    res.rms = rms; res.low = low; res.high = high; res.score = score; res.trigger = trigger; res.calibrating = calibrating; res.bands = bands;
+    lastMeasure = res;
+    return res;
+  }
+  function consumeCalibrated() {
+    if (calibJustDone) { calibJustDone = false; return true; }
+    return false;
+  }
+  var calibJustDone = false;
+  function wasCalibrating() { return calibrating; }
+  function calibrateEndCheck() {
+    if (wasCalibrating()) return false;
+    if (calibJustDone) return false;
+    if (analyser && !calibJustDone && calibNotified === false) { calibNotified = true; return true; }
+    return false;
+  }
+  var calibNotified = false;
+  function resetCalibNotice() { calibNotified = false; }
+  return { start: start, stop: stop, isOnline: isOnline, measure: measure, supported: supported, state: function () { return { online: isOnline(), calibrating: calibrating, error: error, noiseFloor: noiseFloor }; }, consumeCalibrated: function () { return calibrateEndCheck(); }, resetCalibNotice: resetCalibNotice, sensor: function () { return { rms: lastMeasure.rms, score: lastMeasure.score }; } };
+})();
+
+/* ==========================================================================
+   HUNTER GAME — targets, tiers, combo, canvas studio, modes, results
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  var $ = function (id) { return document.getElementById(id); };
+  var stageShell = $('stageShell'), stageCanvas = $('stageCanvas'), stageHint = $('stageHint');
+  var comboValue = $('comboValue'), tierLabel = $('tierLabel'), timerLabel = $('timerLabel'), timerValue = $('timerValue');
+  var burstValue = $('burstValue'), clearedValue = $('clearedValue'), maxValue = $('maxValue'), scoreValue = $('scoreValue');
+  var micIndicator = $('micIndicator'), micStatus = $('micStatus'), micToggle = $('micToggle'), micNotice = $('micNotice');
+  var mainBtn = $('mainBtn'), fireBtn = $('fireBtn'), sensSlider = $('sensSlider'), sensVal = $('sensVal');
+  var specCanvas = $('specCanvas'), liveStatus = $('liveStatus');
+  var resultOverlay = $('resultOverlay'), resEyebrow = $('resEyebrow'), resRank = $('resRank'), resTitle = $('resTitle'), resName = $('resName');
+  var resBursts = $('resBursts'), resCleared = $('resCleared'), resCombo = $('resCombo'), resScore = $('resScore'), resTip = $('resTip');
+  var againBtn = $('againBtn'), modeBtn = $('modeBtn');
+  var modeButtons = Array.prototype.slice.call(document.querySelectorAll('.seg-btn'));
+
+  var MODE_TITLE = { one: '원브레스 챌린지', timed: '60초 헌팅', free: '자유 호흡연습' };
+  var TIER_NAME = { 0: "READY · 첫 ‘훗!’", 1: 'EMERALD · 정밀 다트', 2: 'CYAN · 오버드라이브', 3: 'VIOLET · 관통 다트', 4: 'GOLD · 피버 쇼크웨이브' };
+  var TIER_COLOR = {
+    1: { main: '#34D399', soft: 'rgba(52,211,153,.75)', glow: 'rgba(16,185,129,.75)', dark: '#065f46' },
+    2: { main: '#67E8F9', soft: 'rgba(103,232,249,.78)', glow: 'rgba(34,211,238,.78)', dark: '#0e7490' },
+    3: { main: '#A78BFA', soft: 'rgba(167,139,250,.82)', glow: 'rgba(110,123,255,.82)', dark: '#3730a3' },
+    4: { main: '#E6CFA2', soft: 'rgba(230,207,162,.86)', glow: 'rgba(201,169,110,.88)', dark: '#8E7445' }
+  };
+  var TIER_INDEX = { 1: 1, 2: 2, 3: 3, 4: 4, 5: 2, 6: 2, 7: 2, 8: 3, 9: 3 };
+  function tierOf(combo) {
+    if (combo >= 10) return 4;
+    if (combo >= 8) return 3;
+    if (combo >= 5) return 2;
+    if (combo >= 1) return 1;
+    return 0;
+  }
+
+  var state = {
+    mode: 'one', phase: 'idle', micOn: false, micReady: false, calibrating: false,
+    sens: 3, combo: 0, maxCombo: 0, bursts: 0, cleared: 0, score: 0, shockwaves: 0,
+    startedAt: 0, lastBurstAt: 0, endsAt: 0, quota: 20, startAfterCalib: false,
+    lastMicBurst: 0, nextSpawnAt: 0, resultReason: '', endedAt: 0
+  };
+
+  /* ---------- canvas sizing ---------- */
+  var ctx = stageCanvas.getContext('2d');
+  var W = 0, H = 0, DPR = 1;
+  var specCtx = specCanvas.getContext('2d');
+  var SW = 0, SH = 0, SDPR = 1;
+
+  function resizeStage() {
+    var r = stageCanvas.getBoundingClientRect();
+    W = Math.max(1, r.width); H = Math.max(1, r.height);
+    DPR = Math.min(window.devicePixelRatio || 1, 3);
+    var maxPix = 3840 * 2160;
+    if (W * H * DPR * DPR > maxPix) DPR = Math.max(1, Math.sqrt(maxPix / (W * H)));
+    stageCanvas.width = Math.max(1, Math.floor(W * DPR));
+    stageCanvas.height = Math.max(1, Math.floor(H * DPR));
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+  function resizeSpec() {
+    var r = specCanvas.getBoundingClientRect();
+    SW = Math.max(1, r.width); SH = Math.max(1, r.height);
+    SDPR = Math.min(window.devicePixelRatio || 1, 3);
+    specCanvas.width = Math.max(1, Math.floor(SW * SDPR));
+    specCanvas.height = Math.max(1, Math.floor(SH * SDPR));
+    specCtx.setTransform(SDPR, 0, 0, SDPR, 0, 0);
+  }
+  resizeStage(); resizeSpec();
+  window.addEventListener('resize', function () { resizeStage(); resizeSpec(); });
+  if (window.ResizeObserver) {
+    try {
+      var ro = new ResizeObserver(function () { resizeStage(); resizeSpec(); });
+      ro.observe(stageShell); ro.observe(specCanvas);
+    } catch (e) {}
+  }
+
+  /* ---------- targets & effects ---------- */
+  var targets = [], darts = [], rings = [], particles = [], shockRings = [];
+  var dust = [];
+  for (var di = 0; di < 34; di++) dust.push({ x: Math.random(), y: Math.random(), z: .25 + Math.random() * .75, r: .45 + Math.random() * 1.6, ph: Math.random() * 6.28 });
+
+  function targetRadius() { return Math.max(15, Math.min(27, Math.min(W, H) * 0.056)); }
+  function spawnTarget(forceNear) {
+    var r = targetRadius();
+    var t = { x: .5, y: .4, vx: 0, vy: 0, r: r * (.9 + Math.random() * .2), kind: Math.floor(Math.random() * 3), phase: Math.random() * 6.28, rot: Math.random() * 6.28, rotV: (Math.random() < .5 ? -1 : 1) * (.12 + Math.random() * .18), age: 0, alive: true };
+    for (var tries = 0; tries < 12; tries++) {
+      t.x = .10 + Math.random() * .80;
+      t.y = .15 + Math.random() * .66;
+      var ok = true;
+      for (var i = 0; i < targets.length; i++) {
+        var o = targets[i];
+        var dx = (t.x - o.x) * W, dy = (t.y - o.y) * H;
+        if (Math.sqrt(dx * dx + dy * dy) < r * 3.1) { ok = false; break; }
       }
+      if (ok) break;
+    }
+    var ang = Math.random() * Math.PI * 2;
+    var sp = .024 + Math.random() * .032;
+    t.vx = Math.cos(ang) * sp; t.vy = Math.sin(ang) * sp * .62;
+    targets.push(t);
+    return t;
+  }
+  function refillTargets(count) {
+    var safety = 0;
+    while (targets.length < count && safety++ < 12) spawnTarget();
+  }
+  function resetAmbient() { targets.length = 0; refillTargets(4); }
+
+  function updateTargets(dt) {
+    var minX = .075, maxX = .925, minY = .11, maxY = .84;
+    for (var i = targets.length - 1; i >= 0; i--) {
+      var t = targets[i];
+      t.age += dt;
+      t.x += t.vx * dt; t.y += t.vy * dt;
+      if (t.x < minX) { t.x = minX; t.vx = Math.abs(t.vx); }
+      if (t.x > maxX) { t.x = maxX; t.vx = -Math.abs(t.vx); }
+      if (t.y < minY) { t.y = minY; t.vy = Math.abs(t.vy); }
+      if (t.y > maxY) { t.y = maxY; t.vy = -Math.abs(t.vy); }
+      t.rot += t.rotV * dt;
+    }
+    if (state.phase === 'live' && targets.length < 5 && performance.now() >= state.nextSpawnAt) {
+      spawnTarget(); state.nextSpawnAt = performance.now() + 230;
+    }
+    if (state.phase === 'live' && targets.length > 8) targets.splice(0, targets.length - 8);
+    if (state.phase !== 'live' && state.phase !== 'ended') {
+      if (targets.length > 4) targets.splice(0, targets.length - 4);
+      if (targets.length < 4 && Math.random() < dt * 1.2) spawnTarget();
+    }
+  }
+
+  function pickPrimary() {
+    if (!targets.length) refillTargets(2);
+    if (!targets.length) return null;
+    // choose the target closest to the hunter's aiming axis (bottom-center) for a clean shot
+    var ox = W * 0.5, oy = H * 1.04, best = targets[0], bestD = Infinity;
+    for (var i = 0; i < targets.length; i++) {
+      var t = targets[i], dx = t.x * W - ox, dy = t.y * H - oy;
+      var d = Math.sqrt(dx * dx + dy * dy);
+      if (d < bestD) { bestD = d; best = t; }
+    }
+    return best;
+  }
+  function pierceTargets() {
+    if (!targets.length) refillTargets(4);
+    var ox = W * 0.5, oy = H * 1.04, bestList = [], bestCount = 0;
+    var r = targetRadius();
+    for (var i = 0; i < targets.length; i++) {
+      var t = targets[i], dx = t.x * W - ox, dy = t.y * H - oy, len = Math.sqrt(dx * dx + dy * dy) || 1;
+      var hits = [];
+      for (var j = 0; j < targets.length; j++) {
+        var t2 = targets[j], px = t2.x * W - ox, py = t2.y * H - oy;
+        var proj = (dx * px + dy * py) / len;
+        var cross = Math.abs(dx * py - dy * px) / len;
+        if (proj > 0 && cross < Math.max(32, r * 1.75)) hits.push(t2);
+      }
+      if (hits.length > bestCount) { bestCount = hits.length; bestList = hits; }
+    }
+    if (bestList.length < 2) {
+      var primary = pickPrimary();
+      if (!primary) return [];
+      var second = null, bestD = Infinity;
+      for (var k = 0; k < targets.length; k++) {
+        if (targets[k] === primary) continue;
+        var ddx = (targets[k].x - primary.x) * W, ddy = (targets[k].y - primary.y) * H;
+        var dd = ddx * ddx + ddy * ddy;
+        if (dd < bestD) { bestD = dd; second = targets[k]; }
+      }
+      bestList = second ? [primary, second] : [primary];
+    }
+    return bestList.slice(0, 3);
+  }
+  function removeTarget(t) {
+    var idx = targets.indexOf(t);
+    if (idx >= 0) targets.splice(idx, 1);
+  }
+  function burstFx(x, y, tierIdx, strong) {
+    var c = TIER_COLOR[tierIdx] || TIER_COLOR[1];
+    rings.push({ x: x, y: y, r: strong ? 10 : 6, r1: strong ? 64 : 38, age: 0, dur: strong ? .46 : .34, color: c.main, width: strong ? 2.8 : 2 });
+    rings.push({ x: x, y: y, r: 2, r1: strong ? 34 : 20, age: 0, dur: .28, color: '#ffffff', width: 1.2 });
+    var n = strong ? 14 : 8;
+    for (var i = 0; i < n; i++) {
+      var a = Math.random() * 6.283, sp = (40 + Math.random() * 120) * (strong ? 1.5 : 1);
+      particles.push({ x: x, y: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, age: 0, dur: .45 + Math.random() * .34, r: 1.1 + Math.random() * 1.7, color: i % 3 === 0 ? '#ffffff' : c.main });
+    }
+  }
+  function addDart(x0, y0, x1, y1, tierIdx, strong) {
+    var c = TIER_COLOR[tierIdx] || TIER_COLOR[1];
+    darts.push({ x0: x0, y0: y0, x1: x1, y1: y1, age: 0, dur: strong ? .26 : .19, tier: tierIdx, color: c.main, glow: c.glow, width: tierIdx >= 3 ? 4.2 : (tierIdx === 2 ? 3.2 : 2.4), pierce: tierIdx === 3 });
+  }
+
+  function registerBurst(source) {
+    if (state.phase === 'ended') return false;
+    if (state.phase === 'idle') startRound();
+    if (state.phase !== 'live') return false;
+    var now = performance.now();
+    if (state.combo > 0 && state.lastBurstAt && now - state.lastBurstAt > 2600) state.combo = 0;
+    state.combo++;
+    state.bursts++;
+    state.lastBurstAt = now; state.startedBurst = true;
+    if (state.combo > state.maxCombo) state.maxCombo = state.combo;
+    var tierIdx = tierOf(state.combo);
+
+    var ox = W * 0.5, oy = H * 1.035;
+    var hitList = [];
+    if (tierIdx === 4) {
+      refillTargets(5);
+      hitList = targets.slice(0, 6);
+    } else if (tierIdx === 3) {
+      hitList = pierceTargets();
+    } else {
+      var p = pickPrimary();
+      if (p) hitList = [p];
+    }
+    if (!hitList.length) { refillTargets(3); hitList = targets.slice(0, 1); }
+
+    var totalTargets = hitList.length;
+    var lastX = ox, lastY = oy, lastT = null;
+    for (var i = 0; i < hitList.length; i++) {
+      var t = hitList[i];
+      var tx = t.x * W, ty = t.y * H;
+      lastX = tx; lastY = ty; lastT = t;
+      addDart(ox, oy, tx, ty, tierIdx, tierIdx >= 3);
+      burstFx(tx, ty, tierIdx, tierIdx >= 3);
+      removeTarget(t);
+      state.cleared++;
+      var pts = 100;
+      if (tierIdx === 2) pts = 150;
+      else if (tierIdx === 3) pts = 180;
+      else if (tierIdx === 4) pts = 220;
+      state.score += pts + Math.min(40, state.combo * 2);
     }
 
-    /* =========================================================================
-       3. DOWNLOADABLE HIGH-RES PNG GENERATORS
-    ========================================================================= */
-    function downloadCanvas(canvas, filename) {
-      const link = document.createElement('a');
-      link.download = filename;
-      link.href = canvas.toDataURL('image/png');
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
+    if (tierIdx === 4) {
+      state.shockwaves++;
+      var cx = W * 0.5, cy = H * 0.48;
+      shockRings.push({ x: cx, y: cy, age: 0, dur: .72, r0: 8, r1: Math.max(W, H) * 1.12 });
+      shockRings.push({ x: cx, y: cy, age: 0, dur: .48, r0: 4, r1: Math.max(W, H) * 0.72 });
+      for (var j = 0; j < 20; j++) {
+        var a = j / 20 * 6.283 + Math.random() * .2, sp2 = 120 + Math.random() * 140;
+        particles.push({ x: cx, y: cy, vx: Math.cos(a) * sp2, vy: Math.sin(a) * sp2, age: 0, dur: .55 + Math.random() * .3, r: 1.3 + Math.random() * 2, color: j % 2 ? '#E6CFA2' : '#ffffff' });
+      }
+      liveStatus.textContent = '피버 쇼크웨이브! 표적 ' + totalTargets + '개 제거';
+    } else if (tierIdx === 3) {
+      liveStatus.textContent = '관통 다트! 표적 ' + totalTargets + '개 관통';
+    } else if (tierIdx === 2) {
+      liveStatus.textContent = '오버드라이브 다트!';
+    } else {
+      liveStatus.textContent = '정밀 다트 적중';
     }
 
-    // 1200x1200 Pure QR Code PNG
-    function downloadPureQrPng() {
-      const off = document.createElement('canvas');
-      drawQrToCanvas(off, currentUrl, 1200, 5);
-      downloadCanvas(off, '독침쏘기_원브레스헌터_QR.png');
-      showToast('✅ 고화질 QR 이미지(1200×1200 PNG) 저장 완료');
+    // 4-layer studio SFX + haptic guard
+    HunterAudio.burst(state.combo, tierIdx);
+    pulseRim(tierIdx);
+    state.nextSpawnAt = now + 200;
+    if (state.mode === 'one' && state.cleared >= state.quota) {
+      setTimeout(function () { if (state.phase === 'live') endRound('quota'); }, 260);
     }
+    updateHud();
+    return true;
+  }
 
-    // 1080x1350 (4:5) Shareable Studio Poster Card PNG
-    function downloadStudioCardPng() {
-      const W = 1080;
-      const H = 1350;
-      const c = document.createElement('canvas');
-      c.width = W;
-      c.height = H;
-      const ctx = c.getContext('2d');
+  function pulseRim(tierIdx) {
+    stageShell.classList.remove('rim-pulse');
+    // force style flush so repeated bursts retrigger the rim glow
+    void stageShell.offsetWidth;
+    stageShell.classList.add('rim-pulse');
+    clearTimeout(pulseRim._t);
+    pulseRim._t = setTimeout(function () { stageShell.classList.remove('rim-pulse'); }, 240);
+  }
 
-      // 1. Deep Obsidian & Emerald Volumetric Studio Backdrop
-      const bg = ctx.createLinearGradient(0, 0, 0, H);
-      bg.addColorStop(0, '#091a1e');
-      bg.addColorStop(0.55, '#050912');
-      bg.addColorStop(1, '#04070d');
-      ctx.fillStyle = bg;
-      ctx.fillRect(0, 0, W, H);
+  /* ---------- round lifecycle ---------- */
+  function resetStats() {
+    state.combo = 0; state.maxCombo = 0; state.bursts = 0; state.cleared = 0; state.score = 0; state.shockwaves = 0;
+    state.startedAt = 0; state.lastBurstAt = 0; state.endsAt = 0; state.startedBurst = false; state.resultReason = '';
+    darts.length = 0; rings.length = 0; particles.length = 0; shockRings.length = 0;
+  }
+  function startRound() {
+    resetStats();
+    state.phase = 'live';
+    stageShell.dataset.phase = 'live';
+    state.startedAt = performance.now();
+    state.lastBurstAt = 0;
+    if (state.mode === 'timed') state.endsAt = state.startedAt + 60000;
+    targets.length = 0; refillTargets(5);
+    state.nextSpawnAt = state.startedAt + 180;
+    resultOverlay.hidden = true;
+    liveStatus.textContent = MODE_TITLE[state.mode] + ' 시작';
+    HunterAudio.ui();
+    updateHud();
+    updateMainButton();
+  }
+  function endRound(reason) {
+    if (state.phase !== 'live') return;
+    state.phase = 'ended';
+    state.resultReason = reason || 'manual';
+    state.endedAt = performance.now();
+    stageShell.dataset.phase = 'ended';
+    updateHud();
+    updateMainButton();
+    var rank = computeRank();
+    HunterAudio.result(rank);
+    showResult(rank);
+  }
+  function computeRank() {
+    if (state.mode === 'free') return '∞';
+    if (state.mode === 'timed') {
+      if (state.score >= 3600) return 'S';
+      if (state.score >= 2300) return 'A';
+      if (state.score >= 1200) return 'B';
+      return 'C';
+    }
+    if (state.cleared >= 18 || state.score >= 3000) return 'S';
+    if (state.cleared >= 12 || state.score >= 1900) return 'A';
+    if (state.cleared >= 6 || state.score >= 900) return 'B';
+    return 'C';
+  }
+  function showResult(rank) {
+    var name = SpeechName.getName() || '연사';
+    resTitle.textContent = MODE_TITLE[state.mode];
+    resName.textContent = name + '님 · ' + MODE_TITLE[state.mode];
+    resBursts.textContent = String(state.bursts);
+    resCleared.textContent = String(state.cleared);
+    resCombo.textContent = String(state.maxCombo);
+    resScore.textContent = String(state.score);
+    if (state.mode === 'free') {
+      resEyebrow.textContent = 'PRACTICE · 자유 연습';
+      resRank.textContent = '∞'; resRank.classList.add('rank-practice');
+      resTip.textContent = '자유 호흡연습 · 총 ' + state.bursts + "번의 '훗!'으로 " + state.cleared + '개 표적을 정리했습니다.';
+    } else {
+      resEyebrow.textContent = state.mode === 'timed' ? 'RESULT · 60초 헌팅' : 'RESULT · 원브레스 챌린지';
+      resRank.textContent = rank || 'C'; resRank.classList.remove('rank-practice');
+      if (state.mode === 'timed') resTip.textContent = '60초 동안 ' + state.cleared + '개 처치 · 최고 ' + state.maxCombo + '연타. 10연타 피버 쇼크웨이브가 판을 뒤집습니다.';
+      else resTip.textContent = '한 호흡에 ' + state.cleared + '개 표적을 정리했습니다. 10연타 피버 쇼크웨이브를 노려 보세요.';
+    }
+    resultOverlay.hidden = false;
+  }
+  function setMode(mode) {
+    if (!MODE_TITLE[mode]) return;
+    state.mode = mode;
+    stageShell.dataset.mode = mode;
+    modeButtons.forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-mode') === mode); });
+    resultOverlay.hidden = true;
+    resetStats();
+    state.phase = 'idle'; stageShell.dataset.phase = 'idle';
+    resetAmbient();
+    micNotice.hidden = true;
+    updateHud();
+    updateMainButton();
+    HunterAudio.ui();
+    liveStatus.textContent = MODE_TITLE[mode] + ' 모드 선택';
+  }
 
-      const topGlow = ctx.createRadialGradient(W / 2, 160, 20, W / 2, 220, 620);
-      topGlow.addColorStop(0, 'rgba(16, 185, 129, 0.28)');
-      topGlow.addColorStop(1, 'rgba(0, 0, 0, 0)');
-      ctx.fillStyle = topGlow;
-      ctx.fillRect(0, 0, W, H);
+  function updateMainButton() {
+    if (state.phase === 'live') mainBtn.textContent = '세션 종료';
+    else if (state.phase === 'ended') mainBtn.textContent = state.micOn ? '다시 시작' : '마이크 켜고 시작';
+    else mainBtn.textContent = state.micOn ? '세션 시작' : '마이크 켜고 시작';
+  }
 
-      // 2. Frosted Card Frame
-      ctx.fillStyle = 'rgba(12, 22, 34, 0.72)';
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.16)';
-      ctx.lineWidth = 2;
+  /* ---------- HUD ---------- */
+  var hudCache = {};
+  function setText(el, key, val) {
+    if (hudCache[key] === val) return;
+    hudCache[key] = val; el.textContent = val;
+  }
+  function updateHud(now) {
+    now = now || performance.now();
+    var tierIdx = state.phase === 'live' ? tierOf(state.combo) : 0;
+    stageShell.dataset.tier = String(tierIdx);
+    setText(comboValue, 'combo', String(state.combo));
+    setText(tierLabel, 'tier', TIER_NAME[tierIdx] || TIER_NAME[0]);
+    setText(burstValue, 'bursts', String(state.bursts));
+    setText(clearedValue, 'cleared', String(state.cleared));
+    setText(maxValue, 'max', String(state.maxCombo));
+    setText(scoreValue, 'score', String(state.score));
+    var tl = '대기', tv = '—';
+    if (state.phase === 'live') {
+      if (state.mode === 'timed') { tl = '남은 시간'; tv = Math.max(0, (state.endsAt - now) / 1000).toFixed(1) + 's'; }
+      else if (state.mode === 'one') {
+        if (!state.startedBurst) { tl = '첫 훗 대기'; tv = '0.0s'; }
+        else { tl = '정적까지'; tv = Math.max(0, 5.2 - (now - state.lastBurstAt) / 1000).toFixed(1) + 's'; }
+      } else { tl = '자유 호흡'; tv = '∞'; }
+    } else if (state.phase === 'ended') {
+      tl = '종료'; tv = state.bursts + '발';
+    } else {
+      tl = '목표'; tv = state.mode === 'timed' ? '60.0s' : (state.mode === 'one' ? '20표적' : '∞');
+    }
+    setText(timerLabel, 'tl', tl);
+    setText(timerValue, 'tv', tv);
+  }
+
+  /* ---------- mic UI & actions ---------- */
+  function setMicStatus(cls, text, toggleText, toggleOn) {
+    micIndicator.classList.remove('cal', 'live');
+    if (cls) micIndicator.classList.add(cls);
+    micStatus.textContent = text;
+    micToggle.textContent = toggleText;
+    micToggle.classList.toggle('on', !!toggleOn);
+  }
+  function showMicNotice(msg) { micNotice.hidden = false; micNotice.textContent = msg; }
+  function hideMicNotice() { micNotice.hidden = true; micNotice.textContent = ''; }
+
+  function onMicReady() {
+    state.micOn = true; state.micReady = true; state.calibrating = false;
+    setMicStatus('live', "마이크 준비 · '훗!' 불어 발사", '마이크 끄기', true);
+    hideMicNotice();
+    updateMainButton();
+    if (state.startAfterCalib) {
+      state.startAfterCalib = false;
+      if (state.phase !== 'live') startRound();
+    }
+  }
+  function requestMic(startAfter) {
+    state.startAfterCalib = !!startAfter;
+    if (!HunterMic.supported()) {
+      showMicNotice('이 브라우저는 마이크 입력을 지원하지 않습니다. 화면을 누르거나 [터치 발사]로 플레이할 수 있어요.');
+      setMicStatus('', '마이크 미지원 · 터치 발사 사용', '다시 시도', false);
+      state.startAfterCalib = false;
+      return;
+    }
+    hideMicNotice();
+    setMicStatus('cal', '마이크 여는 중…', '대기', false);
+    HunterAudio.unlock();
+    HunterMic.resetCalibNotice();
+    HunterMic.start().then(function () {
+      state.micOn = true; state.micReady = true; state.calibrating = true;
+      setMicStatus('cal', '소음 보정 중 · 0.6초', '마이크 끄기', true);
+      updateMainButton();
+    }).catch(function (err) {
+      state.micOn = false; state.micReady = false; state.calibrating = false; state.startAfterCalib = false;
+      var name = (err && err.name) || 'error';
+      var msg;
+      if (name === 'NotAllowedError' || name === 'SecurityError') msg = '마이크 권한이 차단되어 있습니다. 주소창의 자물쇠(사이트 설정) → 마이크 → 허용으로 바꾼 뒤 다시 눌러 주세요. 지금도 화면을 누르거나 [터치 발사]로 플레이할 수 있어요.';
+      else if (name === 'NotFoundError' || name === 'DevicesNotFoundError') msg = '마이크를 찾지 못했습니다. [터치 발사]로도 같은 게임을 즐길 수 있어요.';
+      else if (name === 'NotReadableError' || name === 'TrackStartError') msg = '다른 앱이 마이크를 쓰고 있어 열지 못했습니다. 그 앱을 닫고 다시 시도해 주세요. [터치 발사]는 지금도 됩니다.';
+      else msg = '마이크를 열지 못했습니다 (' + name + '). [터치 발사]로도 같은 게임을 즐길 수 있어요.';
+      showMicNotice(msg);
+      setMicStatus('', '마이크 꺼짐 · 터치 발사 사용', '마이크 켜기', false);
+      updateMainButton();
+    });
+  }
+  function turnMicOff() {
+    HunterMic.stop();
+    state.micOn = false; state.micReady = false; state.calibrating = false; state.startAfterCalib = false;
+    setMicStatus('', '마이크 꺼짐', '마이크 켜기', false);
+    updateMainButton();
+  }
+
+  mainBtn.addEventListener('click', function () {
+    if (state.phase === 'live') { endRound('manual'); return; }
+    if (state.micOn && state.micReady && !state.calibrating) {
+      if (state.phase === 'ended') resultOverlay.hidden = true;
+      startRound();
+      return;
+    }
+    requestMic(true);
+  });
+  micToggle.addEventListener('click', function () {
+    if (state.micOn || state.calibrating) turnMicOff();
+    else requestMic(false);
+  });
+  fireBtn.addEventListener('click', function () { registerBurst('touch'); });
+  stageCanvas.addEventListener('pointerdown', function (e) {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    registerBurst('canvas');
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.code === 'Space' || e.key === ' ') {
+      var nm = document.querySelector('#nameModal');
+      if (nm && !nm.hidden) return;
+      if (!resultOverlay.hidden) return;
+      var tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+      if (tag === 'input' || tag === 'textarea') return;
+      e.preventDefault();
+      registerBurst('keyboard');
+    }
+  });
+  sensSlider.addEventListener('input', function () {
+    state.sens = parseInt(sensSlider.value, 10) || 3;
+    sensVal.textContent = String(state.sens);
+    liveStatus.textContent = '호흡 민감도 ' + state.sens;
+  });
+  modeButtons.forEach(function (btn) {
+    btn.addEventListener('click', function () { setMode(btn.getAttribute('data-mode')); });
+  });
+  againBtn.addEventListener('click', function () {
+    resultOverlay.hidden = true;
+    startRound();
+  });
+  modeBtn.addEventListener('click', function () {
+    resultOverlay.hidden = true;
+    state.phase = 'idle'; stageShell.dataset.phase = 'idle';
+    resetStats(); resetAmbient(); updateHud(); updateMainButton();
+    liveStatus.textContent = '모드를 선택하세요';
+  });
+
+  /* expose a tiny read-only state snapshot for verification / classroom debugging */
+  window.__hunterDebug = function () {
+    return { mode: state.mode, phase: state.phase, combo: state.combo, maxCombo: state.maxCombo, bursts: state.bursts, cleared: state.cleared, score: state.score, shockwaves: state.shockwaves, targets: targets.length, micOn: state.micOn, calibrating: state.calibrating, tier: stageShell.dataset.tier, noiseFloor: HunterMic.state().noiseFloor };
+  };
+
+  /* ---------- drawing ---------- */
+  function roundRect(c, x, y, w, h, r) {
+    r = Math.min(r, w / 2, h / 2);
+    c.beginPath(); c.moveTo(x + r, y); c.lineTo(x + w - r, y); c.arcTo(x + w, y, x + w, y + r, r);
+    c.lineTo(x + w, y + h - r); c.arcTo(x + w, y + h, x + w - r, y + h, r);
+    c.lineTo(x + r, y + h); c.arcTo(x, y + h, x, y + h - r, r); c.lineTo(x, y + r); c.arcTo(x, y, x + r, y, r); c.closePath();
+  }
+
+  function drawBackdrop(t) {
+    // Layer 1 — obsidian studio air + volumetric light pools
+    var bg = ctx.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, '#070C1A'); bg.addColorStop(.55, '#060A16'); bg.addColorStop(1, '#03050B');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+    ctx.save(); ctx.globalCompositeOperation = 'screen';
+    var pools = [
+      { x: .50 + Math.sin(t * .23) * .06, y: .28, r: Math.max(W, H) * .58, c: [79, 103, 255], a: .22 },
+      { x: .84 + Math.cos(t * .17) * .04, y: .82, r: Math.max(W, H) * .42, c: [201, 169, 110], a: .12 },
+      { x: .16 + Math.sin(t * .19 + 1.2) * .04, y: .70, r: Math.max(W, H) * .40, c: [34, 36, 158], a: .18 },
+      { x: .55, y: .05, r: Math.max(W, H) * .34, c: [16, 185, 129], a: .08 }
+    ];
+    for (var i = 0; i < pools.length; i++) {
+      var p = pools[i], g = ctx.createRadialGradient(p.x * W, p.y * H, 0, p.x * W, p.y * H, p.r);
+      g.addColorStop(0, 'rgba(' + p.c[0] + ',' + p.c[1] + ',' + p.c[2] + ',' + p.a.toFixed(3) + ')');
+      g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    }
+    ctx.restore();
+  }
+
+  function drawParallax(t) {
+    // Layer 2 — studio perspective grid + twin volumetric beams
+    ctx.save();
+    ctx.globalAlpha = .22;
+    ctx.strokeStyle = 'rgba(139,155,255,.50)'; ctx.lineWidth = 1;
+    var horizon = H * .24;
+    for (var gx = -4; gx <= 10; gx++) {
+      var bx = W * (gx / 6) + Math.sin(t * .08) * 6;
+      ctx.beginPath(); ctx.moveTo(W * .5, horizon); ctx.lineTo(bx, H * 1.05); ctx.stroke();
+    }
+    for (var gy = 0; gy < 9; gy++) {
+      var q = (gy + ((t * .06) % 1)) / 9, yy = horizon + Math.pow(q, 2.0) * H * .84;
+      ctx.globalAlpha = .08 + q * .14;
+      ctx.beginPath(); ctx.moveTo(0, yy); ctx.lineTo(W, yy); ctx.stroke();
+    }
+    ctx.restore();
+    ctx.save(); ctx.globalCompositeOperation = 'screen';
+    var beams = [
+      { x: -.12 + Math.sin(t * .12) * .05, w: W * .36, a: .08, c: '120,150,255' },
+      { x: .72 + Math.cos(t * .10) * .05, w: W * .28, a: .06, c: '230,207,162' }
+    ];
+    for (var b = 0; b < beams.length; b++) {
+      var bm = beams[b], x0 = bm.x * W;
+      var lg = ctx.createLinearGradient(x0, 0, x0 + bm.w * .5, H);
+      lg.addColorStop(0, 'rgba(' + bm.c + ',' + bm.a + ')');
+      lg.addColorStop(1, 'rgba(' + bm.c + ',0)');
+      ctx.fillStyle = lg;
+      ctx.beginPath(); ctx.moveTo(x0, 0); ctx.lineTo(x0 + bm.w, 0); ctx.lineTo(x0 + bm.w * 1.55, H); ctx.lineTo(x0 + bm.w * .18, H); ctx.closePath(); ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function drawDust(t) {
+    // Layer 3 — drifting depth motes
+    ctx.save();
+    for (var i = 0; i < dust.length; i++) {
+      var d = dust[i];
+      var x = ((d.x + t * .008 * d.z) % 1) * W;
+      var y = ((d.y + Math.sin(t * .21 + d.ph) * .03 + 1) % 1) * H;
+      ctx.globalAlpha = (.10 + .32 * d.z) * (.55 + .45 * Math.sin(t * 1.4 + d.ph));
+      ctx.fillStyle = d.z > .72 ? '#E6CFA2' : '#A9B6FF';
+      ctx.beginPath(); ctx.arc(x, y, d.r * (.55 + d.z * .55), 0, 6.283); ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function drawTarget(t, time) {
+    var x = t.x * W, y = t.y * H;
+    var bob = Math.sin(time * 1.15 + t.phase) * t.r * .16;
+    var r = t.r;
+    var flick = .82 + .18 * Math.sin(time * 2.1 + t.phase);
+    ctx.save();
+    ctx.translate(x, y + bob);
+    ctx.rotate(t.rot + Math.sin(time * .75 + t.phase) * .12);
+    // soft hover glow
+    var g = ctx.createRadialGradient(0, 0, 1, 0, 0, r * 2.2);
+    g.addColorStop(0, 'rgba(110,140,255,' + (.18 * flick).toFixed(3) + ')');
+    g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, r * 2.2, 0, 6.283); ctx.fill();
+
+    // wing silhouettes — dark glass moth / bio-drone
+    var wing = ctx.createLinearGradient(-r * 1.3, -r * .8, r * 1.3, r * .4);
+    wing.addColorStop(0, 'rgba(24,34,68,.86)'); wing.addColorStop(.55, 'rgba(7,13,28,.92)'); wing.addColorStop(1, 'rgba(18,26,54,.78)');
+    ctx.fillStyle = wing;
+    ctx.strokeStyle = 'rgba(167,186,255,.62)'; ctx.lineWidth = 1.15;
+    for (var side = -1; side <= 1; side += 2) {
       ctx.beginPath();
-      ctx.roundRect(72, 72, W - 144, H - 144, 52);
-      ctx.fill();
-      ctx.stroke();
+      ctx.moveTo(side * r * .16, -r * .28);
+      ctx.bezierCurveTo(side * r * .62, -r * 1.12, side * r * 1.44, -r * 1.05, side * r * 1.36, -r * .36);
+      ctx.bezierCurveTo(side * r * 1.25, r * .10, side * r * .60, r * .24, side * r * .18, r * .16);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+      // wing vein / glass highlight
+      ctx.save(); ctx.globalAlpha = .42;
+      ctx.strokeStyle = 'rgba(201,169,110,.65)'; ctx.lineWidth = .9;
+      ctx.beginPath(); ctx.moveTo(side * r * .28, -r * .10); ctx.quadraticCurveTo(side * r * .85, -r * .66, side * r * 1.18, -r * .45); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(side * r * .62, -r * .84); ctx.quadraticCurveTo(side * r * .78, -r * .36, side * r * 1.05, -r * .08); ctx.stroke();
+      ctx.restore();
+    }
+    // body — faceted dark-glass core
+    var bodyG = ctx.createLinearGradient(0, -r * .9, 0, r * .75);
+    bodyG.addColorStop(0, '#27335F'); bodyG.addColorStop(.46, '#0A1124'); bodyG.addColorStop(1, '#040812');
+    ctx.fillStyle = bodyG; ctx.strokeStyle = 'rgba(220,225,238,.68)'; ctx.lineWidth = 1.25;
+    ctx.beginPath();
+    ctx.moveTo(0, -r * .92); ctx.lineTo(r * .32, -r * .38); ctx.lineTo(r * .27, r * .42); ctx.lineTo(0, r * .78); ctx.lineTo(-r * .27, r * .42); ctx.lineTo(-r * .32, -r * .38); ctx.closePath();
+    ctx.fill(); ctx.stroke();
+    // luminous thorax core + antennae
+    var core = ctx.createRadialGradient(0, -r * .06, 0, 0, -r * .06, r * .36);
+    core.addColorStop(0, 'rgba(255,232,184,.95)'); core.addColorStop(.4, 'rgba(201,169,110,.55)'); core.addColorStop(1, 'rgba(79,103,255,0)');
+    ctx.fillStyle = core; ctx.beginPath(); ctx.arc(0, -r * .05, r * .38, 0, 6.283); ctx.fill();
+    ctx.strokeStyle = 'rgba(201,169,110,.8)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(-r * .08, -r * .86); ctx.quadraticCurveTo(-r * .40, -r * 1.35, -r * .54, -r * 1.18); ctx.moveTo(r * .08, -r * .86); ctx.quadraticCurveTo(r * .40, -r * 1.35, r * .54, -r * 1.18); ctx.stroke();
+    // fine scan ring
+    ctx.globalAlpha = .42 + .25 * Math.sin(time * 2.5 + t.phase);
+    ctx.strokeStyle = 'rgba(103,232,249,.65)'; ctx.lineWidth = 1.05;
+    ctx.beginPath(); ctx.ellipse(0, -r * .04, r * .58, r * .20, .36, 0, 6.283); ctx.stroke();
+    ctx.restore();
+  }
 
-      // 3. Top Badge
-      ctx.fillStyle = 'rgba(16, 185, 129, 0.16)';
-      ctx.strokeStyle = 'rgba(52, 211, 153, 0.45)';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.roundRect(W / 2 - 270, 128, 540, 50, 25);
-      ctx.fill();
-      ctx.stroke();
+  function drawReticle(time) {
+    var ox = W * 0.5, oy = H * 1.035;
+    var live = state.phase === 'live';
+    var col = live ? 'rgba(201,169,110,.62)' : 'rgba(139,155,255,.45)';
+    ctx.save();
+    ctx.translate(ox, oy);
+    ctx.strokeStyle = col; ctx.lineWidth = 1.1;
+    var pulse = live ? (.55 + .35 * Math.sin(time * 3.0)) : .45;
+    ctx.globalAlpha = pulse;
+    ctx.beginPath(); ctx.arc(0, 0, Math.min(W, H) * .16, -Math.PI * .82, -Math.PI * .18); ctx.stroke();
+    ctx.beginPath(); ctx.arc(0, 0, Math.min(W, H) * .23, -Math.PI * .78, -Math.PI * .22); ctx.stroke();
+    // brief aim line
+    var p = live ? pickPrimary() : null;
+    if (p) {
+      var tx = p.x * W - ox, ty = p.y * H - oy;
+      var len = Math.sqrt(tx * tx + ty * ty) || 1;
+      ctx.setLineDash([3, 8]); ctx.globalAlpha = .28;
+      ctx.beginPath(); ctx.moveTo(tx / len * 22, ty / len * 22); ctx.lineTo(tx, ty); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.globalAlpha = .75; ctx.strokeStyle = 'rgba(230,207,162,.8)'; ctx.lineWidth = 1.1;
+      ctx.beginPath(); ctx.arc(tx, ty, p.r + 7, 0, 6.283); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(tx - 5, ty); ctx.lineTo(tx + 5, ty); ctx.moveTo(tx, ty - 5); ctx.lineTo(tx, ty + 5); ctx.stroke();
+    }
+    ctx.restore();
+  }
 
-      ctx.fillStyle = '#a7f3d0';
-      ctx.font = '800 22px Pretendard, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText('LIVE INTERACTIVE GAME · STUDIO EDITION', W / 2, 161);
-
-      // 4. Title & Subtitle
+  function drawDarts() {
+    for (var i = 0; i < darts.length; i++) {
+      var d = darts[i];
+      var k = Math.min(1, d.age / d.dur);
+      var ease = 1 - Math.pow(1 - k, 2.2);
+      var x = d.x0 + (d.x1 - d.x0) * ease, y = d.y0 + (d.y1 - d.y0) * ease;
+      var fade = 1 - Math.max(0, (k - .72) / .28);
+      var dx = d.x1 - d.x0, dy = d.y1 - d.y0, len = Math.sqrt(dx * dx + dy * dy) || 1;
+      var ux = dx / len, uy = dy / len;
+      var tailLen = Math.min(len * .62, 90 + d.tier * 24);
+      var tx = x - ux * tailLen, ty = y - uy * tailLen;
+      var lg = ctx.createLinearGradient(tx, ty, x, y);
+      lg.addColorStop(0, 'rgba(0,0,0,0)');
+      lg.addColorStop(.55, d.glow);
+      lg.addColorStop(1, '#ffffff');
+      ctx.save();
+      ctx.globalAlpha = fade;
+      ctx.strokeStyle = lg; ctx.lineWidth = d.width * (1 + (k < .5 ? .3 : 0)); ctx.lineCap = 'round';
+      ctx.shadowColor = d.color; ctx.shadowBlur = d.tier >= 3 ? 24 : 14;
+      ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(x, y); ctx.stroke();
+      ctx.shadowBlur = 0;
+      // needle head
       ctx.fillStyle = '#ffffff';
-      ctx.font = '900 58px Pretendard, sans-serif';
-      ctx.fillText('독침 쏘기 · 원브레스 헌터', W / 2, 258);
-
-      ctx.fillStyle = 'rgba(226, 232, 240, 0.85)';
-      ctx.font = '500 30px Pretendard, sans-serif';
-      ctx.fillText('스마트폰 카메라로 QR을 스캔해 바로 플레이하세요', W / 2, 316);
-
-      // 5. Pure White QR Tile (620x620)
-      const qrSize = 620;
-      const qrX = (W - qrSize) / 2;
-      const qrY = 380;
-
-      ctx.fillStyle = '#FFFFFF';
-      ctx.beginPath();
-      ctx.roundRect(qrX - 24, qrY - 24, qrSize + 48, qrSize + 48, 36);
-      ctx.fill();
-
-      const qrOff = document.createElement('canvas');
-      drawQrToCanvas(qrOff, currentUrl, qrSize, 4);
-      ctx.drawImage(qrOff, qrX, qrY);
-
-      // 6. URL Pill
-      ctx.fillStyle = 'rgba(2, 6, 14, 0.72)';
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.roundRect(140, 1068, W - 280, 62, 20);
-      ctx.fill();
-      ctx.stroke();
-
-      ctx.fillStyle = '#e2e8f0';
-      ctx.font = '600 24px Pretendard, sans-serif';
-      const displayLink = currentUrl.length > 48 ? currentUrl.slice(0, 45) + '...' : currentUrl;
-      ctx.fillText(displayLink, W / 2, 1107);
-
-      // 7. 3-Step Guide
-      ctx.fillStyle = '#fef08a';
-      ctx.font = '800 28px Pretendard, sans-serif';
-      ctx.fillText('1. QR 스캔   →   2. 마이크 허용   →   3. "훗!" 불어서 발사', W / 2, 1208);
-
-      downloadCanvas(c, '독침쏘기_원브레스헌터_스튜디오카드.png');
-      showToast('✅ 스튜디오 포스터 카드(1080×1350 PNG) 저장 완료');
+      ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - ux * 10 - uy * 3.2, y - uy * 10 + ux * 3.2); ctx.lineTo(x - ux * 10 + uy * 3.2, y - uy * 10 - ux * 3.2); ctx.closePath(); ctx.fill();
+      ctx.restore();
     }
+  }
 
-    /* =========================================================================
-       4. UI INTERACTIONS & UTILITIES
-    ========================================================================= */
-    function showToast(msg) {
-      toastEl.textContent = msg;
-      toastEl.classList.remove('hidden-toast');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toastEl.classList.add('hidden-toast'), 2400);
+  function drawRings() {
+    for (var i = 0; i < rings.length; i++) {
+      var r = rings[i], k = Math.min(1, r.age / r.dur), ease = 1 - Math.pow(1 - k, 2);
+      var rad = r.r + (r.r1 - r.r) * ease;
+      ctx.save(); ctx.globalAlpha = (1 - k) * .9;
+      ctx.strokeStyle = r.color; ctx.lineWidth = r.width * (1 - k * .55);
+      ctx.shadowColor = r.color; ctx.shadowBlur = 14;
+      ctx.beginPath(); ctx.arc(r.x, r.y, rad, 0, 6.283); ctx.stroke();
+      ctx.restore();
     }
+  }
 
-    async function copyUrl() {
-      const text = currentUrl;
-      try {
-        if (navigator.clipboard && window.isSecureContext) {
-          await navigator.clipboard.writeText(text);
-        } else {
-          // Fallback for browsers without the async Clipboard API
-          const ta = document.createElement('textarea');
-          ta.value = text;
-          ta.setAttribute('readonly', '');
-          ta.style.position = 'fixed';
-          ta.style.top = '-1000px';
-          ta.style.opacity = '0';
-          document.body.appendChild(ta);
-          ta.select();
-          ta.setSelectionRange(0, text.length);
-          const ok = document.execCommand('copy');
-          document.body.removeChild(ta);
-          if (!ok) throw new Error('execCommand copy failed');
-        }
-        showToast('링크가 복사되었습니다');
-      } catch (err) {
-        console.warn(err);
-        showToast('⚠️ 복사가 차단되었습니다. 주소를 길게 눌러 직접 복사해 주세요.');
+  function drawShockRings() {
+    for (var i = 0; i < shockRings.length; i++) {
+      var s = shockRings[i], k = Math.min(1, s.age / s.dur), ease = 1 - Math.pow(1 - k, 2.4);
+      var rad = s.r0 + (s.r1 - s.r0) * ease;
+      ctx.save();
+      ctx.globalAlpha = (1 - k) * .85;
+      var g = ctx.createRadialGradient(s.x, s.y, rad * .68, s.x, s.y, rad);
+      g.addColorStop(0, 'rgba(201,169,110,0)'); g.addColorStop(.78, 'rgba(230,207,162,.22)'); g.addColorStop(1, 'rgba(255,245,220,.82)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(s.x, s.y, rad, 0, 6.283); ctx.fill();
+      ctx.strokeStyle = 'rgba(255,244,216,.92)'; ctx.lineWidth = 2.2 * (1 - k * .5);
+      ctx.shadowColor = '#E6CFA2'; ctx.shadowBlur = 26;
+      ctx.beginPath(); ctx.arc(s.x, s.y, rad, 0, 6.283); ctx.stroke();
+      ctx.restore();
+    }
+  }
+
+  function drawParticles() {
+    for (var i = 0; i < particles.length; i++) {
+      var p = particles[i], k = Math.min(1, p.age / p.dur);
+      ctx.save(); ctx.globalAlpha = (1 - k) * (1 - k);
+      ctx.fillStyle = p.color; ctx.shadowColor = p.color; ctx.shadowBlur = 8;
+      ctx.beginPath(); ctx.arc(p.x, p.y, Math.max(.4, p.r * (1 - k * .6)), 0, 6.283); ctx.fill();
+      ctx.restore();
+    }
+  }
+
+  function drawWaveBloom(time) {
+    if (state.phase !== 'live') return;
+    var tierIdx = tierOf(state.combo);
+    if (tierIdx < 3) return;
+    var c = TIER_COLOR[tierIdx];
+    ctx.save(); ctx.globalCompositeOperation = 'screen';
+    var pulse = .55 + .45 * Math.sin(time * 4.2);
+    var g = ctx.createRadialGradient(W * .5, H * .5, 0, W * .5, H * .5, Math.max(W, H) * .56);
+    g.addColorStop(0, 'rgba(0,0,0,0)');
+    g.addColorStop(.72, 'rgba(' + (tierIdx === 4 ? '201,169,110' : '110,123,255') + ',' + (.05 + .08 * pulse).toFixed(3) + ')');
+    g.addColorStop(1, 'rgba(' + (tierIdx === 4 ? '230,207,162' : '167,139,250') + ',' + (.12 + .10 * pulse).toFixed(3) + ')');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    ctx.restore();
+  }
+
+  function drawStage(time) {
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    drawBackdrop(time);
+    drawParallax(time);
+    drawDust(time);
+    drawWaveBloom(time);
+    // Layer 4 — foreground interactive silhouettes / darts / studio rings
+    drawReticle(time);
+    for (var i = 0; i < targets.length; i++) drawTarget(targets[i], time);
+    drawDarts();
+    drawRings();
+    drawShockRings();
+    drawParticles();
+  }
+
+  /* ---------- breath spectrum meter (separate compact canvas) ---------- */
+  function drawSpectrum(meas) {
+    if (!specCtx || SW <= 0 || SH <= 0) return;
+    specCtx.setTransform(SDPR, 0, 0, SDPR, 0, 0);
+    specCtx.clearRect(0, 0, SW, SH);
+    var bg = specCtx.createLinearGradient(0, 0, SW, 0);
+    bg.addColorStop(0, 'rgba(79,103,255,.08)'); bg.addColorStop(1, 'rgba(201,169,110,.07)');
+    specCtx.fillStyle = bg; specCtx.fillRect(0, 0, SW, SH);
+    var bands = meas && meas.bands ? meas.bands : null;
+    var n = 30, gap = 2, bw = Math.max(2, (SW - gap * (n - 1)) / n);
+    for (var i = 0; i < n; i++) {
+      var v = bands ? bands[i] : 0;
+      var h = Math.max(2, v * (SH - 5));
+      var x = i * (bw + gap), y = SH - h - 1;
+      var fHz = 60 * Math.pow(9500 / 60, i / (n - 1));
+      if (fHz >= 1500) specCtx.fillStyle = 'rgba(230,207,162,.88)';
+      else if (fHz >= 420) specCtx.fillStyle = 'rgba(139,155,255,.85)';
+      else specCtx.fillStyle = 'rgba(79,103,255,.70)';
+      specCtx.globalAlpha = 0.72 + Math.min(.28, v * .4);
+      specCtx.fillRect(x, y, bw, h);
+    }
+    specCtx.globalAlpha = 1;
+    // live energy score underlay
+    var score = meas ? Math.min(1, meas.score / 1.55) : 0;
+    if (score > 0.01) {
+      var eg = specCtx.createLinearGradient(0, 0, SW * score, 0);
+      eg.addColorStop(0, 'rgba(52,211,153,0)'); eg.addColorStop(1, meas.trigger ? 'rgba(255,255,255,.55)' : 'rgba(52,211,153,.32)');
+      specCtx.fillStyle = eg; specCtx.fillRect(0, SH - 3, SW * score, 2.2);
+    }
+  }
+
+  /* ---------- main loop ---------- */
+  var lastTs = 0, animT = 0, specThrottle = 0;
+  function frame(ts) {
+    requestAnimationFrame(frame);
+    var dt = lastTs ? Math.min(.05, (ts - lastTs) / 1000) : .016;
+    lastTs = ts; animT += dt;
+    var now = performance.now();
+
+    // mic measurement & calibration
+    var meas = null;
+    if (HunterMic.isOnline()) {
+      meas = HunterMic.measure(state.sens);
+      if (state.calibrating && !meas.calibrating) {
+        state.calibrating = false;
+        if (state.micOn) onMicReady();
+      }
+    } else if (state.calibrating && !HunterMic.state().calibrating && state.micOn) {
+      state.calibrating = false; onMicReady();
+    }
+    if (meas && !meas.calibrating && state.phase === 'live' && state.micOn && state.micReady && !HunterAudio.isGuarded() && now - state.lastMicBurst > 220) {
+      if (meas.trigger) {
+        state.lastMicBurst = now;
+        registerBurst('mic');
+      }
+    }
+    specThrottle += dt;
+    if (specThrottle >= 1 / 30) { specThrottle = 0; drawSpectrum(meas); }
+
+    // timer / combo decay / auto-end rules
+    if (state.phase === 'live') {
+      if (state.combo > 0 && state.lastBurstAt && now - state.lastBurstAt > 2600) {
+        state.combo = 0;
+      }
+      if (state.mode === 'timed' && now >= state.endsAt) endRound('time');
+      else if (state.mode === 'one' && state.startedBurst) {
+        if (state.cleared >= state.quota) endRound('quota');
+        else if (now - state.lastBurstAt >= 5200) endRound('idle');
       }
     }
 
-    /* =========================================================================
-       5. URL EDITOR — LIVE QR REGENERATION
-    ========================================================================= */
-    function normalizeUrl(rawValue) {
-      const trimmed = (rawValue || '').trim();
-      if (!trimmed) return null;
-      const candidate = /^[a-zA-Z][a-zA-Z0-9+.-]*:\/\//.test(trimmed) ? trimmed : 'https://' + trimmed;
-      try {
-        const u = new URL(candidate);
-        if (u.protocol !== 'http:' && u.protocol !== 'https:') return null;
-        if (!u.hostname || !u.hostname.includes('.')) return null;
-        return candidate;
-      } catch (err) {
-        return null;
-      }
+    updateTargets(dt);
+    // effects aging
+    for (var i = darts.length - 1; i >= 0; i--) { darts[i].age += dt; if (darts[i].age >= darts[i].dur) darts.splice(i, 1); }
+    for (var j = rings.length - 1; j >= 0; j--) { rings[j].age += dt; if (rings[j].age >= rings[j].dur) rings.splice(j, 1); }
+    for (var k = shockRings.length - 1; k >= 0; k--) { shockRings[k].age += dt; if (shockRings[k].age >= shockRings[k].dur) shockRings.splice(k, 1); }
+    for (var m = particles.length - 1; m >= 0; m--) {
+      var p = particles[m]; p.age += dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vx *= Math.pow(.18, dt); p.vy *= Math.pow(.18, dt);
+      if (p.age >= p.dur) particles.splice(m, 1);
     }
 
-    function toggleUrlEditor(forceOpen) {
-      const willOpen = typeof forceOpen === 'boolean' ? forceOpen : urlEditor.classList.contains('hidden');
-      urlEditor.classList.toggle('hidden', !willOpen);
-      if (willOpen) {
-        urlInput.value = currentUrl;
-        urlInput.focus();
-        urlInput.select();
-      }
-    }
+    drawStage(animT / 1000);
+    updateHud(now);
+  }
 
-    async function applyUrlFromInput() {
-      const next = normalizeUrl(urlInput.value);
-      if (!next) {
-        showToast('⚠️ 올바른 링크 주소를 입력해 주세요 (https://...)');
-        urlInput.focus();
-        return;
-      }
-      currentUrl = next;
-      urlInput.value = next;
-      await renderMainQr();
-      toggleUrlEditor(false);
-      showToast('✅ QR 코드를 새 링크로 다시 만들었습니다');
-    }
-
-    /* =========================================================================
-       6. SCREEN PROJECTION MODE (FULLSCREEN)
-    ========================================================================= */
-    let projectionActive = false;
-
-    function setProjectionMode(on) {
-      projectionActive = typeof on === 'boolean' ? on : !projectionActive;
-      document.body.classList.toggle('projection-mode', projectionActive);
-      projectionLabel.textContent = projectionActive ? '송출 종료' : '스크린 송출';
-
-      if (projectionActive) {
-        if (document.documentElement.requestFullscreen && !document.fullscreenElement) {
-          const req = document.documentElement.requestFullscreen();
-          if (req && typeof req.catch === 'function') req.catch(() => {});
-        }
-      } else if (document.fullscreenElement && document.exitFullscreen) {
-        const exit = document.exitFullscreen();
-        if (exit && typeof exit.catch === 'function') exit.catch(() => {});
-      }
-    }
-
-    // ESC leaves browser fullscreen natively — mirror that into our projection state
-    document.addEventListener('fullscreenchange', () => {
-      if (!document.fullscreenElement && projectionActive) setProjectionMode(false);
+  /* ---------- boot ---------- */
+  document.addEventListener('DOMContentLoaded', function () {
+    var av = document.querySelector('#aurora');
+    if (av) { try { Aurora.init(av); } catch (e) {} }
+    SoundUI.init();
+    SpeechName.init(function () {
+      if (!resultOverlay.hidden) showResult(computeRank());
     });
+  });
 
-    /* =========================================================================
-       7. EVENT WIRING & BOOT
-    ========================================================================= */
-    document.getElementById('btn-copy').addEventListener('click', copyUrl);
-    document.getElementById('btn-toggle-edit').addEventListener('click', () => toggleUrlEditor());
-    document.getElementById('btn-apply-url').addEventListener('click', applyUrlFromInput);
+  // initial idle state
+  resetAmbient();
+  updateHud();
+  updateMainButton();
+  requestAnimationFrame(frame);
 
-    urlInput.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') {
-        e.preventDefault();
-        applyUrlFromInput();
-      }
-    });
-
-    document.getElementById('btn-dl-qr').addEventListener('click', downloadPureQrPng);
-    document.getElementById('btn-dl-card').addEventListener('click', async () => {
-      try { await document.fonts.ready; } catch (err) { /* font CDN offline — system fallback is fine */ }
-      downloadStudioCardPng();
-    });
-    document.getElementById('btn-projection').addEventListener('click', () => setProjectionMode());
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && projectionActive) setProjectionMode(false);
-    });
-
-    // Initial render: 1024x1024 HiDPI QR for the default game link
-    renderMainQr();
-  </script>
+  window.addEventListener('pagehide', function () { try { HunterMic.stop(); } catch (e) {} });
+  window.addEventListener('beforeunload', function () { try { HunterMic.stop(); } catch (e) {} });
+})();
+</script>
 </body>
 </html>

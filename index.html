@@ -1641,10 +1641,11 @@ document.addEventListener('DOMContentLoaded', function () {
     var intro = Math.min(1, p / 0.08);
     var wave = Math.sin(p * Math.PI * 2.5 - 0.3) * 0.14 + Math.sin(p * Math.PI * 5.2 + 0.8) * 0.07;
     var center = 0.48 + wave * intro;
-    var gap = courseDuration === 15 ? 0.34 : 0.30;
+    /* 2026-12-27 — 통로를 약 30% 더 넓혀 초보자도 쉽게 통과할 수 있게 조정 (15초 0.34→0.442 · 20초 0.30→0.39) */
+    var gap = courseDuration === 15 ? 0.442 : 0.39;
     if (p < 0.1 || p > 0.93) gap += 0.08;
     if (isRest(p)) gap += 0.09;
-    return { center: center, gap: Math.min(0.46, gap) };
+    return { center: center, gap: Math.min(0.60, gap) };
   }
 
   function seedRings() {
@@ -1949,8 +1950,9 @@ document.addEventListener('DOMContentLoaded', function () {
     var px = W < 520 ? W * 0.26 : W * 0.28;
     var py = top + balloonY * span;
 
-    var topLimit = prof.center - halfGap + 0.048;
-    var botLimit = prof.center + halfGap - 0.048;
+    /* 넓어진 통로에 맞춰 충돌 여유(balloon half-clearance)를 살짝 더 관대하게 */
+    var topLimit = prof.center - halfGap + 0.036;
+    var botLimit = prof.center + halfGap - 0.036;
 
     if (balloonY < topLimit) {
       balloonY = topLimit; balloonVy = Math.max(0.06, Math.abs(balloonVy) * 0.4);
