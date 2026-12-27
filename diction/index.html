@@ -404,6 +404,60 @@ html.dark .eojeol-next { color: #93C5FD; box-shadow: inset 0 1px 0 rgba(255,255,
 .cta-btn.listening .cta-dot { border-radius: 3px; }
 @keyframes recPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(240,68,82,.42); } 50% { box-shadow: 0 0 0 14px rgba(240,68,82,0); } }
 
+/* ---------- post-grade CTA: 100점 미만 2버튼 · 100점 자동 넘김 카운트다운 ---------- */
+.cta-row { flex-wrap: wrap; row-gap: 8px; }
+.cta-duo { display: flex; gap: 10px; width: 100%; max-width: 440px; }
+.cta-btn-ghost, .cta-btn-primary {
+  flex: 1 1 0; min-width: 0;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  border-radius: 999px; padding: 14px 18px; font-size: 15px; font-weight: 800; line-height: 1.25;
+  white-space: nowrap;
+  transition: background-color .2s ease, border-color .2s ease, transform .12s ease, box-shadow .2s ease;
+}
+.cta-btn-ghost {
+  background: var(--bg-card); border: 1.5px solid rgba(49,130,246,.45); color: var(--brand-light-text);
+}
+.cta-btn-ghost:hover { border-color: var(--brand-blue); background: var(--brand-light-bg); }
+.cta-btn-ghost:active { transform: scale(.98); }
+.cta-btn-primary {
+  border: 1.5px solid var(--brand-blue); background: var(--brand-blue); color: #fff;
+  box-shadow: 0 10px 22px -8px rgba(49,130,246,.55);
+}
+.cta-btn-primary:hover { background: var(--brand-blue-hover); border-color: var(--brand-blue-hover); }
+.cta-btn-primary:active { transform: scale(.98); }
+html.dark .cta-btn-ghost { border-color: rgba(96,165,250,.5); }
+
+.auto-next {
+  width: 100%; max-width: 440px; display: flex; align-items: center; gap: 10px;
+  padding: 9px 10px 9px 15px; border-radius: 18px;
+  background: var(--ok-bg); border: 1px solid rgba(5,150,105,.3);
+  animation: fadeUp .25s cubic-bezier(.22,1,.36,1) both;
+}
+.auto-next-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 7px; }
+.auto-next-label { font-size: 13px; font-weight: 800; color: #047857; letter-spacing: -0.01em; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.auto-next-track { width: 100%; height: 6px; border-radius: 999px; background: rgba(5,150,105,.16); overflow: hidden; }
+.auto-next-fill { display: block; width: 100%; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #10B981, #059669); transform-origin: left center; transform: scaleX(0); }
+.auto-next-cancel {
+  flex: 0 0 auto; min-height: 34px; padding: 7px 14px; border-radius: 999px;
+  border: 1px solid rgba(5,150,105,.38); background: var(--bg-card); color: #047857;
+  font-size: 12px; font-weight: 800; transition: border-color .2s ease, background-color .2s ease;
+}
+.auto-next-cancel:hover { border-color: #059669; background: var(--ok-bg); }
+html.dark .auto-next { border-color: rgba(16,185,129,.4); }
+html.dark .auto-next-label, html.dark .auto-next-cancel { color: #6EE7B7; }
+html.dark .auto-next-track { background: rgba(16,185,129,.2); }
+html.dark .auto-next-cancel { border-color: rgba(16,185,129,.42); }
+
+.all-done {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 12px 20px; border-radius: 999px;
+  background: linear-gradient(180deg, #ECFDF5 0%, #D5F6E6 100%); color: #047857;
+  border: 1px solid rgba(5,150,105,.34); font-size: 14.5px; font-weight: 900; letter-spacing: -0.01em; line-height: 1.3;
+  box-shadow: 0 2px 8px -3px rgba(5,150,105,.38), inset 0 1px 0 rgba(255,255,255,.9);
+  animation: fadeUp .25s cubic-bezier(.22,1,.36,1) both;
+}
+html.dark .all-done { background: rgba(16,185,129,.18); color: #6EE7B7; border-color: rgba(16,185,129,.42); box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
+
 /* ---------- report card ---------- */
 .report-card { padding: 22px 26px 24px; display: flex; flex-direction: column; gap: 16px; animation: fadeUp 0.4s cubic-bezier(.22,1,.36,1) both; }
 .report-head { display: flex; align-items: center; gap: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--border-card); }
@@ -668,6 +722,12 @@ html.dark .ctl-select option { color: #191F28; }
     color: var(--ink-secondary);
   }
   .cta-btn { padding: 12px 28px; font-size: 15px; }
+  .cta-duo { gap: 8px; }
+  .cta-btn-ghost, .cta-btn-primary { padding: 12px 10px; font-size: 14px; }
+  .auto-next { padding: 8px 8px 8px 12px; gap: 8px; border-radius: 16px; }
+  .auto-next-label { font-size: 12px; }
+  .auto-next-cancel { padding: 6px 12px; min-height: 32px; }
+  .all-done { padding: 11px 16px; font-size: 13.5px; }
   .report-card { padding: 16px 14px 18px; gap: 13px; }
   .report-head { gap: 13px; padding-bottom: 13px; }
   .score-ring-wrap { width: 86px; height: 86px; }
@@ -679,6 +739,19 @@ html.dark .ctl-select option { color: #191F28; }
   .board-card { padding: 15px 14px; }
   .editor-head { padding: 13px 14px; }
   .editor-card { padding: 14px; }
+}
+
+/* ---------- small mobile (≤520px): 3단계 탭 + 페이저 한눈에 ---------- */
+@media (max-width: 520px) {
+  .nav-row { gap: 6px; }
+  .level-tabs { gap: 4px; min-width: 0; }
+  .tab-btn { padding: 8px 10px; font-size: 11.5px; letter-spacing: -0.02em; }
+  .tab-btn .tab-full { display: none; }
+  .tab-btn::after { content: attr(data-short); }
+  .pager { padding: 2px 3px; gap: 0; }
+  .pager-btn { width: 25px; height: 25px; }
+  .pager-btn svg { width: 14px; height: 14px; }
+  .pager-text { font-size: 11px; min-width: 34px; padding: 0 2px; }
 }
 </style>
 </head>
@@ -720,9 +793,9 @@ html.dark .ctl-select option { color: #191F28; }
 
   <nav class="nav-row" aria-label="단계와 문장 선택">
     <div class="level-tabs" id="levelTabs" role="tablist" aria-label="단계별 문장">
-      <button class="tab-btn active" data-lvl="0" role="tab" type="button">1단계 · 잰말놀이</button>
-      <button class="tab-btn" data-lvl="1" role="tab" type="button">2단계 · K-pop 가사</button>
-      <button class="tab-btn" data-lvl="2" role="tab" type="button">3단계 · AI 명령어</button>
+      <button class="tab-btn active" data-lvl="0" role="tab" type="button" data-short="1 잰말놀이" aria-label="1단계 · 잰말놀이"><span class="tab-full">1단계 · 잰말놀이</span></button>
+      <button class="tab-btn" data-lvl="1" role="tab" type="button" data-short="2 K-pop" aria-label="2단계 · K-pop 가사"><span class="tab-full">2단계 · K-pop 가사</span></button>
+      <button class="tab-btn" data-lvl="2" role="tab" type="button" data-short="3 AI 명령어" aria-label="3단계 · AI 명령어"><span class="tab-full">3단계 · AI 명령어</span></button>
     </div>
     <div class="pager" aria-label="문장 이동">
       <button id="prevBtn" class="pager-btn" type="button" aria-label="이전 문장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.75 19.5L8.25 12l7.5-7.5"/></svg></button>
@@ -769,8 +842,20 @@ html.dark .ctl-select option { color: #191F28; }
           </div>
         </div>
 
-        <div class="cta-row">
+        <div class="cta-row" id="ctaRow">
           <button id="measureBtn" class="cta-btn" type="button"><span id="measureDot" class="cta-dot"></span><span id="measureText">측정 시작하기</span></button>
+          <div id="postBtns" class="cta-duo" hidden>
+            <button id="ctaRetryBtn" class="cta-btn-ghost" type="button">다시 측정</button>
+            <button id="ctaNextBtn" class="cta-btn-primary" type="button">다음 문장 →</button>
+          </div>
+          <div id="autoNextBox" class="auto-next" hidden role="status" aria-live="polite">
+            <div class="auto-next-main">
+              <span id="autoNextLabel" class="auto-next-label">2초 후 다음 문장으로 이동…</span>
+              <div class="auto-next-track" aria-hidden="true"><i id="autoNextBar" class="auto-next-fill"></i></div>
+            </div>
+            <button id="autoCancelBtn" class="auto-next-cancel" type="button">취소</button>
+          </div>
+          <div id="allDoneBox" class="all-done" hidden aria-live="polite">🏆 모든 단계 완주!</div>
         </div>
       </main>
 
@@ -1571,6 +1656,9 @@ var StudioAudio = (function () {
   var KO_TAIL_PARTICLES = ['입니다', '이에요', '예요', '이다', '이고', '이며', '이면', '이지만', '이면서', '이므로', '이라고', '이라는', '이라도', '이라서', '이란', '이야', '이지', '이든', '이든지', '인지', '인가', '이랑', '이나', '이나마', '에서', '에게', '한테', '으로', '까지', '부터', '마다', '처럼', '보다', '만큼', '하고', '밖에', '조차', '마저', '커녕', '치고', '으로는', '에서는', '에도', '에만', '까지는', '부터는', '넘게', '넘는', '은', '는', '가', '을', '를', '의', '에', '로', '도', '만', '쯤', '씩', '째', '랑', '반', '여'];
   var KO_UNIT_SYMBOLS = { '%': '퍼센트', '％': '퍼센트', '℃': '도', '㎞': '킬로미터', '㎏': '킬로그램', '㎝': '센티미터', '㎜': '밀리미터', '㎖': '밀리리터', '㎡': '제곱미터', 'ℓ': '리터', '㎥': '세제곱미터', '㏄': '씨씨', '㎉': '킬로칼로리', '$': '달러', '＄': '달러', '₩': '원', '￦': '원', '¥': '엔', '￥': '엔', '€': '유로' };
   var KO_ASCII_UNITS = { km: '킬로미터', kg: '킬로그램', cm: '센티미터', mm: '밀리미터', ml: '밀리리터', mL: '밀리리터', m: '미터', g: '그램', l: '리터', L: '리터', t: '톤' };
+  /* 발음 유사 오인식 보정(2026-12-27 지시 #65324): STT가 '외'를 '왜'로 받아쓰는 경우를 양쪽 같은 규범형('왜')으로 비교한다.
+     화면 원문은 그대로 두고 비교 스트림만 치환. 지시대로 '외'↔'왜'만 — 다른 모음(에/애, 쇠/쇄, 웨 등)은 건드리지 않는다. */
+  var KO_SOUND_MAP = { '외': '왜', '왜': '왜' };
   var KO_PREFIX_CURRENCY = { '$': '달러', '＄': '달러', '₩': '원', '￦': '원', '¥': '엔', '￥': '엔', '€': '유로' };
   var KO_BI0 = BigInt(0), KO_BI1 = BigInt(1), KO_BI10 = BigInt(10);
   var KO_BI_MAN = BigInt(10000), KO_BI_EOK = BigInt(100000000), KO_BI_JO = BigInt(1000000000000);
@@ -1899,7 +1987,7 @@ var StudioAudio = (function () {
         }
         if (text.substr(i, 2) === '도씨') { emit('도', i, i + 2); i += 2; lastWasNum = false; continue; }
       }
-      emit(ch.toLowerCase(), i, i + 1);
+      emit(koHas(KO_SOUND_MAP, ch) ? KO_SOUND_MAP[ch] : ch.toLowerCase(), i, i + 1);
       lastWasNum = false;
       i++;
     }
@@ -2050,6 +2138,9 @@ var StudioAudio = (function () {
   var waveCanvas = $('waveCanvas');
   var ltGuide = $('ltGuide'), livePreview = $('livePreview');
   var measureBtn = $('measureBtn'), measureDot = $('measureDot'), measureText = $('measureText');
+  var postBtns = $('postBtns'), ctaRetryBtn = $('ctaRetryBtn'), ctaNextBtn = $('ctaNextBtn');
+  var autoNextBox = $('autoNextBox'), autoNextLabel = $('autoNextLabel'), autoNextBar = $('autoNextBar');
+  var autoCancelBtn = $('autoCancelBtn'), allDoneBox = $('allDoneBox');
 
   var reportSection = $('reportSection');
   var scoreRing = $('scoreRing'), scoreValue = $('scoreValue');
@@ -2102,6 +2193,8 @@ var StudioAudio = (function () {
   var timerInterval = null;
   var measureStartAt = 0, measureElapsedSec = 0, measureLimit = 0;
   var lastActivityAt = 0;
+  var autoNextTimer = null, autoNextLabelTimer = null;
+  var AUTO_NEXT_MS = 2000;
 
   var tpWordEls = [], tpWordNorms = [];
 
@@ -2477,6 +2570,75 @@ var StudioAudio = (function () {
     else if (manualMode) measureText.textContent = sentenceGraded ? '다시 측정하기' : '수동 통과로 채점';
     else measureText.textContent = sentenceGraded ? '다시 측정하기' : '측정 시작하기';
   }
+
+  /* ---------- 채점 후 CTA — 100점 미만 2버튼 · 100점 자동 넘김 카운트다운 ---------- */
+  function nextStepInfo() {
+    var sents = currentSentences();
+    if (sentIdx < sents.length - 1) return { kind: 'sentence', phrase: '다음 문장으로', btn: '다음 문장 →' };
+    if (nextNonEmptyLevel(levelIdx) !== -1) return { kind: 'level', phrase: '다음 단계로', btn: '다음 단계 →' };
+    return { kind: 'done', phrase: '', btn: '처음 문장으로 ↺' };
+  }
+  function resetAutoBar() {
+    if (!autoNextBar) return;
+    autoNextBar.style.transition = 'none';
+    autoNextBar.style.transform = 'scaleX(0)';
+  }
+  function revealPostGradeBtns() {
+    var info = nextStepInfo();
+    measureBtn.hidden = true;
+    autoNextBox.hidden = true;
+    ctaNextBtn.textContent = info.btn;
+    postBtns.hidden = false;
+  }
+  function cancelAutoNext(showPostBtns) {
+    if (autoNextTimer) { clearTimeout(autoNextTimer); autoNextTimer = null; }
+    if (autoNextLabelTimer) { clearTimeout(autoNextLabelTimer); autoNextLabelTimer = null; }
+    if (autoNextBox) autoNextBox.hidden = true;
+    resetAutoBar();
+    if (showPostBtns && sentenceGraded && !listening) revealPostGradeBtns();
+  }
+  function resetCta() {
+    cancelAutoNext(false);
+    if (postBtns) postBtns.hidden = true;
+    if (allDoneBox) allDoneBox.hidden = true;
+    if (measureBtn) measureBtn.hidden = false;
+  }
+  function applyPostGradeCta(isHundred) {
+    cancelAutoNext(false);
+    postBtns.hidden = true;
+    allDoneBox.hidden = true;
+    var info = nextStepInfo();
+    measureBtn.hidden = true;
+    ctaNextBtn.textContent = info.btn;
+    if (isHundred && info.kind === 'done') {
+      /* 마지막 단계 마지막 문장까지 100점 — 이동하지 않고 완주 배지 */
+      postBtns.hidden = false;
+      allDoneBox.hidden = false;
+      showToast('모든 단계 완주!', 'good');
+      return;
+    }
+    if (isHundred) {
+      autoNextBox.hidden = false;
+      autoNextLabel.textContent = '2초 후 ' + info.phrase + ' 이동…';
+      resetAutoBar();
+      void autoNextBar.offsetWidth;
+      autoNextBar.style.transition = 'transform ' + AUTO_NEXT_MS + 'ms linear';
+      autoNextBar.style.transform = 'scaleX(1)';
+      autoNextTimer = setTimeout(function () {
+        autoNextTimer = null;
+        if (autoNextLabelTimer) { clearTimeout(autoNextLabelTimer); autoNextLabelTimer = null; }
+        autoNextBox.hidden = true;
+        resetAutoBar();
+        goNextSentence();
+      }, AUTO_NEXT_MS);
+      autoNextLabelTimer = setTimeout(function () {
+        autoNextLabelTimer = null;
+        autoNextLabel.textContent = '1초 후 ' + info.phrase + ' 이동…';
+      }, Math.round(AUTO_NEXT_MS / 2));
+      return;
+    }
+    postBtns.hidden = false;
+  }
   function renderNotice() {
     if (manualMode) {
       srNotice.hidden = false;
@@ -2523,6 +2685,7 @@ var StudioAudio = (function () {
     clearHearState();
     measureElapsedSec = 0;
     reportSection.hidden = true;
+    resetCta();
     var text = currentSentence();
     measureLimit = text ? sentenceLimitFor(text) : 0;
     timerReadout.textContent = '00:00';
@@ -2684,6 +2847,7 @@ var StudioAudio = (function () {
     var text = currentSentence();
     if (!text) { showToast('이 단계에는 문장이 없어요 — 편집에서 문장을 추가해 주세요', 'error'); return; }
     if (manualMode) return;
+    resetCta();
     clearTimeout(recognitionDelay); recognitionDelay = null;
     if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
     ScoreSfx.stop();
@@ -2822,6 +2986,7 @@ var StudioAudio = (function () {
     renderReport(lastResult);
     renderLeaderboard();
     reportSection.hidden = false;
+    applyPostGradeCta(accPct === 100);
   }
 
   function buildSummary(r) {
@@ -3199,13 +3364,14 @@ var StudioAudio = (function () {
     renderAll();
   });
 
-  openEditorBtn.addEventListener('click', function () { sfxTap(); openEditor(); });
+  openEditorBtn.addEventListener('click', function () { sfxTap(); cancelAutoNext(true); openEditor(); });
   editorBackBtn.addEventListener('click', function () { sfxTap(); closeEditor(); });
 
   levelTabs.addEventListener('click', function (e) {
     var btn = e.target && e.target.closest ? e.target.closest('.tab-btn') : null;
     if (!btn) return;
     var lvl = editTabToLvl(btn);
+    cancelAutoNext(true);
     if (lvl === levelIdx) return;
     stopListeningSilently();
     levelIdx = lvl;
@@ -3222,6 +3388,7 @@ var StudioAudio = (function () {
   prevBtn.addEventListener('click', function () { movePager(-1); });
   nextBtn.addEventListener('click', function () { movePager(1); });
   function movePager(dir) {
+    cancelAutoNext(true);
     var sents = currentSentences();
     if (sents.length <= 1) return;
     stopListeningSilently();
@@ -3261,6 +3428,22 @@ var StudioAudio = (function () {
       return;
     }
     startMeasurement();
+  });
+
+  autoCancelBtn.addEventListener('click', function () {
+    sfxTap();
+    cancelAutoNext(true);
+  });
+  ctaRetryBtn.addEventListener('click', function () {
+    cancelAutoNext(false);
+    if (manualMode) { resetForSentence(); sfxTap(); return; }
+    sfxTap();
+    startMeasurement();
+  });
+  ctaNextBtn.addEventListener('click', function () {
+    cancelAutoNext(false);
+    sfxTap();
+    goNextSentence();
   });
 
   retryBtn.addEventListener('click', function () {
