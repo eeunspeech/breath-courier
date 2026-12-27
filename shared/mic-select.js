@@ -1,12 +1,14 @@
 /* ==========================================================================
-   eeunspeechLab · MIC SELECT (shared) — v1.0
-   외부 무선 마이크 옵션 — 발음·발성 / 구조화 / 순발력 도구의 마이크 입력 선택.
+   eeunspeechLab · MIC SELECT (shared) — v1.1
+   마이크 입력 선택 (유선 외장 마이크 우선) — 발음·발성 / 구조화 / 순발력 도구 공통.
 
    - enumerateDevices() 로 audioinput 목록을 읽고 devicechange 를 실시간 감시.
-   - '내장/기본 마이크' vs 연결된 각 장치(USB · Bluetooth · DJI · RODE …) 선택.
-   - '외부 무선 마이크 자동 우선' 토글(기본 ON) — 외부 무선 마이크가 연결되면
-     자동으로 그 마이크를 쓴다. 미연결이면 '연결 대기' 로 표시하고 기본
-     마이크로 동작하므로 막히지 않는다('기본 마이크로 전환' 버튼 제공).
+   - '내장/기본 마이크' vs 연결된 각 장치(유선 외장 · Bluetooth · DJI · RODE …) 선택.
+   - 자동 우선순위: 유선 외장(wired) > 블루투스/무선(bt) > 내장(builtin).
+   - '유선 외장 마이크 연결 시 우선 연결' 토글(기본 ON) — 유선 외장 마이크가
+     연결되면 블루투스가 함께 연결돼 있어도 유선 외장을 최우선으로 쓰고, 없으면
+     블루투스, 그것도 없으면 기본 마이크로 동작한다. 외부 미연결이면
+     '유선 외장 대기' 로 표시('기본 마이크로 전환' 버튼 제공).
    - localStorage `eeun_mic_device_id`, `eeun_mic_prefer_external` 로 페이지를
      옮겨 다녀도 설정 유지.
    - navigator.mediaDevices.getUserMedia 만 얇게 감싸(기존 페이지 코드 무수정)
@@ -39,18 +41,19 @@
 
   var LS_DEVICE = 'eeun_mic_device_id';
   var LS_PREFER = 'eeun_mic_prefer_external';
-  var STT_NOTE = '※ 실시간 받아쓰기(STT)는 기기·브라우저의 기본 마이크를 따라갑니다. 무선 마이크 연결 시 자동 전환되며, 안 바뀌면 기기 소리 설정에서 입력을 바꿔 주세요.';
+  var STT_NOTE = '※ 실시간 받아쓰기(STT)는 브라우저 특성상 기기 기본 마이크를 따라가요. 블루투스가 안 잡히면 USB-C 유선 수신기(예: DJI Mic RX)를 꽂아 주세요.';
   var ANALYSIS_NOTE = '※ 이 도구의 소리 분석은 위에서 고른 마이크로 이 기기에서 실행됩니다. 이미 시작한 측정에는 다음 시작부터 적용됩니다.';
 
   var state = {
     selected: '',      // '' = 자동 | 'default' = 내장·기본 강제 | deviceId
-    prefer: true,      // 외부 무선 마이크 자동 우선 (기본 ON)
-    devices: [],       // audioinput 목록 [{id, label, groupId, external}]
+    prefer: true,      // 유선 외장 우선(자동) 사용 (기본 ON)
+    devices: [],       // audioinput 목록 [{id, label, groupId, kind: 'wired'|'bt'|'builtin', external}]
     supported: !!(navigator.mediaDevices && typeof navigator.mediaDevices.enumerateDevices === 'function'),
     open: false,
     lastError: '',
     firstScan: true,
-    prevExternalKey: ''
+    prevExternalKey: '',
+    prevExternalKind: ''
   };
 
   /* ------------------------------------------------------------------ utils */
@@ -64,18 +67,23 @@
     state.prefer = (p === null) ? true : (p === '1');
   }
 
-  var RE_USB_WIRELESS = /(usb|bluetooth|블루투스|무선|wireless|external|외장|외부|receiver|리시버|dongle|동글)/i;
+  /* 장치 이름 분류 — 자동 우선순위: wired(유선 외장) > bt(블루투스·무선) > builtin(내장) */
+  // 블루투스/무선 키워드가 함께 있으면 usb·receiver·dji 같은 유선 키워드가 있어도 bt 로 본다.
+  var RE_BT = /(bluetooth|블루투스|wireless|무선|airpods|에어팟|buds|버즈|earbuds|이어버드|freebuds|tws|headset|헤드셋|headphone|헤드폰|earphone|이어폰|hands[\s-]?free|핸즈프리|\bsco\b|\bbt\b|wh-|wf-)/i;
+  // 유선 외장: USB-C 수신기(DJI Mic RX 등)·오디오 인터페이스·3.5mm·동글·브랜드 마이크
+  var RE_WIRED = /(usb|type[\s-]?c|usbc|3\.5|trrs|\btrs\b|wired|유선|audio[\s-]?interface|오디오\s*인터페이스|dongle|동글|adapter|어댑터|receiver|리시버|수신기|\bdji\b|rode|boya|보야|shure|sennheiser|젠하이저|\bzoom\b|tascam|hollyland|saramonic|saramo|lark|moma|comica|fifine|maono|elgato|blue[\s-]?yeti|yeti|focusrite|scarlett|audio[- ]?technica|오디오테크니카|jabra|logitech|로지텍|hyperx|razer|steelseries|audix|go\s?mic|mic\s?mini|u\s?mic|external|외장|외부)/i;
   var RE_BUILTIN = /(built[\s-]?in|internal|내장|기본|onboard|on-board|integrated|기기|device|phone|speakerphone|스피커폰|스피커|본체|핸드셋|handset|macbook|imac|맥북|default)/i;
-  var RE_BRAND = /(dji|rode|shure|sennheiser|젠하이저|audio[- ]?technica|오디오테크니카|zoom|tascam|hollyland|saramonic|saramo|boya|보야|lark|moma|comica|fifine|maono|elgato|yeti|scarlett|focusrite|jabra|logitech|로지텍|hyperx|razer|steelseries|audix|airpods|에어팟|buds|버즈|freebuds|tws|headset|헤드셋|headphone|헤드폰|earphone|이어폰|earbuds|이어버드|go ?mic|mic ?mini|wh-|wf-|u ?mic)/i;
 
-  function isExternalLabel(label) {
+  function devKind(label) {
     var l = String(label || '').trim();
-    if (!l) return false;
-    if (RE_USB_WIRELESS.test(l)) return true;
-    if (RE_BUILTIN.test(l)) return false;
-    if (RE_BRAND.test(l)) return true;
-    return false;
+    if (!l) return 'builtin';
+    if (RE_WIRED.test(l) && !RE_BT.test(l)) return 'wired';
+    if (RE_BT.test(l)) return 'bt';
+    return 'builtin';
   }
+  function isExternalLabel(label) { return devKind(label) !== 'builtin'; }
+  function kindLabel(kind) { return kind === 'wired' ? '유선 외장' : (kind === 'bt' ? '블루투스' : '내장'); }
+  function isExtKind(k) { return k === 'wired' || k === 'bt'; }
 
   function devIndex(dev) {
     for (var i = 0; i < state.devices.length; i++) if (state.devices[i] === dev) return i;
@@ -93,33 +101,37 @@
     }
     return null;
   }
-  function firstExternal() {
+  function firstByKind(kind) {
     for (var i = 0; i < state.devices.length; i++) {
-      if (state.devices[i].external && state.devices[i].id) return state.devices[i];
+      if (state.devices[i].kind === kind && state.devices[i].id) return state.devices[i];
     }
     return null;
   }
+  function firstWired() { return firstByKind('wired'); }
+  function firstBt() { return firstByKind('bt'); }
+  // 자동 선택 1순위: 유선 외장 → (없을 때) 블루투스
+  function firstExternal() { return firstWired() || firstBt(); }
   function anyExternal() { return !!firstExternal(); }
 
-  /* 선택 상태 → 실제로 쓸 입력 장치 */
+  /* 선택 상태 → 실제로 쓸 입력 장치 (kind: wired | bt | builtin | default) */
   function effective() {
     var sel = state.selected;
-    if (sel === 'default') return { id: null, kind: 'default', label: '기본 마이크', auto: false };
+    if (sel === 'default') return { id: null, kind: 'default', external: false, label: '기본 마이크', auto: false };
     if (sel) {
       var d = findDevice(sel);
-      if (d) return { id: d.id, kind: d.external ? 'external' : 'device', label: devName(d), device: d, auto: false };
-      // 저장해 둔 장치가 지금 연결되어 있지 않음
+      if (d) return { id: d.id, kind: d.kind, external: isExtKind(d.kind), label: devName(d), device: d, auto: false };
+      // 저장해 둔 장치가 지금 연결되어 있지 않음 → 자동 우선순위(유선 외장 → 블루투스)로 폴백
       if (state.prefer) {
         var e = firstExternal();
-        if (e) return { id: e.id, kind: 'external', label: devName(e), device: e, auto: true, missing: sel };
+        if (e) return { id: e.id, kind: e.kind, external: true, label: devName(e), device: e, auto: true, missing: sel };
       }
-      return { id: null, kind: 'default', label: '기본 마이크', auto: true, missing: sel };
+      return { id: null, kind: 'default', external: false, label: '기본 마이크', auto: true, missing: sel };
     }
     if (state.prefer) {
       var e2 = firstExternal();
-      if (e2) return { id: e2.id, kind: 'external', label: devName(e2), device: e2, auto: true };
+      if (e2) return { id: e2.id, kind: e2.kind, external: true, label: devName(e2), device: e2, auto: true };
     }
-    return { id: null, kind: 'default', label: '기본 마이크', auto: true };
+    return { id: null, kind: 'default', external: false, label: '기본 마이크', auto: true };
   }
 
   function shortLabel(s, max) {
@@ -148,6 +160,8 @@
     '.mcs-badge i{width:6px; height:6px; border-radius:50%; background:currentColor; flex:0 0 auto;}',
     '.mcs-badge.ext{color:#34D399;}',
     '.mcs-badge.ext i{box-shadow:0 0 6px #10B981;}',
+    '.mcs-badge.bt{color:#93C5FD;}',
+    '.mcs-badge.bt i{box-shadow:0 0 6px #60A5FA;}',
     '.mcs-badge.det{color:#FCD34D;}',
     '.mcs-badge.wait{font-weight:700;}',
     '.mcs-drawer{position:absolute; top:calc(100% + 4px); left:16px; width:min(364px,calc(100vw - 24px)); z-index:80; background:#06161A; border:1px solid rgba(214,240,233,.18); border-radius:16px; box-shadow:0 24px 60px -12px rgba(0,0,0,.85); padding:12px 12px 10px; color:var(--ink,#F8FAFC); font-size:12px; line-height:1.45; text-align:left;}',
@@ -177,6 +191,7 @@
     '.mcs-opt-name{display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}',
     '.mcs-opt-sub{display:block; font-size:10px; font-weight:600; color:var(--ink-faint,#7E959A); line-height:1.35;}',
     '.mcs-tag{flex:0 0 auto; font-size:9.5px; font-weight:800; padding:1px 6px; border-radius:999px; border:1px solid rgba(16,185,129,.4); color:#34D399; background:rgba(16,185,129,.12); letter-spacing:.02em; white-space:nowrap;}',
+    '.mcs-tag.bt{color:#93C5FD; border-color:rgba(147,197,253,.42); background:rgba(147,197,253,.12);}',
     '.mcs-tag.builtin{color:var(--ink-faint,#7E959A); border-color:rgba(214,240,233,.18); background:transparent;}',
     '.mcs-status{display:flex; align-items:center; gap:6px; flex-wrap:wrap; font-size:11px; font-weight:700; color:var(--ink-dim,#B9CDD0); padding:6px 2px 0;}',
     '.mcs-status b{font-weight:800;}',
@@ -217,6 +232,7 @@
     '.mcs-theme-kd .mcs-chip.is-ext{border-color:rgba(5,150,105,.45);}',
     '.mcs-theme-kd .mcs-chip.is-ext .mcs-chip-v{color:var(--ok,#059669);}',
     '.mcs-theme-kd .mcs-badge.ext{color:var(--ok,#059669);}',
+    '.mcs-theme-kd .mcs-badge.bt{color:var(--brand-blue,#3182F6);}',
     '.mcs-theme-kd .mcs-badge.det{color:#B45309;}',
     '.mcs-theme-kd .mcs-badge.wait,.mcs-theme-kd .mcs-badge{color:var(--ink-muted,#8B95A1);}',
     '.mcs-theme-kd .mcs-drawer{background:var(--bg-card,#fff); border-color:var(--border-card,#E8EDF3); color:var(--ink-primary,#191F28); box-shadow:0 18px 50px -12px rgba(25,31,40,.28);}',
@@ -231,6 +247,7 @@
     '.mcs-theme-kd .mcs-opt[aria-checked="true"] .mcs-radio{border-color:var(--brand-blue,#3182F6);}',
     '.mcs-theme-kd .mcs-opt[aria-checked="true"] .mcs-radio::after{background:var(--brand-blue,#3182F6);}',
     '.mcs-theme-kd .mcs-tag{color:var(--ok,#059669); border-color:rgba(5,150,105,.35); background:rgba(5,150,105,.08);}',
+    '.mcs-theme-kd .mcs-tag.bt{color:var(--brand-blue,#3182F6); border-color:rgba(49,130,246,.35); background:rgba(49,130,246,.08);}',
     '.mcs-theme-kd .mcs-tag.builtin{color:var(--ink-muted,#8B95A1); border-color:var(--border-card,#E8EDF3); background:transparent;}',
     '.mcs-theme-kd .mcs-status{color:var(--ink-secondary,#4E5968);}',
     '.mcs-theme-kd .mcs-status.ext{color:var(--ok,#059669);}',
@@ -289,13 +306,13 @@
     chip.innerHTML = IC_MIC + '<span class="mcs-chip-k">마이크</span><span class="mcs-chip-v" id="mcsChipV">기본(자동)</span>' + IC_CHEV;
     chip.title = MODE === 'stt'
       ? STT_NOTE
-      : '마이크 입력 선택 · 외부 무선 마이크가 연결되면 자동으로 그 마이크를 씁니다';
-    var badgeExt = el('button', { type: 'button', class: 'mcs-badge ext', id: 'mcsBadgeExt', hidden: '' }, '<i></i>외부 연결됨');
-    var badgeDet = el('button', { type: 'button', class: 'mcs-badge det', id: 'mcsBadgeDet', hidden: '' }, '<i></i>외부 감지됨');
-    var badgeWait = el('button', { type: 'button', class: 'mcs-badge wait', id: 'mcsBadgeWait', hidden: '' }, '외부 연결 대기');
-    badgeExt.setAttribute('aria-label', '외부 마이크 연결됨 — 마이크 설정 열기');
+      : '마이크 입력 선택 · 유선 외장 마이크가 연결되면 최우선으로 씁니다';
+    var badgeExt = el('button', { type: 'button', class: 'mcs-badge ext', id: 'mcsBadgeExt', hidden: '' }, '<i></i>유선 외장 연결됨');
+    var badgeDet = el('button', { type: 'button', class: 'mcs-badge det', id: 'mcsBadgeDet', hidden: '' }, '<i></i>외부 마이크 감지됨');
+    var badgeWait = el('button', { type: 'button', class: 'mcs-badge wait', id: 'mcsBadgeWait', hidden: '' }, '유선 외장 대기');
+    badgeExt.setAttribute('aria-label', '유선 외장 마이크 연결됨 — 마이크 설정 열기');
     badgeDet.setAttribute('aria-label', '외부 마이크 감지됨 — 마이크 설정 열기');
-    badgeWait.setAttribute('aria-label', '외부 무선 마이크 연결 대기 중 — 마이크 설정 열기');
+    badgeWait.setAttribute('aria-label', '유선 외장 마이크 연결 대기 중 — 마이크 설정 열기');
     bar.appendChild(chip); bar.appendChild(badgeExt); bar.appendChild(badgeDet); bar.appendChild(badgeWait);
     wrap.appendChild(bar);
 
@@ -358,21 +375,33 @@
   function render() {
     if (!refs.wrap) return;
     var eff = effective();
-    var extHere = anyExternal();
+    var extEff = !!eff.external;
+    var best = firstExternal();       // 지금 자동 선택 대상(유선 외장 → 블루투스)
+    var extHere = !!best;
 
     // 칩 표기
     var v = '';
-    if (eff.kind === 'external') v = shortLabel(eff.label, 20) + (eff.auto ? ' · 자동' : '');
+    if (extEff) v = shortLabel(eff.label, 20) + (eff.auto ? ' · 자동' : '');
+    else if (eff.kind === 'builtin') v = shortLabel(eff.label, 20);
     else if (state.selected === 'default' || !state.prefer) v = '기본 마이크';
     else v = '기본(자동)';
     refs.chipV.textContent = v;
-    refs.chip.classList.toggle('is-ext', eff.kind === 'external');
-    refs.chip.setAttribute('aria-label', '마이크 입력 설정 — ' + (eff.kind === 'external' ? '외부 연결됨 ' + eff.label : v));
+    refs.chip.classList.toggle('is-ext', extEff);
+    refs.chip.setAttribute('aria-label', '마이크 입력 설정 — ' + (extEff ? kindLabel(eff.kind) + ' 연결됨 ' + eff.label : v));
 
-    // 배지
-    refs.badgeExt.hidden = eff.kind !== 'external';
-    refs.badgeDet.hidden = !(eff.kind !== 'external' && extHere);
-    refs.badgeWait.hidden = !(eff.kind !== 'external' && !extHere && state.prefer);
+    // 배지 — 유선 외장 사용 중 '유선 외장 연결됨'(초록 점), 블루투스 사용 중 '블루투스 연결됨', 외부 미연결+우선 ON '유선 외장 대기'
+    refs.badgeExt.hidden = !extEff;
+    refs.badgeExt.classList.toggle('bt', eff.kind === 'bt');
+    if (extEff) {
+      refs.badgeExt.innerHTML = '<i></i>' + (eff.kind === 'wired' ? '유선 외장 연결됨' : '블루투스 연결됨');
+      refs.badgeExt.setAttribute('aria-label', (eff.kind === 'wired' ? '유선 외장 마이크' : '블루투스 마이크') + ' 연결됨 — 마이크 설정 열기');
+    }
+    refs.badgeDet.hidden = !(!extEff && extHere);
+    if (!extEff && extHere) {
+      refs.badgeDet.innerHTML = '<i></i>' + (best.kind === 'wired' ? '유선 외장 감지됨' : '블루투스 감지됨');
+      refs.badgeDet.setAttribute('aria-label', (best.kind === 'wired' ? '유선 외장 마이크' : '블루투스 마이크') + ' 감지됨 — 마이크 설정 열기');
+    }
+    refs.badgeWait.hidden = !(!extEff && !extHere && state.prefer);
 
     if (state.open) renderDrawer();
   }
@@ -380,7 +409,8 @@
   function optRow(value, name, sub, checked, tag) {
     var b = el('button', { type: 'button', class: 'mcs-opt', role: 'radio', 'aria-checked': checked ? 'true' : 'false', 'data-val': value });
     var t = '';
-    if (tag === 'ext') t = '<span class="mcs-tag">외부</span>';
+    if (tag === 'wired') t = '<span class="mcs-tag">유선 외장</span>';
+    else if (tag === 'bt') t = '<span class="mcs-tag bt">블루투스</span>';
     else if (tag === 'builtin') t = '<span class="mcs-tag builtin">내장</span>';
     b.innerHTML = '<span class="mcs-radio" aria-hidden="true"></span><span class="mcs-opt-main"><span class="mcs-opt-name"></span>' + (sub ? '<span class="mcs-opt-sub"></span>' : '') + '</span>' + t;
     b.querySelector('.mcs-opt-name').textContent = name;
@@ -392,16 +422,17 @@
   function renderDrawer() {
     var d = refs.drawer;
     var eff = effective();
-    var extHere = anyExternal();
+    var extEff = !!eff.external;
     var extDev = firstExternal();
+    var extHere = !!extDev;
     var html = '';
 
     html += '<div class="mcs-dhead"><span class="mcs-dtitle">마이크 입력 설정</span><button type="button" class="mcs-close" id="mcsClose">닫기 ✕</button></div>';
 
-    // 외부 무선 마이크 자동 우선 토글
+    // 유선 외장 마이크 우선 연결 토글
     html += '<div class="mcs-switch-row">'
-      + '<label class="mcs-switch" aria-label="외부 무선 마이크 자동 우선"><input type="checkbox" id="mcsPrefer"' + (state.prefer ? ' checked' : '') + '><span class="mcs-slider"></span></label>'
-      + '<span class="mcs-sw-txt"><b>외부 무선 마이크 연결 시 자동 사용</b><small>연결돼 있으면 기본 마이크 대신 무선 마이크로 작동합니다</small></span>'
+      + '<label class="mcs-switch" aria-label="유선 외장 마이크 연결 시 우선 연결"><input type="checkbox" id="mcsPrefer"' + (state.prefer ? ' checked' : '') + '><span class="mcs-slider"></span></label>'
+      + '<span class="mcs-sw-txt"><b>유선 외장 마이크 연결 시 우선 연결</b><small>유선 외장(USB-C·수신기·3.5mm) 연결 시 최우선으로 사용합니다</small></span>'
       + '</div>';
 
     // 선택 목록
@@ -409,12 +440,12 @@
 
     // 상태
     var st = '';
-    if (eff.kind === 'external') {
-      st = '<div class="mcs-status ext" id="mcsStatus"><span class="mcs-dot"></span><b>외부 연결됨</b> — ' + esc(eff.label) + (eff.auto ? ' (자동 선택)' : '') + '</div>';
+    if (eff.kind === 'wired' || eff.kind === 'bt') {
+      st = '<div class="mcs-status ext" id="mcsStatus"><span class="mcs-dot"></span><b>' + (eff.kind === 'wired' ? '유선 외장 연결됨' : '블루투스 연결됨') + '</b> — ' + esc(eff.label) + (eff.auto ? ' (자동 선택)' : '') + '</div>';
     } else if (extHere) {
-      st = '<div class="mcs-status det" id="mcsStatus"><span class="mcs-dot"></span><b>외부 마이크 감지됨</b> — ' + esc(devName(extDev)) + ' (지금은 사용 안 함)</div>';
+      st = '<div class="mcs-status det" id="mcsStatus"><span class="mcs-dot"></span><b>' + (extDev.kind === 'wired' ? '유선 외장 감지됨' : '블루투스 감지됨') + '</b> — ' + esc(devName(extDev)) + ' (지금은 사용 안 함)</div>';
     } else if (state.prefer) {
-      st = '<div class="mcs-status" id="mcsStatus"><span class="mcs-dot"></span>외부 무선 마이크 연결 대기 중 — 연결하면 자동으로 전환됩니다'
+      st = '<div class="mcs-status" id="mcsStatus"><span class="mcs-dot"></span>유선 외장 대기 중 — 연결하면 자동으로 전환됩니다'
         + '<button type="button" class="mcs-mini" id="mcsUseDefault">기본 마이크로 전환</button></div>';
     } else {
       st = '<div class="mcs-status" id="mcsStatus"><span class="mcs-dot"></span>기본 마이크 모드</div>';
@@ -430,17 +461,18 @@
 
     d.innerHTML = html;
 
-    // 목록 채우기
+    // 목록 채우기 — 자동 우선순위: 유선 외장 → 블루투스 → 내장
     var list = d.querySelector('#mcsList');
     var autoSub = state.prefer
-      ? (extHere ? '연결된 외부 마이크를 자동으로 사용합니다' : '외부 마이크가 연결되면 자동으로 바꿉니다')
+      ? '유선 외장 → 블루투스 → 내장 순 자동 선택'
       : '기본 마이크를 사용합니다';
-    list.appendChild(optRow('auto', state.prefer ? '자동 (외부 무선 마이크 우선)' : '자동 (기본 마이크)', autoSub, state.selected === ''));
+    list.appendChild(optRow('auto', state.prefer ? '자동 (유선 외장 우선)' : '자동 (기본 마이크)', autoSub, state.selected === ''));
     list.appendChild(optRow('default', '내장 · 기본 마이크', '기기의 기본 입력', state.selected === 'default'));
     for (var i = 0; i < state.devices.length; i++) {
       var dv = state.devices[i];
       if (!dv.id) continue;
-      list.appendChild(optRow(dv.id, devName(dv, i), dv.external ? '외부 장치' : '', state.selected === dv.id, dv.external ? 'ext' : 'builtin'));
+      var devSub = dv.kind === 'wired' ? '최우선 자동 선택' : (dv.kind === 'bt' ? '유선 외장 다음 순위' : '');
+      list.appendChild(optRow(dv.id, devName(dv, i), devSub, state.selected === dv.id, dv.kind));
     }
     if (!state.devices.length) {
       list.appendChild(el('div', { class: 'mcs-empty', text: '연결된 마이크 목록이 아직 없습니다. 마이크를 한 번 허용하면 기기 이름이 여기에 표시됩니다.' }));
@@ -519,19 +551,27 @@
         if (id && seen[id]) return;
         if (!id) return;
         seen[id] = true;
-        arr.push({ id: id, label: String(dv.label || '').trim(), groupId: dv.groupId || '', external: isExternalLabel(dv.label || '') });
+        var lab = String(dv.label || '').trim();
+        var kind = devKind(lab);
+        arr.push({ id: id, label: lab, groupId: dv.groupId || '', kind: kind, external: kind !== 'builtin' });
       });
       state.devices = arr;
       var extNow = firstExternal();
       var extKey = extNow ? (extNow.id + '|' + extNow.label) : '';
+      var extKindNow = extNow ? extNow.kind : '';
       if (!state.firstScan && extKey !== state.prevExternalKey) {
         if (extKey && !state.prevExternalKey) {
-          toast('외부 무선 마이크 연결됨 — ' + shortLabel(devName(extNow), 22));
+          toast((extKindNow === 'wired' ? '유선 외장 마이크 연결됨 — ' : '블루투스 마이크 연결됨 — ') + shortLabel(devName(extNow), 22));
         } else if (!extKey && state.prevExternalKey) {
-          toast('외부 마이크 연결 해제 — 기본 마이크로 전환됩니다');
+          toast('마이크 연결 해제 — 기본 마이크로 전환됩니다');
+        } else if (extKindNow === 'wired') {
+          toast('유선 외장 마이크 연결됨 — ' + shortLabel(devName(extNow), 22));
+        } else if (extKindNow === 'bt' && state.prevExternalKind === 'wired') {
+          toast('유선 외장 연결 해제 — 블루투스 마이크로 전환됩니다');
         }
       }
       state.prevExternalKey = extKey;
+      state.prevExternalKind = extKindNow;
       state.firstScan = false;
       render();
       return arr;
@@ -610,6 +650,8 @@
     effective: effective,
     state: function () { return { selected: state.selected, prefer: state.prefer, devices: state.devices.slice(), open: state.open, mode: MODE, mount: MOUNT, safe: MODE === 'stt' }; },
     isExternalLabel: isExternalLabel,
+    devKind: devKind,
+    kindLabel: kindLabel,
     lastConstraints: null,
     lastEffective: null,
     lastRequestedId: null,
