@@ -1,0 +1,2182 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#040B0E" />
+<title>윈드 레이스 · 돛단배 호흡 대결 | STUDIO EDITION</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<style>
+:root{
+  --bg-obsidian:#040B0E; --bg-mid:#071A24; --bg-deep:#0B2838;
+  --emerald:#10B981; --emerald-bright:#34D399; --emerald-glow:rgba(16,185,129,.42);
+  --cyan:#22D3EE; --cyan-soft:#A5F3FC;
+  --gold:#F59E0B; --gold-bright:#FCD34D; --champagne:#FDE68A;
+  --ink:#F8FAFC; --ink-dim:#B9CDD0; --ink-faint:#7E959A;
+  --glass-bg:rgba(6,19,25,.62); --glass-bg-strong:rgba(5,16,22,.86);
+  --glass-border:rgba(214,240,233,.14); --glass-specular:rgba(255,255,255,.20);
+  --shadow-deep:0 20px 54px -18px rgba(0,0,0,.78), 0 10px 24px -12px rgba(0,0,0,.55);
+  --font:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;
+}
+*{box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent;}
+html,body{width:100%; height:100%; overflow:hidden; background:var(--bg-obsidian); color:var(--ink); font-family:var(--font); font-variant-numeric:tabular-nums; -webkit-font-smoothing:antialiased; touch-action:manipulation;}
+button,input{font:inherit; color:inherit;}
+button{cursor:pointer;}
+[hidden]{display:none !important;}
+#studio-root{position:relative; width:100vw; height:100dvh; overflow:hidden; background:radial-gradient(circle at 50% 24%,#0B2635 0%,#040B0E 74%);}
+#sea-canvas{position:absolute; inset:0; width:100%; height:100%; display:block; z-index:1;}
+#rim-pulse{position:absolute; inset:0; z-index:12; pointer-events:none; box-shadow:inset 0 0 0 0 transparent; transition:box-shadow .22s cubic-bezier(.22,1,.36,1);}
+#film-grain{position:absolute; inset:0; z-index:13; pointer-events:none; opacity:.035; mix-blend-mode:overlay; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+
+.glass-surface{
+  background:var(--glass-bg);
+  backdrop-filter:blur(22px) saturate(160%); -webkit-backdrop-filter:blur(22px) saturate(160%);
+  border:1px solid var(--glass-border); border-top-color:var(--glass-specular);
+  box-shadow:0 12px 34px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.07);
+}
+
+/* ============================================================
+   TOP STUDIO GLASS HUD
+   ============================================================ */
+#ui-top{position:absolute; top:0; left:0; right:0; z-index:20; display:flex; flex-direction:column; gap:6px; padding-top:max(8px, env(safe-area-inset-top)); pointer-events:none;}
+#ui-top > *{pointer-events:auto;}
+#top-hud{display:flex; flex-direction:column; align-items:center; gap:6px; padding:0 12px; pointer-events:none;}
+#top-hud > *{pointer-events:auto;}
+.hud-row{width:100%; max-width:860px; display:flex; align-items:center; justify-content:space-between; gap:6px;}
+.brand-pill{display:inline-flex; align-items:center; gap:6px; height:32px; padding:0 11px; border-radius:999px; font-size:12.5px; font-weight:900; letter-spacing:-.02em; white-space:nowrap;}
+.brand-mark{font-size:14px; line-height:1;}
+.studio-tag{font-size:8.5px; font-weight:900; letter-spacing:.08em; padding:2px 6px; border-radius:999px; background:rgba(252,211,77,.13); color:var(--gold-bright); border:1px solid rgba(252,211,77,.24);}
+.hub-link{display:inline-flex; align-items:center; justify-content:center; height:32px; padding:0 9px; border-radius:11px; color:var(--ink-dim); font-size:11px; font-weight:800; text-decoration:none; white-space:nowrap; opacity:.82; transition:all .18s ease;}
+.hub-link:hover{opacity:1; color:#fff;}
+.util-group{display:flex; align-items:center; gap:5px;}
+.icon-pill{width:32px; height:32px; border-radius:11px; display:flex; align-items:center; justify-content:center; font-size:13px; color:var(--ink); transition:all .18s ease;}
+.icon-pill.active{border-color:rgba(52,211,153,.42); background:rgba(16,185,129,.16);}
+.icon-pill.off{opacity:.5; filter:grayscale(.5);}
+.mode-row{display:flex; justify-content:center;}
+.mode-pills{display:flex; padding:3px; gap:2px; border-radius:999px;}
+.mode-btn{border:0; background:transparent; color:var(--ink-dim); font-size:11.5px; font-weight:800; padding:6px 14px; border-radius:999px; white-space:nowrap; transition:all .22s ease;}
+.mode-btn.active{background:linear-gradient(135deg,var(--emerald-bright),var(--emerald)); color:#022018; box-shadow:0 3px 14px var(--emerald-glow);}
+
+/* shared mic-select compact placement inside ui-top */
+#ui-top .mcs-wrap{max-width:860px; margin:0 auto; padding:0 12px;}
+#ui-top .mcs-bar{justify-content:flex-start;}
+
+.metrics-bar{width:calc(100% - 24px); max-width:860px; margin:0 auto; padding:7px 13px; border-radius:16px; display:flex; align-items:center; gap:12px;}
+.metric-item{display:flex; flex-direction:column; align-items:center; flex:0 0 auto; min-width:58px;}
+.metric-label{font-size:10px; font-weight:700; color:var(--ink-faint); white-space:nowrap; letter-spacing:.01em;}
+.metric-val{display:flex; align-items:baseline; justify-content:center; gap:2px; line-height:1.15; margin-top:1px;}
+.metric-val b{font-size:17px; font-weight:900; color:#fff;}
+.metric-val i{font-style:normal; font-size:10px; font-weight:700; color:var(--ink-faint);}
+.metric-val.emerald b{color:var(--emerald-bright);}
+.metric-val.cyan b{color:var(--cyan);}
+.wind-box{flex:1 1 auto; min-width:70px; display:flex; flex-direction:column; gap:5px;}
+.wind-meta{display:flex; align-items:center; justify-content:space-between; gap:6px; font-size:9.5px; font-weight:800; color:var(--ink-dim); white-space:nowrap;}
+.wind-meta b{font-size:10px; font-weight:900; color:var(--gold-bright);}
+.wind-track{height:8px; border-radius:999px; background:rgba(2,8,13,.72); border:1px solid rgba(214,240,233,.10); overflow:hidden; position:relative; box-shadow:inset 0 1px 3px rgba(0,0,0,.45);}
+.wind-fill{position:absolute; inset:0 auto 0 0; width:0%; border-radius:999px; background:linear-gradient(90deg,#0d9488,#34D399 55%,#22D3EE); box-shadow:0 0 10px rgba(52,211,153,.45); transition:width .08s linear, background .2s ease;}
+.wind-fill.hot{background:linear-gradient(90deg,#22D3EE,#34D399 45%,#FCD34D); box-shadow:0 0 12px rgba(252,211,77,.55);}
+
+/* ============================================================
+   COUNTDOWN / TOAST
+   ============================================================ */
+#countdown{position:absolute; inset:0; z-index:30; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; pointer-events:none; padding-bottom:12vh; transition:opacity .28s ease, visibility .28s ease;}
+#countdown.hidden{opacity:0; visibility:hidden;}
+.count-num{font-size:clamp(82px,23vw,138px); font-weight:900; letter-spacing:-.05em; line-height:.95; background:linear-gradient(180deg,#FFFFFF 5%,#FDE68A 48%,#F59E0B 100%); -webkit-background-clip:text; background-clip:text; color:transparent; filter:drop-shadow(0 8px 30px rgba(251,191,36,.45));}
+.count-num.pop{animation:countPop .46s cubic-bezier(.22,1,.36,1);}
+@keyframes countPop{0%{transform:scale(1.42); opacity:0; filter:blur(6px) drop-shadow(0 8px 30px rgba(251,191,36,.45));} 55%{opacity:1; filter:blur(0);} 100%{transform:scale(1); opacity:1;}}
+.count-sub{padding:7px 14px; border-radius:999px; font-size:11.5px; font-weight:800; color:#ECFDF5; background:rgba(4,16,22,.68); border:1px solid rgba(52,211,153,.28); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); text-align:center; max-width:calc(100vw - 28px);}
+
+#toast{position:absolute; top:172px; left:50%; transform:translate(-50%,-10px) scale(.96); z-index:28; padding:9px 16px; border-radius:999px; font-size:11.5px; font-weight:800; color:#fff; background:rgba(4,16,22,.9); border:1px solid rgba(52,211,153,.36); box-shadow:0 12px 30px -10px rgba(0,0,0,.7); opacity:0; pointer-events:none; white-space:nowrap; max-width:calc(100vw - 28px); overflow:hidden; text-overflow:ellipsis; transition:opacity .22s ease, transform .22s ease;}
+#toast.show{opacity:1; transform:translate(-50%,0) scale(1);}
+
+/* ============================================================
+   BOTTOM STUDIO DOCK
+   ============================================================ */
+#bottom-dock{position:absolute; left:12px; right:12px; bottom:max(10px, env(safe-area-inset-bottom)); z-index:22; max-width:640px; margin:0 auto; padding:10px 12px 12px; border-radius:22px; display:flex; flex-direction:column; gap:7px;}
+.dock-setup{display:flex; align-items:center; justify-content:center; gap:6px; min-height:28px;}
+#bottom-dock.relay-mode .dock-setup{justify-content:space-between;}
+.seg{display:flex; padding:2px; border-radius:10px; background:rgba(2,10,14,.55); border:1px solid rgba(214,240,233,.10); gap:1px;}
+.seg button{border:0; background:transparent; color:var(--ink-dim); font-size:10.5px; font-weight:800; padding:5px 8px; border-radius:8px; white-space:nowrap; transition:all .18s ease;}
+.seg button.active{background:linear-gradient(135deg,rgba(52,211,153,.30),rgba(34,211,238,.16)); color:#ECFDF5; box-shadow:inset 0 0 0 1px rgba(52,211,153,.36);}
+.seg button:disabled{opacity:.5; cursor:default;}
+#team-seg button.active{background:linear-gradient(135deg,rgba(252,211,77,.26),rgba(245,158,11,.14)); color:#FFF7D6; box-shadow:inset 0 0 0 1px rgba(252,211,77,.36);}
+.btn-roster{height:28px; padding:0 9px; border-radius:9px; border:1px solid rgba(252,211,77,.28); background:rgba(252,211,77,.08); color:var(--gold-bright); font-size:10.5px; font-weight:800; white-space:nowrap; transition:all .18s ease;}
+.btn-roster:hover{background:rgba(252,211,77,.15);}
+.btn-roster:disabled{opacity:.45;}
+#roster-sheet{border-radius:12px; background:rgba(3,12,16,.64); border:1px solid rgba(214,240,233,.10); padding:8px 10px 9px; display:flex; flex-direction:column; gap:7px;}
+.roster-head{display:flex; align-items:center; justify-content:space-between; font-size:10.5px; font-weight:800; color:var(--ink-dim);}
+.roster-close{border:0; background:transparent; color:var(--ink-faint); font-size:10.5px; font-weight:800; padding:2px 4px;}
+.roster-grid{display:grid; grid-template-columns:1fr 1fr; gap:6px;}
+.roster-field{display:flex; align-items:center; gap:6px; min-width:0;}
+.roster-field span{flex:0 0 auto; font-size:10px; font-weight:800; color:var(--gold-bright); min-width:24px;}
+.roster-field input{width:100%; min-width:0; height:30px; padding:0 9px; border-radius:8px; border:1px solid rgba(214,240,233,.14); background:rgba(255,255,255,.055); color:var(--ink); font-size:12px; font-weight:700; outline:none;}
+.roster-field input:focus{border-color:rgba(52,211,153,.65); box-shadow:0 0 0 2px rgba(16,185,129,.16);}
+.dock-hint{font-size:10.5px; line-height:1.35; font-weight:700; color:var(--ink-faint); text-align:center; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-height:14px;}
+.dock-main{display:flex; align-items:stretch; gap:8px;}
+.cta-main{flex:1 1 auto; min-width:0; height:46px; border:0; border-radius:14px; background:linear-gradient(135deg,#34D399 0%,#10B981 55%,#0D9488 100%); color:#022018; font-size:15px; font-weight:900; letter-spacing:-.02em; display:flex; align-items:center; justify-content:center; gap:7px; box-shadow:0 10px 26px rgba(16,185,129,.36); transition:transform .14s ease, filter .16s ease, opacity .16s ease; white-space:nowrap;}
+.cta-main:hover{filter:brightness(1.06);}
+.cta-main:active{transform:scale(.975);}
+.cta-main:disabled{opacity:.58; cursor:default; transform:none; filter:none; box-shadow:none;}
+.cta-ico{font-size:16px; line-height:1;}
+.btn-wind{flex:0 0 auto; height:46px; min-width:90px; padding:0 11px; border-radius:14px; border:1px solid rgba(34,211,238,.32); background:linear-gradient(135deg,rgba(34,211,238,.14),rgba(16,185,129,.11)); color:#D9FBF5; font-size:11.5px; font-weight:800; display:flex; align-items:center; justify-content:center; gap:5px; white-space:nowrap; touch-action:none; user-select:none; -webkit-user-select:none; transition:all .12s ease;}
+.btn-wind em{font-style:normal; font-size:10px; font-weight:700; color:var(--ink-faint);}
+.btn-wind.holding, .btn-wind:active{border-color:rgba(34,211,238,.8); background:linear-gradient(135deg,rgba(34,211,238,.32),rgba(16,185,129,.24)); color:#fff; box-shadow:0 0 20px rgba(34,211,238,.28);}
+.btn-icon{flex:0 0 44px; width:44px; height:46px; border-radius:14px; border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.05); color:var(--ink-dim); font-size:18px; font-weight:700; display:flex; align-items:center; justify-content:center; transition:all .18s ease;}
+.btn-icon:hover{background:rgba(255,255,255,.11); color:#fff;}
+
+/* LEADERBOARD (relay) */
+.leaderboard{border-radius:14px; background:rgba(3,12,16,.48); border:1px solid rgba(214,240,233,.09); padding:7px 9px 6px; display:flex; flex-direction:column; gap:3px;}
+.lb-head{display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:10.5px; font-weight:900; color:var(--ink-dim); letter-spacing:.01em; padding:0 2px 1px;}
+.lb-head b{color:var(--gold-bright); font-weight:900; font-size:10px;}
+.lb-cols{display:grid; grid-template-columns:22px minmax(0,1fr) 104px 54px; gap:4px; padding:0 2px; font-size:8.5px; font-weight:800; color:var(--ink-faint); letter-spacing:.02em;}
+.lb-cols span:nth-child(3), .lb-cols span:nth-child(4){text-align:right;}
+#lb-rows{display:flex; flex-direction:column; gap:2px;}
+.lb-row{display:grid; grid-template-columns:22px minmax(0,1fr) 104px 54px; gap:4px; align-items:center; padding:3px 2px; border-radius:7px; font-size:10.5px; color:var(--ink-dim); line-height:1.25;}
+.lb-row.is-first .lb-rank{color:var(--gold-bright);}
+.lb-row.is-live{background:linear-gradient(90deg,rgba(52,211,153,.15),rgba(34,211,238,.05)); box-shadow:inset 2px 0 0 var(--emerald-bright);}
+.lb-rank{font-weight:900; color:var(--ink-faint); text-align:center; font-size:10.5px;}
+.lb-name{display:flex; align-items:center; min-width:0; font-weight:800; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.lb-dot{flex:0 0 auto; display:inline-block; width:6px; height:6px; border-radius:50%; margin-right:5px; box-shadow:0 0 6px currentColor;}
+.lb-dist{text-align:right; font-weight:800; color:var(--ink-dim); white-space:nowrap; font-variant-numeric:tabular-nums;}
+.lb-row.is-live .lb-dist{color:#fff;}
+.lb-breath{text-align:right; font-weight:800; color:var(--cyan); white-space:nowrap; font-size:10px;}
+
+/* ============================================================
+   RESULT MODAL
+   ============================================================ */
+.modal-backdrop{position:absolute; inset:0; z-index:50; display:flex; align-items:center; justify-content:center; padding:16px; background:radial-gradient(circle at 50% 28%,rgba(10,36,48,.80) 0%,rgba(3,8,12,.93) 82%); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); transition:opacity .28s ease, visibility .28s ease;}
+.modal-backdrop.hidden{opacity:0; visibility:hidden; pointer-events:none;}
+.modal-card{width:100%; max-width:410px; max-height:calc(100dvh - 28px); overflow-y:auto; padding:22px 20px 20px; border-radius:26px; background:var(--glass-bg-strong); border:1px solid rgba(255,255,255,.14); border-top-color:rgba(255,255,255,.28); box-shadow:0 32px 84px rgba(0,0,0,.72); text-align:center; display:flex; flex-direction:column; align-items:center; gap:9px; -webkit-overflow-scrolling:touch;}
+.result-kicker{font-size:9.5px; font-weight:900; letter-spacing:.12em; color:var(--gold-bright); text-transform:uppercase; padding:4px 10px; border-radius:999px; background:rgba(252,211,77,.09); border:1px solid rgba(252,211,77,.22);}
+.rank-display{font-size:56px; font-weight:900; line-height:1; letter-spacing:-.05em; background:linear-gradient(135deg,#FEF9C3 0%,#FCD34D 48%,#F59E0B 100%); -webkit-background-clip:text; background-clip:text; color:transparent; filter:drop-shadow(0 6px 22px rgba(251,191,36,.42)); padding-top:2px;}
+.rank-display.small{font-size:42px; letter-spacing:-.03em;}
+.modal-title{font-size:20px; font-weight:900; line-height:1.26; letter-spacing:-.03em;}
+.modal-sub{font-size:12px; line-height:1.52; color:var(--ink-dim); word-break:keep-all; margin-top:-2px;}
+.summary-grid{width:100%; display:grid; grid-template-columns:repeat(3,1fr); gap:7px; margin-top:2px;}
+.sum-cell{padding:9px 5px; border-radius:13px; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.08);}
+.sum-cell small{display:block; font-size:9.5px; font-weight:700; color:var(--ink-faint); margin-bottom:3px; white-space:nowrap;}
+.sum-cell b{font-size:16px; font-weight:900; color:#fff; white-space:nowrap;}
+.result-list{width:100%; display:flex; flex-direction:column; gap:4px; margin-top:1px;}
+.res-row{display:grid; grid-template-columns:22px minmax(0,1fr) auto; gap:6px; align-items:center; padding:5px 8px; border-radius:9px; background:rgba(255,255,255,.04); border:1px solid transparent; font-size:11px; color:var(--ink-dim); text-align:left;}
+.res-row.final{grid-template-columns:22px minmax(0,1fr) 88px 54px;}
+.res-row.me{border-color:rgba(252,211,77,.28); background:rgba(252,211,77,.07);}
+.rr-rank{font-weight:900; color:var(--ink-faint); text-align:center;}
+.res-row.me .rr-rank{color:var(--gold-bright);}
+.rr-name{font-weight:800; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.rr-val{font-weight:900; color:#fff; text-align:right; white-space:nowrap; font-size:10.5px;}
+.rr-breath{font-weight:800; color:var(--cyan); text-align:right; white-space:nowrap; font-size:10px;}
+.modal-actions{width:100%; display:flex; flex-direction:column; gap:7px; margin-top:4px;}
+.modal-actions .cta-main{height:44px; font-size:14px; width:100%;}
+.cta-ghost{width:100%; height:40px; border-radius:13px; border:1px solid rgba(255,255,255,.14); background:rgba(255,255,255,.04); color:var(--ink-dim); font-size:12px; font-weight:800; transition:all .18s ease;}
+.cta-ghost:hover{background:rgba(255,255,255,.1); color:#fff;}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width:560px){
+  .hud-row{gap:4px;}
+  .brand-pill{font-size:11.5px; padding:0 9px; height:30px; gap:5px;}
+  .studio-tag{font-size:8px; padding:2px 5px;}
+  .hub-link{height:30px; padding:0 7px; font-size:10.5px;}
+  .icon-pill{width:30px; height:30px; border-radius:10px;}
+  .mode-btn{font-size:11px; padding:6px 12px;}
+  .metrics-bar{padding:6px 9px; gap:6px; border-radius:14px;}
+  .metric-item{min-width:47px;}
+  .metric-label{font-size:9px;}
+  .metric-val b{font-size:15px;}
+  .metric-val i{font-size:9px;}
+  .wind-box{min-width:64px; gap:4px;}
+  .wind-meta{font-size:9px;}
+  .wind-meta b{font-size:9.5px;}
+  .wind-track{height:7px;}
+  #ui-top .mcs-wrap{padding:0 12px;}
+  #ui-top .mcs-bar{min-height:24px;}
+  #ui-top .mcs-chip{height:24px; font-size:10.5px;}
+  #ui-top .mcs-badge{font-size:10px; height:24px;}
+  #bottom-dock{padding:9px 10px 10px; border-radius:20px; gap:6px; left:10px; right:10px;}
+  .seg button{font-size:10px; padding:5px 7px;}
+  .btn-roster{font-size:10px; padding:0 7px;}
+  .dock-hint{font-size:10px;}
+  .cta-main{height:44px; font-size:14.5px;}
+  .btn-wind{height:44px; min-width:78px; padding:0 9px; font-size:11px;}
+  .btn-wind em{display:none;}
+  .btn-icon{height:44px; flex-basis:42px; width:42px;}
+  .lb-cols{grid-template-columns:20px minmax(0,1fr) 98px 50px;}
+  .lb-row{grid-template-columns:20px minmax(0,1fr) 98px 50px; font-size:10px; padding:2.5px 2px;}
+  .lb-breath{font-size:9.5px;}
+  .modal-card{padding:18px 16px 16px; gap:8px;}
+  .modal-title{font-size:19px;}
+  .rank-display{font-size:50px;}
+  .rank-display.small{font-size:38px;}
+  .res-row.final{grid-template-columns:20px minmax(0,1fr) 82px 50px; padding:4px 7px;}
+  #toast{top:166px; font-size:10.5px;}
+}
+@media (max-width:360px){
+  .metric-item{min-width:43px;}
+  .wind-box{min-width:56px;}
+  .brand-pill{font-size:10.5px; padding:0 8px;}
+  .studio-tag{display:none;}
+  .seg button{padding:5px 5px; font-size:9.5px;}
+}
+</style>
+</head>
+<body>
+<div id="studio-root">
+  <canvas id="sea-canvas" aria-label="3D 돛단배 호흡 레이스 경기장"></canvas>
+  <div id="rim-pulse"></div>
+  <div id="film-grain"></div>
+
+  <!-- TOP STUDIO HUD -->
+  <div id="ui-top">
+    <header id="top-hud">
+      <div class="hud-row">
+        <a class="glass-surface hub-link" href="../hub/" aria-label="스피치 도구 허브로 돌아가기">← 허브</a>
+        <div class="brand-pill glass-surface">
+          <span class="brand-mark">⛵</span>
+          <span>윈드 레이스</span>
+          <span class="studio-tag">STUDIO EDITION</span>
+        </div>
+        <div class="util-group">
+          <button class="icon-pill glass-surface active" id="btn-sfx" type="button" aria-label="효과음 켜기/끄기" aria-pressed="true" title="스튜디오 사운드 ON/OFF">🔊</button>
+        </div>
+      </div>
+      <div class="mode-row">
+        <div class="mode-pills glass-surface" role="tablist" aria-label="게임 모드">
+          <button class="mode-btn active" type="button" role="tab" aria-selected="true" data-mode="solo">개인 · AI 대결</button>
+          <button class="mode-btn" type="button" role="tab" aria-selected="false" data-mode="relay">릴레이 팀 배틀</button>
+        </div>
+      </div>
+    </header>
+    <!-- ../shared/mic-select.js injects its compact mic row here -->
+
+    <div class="metrics-bar glass-surface" aria-label="레이스 계기판">
+      <div class="metric-item">
+        <span class="metric-label">속도</span>
+        <span class="metric-val emerald"><b id="hud-speed">0.0</b><i>m/s</i></span>
+      </div>
+      <div class="metric-item">
+        <span class="metric-label" id="hud-dist-label">남은 거리</span>
+        <span class="metric-val"><b id="hud-dist">100</b><i>m</i></span>
+      </div>
+      <div class="metric-item">
+        <span class="metric-label">호흡 지속</span>
+        <span class="metric-val cyan"><b id="hud-breath">0.0</b><i>s</i></span>
+      </div>
+      <div class="wind-box">
+        <div class="wind-meta"><span>바람 세기</span><b id="hud-timer">제한 45초</b></div>
+        <div class="wind-track" aria-hidden="true"><div class="wind-fill" id="hud-wind-fill"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COUNTDOWN OVERLAY -->
+  <div id="countdown" class="hidden" aria-live="polite">
+    <div class="count-num" id="count-num">3</div>
+    <div class="count-sub" id="count-sub">마이크 주변 소음 보정 중</div>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <!-- BOTTOM DOCK -->
+  <footer id="bottom-dock" class="glass-surface">
+    <div class="leaderboard" id="leaderboard" hidden>
+      <div class="lb-head"><span>실시간 순위표</span><b id="lb-round">1 / 3 차례</b></div>
+      <div class="lb-cols"><span>순위</span><span>참가자</span><span>거리 · 기록</span><span>최대 호흡</span></div>
+      <div id="lb-rows"></div>
+    </div>
+
+    <div class="dock-setup">
+      <div class="seg" id="dist-seg" role="group" aria-label="코스 거리">
+        <button type="button" data-dist="100" class="active">100m · 기본</button>
+        <button type="button" data-dist="200">200m · 마라톤</button>
+      </div>
+      <div class="seg relay-only" id="team-seg" role="group" aria-label="팀 수" hidden>
+        <button type="button" data-teams="2">2팀</button>
+        <button type="button" data-teams="3" class="active">3팀</button>
+        <button type="button" data-teams="4">4팀</button>
+      </div>
+      <button type="button" class="btn-roster relay-only" id="btn-roster" aria-expanded="false" hidden>팀 명단 ✎</button>
+    </div>
+
+    <div id="roster-sheet" hidden>
+      <div class="roster-head"><span>참가자 이름 · 최대 10자</span><button type="button" class="roster-close" id="btn-roster-close">닫기 ✕</button></div>
+      <div class="roster-grid" id="roster-grid"></div>
+    </div>
+
+    <div class="dock-hint" id="dock-hint">🎙️ 출발 시 마이크 1회 허용 · AI 페이스 1.4 / 2.1 / 2.8 m/s</div>
+
+    <div class="dock-main">
+      <button type="button" class="cta-main" id="btn-start"><span class="cta-ico" id="btn-start-ico">⛵</span><span id="btn-start-label">출발하기</span></button>
+      <button type="button" class="btn-wind" id="btn-wind" aria-label="바람 테스트 — 길게 누르면 돛이 부풉니다"><span>💨</span><span>바람</span><em>길게</em></button>
+      <button type="button" class="btn-icon" id="btn-reset" aria-label="처음으로 리셋" title="처음으로">↺</button>
+    </div>
+  </footer>
+
+  <!-- RESULT MODAL -->
+  <div class="modal-backdrop hidden" id="result-modal" role="dialog" aria-modal="true" aria-labelledby="res-title">
+    <div class="modal-card glass-surface">
+      <div class="result-kicker" id="res-kicker">100m · 개인 · AI 대결</div>
+      <div class="rank-display" id="res-rank">1위</div>
+      <h2 class="modal-title" id="res-title">고급 AI까지 제쳤습니다</h2>
+      <p class="modal-sub" id="res-sub"></p>
+      <div class="summary-grid" id="res-summary"></div>
+      <div class="result-list" id="res-list"></div>
+      <div class="modal-actions">
+        <button type="button" class="cta-main" id="btn-again"><span class="cta-ico">⛵</span><span id="btn-again-label">다시 도전</span></button>
+        <button type="button" class="cta-ghost" id="btn-other"><span id="btn-other-label">릴레이 팀 배틀에서 도전</span></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../shared/mic-select.js" data-mic-mode="analysis" data-mic-mount="after-header"></script>
+<script>
+'use strict';
+
+/* =========================================================================
+   0. UTILS
+   ========================================================================= */
+const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
+const lerp = (a, b, t) => a + (b - a) * t;
+const rand = (a, b) => a + Math.random() * (b - a);
+const $ = (id) => document.getElementById(id);
+const rgb = (c, a) => a === undefined ? `rgb(${c[0]|0},${c[1]|0},${c[2]|0})` : `rgba(${c[0]|0},${c[1]|0},${c[2]|0},${a})`;
+const rgba = (c, a) => rgb(c, a);
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const COLORS = {
+  emerald: { main:[16,185,129], bright:[52,211,153], pale:[209,250,229] },
+  cyan:    { main:[6,182,212],  bright:[34,211,238], pale:[207,250,254] },
+  violet:  { main:[124,58,237], bright:[167,139,250], pale:[237,233,254] },
+  gold:    { main:[245,158,11], bright:[251,191,36], pale:[254,249,195] },
+  sky:     { main:[14,165,233], bright:[125,211,252], pale:[224,242,254] },
+  rose:    { main:[225,29,72],  bright:[251,113,133], pale:[255,228,230] }
+};
+function palFor(key, accentKey) {
+  const base = COLORS[key] || COLORS.emerald;
+  const acc = COLORS[accentKey] || COLORS.gold;
+  return { main: base.main, bright: base.bright, pale: base.pale, accent: acc.bright, accentMain: acc.main };
+}
+
+/* =========================================================================
+   1. DOM REFS
+   ========================================================================= */
+const canvas = $('sea-canvas');
+const ctx = canvas.getContext('2d');
+const rimPulse = $('rim-pulse');
+const bottomDock = $('bottom-dock');
+const leaderboardEl = $('leaderboard');
+const lbRows = $('lb-rows');
+const lbRound = $('lb-round');
+const rosterSheet = $('roster-sheet');
+const rosterGrid = $('roster-grid');
+const btnRoster = $('btn-roster');
+const btnRosterClose = $('btn-roster-close');
+const btnSfx = $('btn-sfx');
+const btnStart = $('btn-start');
+const btnStartIco = $('btn-start-ico');
+const btnStartLabel = $('btn-start-label');
+const btnWind = $('btn-wind');
+const btnReset = $('btn-reset');
+const dockHint = $('dock-hint');
+const hudSpeed = $('hud-speed');
+const hudDist = $('hud-dist');
+const hudBreath = $('hud-breath');
+const hudTimer = $('hud-timer');
+const hudWindFill = $('hud-wind-fill');
+const countdownEl = $('countdown');
+const countNum = $('count-num');
+const countSub = $('count-sub');
+const toastEl = $('toast');
+const resultModal = $('result-modal');
+const resKicker = $('res-kicker');
+const resRank = $('res-rank');
+const resTitle = $('res-title');
+const resSub = $('res-sub');
+const resSummary = $('res-summary');
+const resList = $('res-list');
+const btnAgain = $('btn-again');
+const btnAgainLabel = $('btn-again-label');
+const btnOther = $('btn-other');
+const btnOtherLabel = $('btn-other-label');
+const modeBtns = Array.from(document.querySelectorAll('.mode-btn'));
+const distBtns = Array.from(document.querySelectorAll('#dist-seg button'));
+const teamBtns = Array.from(document.querySelectorAll('#team-seg button'));
+const relayOnlyEls = Array.from(document.querySelectorAll('.relay-only'));
+
+/* =========================================================================
+   2. STATE
+   ========================================================================= */
+const state = {
+  mode: 'solo',
+  phase: 'idle',              // idle | requesting | countdown | racing | finished
+  goal: 100,
+  timeLimit: 45,
+  raceTime: 0,
+  windLevel: 0,
+  manualHold: false,
+  simWind: null,              // test hook only
+  timeScale: 1,               // test hook only
+  countdownStart: 0,
+  countdownEnd: 0,
+  countdownStep: 0,
+  goHideAt: 0,
+  token: 0,
+  resultTimer: null,
+  toastTimer: 0,
+  lastHudAt: 0,
+  lastLbAt: 0,
+  player: null,
+  boats: [],
+  relay: { count: 3, names: ['팀 1', '팀 2', '팀 3'], activeIndex: 0 },
+  micTried: false,
+  micStatus: 'idle',          // idle | requesting | active | denied
+  micStartCalls: 0,
+  rosterOpen: false,
+  modalType: null             // solo | relay-team | relay-final | null
+};
+let camProg = 0;
+let boatSeq = 0;
+
+function createBoat(o) {
+  const base = {
+    id: ++boatSeq, lane: 0, name: '', shortName: '', tag: '', pal: palFor('emerald', 'gold'),
+    prog: 0, speed: 0, maxSpeed: 3.4, pace: 0,
+    finished: false, finishTime: null, runTime: 0, maxBreath: 0, currentBreath: 0, breathGap: 0,
+    attempted: false, isPlayer: false, sprayAcc: 0,
+    phase: Math.random() * Math.PI * 2,
+    sailSide: (o.lane < 2) ? -1 : 1
+  };
+  const b = Object.assign(base, o);
+  if (!b.shortName) b.shortName = b.name;
+  return b;
+}
+
+function buildSoloBoats() {
+  // sails open outward (left lanes left, right lanes right) so all four silhouettes stay readable
+  const p = createBoat({ lane: 1, sailSide: -1, name: '나 · 에메랄드', shortName: '나', tag: 'ME', pal: palFor('emerald', 'gold'), isPlayer: true, maxSpeed: 3.4 });
+  const a1 = createBoat({ lane: 0, sailSide: -1, name: 'AI · 초급', shortName: 'AI 초급', tag: 'AI', pal: palFor('sky', 'sky'), pace: 1.35, maxSpeed: 1.35 });
+  const a2 = createBoat({ lane: 2, sailSide: 1, name: 'AI · 중급', shortName: 'AI 중급', tag: 'AI', pal: palFor('violet', 'violet'), pace: 2.10, maxSpeed: 2.10 });
+  const a3 = createBoat({ lane: 3, sailSide: 1, name: 'AI · 고급', shortName: 'AI 고급', tag: 'AI', pal: palFor('rose', 'rose'), pace: 2.75, maxSpeed: 2.75 });
+  state.boats = [a1, p, a2, a3].sort((a, b) => a.lane - b.lane);
+  state.player = p;
+}
+
+const TEAM_PAL_KEYS = ['emerald', 'cyan', 'violet', 'gold'];
+function buildRelayBoats() {
+  state.boats = [];
+  ensureNames();
+  for (let i = 0; i < state.relay.count; i++) {
+    const key = TEAM_PAL_KEYS[i] || 'emerald';
+    const pal = palFor(key, 'gold');
+    state.boats.push(createBoat({ lane: i, sailSide: i < state.relay.count / 2 ? -1 : 1, name: relayName(i), shortName: relayName(i), tag: String(i + 1), pal, maxSpeed: 3.4, isPlayer: true }));
+  }
+  state.player = null;
+}
+function ensureNames() {
+  while (state.relay.names.length < 4) state.relay.names.push(`팀 ${state.relay.names.length + 1}`);
+  for (let i = 0; i < 4; i++) if (!state.relay.names[i] || !String(state.relay.names[i]).trim()) state.relay.names[i] = `팀 ${i + 1}`;
+}
+function relayName(i) {
+  ensureNames();
+  return String(state.relay.names[i] || `팀 ${i + 1}`).trim() || `팀 ${i + 1}`;
+}
+function focusBoat() {
+  if (state.mode === 'solo') return state.player;
+  return state.boats[state.relay.activeIndex] || state.boats[0] || null;
+}
+
+/* =========================================================================
+   3. STUDIO SOUND ENGINE
+   ========================================================================= */
+class SailSoundEngine {
+  constructor() {
+    this.ctx = null;
+    this.master = null;
+    this.enabled = true;
+    this.windSrc = null;
+    this.windGain = null;
+    this.windFilter = null;
+    this.lastClick = 0;
+  }
+  init() {
+    if (this.ctx) {
+      if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
+      return;
+    }
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      this.ctx = new AC();
+      const comp = this.ctx.createDynamicsCompressor();
+      comp.threshold.value = -16; comp.knee.value = 18; comp.ratio.value = 4; comp.attack.value = 0.004; comp.release.value = 0.16;
+      this.master = this.ctx.createGain();
+      this.master.gain.value = this.enabled ? 0.74 : 0;
+      this.master.connect(comp); comp.connect(this.ctx.destination);
+      // continuous low air ambience, driven by the player's wind level
+      const len = Math.floor(this.ctx.sampleRate * 2.2);
+      const buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+      const d = buf.getChannelData(0);
+      let last = 0;
+      for (let i = 0; i < len; i++) {
+        const white = Math.random() * 2 - 1;
+        last = last * 0.72 + white * 0.28;
+        d[i] = last;
+      }
+      this.windSrc = this.ctx.createBufferSource();
+      this.windSrc.buffer = buf; this.windSrc.loop = true;
+      this.windFilter = this.ctx.createBiquadFilter();
+      this.windFilter.type = 'bandpass'; this.windFilter.frequency.value = 720; this.windFilter.Q.value = 0.65;
+      this.windGain = this.ctx.createGain(); this.windGain.gain.value = 0;
+      this.windSrc.connect(this.windFilter); this.windFilter.connect(this.windGain); this.windGain.connect(this.master);
+      this.windSrc.start();
+    } catch (e) { console.warn('Audio init unavailable:', e); }
+  }
+  _ready() {
+    if (!this.enabled) return false;
+    if (!this.ctx) this.init();
+    if (!this.ctx) return false;
+    if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
+    return true;
+  }
+  setEnabled(on) {
+    this.enabled = !!on;
+    if (this.ctx) this.master.gain.setTargetAtTime(this.enabled ? 0.74 : 0, this.ctx.currentTime, 0.04);
+    if (!this.enabled && this.windGain) this.windGain.gain.setTargetAtTime(0, this.ctx.currentTime, 0.05);
+  }
+  setWindAmbience(level) {
+    if (!this.ctx || !this.windGain) return;
+    const t = clamp(level, 0, 1);
+    const target = this.enabled ? t * 0.055 : 0;
+    this.windGain.gain.setTargetAtTime(target, this.ctx.currentTime, 0.09);
+    if (this.windFilter) this.windFilter.frequency.setTargetAtTime(540 + t * 760, this.ctx.currentTime, 0.1);
+  }
+  _noiseBuffer(dur) {
+    const len = Math.max(1, Math.floor(this.ctx.sampleRate * dur));
+    const buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    return buf;
+  }
+  beep(step) {
+    if (!this._ready()) return;
+    const now = this.ctx.currentTime;
+    const isGo = step === 0;
+    const osc = this.ctx.createOscillator();
+    const g = this.ctx.createGain();
+    osc.type = isGo ? 'triangle' : 'sine';
+    osc.frequency.setValueAtTime(isGo ? 880 : (step === 1 ? 740 : step === 2 ? 660 : 587.33), now);
+    if (isGo) osc.frequency.exponentialRampToValueAtTime(1320, now + 0.18);
+    g.gain.setValueAtTime(0.0001, now);
+    g.gain.linearRampToValueAtTime(isGo ? 0.16 : 0.11, now + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0006, now + (isGo ? 0.42 : 0.15));
+    osc.connect(g); g.connect(this.master);
+    osc.start(now); osc.stop(now + (isGo ? 0.46 : 0.18));
+    if (isGo) {
+      const o2 = this.ctx.createOscillator(); const g2 = this.ctx.createGain();
+      o2.type = 'sine'; o2.frequency.setValueAtTime(1760, now + 0.02);
+      g2.gain.setValueAtTime(0.0001, now + 0.02); g2.gain.linearRampToValueAtTime(0.06, now + 0.035); g2.gain.exponentialRampToValueAtTime(0.0005, now + 0.4);
+      o2.connect(g2); g2.connect(this.master); o2.start(now + 0.02); o2.stop(now + 0.44);
+    }
+  }
+  whoosh(intensity = 1) {
+    if (!this._ready()) return;
+    const now = this.ctx.currentTime;
+    const dur = 0.52;
+    const src = this.ctx.createBufferSource(); src.buffer = this._noiseBuffer(dur);
+    const f = this.ctx.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = 0.8;
+    f.frequency.setValueAtTime(280, now); f.frequency.exponentialRampToValueAtTime(2600, now + dur * 0.55); f.frequency.exponentialRampToValueAtTime(520, now + dur);
+    const g = this.ctx.createGain(); g.gain.setValueAtTime(0.0001, now); g.gain.linearRampToValueAtTime(0.15 * clamp(intensity, 0.2, 1.5), now + 0.09); g.gain.exponentialRampToValueAtTime(0.0005, now + dur);
+    src.connect(f); f.connect(g); g.connect(this.master); src.start(now); src.stop(now + dur + 0.02);
+  }
+  fanfare() {
+    if (!this._ready()) return;
+    const now = this.ctx.currentTime;
+    const notes = [523.25, 659.25, 783.99, 1046.5, 1318.51, 1567.98];
+    notes.forEach((freq, i) => {
+      const osc = this.ctx.createOscillator(); const g = this.ctx.createGain();
+      osc.type = i % 2 === 0 ? 'triangle' : 'sine';
+      const st = now + i * 0.075;
+      osc.frequency.setValueAtTime(freq, st);
+      g.gain.setValueAtTime(0.0001, st); g.gain.linearRampToValueAtTime(0.11 / Math.sqrt(i + 1.2), st + 0.02); g.gain.exponentialRampToValueAtTime(0.0005, st + 0.62);
+      osc.connect(g); g.connect(this.master); osc.start(st); osc.stop(st + 0.68);
+    });
+    const sub = this.ctx.createOscillator(); const sg = this.ctx.createGain();
+    sub.type = 'sine'; sub.frequency.setValueAtTime(150, now); sub.frequency.exponentialRampToValueAtTime(42, now + 0.5);
+    sg.gain.setValueAtTime(0.16, now); sg.gain.exponentialRampToValueAtTime(0.0005, now + 0.56);
+    sub.connect(sg); sg.connect(this.master); sub.start(now); sub.stop(now + 0.6);
+    this.whoosh(1.2);
+  }
+  resolve() {
+    if (!this._ready()) return;
+    const now = this.ctx.currentTime;
+    [392, 523.25].forEach((f, i) => {
+      const osc = this.ctx.createOscillator(); const g = this.ctx.createGain();
+      osc.type = 'sine'; osc.frequency.setValueAtTime(f, now + i * 0.06);
+      g.gain.setValueAtTime(0.0001, now + i * 0.06); g.gain.linearRampToValueAtTime(0.08, now + i * 0.06 + 0.025); g.gain.exponentialRampToValueAtTime(0.0004, now + i * 0.06 + 0.42);
+      osc.connect(g); g.connect(this.master); osc.start(now + i * 0.06); osc.stop(now + i * 0.06 + 0.46);
+    });
+  }
+  uiClick(pitch = 1240) {
+    if (!this._ready()) return;
+    const now = this.ctx.currentTime;
+    if (now - this.lastClick < 0.035) return;
+    this.lastClick = now;
+    const osc = this.ctx.createOscillator(); const g = this.ctx.createGain();
+    osc.type = 'sine'; osc.frequency.setValueAtTime(pitch, now); osc.frequency.exponentialRampToValueAtTime(pitch * 1.32, now + 0.03);
+    g.gain.setValueAtTime(0.0001, now); g.gain.linearRampToValueAtTime(0.055, now + 0.004); g.gain.exponentialRampToValueAtTime(0.0005, now + 0.055);
+    osc.connect(g); g.connect(this.master); osc.start(now); osc.stop(now + 0.065);
+  }
+}
+const sound = new SailSoundEngine();
+
+/* =========================================================================
+   4. BREATH ANALYZER (EMA calibrated, low/mid/high band air turbulence)
+   ========================================================================= */
+class BreathAnalyzer {
+  constructor() {
+    this.active = false;
+    this.stream = null;
+    this.ctx = null;
+    this.analyser = null;
+    this.timeData = null;
+    this.freqData = null;
+    this.noiseFloor = 0.018;
+    this.calibrating = false;
+    this.calibSamples = [];
+    this.score = 0;
+    this.wind = 0;
+    this.rawRms = 0;
+  }
+  async start() {
+    if (this.active) return true;
+    try {
+      if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== 'function') return false;
+      const constraints = { audio: { echoCancellation: true, noiseSuppression: false, autoGainControl: false } };
+      try {
+        this.stream = await navigator.mediaDevices.getUserMedia(constraints);
+      } catch (e) {
+        this.stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      }
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return false;
+      this.ctx = new AC();
+      if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
+      const src = this.ctx.createMediaStreamSource(this.stream);
+      this.analyser = this.ctx.createAnalyser();
+      this.analyser.fftSize = 1024;
+      this.analyser.smoothingTimeConstant = 0.18;
+      src.connect(this.analyser);
+      this.timeData = new Float32Array(this.analyser.fftSize);
+      this.freqData = new Uint8Array(this.analyser.frequencyBinCount);
+      this.active = true;
+      this.calibrating = false;
+      this.noiseFloor = 0.018;
+      this.calibSamples = [];
+      this.score = 0; this.wind = 0;
+      return true;
+    } catch (err) {
+      console.warn('Microphone unavailable, touch wind mode:', err && (err.name || err.message || err));
+      this.stop();
+      return false;
+    }
+  }
+  stop() {
+    this.active = false; this.calibrating = false; this.wind = 0; this.score = 0; this.rawRms = 0;
+    if (this.stream) { try { this.stream.getTracks().forEach((t) => t.stop()); } catch (e) {} this.stream = null; }
+    if (this.ctx) { try { this.ctx.close(); } catch (e) {} this.ctx = null; }
+    this.analyser = null;
+  }
+  startCalibration() {
+    if (!this.active) return;
+    this.calibrating = true;
+    this.calibSamples = [];
+    this.noiseFloor = 0.018;
+    this.score = 0; this.wind = 0;
+  }
+  finishCalibration() {
+    if (!this.active) { this.calibrating = false; return; }
+    if (this.calibSamples.length) {
+      const s = this.calibSamples.slice().sort((a, b) => a - b);
+      const med = s[Math.floor(s.length / 2)];
+      // EMA toward measured ambient median, capped so a noisy room never fully locks out the breath
+      this.noiseFloor = clamp(this.noiseFloor * 0.55 + med * 0.45, 0.004, 0.075);
+    }
+    this.calibrating = false;
+  }
+  update(dt) {
+    if (!this.active || !this.analyser) { this.wind *= Math.exp(-dt * 6); return 0; }
+    this.analyser.getFloatTimeDomainData(this.timeData);
+    this.analyser.getByteFrequencyData(this.freqData);
+    let sumSq = 0;
+    for (let i = 0; i < this.timeData.length; i++) sumSq += this.timeData[i] * this.timeData[i];
+    const rms = Math.sqrt(sumSq / this.timeData.length);
+    this.rawRms = rms;
+    const nyq = this.ctx.sampleRate / 2;
+    const binHz = nyq / this.freqData.length;
+    const bandAvg = (lo, hi) => {
+      const a = Math.max(1, Math.floor(lo / binHz));
+      const b = Math.min(this.freqData.length - 1, Math.floor(hi / binHz));
+      if (b < a) return 0;
+      let sum = 0; for (let i = a; i <= b; i++) sum += this.freqData[i];
+      return sum / (b - a + 1) / 255;
+    };
+    const lowAvg = bandAvg(90, 600);
+    const midAvg = bandAvg(600, 2200);
+    const highAvg = bandAvg(2200, 8000);
+    // air-like broadband breath: RMS + low/mid/high energy
+    const score = rms * 0.62 + lowAvg * 0.12 + midAvg * 0.20 + highAvg * 0.17;
+    this.score = score;
+
+    if (this.calibrating) {
+      this.calibSamples.push(score);
+      if (this.calibSamples.length > 600) this.calibSamples.shift();
+      // live EMA baseline during the 3-2-1 countdown
+      this.noiseFloor = clamp(this.noiseFloor * 0.965 + Math.min(score, 0.12) * 0.035, 0.004, 0.075);
+      this.wind = 0;
+      return 0;
+    }
+
+    const threshold = Math.max(0.022, this.noiseFloor * 1.55) + 0.018;
+    const span = threshold * 1.15 + 0.05;
+    let target = clamp((score - threshold * 0.82) / span, 0, 1);
+    // soft gate for tiny fluctuations
+    if (target < 0.06) target = 0;
+
+    // adaptive ambient EMA while quiet
+    if (target < 0.1) {
+      this.noiseFloor = clamp(this.noiseFloor * 0.996 + Math.min(score, threshold) * 0.004, 0.004, 0.075);
+    }
+    const rate = target > this.wind ? 15 : 7.5;
+    this.wind += (target - this.wind) * (1 - Math.exp(-dt * rate));
+    if (this.wind < 0.004) this.wind = 0;
+    return this.wind;
+  }
+}
+const mic = new BreathAnalyzer();
+
+/* =========================================================================
+   5. 3D SEA SCENE
+   ========================================================================= */
+let W = 0, H = 0, DPR = 1, CX = 0, HOR = 0, FOC = 600, CAMH = 3.0, BASE_Z = 8.5, LANE_W = 1.9;
+const Z_SCALE = 0.38;
+let stars = [];
+let glints = [];
+const particles = [];
+const streaks = [];
+let streakSeeds = [];
+
+function buildSceneSeeds() {
+  stars = [];
+  for (let i = 0; i < 70; i++) stars.push({ x: Math.random(), y: Math.random() * 0.82, r: rand(0.5, 1.5), ph: Math.random() * 6.28, a: rand(0.18, 0.65) });
+  glints = [];
+  for (let i = 0; i < 104; i++) {
+    glints.push({
+      x: rand(-10.5, 10.5), p: rand(0, 46), len: rand(0.12, 0.46),
+      a: rand(0.06, 0.23), ph: Math.random() * 6.28, drift: rand(0.04, 0.16)
+    });
+  }
+  streakSeeds = [];
+  for (let i = 0; i < 26; i++) streakSeeds.push({ xn: rand(-1, 1), ph: Math.random(), sp: rand(0.35, 0.72), len: rand(0.6, 1.4) });
+}
+
+function resize() {
+  W = window.innerWidth; H = window.innerHeight;
+  DPR = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
+  canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  CX = W / 2;
+  if (W < 600) {
+    FOC = Math.min(520, Math.max(430, H * 0.56));
+    HOR = H * 0.355;
+    CAMH = 3.05;
+    BASE_Z = 9.2;
+    LANE_W = 1.70;
+  } else {
+    FOC = clamp(H * 0.80, 600, 780);
+    HOR = H * 0.33;
+    CAMH = 3.0;
+    BASE_Z = 8.0;
+    LANE_W = 2.05;
+  }
+}
+
+function project(x, y, z) {
+  const zz = Math.max(z, 0.55);
+  const s = FOC / zz;
+  return { x: CX + x * s, y: HOR + (CAMH - y) * s, s };
+}
+function boatZ(prog, cam) {
+  return BASE_Z + clamp(prog - cam, -7.5, 40) * Z_SCALE;
+}
+
+function drawSky(t) {
+  const sky = ctx.createLinearGradient(0, 0, 0, HOR + 2);
+  sky.addColorStop(0, '#03080D');
+  sky.addColorStop(0.42, '#05131C');
+  sky.addColorStop(0.78, '#092130');
+  sky.addColorStop(1, '#103B4C');
+  ctx.fillStyle = sky;
+  ctx.fillRect(0, 0, W, HOR + 2);
+
+  // stars
+  ctx.save();
+  for (const s of stars) {
+    const sx = s.x * W, sy = s.y * HOR;
+    const a = s.a * (0.55 + 0.45 * Math.sin(t * 0.9 + s.ph));
+    ctx.fillStyle = `rgba(214,240,255,${a})`;
+    ctx.beginPath(); ctx.arc(sx, sy, s.r, 0, 6.283); ctx.fill();
+  }
+  ctx.restore();
+
+  // cinematic low sun behind the horizon
+  const sunR = W < 600 ? 72 : 128;
+  const sy = HOR - 4;
+  const glow = ctx.createRadialGradient(CX, sy, 0, CX, sy, sunR * 3.9);
+  glow.addColorStop(0, 'rgba(253,230,138,0.30)');
+  glow.addColorStop(0.28, 'rgba(251,191,36,0.14)');
+  glow.addColorStop(0.62, 'rgba(34,211,238,0.055)');
+  glow.addColorStop(1, 'rgba(5,18,26,0)');
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, W, HOR + 4);
+
+  ctx.save();
+  ctx.beginPath(); ctx.rect(0, 0, W, HOR + 1); ctx.clip();
+  // distant cloud bands
+  for (let i = 0; i < 4; i++) {
+    const cy = HOR - 20 - i * 22;
+    const cw = W * (0.34 + i * 0.1);
+    const cg = ctx.createRadialGradient(CX + (i % 2 ? -1 : 1) * W * 0.12, cy, 0, CX + (i % 2 ? -1 : 1) * W * 0.12, cy, cw);
+    cg.addColorStop(0, `rgba(20,64,84,${0.24 - i * 0.04})`);
+    cg.addColorStop(1, 'rgba(10,30,44,0)');
+    ctx.fillStyle = cg;
+    ctx.beginPath(); ctx.ellipse(CX + (i % 2 ? -1 : 1) * W * 0.12, cy, cw, 17 + i * 4, 0, 0, 6.283); ctx.fill();
+  }
+  // sun disc
+  const disk = ctx.createLinearGradient(0, HOR - sunR, 0, HOR + 2);
+  disk.addColorStop(0, 'rgba(254,243,199,0.82)');
+  disk.addColorStop(0.6, 'rgba(252,211,77,0.80)');
+  disk.addColorStop(1, 'rgba(245,158,11,0.76)');
+  ctx.fillStyle = disk;
+  ctx.beginPath(); ctx.arc(CX, HOR + 12, sunR, 0, 6.283); ctx.fill();
+  // subtle sun bands
+  ctx.fillStyle = 'rgba(6,20,28,0.28)';
+  for (let i = 0; i < 3; i++) ctx.fillRect(CX - sunR, HOR - 8 - i * 15, sunR * 2, 2.5);
+  ctx.restore();
+
+  // horizon luminous line
+  const hg = ctx.createLinearGradient(0, 0, W, 0);
+  hg.addColorStop(0, 'rgba(52,211,153,0)');
+  hg.addColorStop(0.26, 'rgba(34,211,238,0.22)');
+  hg.addColorStop(0.5, 'rgba(253,230,138,0.62)');
+  hg.addColorStop(0.74, 'rgba(34,211,238,0.22)');
+  hg.addColorStop(1, 'rgba(52,211,153,0)');
+  ctx.fillStyle = hg;
+  ctx.fillRect(0, HOR - 1, W, 2);
+  ctx.fillStyle = 'rgba(253,230,138,0.10)';
+  ctx.fillRect(CX - 1, HOR - 18, 2, 34);
+}
+
+function drawWater(t, cam) {
+  const wg = ctx.createLinearGradient(0, HOR, 0, H);
+  wg.addColorStop(0, '#0D3040');
+  wg.addColorStop(0.10, '#0A2535');
+  wg.addColorStop(0.42, '#071B28');
+  wg.addColorStop(0.78, '#05151E');
+  wg.addColorStop(1, '#040E15');
+  ctx.fillStyle = wg;
+  ctx.fillRect(0, HOR, W, H - HOR);
+
+  // golden light path from horizon toward camera
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  const cg = ctx.createLinearGradient(0, HOR, 0, H);
+  cg.addColorStop(0, 'rgba(253,230,138,0.20)');
+  cg.addColorStop(0.35, 'rgba(251,191,36,0.07)');
+  cg.addColorStop(1, 'rgba(251,191,36,0)');
+  ctx.fillStyle = cg;
+  ctx.beginPath();
+  ctx.moveTo(CX - (W < 600 ? 26 : 44), HOR + 2);
+  ctx.lineTo(CX + (W < 600 ? 26 : 44), HOR + 2);
+  ctx.lineTo(CX + W * 0.34, H + 10);
+  ctx.lineTo(CX - W * 0.34, H + 10);
+  ctx.closePath(); ctx.fill();
+  ctx.restore();
+
+  // slow perspective wave bands
+  const bands = [2.5, 3.3, 4.4, 5.8, 7.7, 10.2, 13.8, 18.5, 25.5, 36];
+  for (let i = 0; i < bands.length; i++) {
+    const z = bands[i];
+    const y0 = HOR + CAMH * FOC / z;
+    if (y0 > H + 20) continue;
+    const amp = 1.1 + 3.2 * (BASE_Z / z);
+    const a = 0.035 + i * 0.006;
+    ctx.beginPath();
+    for (let sx = -20; sx <= W + 20; sx += 22) {
+      const yy = y0 + Math.sin(sx * 0.016 + t * (0.55 + i * 0.025) + z * 0.75 + i * 1.4) * amp
+                   + Math.sin(sx * 0.036 - t * 0.4 + i) * amp * 0.42;
+      if (sx === -20) ctx.moveTo(sx, yy); else ctx.lineTo(sx, yy);
+    }
+    ctx.strokeStyle = `rgba(125,211,252,${a})`;
+    ctx.lineWidth = 1;
+    ctx.stroke();
+  }
+
+  // glints (world-anchored, recycled as camera advances)
+  for (const g of glints) {
+    while (g.p < cam - 2) g.p += 46;
+    const dm = g.p - cam;
+    if (dm < -0.5 || dm > 44) continue;
+    const z = BASE_Z + dm * Z_SCALE;
+    if (z < 1.5) continue;
+    const yy = HOR + CAMH * FOC / z + Math.sin(t * 1.5 + g.ph) * clamp(FOC / z * 0.012, 0.4, 2.4);
+    const xx = CX + (g.x + Math.sin(t * 0.55 + g.ph) * g.drift) * FOC / z;
+    const half = g.len * FOC / z;
+    if (xx + half < -10 || xx - half > W + 10) continue;
+    const fade = clamp((BASE_Z + 5) / z, 0.2, 1.15);
+    const alpha = g.a * fade * (0.62 + 0.38 * Math.sin(t * 2.1 + g.ph));
+    if (alpha <= 0.01) continue;
+    ctx.strokeStyle = `rgba(191,241,250,${alpha})`;
+    ctx.lineWidth = Math.max(0.65, 1.9 * BASE_Z / z);
+    ctx.beginPath(); ctx.moveTo(xx - half, yy); ctx.lineTo(xx + half, yy); ctx.stroke();
+  }
+  // soft water fog at horizon
+  const fog = ctx.createLinearGradient(0, HOR, 0, HOR + (H - HOR) * 0.22);
+  fog.addColorStop(0, 'rgba(16,59,76,0.45)');
+  fog.addColorStop(1, 'rgba(7,27,40,0)');
+  ctx.fillStyle = fog;
+  ctx.fillRect(0, HOR, W, (H - HOR) * 0.22);
+}
+
+function drawLaneGuides(t, cam) {
+  const n = state.boats.length || 4;
+  const half = n * LANE_W / 2;
+  // lane surface tints
+  for (let i = 0; i < n; i++) {
+    const x0 = (i - n / 2) * LANE_W, x1 = (i + 1 - n / 2) * LANE_W;
+    const zNear = 2.1, zFar = 74;
+    const a = project(x0, 0, zNear), b = project(x1, 0, zNear);
+    const c = project(x1, 0, zFar), d = project(x0, 0, zFar);
+    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.lineTo(c.x, c.y); ctx.lineTo(d.x, d.y); ctx.closePath();
+    ctx.fillStyle = i % 2 === 0 ? 'rgba(214,240,233,0.022)' : 'rgba(34,211,238,0.024)';
+    ctx.fill();
+  }
+  // perspective divider lines
+  for (let j = 0; j <= n; j++) {
+    const bx = (j - n / 2) * LANE_W;
+    const near = project(bx, 0, 2.1), far = project(bx, 0, 76);
+    const lg = ctx.createLinearGradient(near.x, near.y, far.x, far.y);
+    lg.addColorStop(0, 'rgba(52,211,153,0.26)');
+    lg.addColorStop(0.4, 'rgba(125,211,252,0.14)');
+    lg.addColorStop(1, 'rgba(125,211,252,0.02)');
+    ctx.strokeStyle = lg;
+    ctx.lineWidth = 1.15;
+    ctx.beginPath(); ctx.moveTo(near.x, near.y); ctx.lineTo(far.x, far.y); ctx.stroke();
+  }
+  // start line (checkered gold/cyan strip)
+  const zs = BASE_Z + (0 - cam) * Z_SCALE;
+  if (zs > 1.5 && zs < 22) {
+    const L = project(-half, 0.015, zs), R = project(half, 0.015, zs);
+    const alpha = clamp((22 - zs) / 10, 0.15, 0.7);
+    ctx.save();
+    ctx.strokeStyle = `rgba(253,230,138,${alpha * 0.65})`;
+    ctx.lineWidth = Math.max(1, 2.6 * BASE_Z / zs);
+    const seg = 24;
+    for (let k = 0; k < seg; k++) {
+      if (k % 2 === 0) {
+        ctx.beginPath();
+        ctx.moveTo(lerp(L.x, R.x, k / seg), L.y);
+        ctx.lineTo(lerp(L.x, R.x, (k + 1) / seg), L.y);
+        ctx.stroke();
+      }
+    }
+    ctx.restore();
+  }
+}
+
+function drawBuoys(t, cam) {
+  const n = state.boats.length || 4;
+  const start = Math.floor((cam - 8) / 6) * 6;
+  for (let p = start; p <= cam + 66; p += 6) {
+    const z = BASE_Z + (p - cam) * Z_SCALE;
+    if (z < 1.4 || z > 62) continue;
+    const distFade = clamp((62 - z) / 36, 0.25, 1);
+    for (let j = 0; j <= n; j++) {
+      const bx = (j - n / 2) * LANE_W;
+      const bob = Math.sin(t * 1.7 + j * 1.3 + p * 0.3) * 0.035;
+      const pt = project(bx, 0.16 + bob, z);
+      const rad = clamp(0.062 * pt.s, 1.0, 6.2);
+      if (pt.x < -12 || pt.x > W + 12) continue;
+      const edge = (j === 0 || j === n);
+      const col = edge ? [252, 211, 77] : [52, 211, 153];
+      if (p > 0 && p % 24 === 0 && j === 0) {
+        ctx.fillStyle = `rgba(214,240,233,${0.36 * distFade})`;
+        ctx.font = `800 ${clamp(0.16 * pt.s, 8, 12)}px Pretendard, sans-serif`;
+        ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+        ctx.fillText(`${p}m`, pt.x - rad * 2.2, pt.y - rad * 0.4);
+      }
+      // glow
+      if (rad > 1.8) {
+        const gg = ctx.createRadialGradient(pt.x, pt.y, 0, pt.x, pt.y, rad * 4.4);
+        gg.addColorStop(0, rgba(col, 0.26 * distFade));
+        gg.addColorStop(1, rgba(col, 0));
+        ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(pt.x, pt.y, rad * 4.4, 0, 6.283); ctx.fill();
+      }
+      // buoy body
+      ctx.fillStyle = rgba(col, 0.95 * distFade);
+      ctx.beginPath(); ctx.arc(pt.x, pt.y, rad, 0, 6.283); ctx.fill();
+      ctx.fillStyle = `rgba(255,255,255,${0.8 * distFade})`;
+      ctx.beginPath(); ctx.arc(pt.x - rad * 0.25, pt.y - rad * 0.28, Math.max(0.35, rad * 0.38), 0, 6.283); ctx.fill();
+      // reflection stem
+      ctx.strokeStyle = rgba(col, 0.22 * distFade);
+      ctx.lineWidth = Math.max(0.6, rad * 0.5);
+      ctx.beginPath(); ctx.moveTo(pt.x, pt.y + rad); ctx.lineTo(pt.x, pt.y + rad * 2.5); ctx.stroke();
+    }
+  }
+}
+
+function drawFinishGate(t, cam) {
+  const z = BASE_Z + (state.goal - cam) * Z_SCALE;
+  if (z < 1.2 || z > 95) return;
+  const n = state.boats.length || 4;
+  const half = n * LANE_W / 2 + 0.32;
+  const topY = 5.6;
+  const L = project(-half, 0, z), R = project(half, 0, z);
+  const Lt = project(-half, topY, z), Rt = project(half, topY, z);
+  const fade = clamp((95 - z) / 52, 0.22, 1);
+  const s = FOC / z;
+  const lw = clamp(0.115 * s, 1.1, 9);
+  const pulse = 0.82 + 0.18 * Math.sin(t * 2.4);
+  ctx.save();
+  // posts glow + core
+  ctx.shadowColor = `rgba(252,211,77,${0.55 * fade})`; ctx.shadowBlur = clamp(0.7 * s, 4, 22);
+  let postGrad = ctx.createLinearGradient(0, Lt.y, 0, L.y);
+  postGrad.addColorStop(0, `rgba(253,230,138,${0.95 * fade})`);
+  postGrad.addColorStop(0.55, `rgba(251,191,36,${0.72 * fade})`);
+  postGrad.addColorStop(1, `rgba(16,185,129,${0.45 * fade})`);
+  ctx.strokeStyle = postGrad; ctx.lineWidth = lw; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(L.x, L.y); ctx.lineTo(Lt.x, Lt.y); ctx.moveTo(R.x, R.y); ctx.lineTo(Rt.x, Rt.y); ctx.stroke();
+  // top banner
+  const bandH = 0.9 * s;
+  const bannerTop = Math.min(Lt.y, Rt.y);
+  ctx.shadowBlur = clamp(0.45 * s, 3, 14);
+  ctx.fillStyle = `rgba(4,18,25,${0.82 * fade})`;
+  roundedRect(ctx, L.x, bannerTop, R.x - L.x, bandH, clamp(0.10 * s, 2, 8));
+  ctx.fill();
+  let border = ctx.createLinearGradient(L.x, 0, R.x, 0);
+  border.addColorStop(0, `rgba(52,211,153,${0.7 * fade})`);
+  border.addColorStop(0.5, `rgba(253,230,138,${0.95 * pulse * fade})`);
+  border.addColorStop(1, `rgba(34,211,238,${0.7 * fade})`);
+  ctx.strokeStyle = border; ctx.lineWidth = clamp(0.045 * s, 1, 3.2);
+  roundedRect(ctx, L.x, bannerTop, R.x - L.x, bandH, clamp(0.10 * s, 2, 8));
+  ctx.stroke();
+  // FINISH text
+  const fs = clamp(0.42 * s, 8, 28);
+  ctx.shadowColor = `rgba(251,191,36,${0.5 * fade})`; ctx.shadowBlur = fs * 0.55;
+  ctx.font = `900 ${fs}px Pretendard, sans-serif`;
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  const tg = ctx.createLinearGradient(0, bannerTop, 0, bannerTop + bandH);
+  tg.addColorStop(0, `rgba(255,251,235,${0.98 * fade})`);
+  tg.addColorStop(1, `rgba(252,211,77,${0.98 * fade})`);
+  ctx.fillStyle = tg;
+  ctx.fillText('F I N I S H', (L.x + R.x) / 2, bannerTop + bandH / 2 + 0.5);
+  if (s > 28) {
+    ctx.shadowBlur = 0;
+    ctx.font = `800 ${clamp(0.20 * s, 8, 12)}px Pretendard, sans-serif`;
+    ctx.fillStyle = `rgba(185,205,208,${0.75 * fade})`;
+    ctx.fillText(`GOAL · ${state.goal}m`, (L.x + R.x) / 2, bannerTop + bandH + clamp(0.23 * s, 9, 15));
+  }
+  ctx.restore();
+}
+
+function roundedRect(c, x, y, w, h, r) {
+  const rr = Math.min(r, Math.abs(w) / 2, Math.abs(h) / 2);
+  c.beginPath();
+  c.moveTo(x + rr, y);
+  c.lineTo(x + w - rr, y); c.quadraticCurveTo(x + w, y, x + w, y + rr);
+  c.lineTo(x + w, y + h - rr); c.quadraticCurveTo(x + w, y + h, x + w - rr, y + h);
+  c.lineTo(x + rr, y + h); c.quadraticCurveTo(x, y + h, x, y + h - rr);
+  c.lineTo(x, y + rr); c.quadraticCurveTo(x, y, x + rr, y);
+  c.closePath();
+}
+
+function drawBoat(b, t, cam, dt, isFocus) {
+  const n = state.boats.length || 4;
+  const z = boatZ(b.prog, cam);
+  if (z < 1.4 || z > 52) return;
+  const s = FOC / z;
+  const bx = (b.lane - (n - 1) / 2) * LANE_W;
+  const waterY = HOR + CAMH * s;
+  const bob = Math.sin(t * 1.9 + b.phase) * 0.032 + Math.sin(t * 2.7 + b.phase * 1.3) * 0.012;
+  const x = CX + bx * s + Math.sin(t * 0.7 + b.phase) * 0.035 * s;
+  const y = waterY - bob * s;
+  const roll = Math.sin(t * 1.55 + b.phase) * 0.022 + (b.speed / 3.4) * 0.008;
+  const pal = b.pal;
+  const windAmt = (isFocus && state.phase !== 'finished') ? state.windLevel : (b.isPlayer ? clamp(b.speed / 3.4, 0, 1) : 0.72);
+  const wakeAmt = clamp(b.speed / 3.4, 0, 1);
+
+  // --- under-water glow & wake behind hull ---
+  ctx.save();
+  ctx.translate(x, waterY);
+  ctx.scale(1, 0.30);
+  const glow = ctx.createRadialGradient(0, 0, 0, 0, 0, 1.7 * s);
+  glow.addColorStop(0, rgba(pal.bright, 0.20 + 0.12 * wakeAmt));
+  glow.addColorStop(1, rgba(pal.bright, 0));
+  ctx.fillStyle = glow;
+  ctx.beginPath(); ctx.arc(0, 0, 1.7 * s, 0, 6.283); ctx.fill();
+  ctx.restore();
+
+  if (wakeAmt > 0.04) {
+    const len = (0.45 + 1.15 * wakeAmt) * s;
+    if (len > 2) {
+      const w = 0.50 * s;
+      ctx.save();
+      ctx.lineCap = 'round';
+      // soft foam wedge that fades into the water behind the stern
+      const wedge = ctx.createLinearGradient(0, waterY, 0, waterY + len);
+      wedge.addColorStop(0, `rgba(220,248,255,${0.16 * wakeAmt})`);
+      wedge.addColorStop(0.5, `rgba(200,242,255,${0.05 * wakeAmt})`);
+      wedge.addColorStop(1, 'rgba(200,242,255,0)');
+      ctx.fillStyle = wedge;
+      ctx.beginPath();
+      ctx.moveTo(x - w * 0.72, waterY + 0.02 * s);
+      ctx.lineTo(x + w * 0.72, waterY + 0.02 * s);
+      ctx.lineTo(x + w * 1.45, waterY + len);
+      ctx.lineTo(x - w * 1.45, waterY + len);
+      ctx.closePath(); ctx.fill();
+      // two foam edges fading toward the wake tail
+      const edge = ctx.createLinearGradient(0, waterY, 0, waterY + len);
+      edge.addColorStop(0, `rgba(228,250,255,${0.30 * wakeAmt})`);
+      edge.addColorStop(1, 'rgba(228,250,255,0)');
+      ctx.strokeStyle = edge; ctx.lineWidth = Math.max(0.8, 0.026 * s);
+      ctx.beginPath();
+      ctx.moveTo(x - w * 0.66, waterY + 1);
+      ctx.quadraticCurveTo(x - w * 0.90, waterY + len * 0.5, x - w * 1.45, waterY + len);
+      ctx.moveTo(x + w * 0.66, waterY + 1);
+      ctx.quadraticCurveTo(x + w * 0.90, waterY + len * 0.5, x + w * 1.45, waterY + len);
+      ctx.stroke();
+      // foam at the stern
+      ctx.fillStyle = `rgba(230,250,255,${0.12 + 0.24 * wakeAmt})`;
+      ctx.beginPath(); ctx.ellipse(x, waterY + 0.10 * s, 0.66 * s, 0.18 * s, 0, 0, 6.283); ctx.fill();
+      for (let k = 1; k <= 2; k++) {
+        const yy = waterY + len * (0.20 + k * 0.24);
+        const ww = w * (0.80 + k * 0.55);
+        ctx.strokeStyle = `rgba(220,248,255,${0.10 * wakeAmt / k})`;
+        ctx.lineWidth = Math.max(0.7, 0.022 * s);
+        ctx.beginPath(); ctx.moveTo(x - ww, yy); ctx.lineTo(x + ww, yy); ctx.stroke();
+      }
+      ctx.restore();
+    }
+  }
+
+  // --- boat body in local world-unit coordinates ---
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(s, s);
+  ctx.rotate(roll);
+  const lw = Math.max(0.014, 1.15 / s);
+  const side = b.sailSide;
+  const billow = 0.80 + windAmt * 0.23 + Math.sin(t * 7.3 + b.phase) * (0.016 + 0.028 * windAmt);
+  const flutter = 0.88 + 0.12 * Math.sin(t * 9.5 + b.phase * 0.7);
+
+  // soft shadow under hull
+  ctx.fillStyle = 'rgba(0,0,0,0.30)';
+  ctx.beginPath(); ctx.ellipse(0, -0.01, 0.68, 0.11, 0, 0, 6.283); ctx.fill();
+
+  // sail (behind deck/mast? sail sits forward; draw before mast & hull so mast overlaps)
+  const sailGrad = ctx.createLinearGradient(0, -3.25, 0, -0.72);
+  sailGrad.addColorStop(0, '#FFFFFF');
+  sailGrad.addColorStop(0.42, '#F1F5F9');
+  sailGrad.addColorStop(0.78, '#D4E3E8');
+  sailGrad.addColorStop(1, '#AFCAD2');
+  ctx.beginPath();
+  ctx.moveTo(0, -3.16);
+  ctx.quadraticCurveTo(1.02 * billow * side, -2.30, 1.58 * billow * side, -0.98);
+  ctx.quadraticCurveTo(1.08 * billow * side, -0.80, 0.04 * side, -0.78);
+  ctx.closePath();
+  ctx.fillStyle = sailGrad; ctx.fill();
+  // sail shaded lower belly
+  ctx.save(); ctx.clip();
+  const belly = ctx.createLinearGradient(0.45 * side, -1.8, 0.1 * side, -0.78);
+  belly.addColorStop(0, 'rgba(7,26,36,0)');
+  belly.addColorStop(1, 'rgba(7,26,36,0.24)');
+  ctx.fillStyle = belly; ctx.fillRect(-1.8, -3.4, 3.6, 2.7);
+  // horizontal seam curves
+  ctx.strokeStyle = 'rgba(10,38,50,0.13)'; ctx.lineWidth = Math.max(0.008, 0.8 / s);
+  for (let k = 1; k <= 4; k++) {
+    const ky = -3.16 + k * 0.48;
+    ctx.beginPath(); ctx.moveTo(0, ky);
+    ctx.quadraticCurveTo(0.78 * billow * side, ky + 0.30, (1.16 + k * 0.06) * billow * side, ky - 0.18);
+    ctx.stroke();
+  }
+  // accent foot band
+  ctx.strokeStyle = rgba(pal.main, 0.85); ctx.lineWidth = 0.085;
+  ctx.beginPath(); ctx.moveTo(0.06 * side, -0.885);
+  ctx.quadraticCurveTo(0.78 * billow * side, -0.91, 1.52 * billow * side, -1.07); ctx.stroke();
+  ctx.restore();
+  // sail outline
+  ctx.strokeStyle = 'rgba(255,255,255,0.55)'; ctx.lineWidth = lw * 0.8;
+  ctx.beginPath();
+  ctx.moveTo(0, -3.16);
+  ctx.quadraticCurveTo(1.02 * billow * side, -2.30, 1.58 * billow * side, -0.98);
+  ctx.quadraticCurveTo(1.08 * billow * side, -0.80, 0.04 * side, -0.78);
+  ctx.closePath(); ctx.stroke();
+
+  // pennant at masthead
+  ctx.fillStyle = rgba(pal.accent, 0.92);
+  ctx.beginPath();
+  ctx.moveTo(0, -3.32);
+  ctx.lineTo(0.48 * side * flutter, -3.25);
+  ctx.lineTo(0, -3.15);
+  ctx.closePath(); ctx.fill();
+
+  // mast
+  ctx.strokeStyle = 'rgba(226,232,240,0.96)';
+  ctx.lineWidth = Math.max(0.032, 1.4 / s);
+  ctx.beginPath(); ctx.moveTo(0, -0.50); ctx.lineTo(0, -3.32); ctx.stroke();
+  ctx.fillStyle = rgba(pal.accent, 0.95);
+  ctx.beginPath(); ctx.arc(0, -3.35, 0.042, 0, 6.283); ctx.fill();
+
+  // cabin
+  ctx.fillStyle = 'rgba(4,17,24,0.92)';
+  ctx.beginPath(); ctx.moveTo(-0.24, -0.52); ctx.lineTo(-0.185, -0.77); ctx.lineTo(0.185, -0.77); ctx.lineTo(0.24, -0.52); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = rgba(pal.bright, 0.72);
+  ctx.fillRect(-0.115, -0.71, 0.23, 0.04);
+
+  // hull stern (seen from behind)
+  const hullGrad = ctx.createLinearGradient(0, -0.55, 0, -0.01);
+  hullGrad.addColorStop(0, rgb(pal.bright));
+  hullGrad.addColorStop(0.40, rgb(pal.main));
+  hullGrad.addColorStop(1, 'rgb(4,16,22)');
+  ctx.beginPath();
+  ctx.moveTo(-0.54, -0.51);
+  ctx.bezierCurveTo(-0.635, -0.36, -0.63, -0.07, -0.33, 0);
+  ctx.lineTo(0.33, 0);
+  ctx.bezierCurveTo(0.63, -0.07, 0.635, -0.36, 0.54, -0.51);
+  ctx.closePath();
+  ctx.fillStyle = hullGrad; ctx.fill();
+  ctx.strokeStyle = 'rgba(255,255,255,0.26)'; ctx.lineWidth = lw; ctx.stroke();
+  // deck cap
+  ctx.fillStyle = 'rgba(240,248,250,0.92)';
+  ctx.beginPath(); ctx.ellipse(0, -0.515, 0.51, 0.058, 0, 0, 6.283); ctx.fill();
+  ctx.strokeStyle = 'rgba(5,24,32,0.42)'; ctx.lineWidth = lw * 0.9;
+  ctx.beginPath(); ctx.ellipse(0, -0.515, 0.51, 0.058, 0, 0, 6.283); ctx.stroke();
+  // champagne accent line on hull
+  ctx.strokeStyle = rgba(pal.accent, 0.96);
+  ctx.lineWidth = Math.max(0.036, 1.7 / s);
+  ctx.beginPath(); ctx.moveTo(-0.575, -0.375); ctx.quadraticCurveTo(0, -0.30, 0.575, -0.375); ctx.stroke();
+  // stern lights
+  ctx.fillStyle = rgba(pal.pale, 0.9);
+  ctx.beginPath(); ctx.arc(-0.34, -0.21, 0.03, 0, 6.283); ctx.fill();
+  ctx.beginPath(); ctx.arc(0.34, -0.21, 0.03, 0, 6.283); ctx.fill();
+
+  ctx.restore();
+
+  // --- spray particles ---
+  if (b.speed > 0.55 && dt > 0) {
+    b.sprayAcc += dt * (0.7 + windAmt * 5.0);
+    while (b.sprayAcc > 0.055) {
+      b.sprayAcc -= 0.055;
+      const sgn = Math.random() < 0.5 ? -1 : 1;
+      particles.push({
+        x: x + sgn * rand(0.28, 0.56) * s + rand(-2, 2),
+        y: y - rand(0.0, 0.08) * s,
+        vx: sgn * rand(0.35, 0.95) * s,
+        vy: rand(0.35, 1.05) * s,
+        life: rand(0.36, 0.72), max: 0.72,
+        size: rand(1.0, 2.3) * clamp(s / 52, 0.55, 1.5),
+        col: pal.pale
+      });
+    }
+    if (particles.length > 260) particles.splice(0, particles.length - 260);
+  }
+
+  // --- name tag (not scaled) ---
+  if (s > 16) {
+    const label = (b.finished ? '✓ ' : '') + (b.shortName || b.name);
+    const activeNow = isFocus && (state.phase === 'racing' || state.phase === 'countdown');
+    let fs = clamp(0.19 * s, 9, 12.5);
+    ctx.save();
+    ctx.font = `800 ${fs}px Pretendard, sans-serif`;
+    const tw = ctx.measureText(label).width;
+    const padX = 6, hh = fs + 7, ww = tw + padX * 2 + 10;
+    let tx = clamp(x - ww / 2, 4, W - ww - 4);
+    let ty = y - 3.55 * s - hh - 4;
+    if (ty < 8) ty = y - 3.55 * s - hh - 2;
+    roundedRect(ctx, tx, ty, ww, hh, 8);
+    ctx.fillStyle = activeNow ? 'rgba(5,24,30,0.88)' : 'rgba(4,16,22,0.72)';
+    ctx.fill();
+    ctx.strokeStyle = activeNow ? rgba(pal.accent, 0.78) : rgba(pal.bright, 0.36);
+    ctx.lineWidth = activeNow ? 1.3 : 1;
+    ctx.stroke();
+    ctx.fillStyle = rgba(pal.bright, 0.98);
+    ctx.beginPath(); ctx.arc(tx + 7.5, ty + hh / 2, 2.3, 0, 6.283); ctx.fill();
+    ctx.fillStyle = activeNow ? '#FFFFFF' : 'rgba(248,250,252,0.9)';
+    ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    ctx.fillText(label, tx + 13.5, ty + hh / 2 + 0.6);
+    ctx.restore();
+  }
+}
+
+function emitFinishBurst(boat) {
+  const n = state.boats.length || 4;
+  const z = boatZ(boat.prog, camProg);
+  const s = FOC / z;
+  const bx = (boat.lane - (n - 1) / 2) * LANE_W;
+  const x = CX + bx * s, y = HOR + CAMH * s - 1.7 * s;
+  for (let i = 0; i < 40; i++) {
+    const ang = rand(-Math.PI, 0);
+    const sp = rand(30, 150) * clamp(s / 52, 0.6, 1.4);
+    particles.push({
+      x: x + rand(-0.4, 0.4) * s, y: y + rand(-0.4, 0.4) * s,
+      vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp - 12,
+      life: rand(0.55, 1.15), max: 1.15, size: rand(1.5, 3.4),
+      col: i % 3 === 0 ? [253, 230, 138] : boat.pal.pale
+    });
+  }
+}
+
+function updateAndDrawParticles(dt) {
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  for (let i = particles.length - 1; i >= 0; i--) {
+    const p = particles[i];
+    p.life -= dt;
+    if (p.life <= 0) { particles.splice(i, 1); continue; }
+    p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 36 * dt; p.vx *= (1 - dt * 0.8);
+    const a = clamp(p.life / p.max, 0, 1);
+    ctx.fillStyle = rgba(p.col, 0.62 * a);
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.size * (0.45 + 0.55 * a), 0, 6.283); ctx.fill();
+  }
+  ctx.restore();
+}
+
+function drawSpeedStreaks(t) {
+  const fb = focusBoat();
+  const spd = fb && state.phase === 'racing' ? fb.speed : 0;
+  const strength = clamp((spd - 1.15) / 2.2, 0, 1);
+  if (strength < 0.04) return;
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  for (const s of streakSeeds) {
+    const k = (s.ph + t * s.sp * (0.45 + strength * 0.85)) % 1;
+    const y = HOR + Math.pow(k, 1.65) * (H - HOR) * 0.88;
+    const x = CX + s.xn * W * 0.5 * (0.24 + k * 1.12);
+    if (x < -20 || x > W + 20) continue;
+    const len = s.len * (5 + 27 * k) * strength;
+    const a = 0.16 * strength * Math.sin(k * Math.PI);
+    ctx.strokeStyle = `rgba(208,246,255,${a})`;
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + s.xn * 5 * k, y + len); ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function draw(t, dt) {
+  const fb = focusBoat();
+  const target = fb ? fb.prog : 0;
+  if (dt > 0) {
+    const k = 1 - Math.exp(-dt * 4.2);
+    camProg += (target - camProg) * k;
+    if (Math.abs(target - camProg) < 0.002) camProg = target;
+  }
+  ctx.clearRect(0, 0, W, H);
+  drawSky(t);
+  drawWater(t, camProg);
+  drawLaneGuides(t, camProg);
+  drawFinishGate(t, camProg);
+  drawBuoys(t, camProg);
+
+  const sorted = state.boats.slice().sort((a, b) => boatZ(b.prog, camProg) - boatZ(a.prog, camProg));
+  for (const b of sorted) {
+    drawBoat(b, t, camProg, dt, b === fb);
+  }
+  updateAndDrawParticles(dt);
+  drawSpeedStreaks(t);
+}
+
+/* =========================================================================
+   6. GAME LOGIC / STATE TRANSITIONS
+   ========================================================================= */
+function moveToward(v, target, maxDelta) {
+  if (v < target) return Math.min(target, v + maxDelta);
+  if (v > target) return Math.max(target, v - maxDelta);
+  return v;
+}
+
+function getRawWind() {
+  if (state.simWind !== null) return clamp(state.simWind, 0, 1);
+  if (state.manualHold) return 1;
+  if (mic.active) return mic.wind;
+  return 0;
+}
+
+function resetRunFields(boat) {
+  if (!boat) return;
+  boat.speed = 0; boat.currentBreath = 0; boat.breathGap = 0; boat.maxBreath = 0; boat.runTime = 0;
+  boat.sprayAcc = 0;
+}
+
+function beginCountdown() {
+  state.phase = 'countdown';
+  state.raceTime = 0;
+  state.windLevel = 0;
+  state.manualHold = false;
+  state.timeScale = 1;
+  state.goHideAt = 0;
+  const active = focusBoat();
+  if (active) { resetRunFields(active); active.finished = false; active.finishTime = null; active.attempted = false; }
+  if (mic.active) mic.startCalibration();
+  state.countdownStart = performance.now();
+  state.countdownEnd = state.countdownStart + 3000;
+  state.countdownStep = 3;
+  showCountdownNumber(3);
+  sound.beep(3);
+  haptic(18);
+  updateDockUI();
+  updateDockHintForState();
+  updateHUD(true);
+}
+
+function updateCountdown(now) {
+  const remain = state.countdownEnd - now;
+  let step = remain > 2000 ? 3 : remain > 1000 ? 2 : remain > 0 ? 1 : 0;
+  if (step !== state.countdownStep) {
+    state.countdownStep = step;
+    if (step > 0) {
+      showCountdownNumber(step);
+      sound.beep(step);
+      haptic(16);
+    } else {
+      showCountdownGo();
+      sound.beep(0);
+      sound.whoosh(1.0);
+      haptic([22, 28, 22], 'rgba(252,211,77,.42)');
+      finishCountdown();
+    }
+  }
+  if (state.goHideAt && now >= state.goHideAt && state.phase !== 'countdown') {
+    hideCountdown();
+    state.goHideAt = 0;
+  }
+}
+
+function finishCountdown() {
+  if (mic.active && mic.calibrating) mic.finishCalibration();
+  state.phase = 'racing';
+  state.raceTime = 0;
+  state.windLevel = 0;
+  const active = focusBoat();
+  if (active) { resetRunFields(active); }
+  state.goHideAt = performance.now() + 680;
+  updateDockUI();
+  updateDockHintForState();
+  updateHUD(true);
+  renderLeaderboard();
+}
+
+function updateRace(dt) {
+  if (dt <= 0) return;
+  const active = focusBoat();
+  if (!active) return;
+  state.raceTime += dt;
+
+  // player / active team wind and speed
+  const raw = getRawWind();
+  const rate = raw > state.windLevel ? 15 : 6.8;
+  state.windLevel += (raw - state.windLevel) * (1 - Math.exp(-dt * rate));
+  if (state.windLevel < 0.003) state.windLevel = 0;
+  sound.setWindAmbience(state.phase === 'racing' ? state.windLevel : 0);
+
+  const targetSpeed = state.windLevel * active.maxSpeed;
+  const accel = targetSpeed > active.speed ? 3.9 : 4.7;
+  active.speed = moveToward(active.speed, targetSpeed, accel * dt);
+  if (active.speed < 0.004 && targetSpeed < 0.004) active.speed = 0;
+  active.prog = Math.min(state.goal, active.prog + active.speed * dt);
+
+  // continuous breath duration (brief sub-0.3s gaps don't break a single breath)
+  if (state.windLevel > 0.2) {
+    active.currentBreath += dt;
+    active.breathGap = 0;
+    if (active.currentBreath > active.maxBreath) active.maxBreath = active.currentBreath;
+  } else {
+    active.breathGap += dt;
+    if (active.breathGap > 0.3) active.currentBreath = 0;
+  }
+  active.runTime = state.raceTime;
+
+  // AI pace boats in solo mode
+  if (state.mode === 'solo') {
+    for (const b of state.boats) {
+      if (b.isPlayer) continue;
+      const reach = state.goal / b.pace;
+      if (state.raceTime >= reach) {
+        b.prog = state.goal; b.finished = true; b.finishTime = reach; b.speed = 0;
+      } else {
+        b.prog = b.pace * state.raceTime; b.finished = false; b.speed = b.pace;
+      }
+      b.runTime = state.raceTime;
+    }
+  }
+
+  if (active.prog >= state.goal - 0.0001) {
+    active.prog = state.goal;
+    finishRace(true);
+  } else if (state.raceTime >= state.timeLimit) {
+    finishRace(false);
+  }
+}
+
+function finishRace(completed) {
+  if (state.phase !== 'racing') return;
+  const active = focusBoat();
+  if (!active) return;
+  state.phase = 'finished';
+  state.manualHold = false;
+  btnWind.classList.remove('holding');
+  state.windLevel = 0;
+  sound.setWindAmbience(0);
+  active.speed = 0;
+  active.finished = !!completed;
+  active.finishTime = completed ? state.raceTime : null;
+  active.runTime = state.raceTime;
+
+  if (state.mode === 'solo') {
+    for (const b of state.boats) {
+      if (b.isPlayer) continue;
+      const reach = state.goal / b.pace;
+      if (state.raceTime >= reach - 1e-6) { b.finished = true; b.finishTime = reach; b.prog = state.goal; }
+      else { b.finished = false; b.finishTime = null; b.prog = Math.min(state.goal, b.pace * state.raceTime); }
+      b.speed = 0; b.runTime = state.raceTime;
+    }
+  } else {
+    active.attempted = true;
+  }
+
+  if (completed) {
+    sound.fanfare();
+    haptic([28, 36, 55], 'rgba(252,211,77,.48)');
+    emitFinishBurst(active);
+  } else {
+    sound.resolve();
+    haptic([20, 30], 'rgba(125,211,252,.25)');
+  }
+  updateDockUI();
+  updateDockHintForState();
+  updateHUD(true);
+  renderLeaderboard();
+
+  clearTimeout(state.resultTimer);
+  if (state.mode === 'solo') {
+    state.resultTimer = setTimeout(showSoloResult, 500);
+  } else {
+    state.resultTimer = setTimeout(showRelayTeamResult, 500);
+  }
+}
+
+function handleAgain() {
+  sound.uiClick();
+  if (state.modalType === 'solo') {
+    hideResultModal();
+    resetSession();
+  } else if (state.modalType === 'relay-team') {
+    if (state.relay.activeIndex < state.relay.count - 1) {
+      hideResultModal();
+      advanceRelay();
+    } else {
+      showFinalRelayResult();
+    }
+  } else if (state.modalType === 'relay-final') {
+    hideResultModal();
+    resetSession();
+  }
+}
+
+function handleOther() {
+  sound.uiClick();
+  if (state.modalType === 'solo') {
+    hideResultModal();
+    setMode('relay');
+  } else if (state.modalType === 'relay-team') {
+    hideResultModal();
+    resetSession();
+  } else if (state.modalType === 'relay-final') {
+    hideResultModal();
+    setMode('solo');
+  }
+}
+
+function advanceRelay() {
+  if (state.mode !== 'relay') return;
+  if (state.relay.activeIndex >= state.relay.count - 1) { showFinalRelayResult(); return; }
+  state.relay.activeIndex++;
+  const next = focusBoat();
+  if (next) { resetRunFields(next); next.prog = 0; next.finished = false; next.finishTime = null; next.attempted = false; }
+  state.phase = 'idle';
+  state.raceTime = 0; state.windLevel = 0; state.manualHold = false; state.simWind = null; state.timeScale = 1;
+  state.goHideAt = 0;
+  hideCountdown();
+  updateDockUI();
+  updateDockHintForState();
+  updateHUD(true);
+  renderLeaderboard();
+}
+
+function resetSession() {
+  state.token++;
+  clearTimeout(state.resultTimer);
+  hideResultModal();
+  state.phase = 'idle';
+  state.raceTime = 0;
+  state.windLevel = 0;
+  state.manualHold = false;
+  state.simWind = null;
+  state.timeScale = 1;
+  state.countdownStep = 0;
+  state.goHideAt = 0;
+  if (mic) mic.calibrating = false;
+  sound.setWindAmbience(0);
+  btnWind.classList.remove('holding');
+  hideCountdown();
+
+  if (state.mode === 'solo') {
+    buildSoloBoats();
+    camProg = 0;
+  } else {
+    state.relay.activeIndex = 0;
+    buildRelayBoats();
+    camProg = 0;
+  }
+  particles.length = 0;
+  if (state.rosterOpen) rebuildRosterInputs();
+  updateDockUI();
+  updateDockHintForState();
+  updateHUD(true);
+  renderLeaderboard();
+}
+
+function setMode(mode) {
+  if (mode !== 'solo' && mode !== 'relay') return;
+  if (state.mode === mode) return;
+  state.mode = mode;
+  modeBtns.forEach((b) => {
+    const on = b.dataset.mode === mode;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  state.rosterOpen = false;
+  resetSession();
+}
+
+async function requestStart() {
+  if (state.phase === 'requesting' || state.phase === 'countdown' || state.phase === 'racing' || state.phase === 'finished') return;
+  if (state.mode === 'relay' && !focusBoat()) return;
+  sound.init();
+  sound.uiClick();
+  const token = ++state.token;
+  state.phase = 'requesting';
+  updateDockUI();
+  updateDockHintForState();
+
+  if (!state.micTried) {
+    state.micTried = true;
+    state.micStartCalls++;
+    state.micStatus = 'requesting';
+    updateDockHintForState();
+    const ok = await mic.start();
+    if (token !== state.token) return;
+    state.micStatus = ok ? 'active' : 'denied';
+    if (!ok) {
+      toast('마이크 권한을 쓸 수 없어 터치 바람 모드로 진행합니다');
+    }
+  }
+  if (state.phase !== 'requesting') return;
+  if (mic.active) mic.startCalibration();
+  beginCountdown();
+}
+
+/* =========================================================================
+   7. UI: HUD, LEADERBOARD, MODALS, ROSTER
+   ========================================================================= */
+function showCountdownNumber(n) {
+  countdownEl.classList.remove('hidden');
+  countNum.textContent = String(n);
+  countSub.textContent = (mic.active || state.micStatus === 'active') ? '마이크 주변 소음 보정 중…' : '터치 바람 모드 · 💨 버튼을 길게 누르세요';
+  countNum.classList.remove('pop');
+  void countNum.offsetWidth;
+  countNum.classList.add('pop');
+  countSub.style.color = '#ECFDF5';
+}
+function showCountdownGo() {
+  countdownEl.classList.remove('hidden');
+  countNum.textContent = '출발!';
+  countNum.style.fontSize = '';
+  countNum.classList.add('go');
+  countSub.textContent = (mic.active || state.micStatus === 'active' || state.micStatus === 'requesting') ? "폰 마이크에 길게 ‘후~’!" : '💨 버튼을 길게 눌러 주세요';
+  countNum.classList.remove('pop');
+  void countNum.offsetWidth;
+  countNum.classList.add('pop');
+}
+function hideCountdown() {
+  countdownEl.classList.add('hidden');
+  countNum.classList.remove('go');
+}
+function showCountdownNumberStyleReset() { countNum.style.fontSize = ''; }
+
+function toast(msg) {
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  clearTimeout(state.toastTimer);
+  state.toastTimer = setTimeout(() => toastEl.classList.remove('show'), 3000);
+}
+function haptic(pattern, rimColor) {
+  try { if (navigator.vibrate) navigator.vibrate(pattern); } catch (e) {}
+  if (rimColor) {
+    rimPulse.style.boxShadow = `inset 0 0 52px 4px ${rimColor}`;
+    setTimeout(() => { rimPulse.style.boxShadow = 'inset 0 0 0 0 transparent'; }, 190);
+  }
+}
+
+function updateDockUI() {
+  const isRelay = state.mode === 'relay';
+  bottomDock.classList.toggle('relay-mode', isRelay);
+  leaderboardEl.hidden = !isRelay;
+  relayOnlyEls.forEach((el) => { el.hidden = !isRelay; });
+  rosterSheet.hidden = !(isRelay && state.rosterOpen);
+  btnRoster.setAttribute('aria-expanded', state.rosterOpen ? 'true' : 'false');
+  btnRoster.textContent = state.rosterOpen ? '명단 닫기 ▴' : '팀 명단 ✎';
+
+  const locked = state.phase !== 'idle';
+  distBtns.forEach((b) => { b.disabled = locked; b.classList.toggle('active', Number(b.dataset.dist) === state.goal); });
+  teamBtns.forEach((b) => { b.disabled = locked; b.classList.toggle('active', Number(b.dataset.teams) === state.relay.count); });
+  btnRoster.disabled = locked;
+
+  let label = '출발하기', ico = '⛵', disabled = false;
+  if (state.phase === 'requesting') { label = '마이크 확인 중…'; ico = '🎙️'; disabled = true; }
+  else if (state.phase === 'countdown') { label = '준비 중…'; ico = '⛵'; disabled = true; }
+  else if (state.phase === 'racing') { label = '레이스 중'; ico = '🌊'; disabled = true; }
+  else if (state.phase === 'finished') { label = '레이스 완료'; ico = '🏁'; disabled = true; }
+  btnStartLabel.textContent = label;
+  btnStartIco.textContent = ico;
+  btnStart.disabled = disabled;
+}
+
+function updateDockHintForState() {
+  let msg = '';
+  const micOn = mic.active || state.micStatus === 'active';
+  if (state.phase === 'requesting') {
+    msg = '🎙️ 마이크 권한을 확인하고 있습니다…';
+  } else if (state.phase === 'countdown') {
+    msg = micOn ? '마이크 주변 소음 보정 중… 가만히 기다려 주세요' : '터치 바람 모드 · 💨 버튼을 길게 누르세요';
+  } else if (state.phase === 'racing') {
+    msg = micOn ? '폰 마이크에 길게 ‘후~’ · 가만히 있으면 배가 멈춥니다' : '💨 버튼을 길게 눌러 돛을 부풀리세요';
+  } else if (state.phase === 'finished') {
+    msg = '레이스 종료 · 결과를 확인하세요';
+  } else if (state.mode === 'solo') {
+    msg = micOn ? "🎙️ 마이크 연결됨 · '후~' 불고 출발하세요" : '🎙️ 출발 시 마이크 1회 허용 · AI 페이스 1.4 / 2.1 / 2.8';
+  } else {
+    const nextName = relayName(state.relay.activeIndex);
+    msg = micOn ? `🎙️ 마이크 연결됨 · 다음 주자 ${nextName}` : `다음 주자 · ${nextName} — 출발을 누르면 시작`;
+  }
+  dockHint.textContent = msg;
+}
+
+function updateHUD(force) {
+  const now = performance.now();
+  if (!force && now - state.lastHudAt < 55) return;
+  state.lastHudAt = now;
+  const b = focusBoat();
+  if (!b) return;
+  const speed = state.phase === 'racing' ? b.speed : 0;
+  const remaining = Math.max(0, state.goal - b.prog);
+  hudSpeed.textContent = speed.toFixed(1);
+  hudDist.textContent = remaining < 10 ? remaining.toFixed(1) : remaining.toFixed(0);
+  hudBreath.textContent = (b.currentBreath || 0).toFixed(1);
+  const windPct = state.phase === 'racing' ? clamp(state.windLevel, 0, 1) : 0;
+  hudWindFill.style.width = (windPct * 100).toFixed(1) + '%';
+  hudWindFill.classList.toggle('hot', windPct > 0.72);
+  let timerText;
+  if (state.phase === 'racing') timerText = Math.max(0, state.timeLimit - state.raceTime).toFixed(1) + 's';
+  else if (state.phase === 'finished') timerText = '종료';
+  else timerText = `제한 ${state.timeLimit}초`;
+  hudTimer.textContent = timerText;
+}
+
+function compareBoats(a, b) {
+  const af = !!(a.finished && a.finishTime != null);
+  const bf = !!(b.finished && b.finishTime != null);
+  if (af && bf) return a.finishTime - b.finishTime;
+  if (af !== bf) return af ? -1 : 1;
+  if (Math.abs(b.prog - a.prog) > 0.001) return b.prog - a.prog;
+  return a.lane - b.lane;
+}
+function buildRanking(boats) { return boats.slice().sort(compareBoats); }
+
+function renderLeaderboard() {
+  if (state.mode !== 'relay') return;
+  const sorted = buildRanking(state.boats);
+  const active = focusBoat();
+  const rows = sorted.map((b, i) => {
+    const isLive = b === active && (state.phase === 'racing' || state.phase === 'countdown' || state.phase === 'requesting');
+    let val = '대기', breath = '—';
+    if (state.phase === 'racing' && b === active) {
+      val = `${b.prog.toFixed(0)}m · ${state.raceTime.toFixed(1)}s`;
+      breath = b.maxBreath > 0 ? b.maxBreath.toFixed(1) + 's' : '—';
+    } else if (b.finished && b.finishTime != null) {
+      val = `${state.goal}m · ${b.finishTime.toFixed(1)}s`;
+      breath = b.maxBreath > 0 ? b.maxBreath.toFixed(1) + 's' : '—';
+    } else if (b.attempted) {
+      val = `${b.prog.toFixed(0)}m · ${b.runTime.toFixed(1)}s`;
+      breath = b.maxBreath > 0 ? b.maxBreath.toFixed(1) + 's' : '—';
+    }
+    return `<div class="lb-row ${isLive ? 'is-live' : ''} ${i === 0 ? 'is-first' : ''}">
+      <span class="lb-rank">${i + 1}</span>
+      <span class="lb-name"><i class="lb-dot" style="background:${rgb(b.pal.bright)};color:${rgb(b.pal.bright)}"></i>${esc(b.name)}</span>
+      <span class="lb-dist">${val}</span>
+      <span class="lb-breath">${breath}</span>
+    </div>`;
+  }).join('');
+  lbRows.innerHTML = rows;
+  const n = state.relay.count;
+  lbRound.textContent = state.phase === 'racing' ? `주행 중 · ${state.relay.activeIndex + 1}/${n}` :
+                       state.phase === 'countdown' ? `출발 준비 · ${state.relay.activeIndex + 1}/${n}` :
+                       `${state.relay.activeIndex + 1} / ${n} 차례`;
+}
+
+function hideResultModal() {
+  resultModal.classList.add('hidden');
+  state.modalType = null;
+}
+
+function summaryCellHTML(label, value) {
+  return `<div class="sum-cell"><small>${label}</small><b>${value}</b></div>`;
+}
+
+function showSoloResult() {
+  if (state.mode !== 'solo' || state.phase !== 'finished') return;
+  const p = state.player;
+  if (!p) return;
+  const sorted = buildRanking(state.boats);
+  const rank = sorted.indexOf(p) + 1;
+  const completed = !!p.finished;
+  const time = p.runTime || state.raceTime;
+  const avg = p.prog / Math.max(0.1, time);
+
+  resKicker.textContent = `${state.goal}m · 개인 · AI 대결`;
+  resRank.textContent = completed ? `${rank}위` : `${p.prog.toFixed(0)}m`;
+  resRank.classList.toggle('small', !completed);
+  if (completed) {
+    if (rank === 1) resTitle.textContent = state.goal === 200 ? '200m 마라톤 우승!' : '고급 AI까지 제쳤습니다';
+    else if (rank === 2) resTitle.textContent = '중급 AI를 앞섰습니다';
+    else if (rank === 3) resTitle.textContent = '초급 AI를 앞섰습니다';
+    else resTitle.textContent = '완주는 다음 도전에서';
+  } else {
+    resTitle.textContent = '아쉽게 시간 종료';
+  }
+  resSub.textContent = completed
+    ? `${time.toFixed(1)}초 만에 ${state.goal}m 골인 · 최대 호흡 ${p.maxBreath.toFixed(1)}초 유지`
+    : `${p.prog.toFixed(0)}m 도달 · 남은 ${Math.max(0, state.goal - p.prog).toFixed(0)}m · 최대 호흡 ${p.maxBreath.toFixed(1)}초`;
+
+  resSummary.innerHTML =
+    summaryCellHTML(completed ? '기록' : '도달 거리', completed ? `${time.toFixed(1)}초` : `${p.prog.toFixed(0)}m`) +
+    summaryCellHTML('최대 호흡 유지', `${p.maxBreath.toFixed(1)}초`) +
+    summaryCellHTML('평균 속도', `${avg.toFixed(1)}m/s`);
+
+  resList.innerHTML = sorted.map((b, i) => {
+    const val = (b.finished && b.finishTime != null) ? `${b.finishTime.toFixed(1)}초` : `${b.prog.toFixed(0)}m`;
+    return `<div class="res-row ${b === p ? 'me' : ''}">
+      <span class="rr-rank">${i + 1}</span>
+      <span class="rr-name">${esc(b.name)}</span>
+      <span class="rr-val">${val}</span>
+    </div>`;
+  }).join('');
+
+  btnAgainLabel.textContent = '다시 도전';
+  btnOtherLabel.textContent = '릴레이 팀 배틀에서 도전';
+  state.modalType = 'solo';
+  resultModal.classList.remove('hidden');
+}
+
+function relayResultRows(sorted) {
+  return sorted.map((b, i) => {
+    const val = b.finished && b.finishTime != null ? `${state.goal}m · ${b.finishTime.toFixed(1)}초` :
+                b.attempted ? `${b.prog.toFixed(0)}m` : '대기';
+    const breath = b.maxBreath > 0 ? `${b.maxBreath.toFixed(1)}s` : '—';
+    return `<div class="res-row final ${i === 0 ? 'me' : ''}">
+      <span class="rr-rank">${i + 1}</span>
+      <span class="rr-name">${esc(b.name)}</span>
+      <span class="rr-val">${val}</span>
+      <span class="rr-breath">${breath}</span>
+    </div>`;
+  }).join('');
+}
+
+function showRelayTeamResult() {
+  if (state.mode !== 'relay' || state.phase !== 'finished') return;
+  const b = focusBoat();
+  if (!b) return;
+  const sorted = buildRanking(state.boats);
+  const rank = sorted.indexOf(b) + 1;
+  const completed = !!b.finished;
+  const idx = state.relay.activeIndex;
+  const n = state.relay.count;
+
+  resKicker.textContent = `릴레이 팀 배틀 · ${idx + 1} / ${n} 차례`;
+  resRank.textContent = completed ? `${b.runTime.toFixed(1)}초` : `${b.prog.toFixed(0)}m`;
+  resRank.classList.add('small');
+  resTitle.textContent = completed ? `${b.name} 완주!` : `${b.name} · ${b.prog.toFixed(0)}m 도달`;
+  resSub.textContent = completed
+    ? `${state.goal}m 골인 · 최대 호흡 ${b.maxBreath.toFixed(1)}초 유지 · 현재 ${rank}위`
+    : `시간 종료 · 최대 호흡 ${b.maxBreath.toFixed(1)}초 유지 · 현재 ${rank}위`;
+  resSummary.innerHTML =
+    summaryCellHTML('도달 거리', `${b.prog.toFixed(0)}m`) +
+    summaryCellHTML('완주 시간', completed ? `${b.runTime.toFixed(1)}초` : '미완주') +
+    summaryCellHTML('최대 호흡 유지', `${b.maxBreath.toFixed(1)}초`);
+  resList.innerHTML = relayResultRows(sorted);
+
+  if (idx < n - 1) {
+    btnAgainLabel.textContent = `다음 주자 · ${relayName(idx + 1)} 출발`;
+    btnOtherLabel.textContent = '처음부터 다시';
+  } else {
+    btnAgainLabel.textContent = '최종 순위 보기';
+    btnOtherLabel.textContent = '처음부터 다시';
+  }
+  state.modalType = 'relay-team';
+  resultModal.classList.remove('hidden');
+}
+
+function showFinalRelayResult() {
+  if (state.mode !== 'relay') return;
+  const sorted = buildRanking(state.boats);
+  const w = sorted[0];
+  if (!w) return;
+  const wFinished = !!(w.finished && w.finishTime != null);
+  resKicker.textContent = `릴레이 팀 배틀 · ${state.goal}m 최종 결과`;
+  resRank.textContent = '1위';
+  resRank.classList.remove('small');
+  resTitle.textContent = `${w.name} 우승!`;
+  resSub.textContent = wFinished
+    ? `${w.finishTime.toFixed(1)}초 완주 · 최대 호흡 ${w.maxBreath.toFixed(1)}초 유지`
+    : `${w.prog.toFixed(0)}m 최고 기록 · 최대 호흡 ${w.maxBreath.toFixed(1)}초 유지`;
+  resSummary.innerHTML =
+    summaryCellHTML('우승 거리', `${w.prog.toFixed(0)}m`) +
+    summaryCellHTML('기록', wFinished ? `${w.finishTime.toFixed(1)}초` : '미완주') +
+    summaryCellHTML('최대 호흡', `${w.maxBreath.toFixed(1)}초`);
+  resList.innerHTML = relayResultRows(sorted);
+  btnAgainLabel.textContent = '릴레이 다시 시작';
+  btnOtherLabel.textContent = '개인 · AI 대결로 전환';
+  state.modalType = 'relay-final';
+  resultModal.classList.remove('hidden');
+  updateDockHintForState();
+}
+
+function rebuildRosterInputs() {
+  ensureNames();
+  rosterGrid.innerHTML = '';
+  for (let i = 0; i < state.relay.count; i++) {
+    const label = document.createElement('label');
+    label.className = 'roster-field';
+    const span = document.createElement('span');
+    span.textContent = `${i + 1}팀`;
+    const input = document.createElement('input');
+    input.type = 'text';
+    input.maxLength = 10;
+    input.value = state.relay.names[i] || `팀 ${i + 1}`;
+    input.placeholder = `팀 ${i + 1}`;
+    input.autocomplete = 'off';
+    input.setAttribute('aria-label', `${i + 1}팀 참가자 이름`);
+    input.addEventListener('input', () => {
+      state.relay.names[i] = input.value.slice(0, 10);
+      const boat = state.boats[i];
+      if (boat) { boat.name = relayName(i); boat.shortName = boat.name; }
+      updateDockHintForState();
+      renderLeaderboard();
+    });
+    input.addEventListener('change', () => {
+      if (!input.value.trim()) {
+        input.value = `팀 ${i + 1}`;
+        state.relay.names[i] = input.value;
+        const boat = state.boats[i];
+        if (boat) { boat.name = relayName(i); boat.shortName = boat.name; }
+        updateDockHintForState();
+        renderLeaderboard();
+      }
+    });
+    input.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') input.blur(); });
+    label.appendChild(span); label.appendChild(input);
+    rosterGrid.appendChild(label);
+  }
+}
+
+/* =========================================================================
+   8. EVENTS
+   ========================================================================= */
+modeBtns.forEach((b) => b.addEventListener('click', () => { sound.uiClick(); setMode(b.dataset.mode); }));
+
+distBtns.forEach((b) => b.addEventListener('click', () => {
+  if (state.phase !== 'idle') return;
+  const d = Number(b.dataset.dist);
+  if (d === state.goal) return;
+  state.goal = d;
+  state.timeLimit = d === 200 ? 80 : 45;
+  sound.uiClick();
+  resetSession();
+  toast(d === 200 ? '200m 마라톤 · 제한 80초' : '100m 기본 코스 · 제한 45초');
+}));
+
+teamBtns.forEach((b) => b.addEventListener('click', () => {
+  if (state.phase !== 'idle') return;
+  const n = Number(b.dataset.teams);
+  if (n === state.relay.count) return;
+  state.relay.count = n;
+  ensureNames();
+  sound.uiClick();
+  resetSession();
+  if (state.rosterOpen) rebuildRosterInputs();
+}));
+
+btnRoster.addEventListener('click', () => {
+  if (state.phase !== 'idle') return;
+  sound.uiClick();
+  state.rosterOpen = !state.rosterOpen;
+  if (state.rosterOpen) rebuildRosterInputs();
+  updateDockUI();
+});
+btnRosterClose.addEventListener('click', () => {
+  state.rosterOpen = false;
+  updateDockUI();
+});
+
+btnStart.addEventListener('click', () => { requestStart(); });
+
+function startManualWind(ev) {
+  if (state.phase !== 'racing') {
+    if (state.phase === 'idle' && ev) toast('출발하기를 누른 뒤 💨 버튼을 길게 눌러 주세요');
+    return;
+  }
+  if (ev) { ev.preventDefault(); try { btnWind.setPointerCapture(ev.pointerId); } catch (e) {} }
+  state.manualHold = true;
+  btnWind.classList.add('holding');
+  haptic(8);
+  sound.whoosh(0.4);
+}
+function stopManualWind() {
+  if (!state.manualHold) return;
+  state.manualHold = false;
+  btnWind.classList.remove('holding');
+}
+btnWind.addEventListener('pointerdown', startManualWind);
+btnWind.addEventListener('pointerup', stopManualWind);
+btnWind.addEventListener('pointercancel', stopManualWind);
+btnWind.addEventListener('lostpointercapture', stopManualWind);
+btnWind.addEventListener('contextmenu', (ev) => ev.preventDefault());
+window.addEventListener('blur', stopManualWind);
+
+window.addEventListener('keydown', (ev) => {
+  const t = ev.target;
+  if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+  if (ev.code === 'Space' && !ev.repeat) {
+    if (state.phase === 'racing') { ev.preventDefault(); if (!state.manualHold) { state.manualHold = true; btnWind.classList.add('holding'); } }
+  }
+});
+window.addEventListener('keyup', (ev) => {
+  if (ev.code === 'Space') stopManualWind();
+});
+
+btnReset.addEventListener('click', () => {
+  if (state.phase === 'requesting') { /* token invalidates pending permission */ }
+  sound.uiClick();
+  resetSession();
+  toast(state.mode === 'relay' ? '릴레이를 처음부터 다시 준비합니다' : '처음 상태로 되돌렸습니다');
+});
+
+btnAgain.addEventListener('click', handleAgain);
+btnOther.addEventListener('click', handleOther);
+
+btnSfx.addEventListener('click', () => {
+  const next = !sound.enabled;
+  sound.init();
+  sound.setEnabled(next);
+  btnSfx.classList.toggle('active', next);
+  btnSfx.classList.toggle('off', !next);
+  btnSfx.textContent = next ? '🔊' : '🔇';
+  btnSfx.setAttribute('aria-pressed', next ? 'true' : 'false');
+  if (next) sound.uiClick();
+  toast(next ? '스튜디오 사운드 ON' : '스튜디오 사운드 OFF');
+});
+
+window.addEventListener('resize', () => {
+  resize();
+  draw(performance.now() / 1000, 0);
+});
+
+/* =========================================================================
+   9. TEST / DEBUG HOOK + MAIN LOOP + INIT
+   ========================================================================= */
+window.__sail = {
+  state() {
+    return {
+      phase: state.phase, mode: state.mode, goal: state.goal, timeLimit: state.timeLimit,
+      raceTime: +state.raceTime.toFixed(3), wind: +state.windLevel.toFixed(3),
+      camProg: +camProg.toFixed(2), micActive: !!mic.active, micStatus: state.micStatus,
+      micStartCalls: state.micStartCalls, micNoiseFloor: +mic.noiseFloor.toFixed(4), micWind: +mic.wind.toFixed(3),
+      modalType: state.modalType,
+      player: state.player ? {
+        prog: +state.player.prog.toFixed(2), speed: +state.player.speed.toFixed(2),
+        currentBreath: +state.player.currentBreath.toFixed(2), maxBreath: +state.player.maxBreath.toFixed(2),
+        finished: !!state.player.finished, finishTime: state.player.finishTime
+      } : null,
+      boats: state.boats.map((b) => ({
+        lane: b.lane, name: b.name, prog: +b.prog.toFixed(2), speed: +b.speed.toFixed(2),
+        finished: !!b.finished, finishTime: b.finishTime, runTime: +b.runTime.toFixed(2),
+        maxBreath: +b.maxBreath.toFixed(2), attempted: !!b.attempted, isPlayer: !!b.isPlayer
+      })),
+      relay: { count: state.relay.count, activeIndex: state.relay.activeIndex, names: state.relay.names.slice() }
+    };
+  },
+  start() { return requestStart(); },
+  wind(v) { state.simWind = (v === null || v === undefined) ? null : clamp(Number(v), 0, 1); },
+  manual(v) { state.manualHold = !!v; },
+  timeScale(v) { state.timeScale = clamp(Number(v) || 1, 0.1, 20); },
+  skipCountdown() { if (state.phase === 'countdown') state.countdownEnd = performance.now() - 1; },
+  setMode(m) { setMode(m); },
+  reset() { resetSession(); },
+  next() { if (state.modalType === 'relay-team') handleAgain(); },
+  forceFinish() { if (state.phase === 'racing') { const b = focusBoat(); if (b) b.prog = state.goal; finishRace(true); } },
+  addProgress(m) { if (state.phase === 'racing') { const b = focusBoat(); if (b) b.prog = Math.min(state.goal, b.prog + Number(m || 0)); } }
+};
+
+let lastFrame = performance.now();
+function frame(now) {
+  const rawDt = Math.min(0.05, Math.max(0.001, (now - lastFrame) / 1000));
+  lastFrame = now;
+  if (state.phase === 'countdown') updateCountdown(now);
+  if (mic.active && (state.phase === 'countdown' || state.phase === 'racing')) mic.update(rawDt);
+  if (state.phase === 'racing') updateRace(rawDt * state.timeScale);
+  if (state.goHideAt && now >= state.goHideAt && state.phase !== 'countdown') { hideCountdown(); state.goHideAt = 0; }
+  updateHUD(false);
+  if (state.mode === 'relay' && now - state.lastLbAt > 110) { state.lastLbAt = now; renderLeaderboard(); }
+  draw(now / 1000, rawDt);
+  requestAnimationFrame(frame);
+}
+
+function init() {
+  buildSceneSeeds();
+  ensureNames();
+  buildSoloBoats();
+  resize();
+  updateDockUI();
+  updateDockHintForState();
+  updateHUD(true);
+  renderLeaderboard();
+  draw(performance.now() / 1000, 0);
+  lastFrame = performance.now();
+  requestAnimationFrame(frame);
+}
+init();
+
+</script>
+</body>
+</html>
