@@ -5,14 +5,24 @@
         Works across tabs / windows on the SAME device with zero setup.
      2) FIREBASE LIVE — Realtime Database REST (PATCH/PUT/POST) + REST SSE
         streaming (EventSource, polling fallback). Config comes from the
-        `?fb=` share param on a join URL, or localStorage `eeunspeech_firebase_config`.
+        `?fb=` share param on a join URL, localStorage `eeunspeech_firebase_config`,
+        or the built-in DEFAULT_FIREBASE_CONFIG (so `?room=XXXX` alone is enough
+        for every phone to join the same real-time room).
    Strictly opt-in: tools activate only when the URL has `?room=XXXX`.
    ========================================================================== */
 (function (global) {
   'use strict';
 
   var FIREBASE_KEY = 'eeunspeech_firebase_config';
+  var FIREBASE_OFF_KEY = 'eeunspeech_firebase_off';
   var ROOM_RE = /^\d{4}$/;
+  /* Built-in public Firebase Realtime Database (client config only — never a secret).
+     Instructor control room and every ?room=XXXX phone connect here by default;
+     `?fb=` on a join URL or a saved localStorage config still overrides it. */
+  var DEFAULT_FIREBASE_CONFIG = {
+    databaseURL: 'https://realtime-database-3f3ce-default-rtdb.asia-southeast1.firebasedatabase.app',
+    projectId: 'realtime-database-3f3ce'
+  };
 
   /* ---------- module registry (9 interactive tools) ---------- */
   /* label = 원제목(main) · sub = AI시대 부제 · short = 관제판 카드용 축약 태그 */
@@ -89,20 +99,35 @@
     if (c.projectId) out.projectId = String(c.projectId).slice(0, 80);
     return out;
   }
+  function getDefaultFirebaseConfig() {
+    var c = cleanConfig(DEFAULT_FIREBASE_CONFIG);
+    return c ? { databaseURL: c.databaseURL, projectId: c.projectId || DEFAULT_FIREBASE_CONFIG.projectId } : null;
+  }
+  function isDefaultConfig(cfg) {
+    var c = cleanConfig(cfg);
+    var d = getDefaultFirebaseConfig();
+    return !!(c && d && c.databaseURL === d.databaseURL);
+  }
+  function isFirebaseOff() {
+    try { return localStorage.getItem(FIREBASE_OFF_KEY) === '1'; } catch (e) { return false; }
+  }
   function getFirebaseConfig() {
     try {
+      if (isFirebaseOff()) return null;            /* instructor explicitly returned to LOCAL DEMO */
       var raw = localStorage.getItem(FIREBASE_KEY);
-      if (!raw) return null;
-      return cleanConfig(JSON.parse(raw));
-    } catch (e) { return null; }
+      if (raw) { var saved = cleanConfig(JSON.parse(raw)); if (saved) return saved; }
+    } catch (e) {}
+    return getDefaultFirebaseConfig();             /* zero-setup default: Firebase LIVE */
   }
   function saveFirebaseConfig(cfg) {
     var c = cleanConfig(cfg);
     if (!c) return null;
-    try { localStorage.setItem(FIREBASE_KEY, JSON.stringify(c)); } catch (e) {}
+    try { localStorage.setItem(FIREBASE_KEY, JSON.stringify(c)); localStorage.removeItem(FIREBASE_OFF_KEY); } catch (e) {}
     return c;
   }
-  function clearFirebaseConfig() { try { localStorage.removeItem(FIREBASE_KEY); } catch (e) {} }
+  function clearFirebaseConfig() {
+    try { localStorage.removeItem(FIREBASE_KEY); localStorage.setItem(FIREBASE_OFF_KEY, '1'); } catch (e) {}
+  }
   function b64urlEncode(str) {
     var b = btoa(unescape(encodeURIComponent(String(str))));
     return b.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
@@ -157,7 +182,7 @@
   function joinUrl(room, slug, cfg) {
     var info = MODULE_BY_SLUG[slug] || MODULE_BY_SLUG.index;
     var u = suiteRoot() + info.path + '?room=' + encodeURIComponent(room);
-    if (cfg) { var e = encodeConfig(cfg); if (e) u += '&fb=' + e; }
+    if (cfg && !isDefaultConfig(cfg)) { var e = encodeConfig(cfg); if (e) u += '&fb=' + e; }
     return u;
   }
   function moduleRelHref(targetSlug, fromSlug, room, cfg) {
@@ -166,7 +191,7 @@
     var pfx = fromSlug === 'index' ? './' : '../';
     var p = targetSlug === 'index' ? '' : info.path;
     var u = pfx + p + '?room=' + encodeURIComponent(room);
-    if (cfg) { var e = encodeConfig(cfg); if (e) u += '&fb=' + e; }
+    if (cfg && !isDefaultConfig(cfg)) { var e = encodeConfig(cfg); if (e) u += '&fb=' + e; }
     return u;
   }
 
@@ -217,6 +242,10 @@
     var root = db + '/rooms/' + encodeURIComponent(room);
     var onmsg = null, closed = false, es = null, pollTimer = null, connectedFlag = false;
     var seen = {}, seenCount = 0;
+    /* Firebase REST streaming sends `patch` events with ONLY the changed fields
+       (delta). Cache the latest full state of each participant and merge deltas
+       so a name/score change never wipes the other fields. */
+    var partCache = {};
 
     function url(sub) { return root + (sub ? '/' + sub : '') + '.json'; }
     function emit(msg) {
@@ -229,9 +258,13 @@
       }
       if (onmsg) onmsg(msg);
     }
-    function applyOneParticipant(id, d) {
+    function applyOneParticipant(id, d, full) {
       if (!d || typeof d !== 'object') return;
-      emit({ kind: 'STATE', from: id, id: id, ts: d.ts || 0, state: d, mid: 'st-' + id + '-' + (d.ts || 0) });
+      var merged = {}, k;
+      if (!full && partCache[id]) { for (k in partCache[id]) merged[k] = partCache[id][k]; }
+      for (k in d) merged[k] = d[k];
+      partCache[id] = merged;
+      emit({ kind: 'STATE', from: id, id: id, ts: merged.ts || 0, state: merged, mid: 'st-' + id + '-' + (merged.ts || 0) });
     }
     function applyOneCmd(key, d) {
       if (!d || typeof d !== 'object' || !d.cmd) return;
@@ -242,7 +275,8 @@
       if (path === '/' || path === '') {
         if (data && typeof data === 'object') {
           var ps = data.participants || {};
-          for (var id in ps) applyOneParticipant(id, ps[id]);
+          for (var gone in partCache) { if (!ps[gone]) delete partCache[gone]; }
+          for (var id in ps) applyOneParticipant(id, ps[id], true);
           if (data.spotlight) emit({ kind: 'SPOTLIGHT', from: 'host', id: data.spotlight.id || null, ts: data.spotlight.ts || 0, mid: 'sp-' + (data.spotlight.ts || 0) + '-' + (data.spotlight.id || 'none') });
           var cm = data.cmd || {};
           for (var k in cm) applyOneCmd(k, cm[k]);
@@ -251,7 +285,17 @@
         return;
       }
       var m = path.match(/^\/participants\/([^\/]+)$/);
-      if (m) { applyOneParticipant(decodeURIComponent(m[1]), data); return; }
+      if (m) { applyOneParticipant(decodeURIComponent(m[1]), data, false); return; }
+      if (/^\/participants\/[^\/]+\//.test(path)) {
+        var pm = path.match(/^\/participants\/([^\/]+)\/([^\/]+)$/);
+        if (pm) {
+          var pid = decodeURIComponent(pm[1]);
+          if (!partCache[pid]) partCache[pid] = {};
+          partCache[pid][pm[2]] = data;
+          applyOneParticipant(pid, {}, false);
+        }
+        return;
+      }
       if (/^\/spotlight$/.test(path)) {
         if (data) emit({ kind: 'SPOTLIGHT', from: 'host', id: data.id || null, ts: data.ts || 0, mid: 'sp-' + (data.ts || 0) + '-' + (data.id || 'none') });
         else emit({ kind: 'SPOTLIGHT', from: 'host', id: null, ts: Date.now(), mid: 'sp-none-' + Date.now() });
@@ -510,14 +554,26 @@
       }
     },
     'index': {
-      question: function () { return '숨결 배달부 — “후~” 불어 열기구를 띄우는 호흡 미로'; },
+      question: function () {
+        var pb = qs('#progressBar');
+        var prog = pb ? parseFloat(pb.style.width) : NaN;
+        var base = '숨결 배달부 — “후~” 불어 열기구를 띄우는 호흡 미로';
+        if (isFinite(prog) && prog > 0) return '숨결 배달부 · 미로 진행 ' + Math.max(0, Math.min(100, Math.round(prog))) + '%';
+        return base;
+      },
       status: function () {
         var so = qs('#startOverlay'), ro = qs('#resultOverlay');
         if (ro && !ro.classList.contains('hidden')) return 'done';
         if (so && so.classList.contains('hidden')) return 'live';
         return 'waiting';
       },
-      metrics: function () { return { timerSec: parseTime(elTxt(qs('#timeVal'))), score: null }; },
+      metrics: function () {
+        var ro = qs('#resultOverlay'), hud = qs('#hud');
+        var score = null;
+        if (ro && !ro.classList.contains('hidden')) score = parseNum(elTxt(qs('#resultScore')));   /* 최종 안전도 % */
+        else if (hud && !hud.classList.contains('hidden')) score = parseNum(elTxt(qs('#safetyVal'))); /* 실시간 안전도 % */
+        return { timerSec: parseTime(elTxt(qs('#timeVal'))), score: score };
+      },
       exec: function (cmd) {
         if (cmd === 'START') { var so = qs('#startOverlay'); if (so && !so.classList.contains('hidden')) return clickSel('#startBtn'); return false; }
         if (cmd === 'STOP') return clickSel('#quitBtn');
@@ -547,32 +603,48 @@
 
   /* ---------- mic RMS probe: real analyser on non-SR tools, activity energy on SR tools ---------- */
   function createRmsProbe() {
-    var ac = null, an = null, buf = null, failed = false;
-    function ensure() {
-      if (ac) return true;
+    var ac = null, an = null, buf = null, failed = false, srcStream = null;
+    function ensure(s) {
+      if (an && srcStream === s) {
+        if (ac && ac.state === 'suspended') { try { ac.resume(); } catch (e) {} }
+        return true;
+      }
       if (failed) return false;
-      var s = global.__sharedMicStream;
-      if (!s) { failed = true; return false; }
       try {
         var AC = global.AudioContext || global.webkitAudioContext;
         if (!AC) { failed = true; return false; }
-        ac = new AC();
+        if (!ac) ac = new AC();
+        if (ac.state === 'suspended') { try { ac.resume(); } catch (e) {} }
         var src = ac.createMediaStreamSource(s);
         an = ac.createAnalyser(); an.fftSize = 512;
         src.connect(an);
         buf = new Uint8Array(an.fftSize);
+        srcStream = s;
         return true;
-      } catch (e) { failed = true; ac = null; return false; }
+      } catch (e) { failed = true; an = null; buf = null; srcStream = null; return false; }
     }
     return function measure(live, sinceTextMs) {
-      if (global.__sharedMicStream && !failed && ensure()) {
+      /* 1) The page's own meter (e.g. 숨결 배달부 #gaugeFill, MicLevel) already reads the one
+         MediaStream source; Chromium feeds a stream track to a single analyser, so reuse it. */
+      var gf = qs('#gaugeFill');
+      if (gf && gf.style && gf.style.width && isShown(gf)) {
+        var wv = parseFloat(gf.style.width);
+        if (isFinite(wv)) return Math.max(0, Math.min(100, Math.round(wv)));
+      }
+      var ML = global.MicLevel;
+      if (ML && typeof ML.level === 'function') {
+        try { if (!ML.isActive || ML.isActive()) { var lv = Number(ML.level()) || 0; return Math.max(0, Math.min(100, Math.round(lv * 100 * 3.2))); } } catch (e) {}
+      }
+      /* 2) mic may be granted later (e.g. 숨결 배달부 grants it on Start) — wait for the stream instead of failing once */
+      var stream = global.__sharedMicStream;
+      if (stream && ensure(stream)) {
         try {
           an.getByteTimeDomainData(buf);
           var sum = 0;
           for (var i = 0; i < buf.length; i++) { var d = (buf[i] - 128) / 128; sum += d * d; }
           var rms = Math.sqrt(sum / buf.length);
           return Math.max(0, Math.min(100, Math.round(rms * 100 * 3.2)));
-        } catch (e) { failed = true; }
+        } catch (e) { failed = true; an = null; buf = null; srcStream = null; }
       }
       if (!live) return 0;
       /* SR tools hold no gUM stream: derive a smooth activity level from recognition events */
@@ -598,6 +670,8 @@
       '.ls-chip.onair{border-color:rgba(229,62,62,.6);color:#ffd7dc;background:rgba(229,62,62,.18);}' +
       '.ls-chip.onair i{background:#E53E3E;box-shadow:0 0 10px #E53E3E;animation:lsBlink .9s ease-in-out infinite;}' +
       '.ls-chip-fixed{position:fixed;left:50%;transform:translateX(-50%);bottom:max(12px,env(safe-area-inset-bottom));z-index:76;}' +
+      /* 숨결 배달부: 하단 호흡 게이지가 떠 있는 동안에는 ROOM 칩과 겹치지 않게 게이지를 살짝 올림 */
+      'body:has(#lsChip.ls-chip-fixed) #controlsBar{bottom:calc(max(12px, env(safe-area-inset-bottom)) + 38px) !important;}' +
       '@keyframes lsBlink{0%,100%{opacity:1}50%{opacity:.3}}' +
       '@media (max-width:540px){.ls-chip .ls-s{display:none}}' +
       '.ls-switch{position:fixed;left:50%;top:max(10px,env(safe-area-inset-top));transform:translateX(-50%);z-index:96;display:flex;align-items:center;gap:10px;' +
@@ -730,8 +804,11 @@
     clip: clip,
     esc: esc,
     moduleFromPath: moduleFromPath,
+    DEFAULT_FIREBASE_CONFIG: DEFAULT_FIREBASE_CONFIG,
     normalizeDbUrl: normalizeDbUrl,
     cleanConfig: cleanConfig,
+    getDefaultFirebaseConfig: getDefaultFirebaseConfig,
+    isDefaultConfig: isDefaultConfig,
     getFirebaseConfig: getFirebaseConfig,
     saveFirebaseConfig: saveFirebaseConfig,
     clearFirebaseConfig: clearFirebaseConfig,

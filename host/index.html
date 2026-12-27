@@ -809,7 +809,7 @@ body.host-body{--maxw:1320px; padding-bottom:max(28px, env(safe-area-inset-botto
   </section>
 
   <p class="hx-foot">
-    LOCAL DEMO 모드는 이 브라우저의 탭·창끼리만 동기화됩니다 · 여러 대의 스마트폰을 연결하려면 <b>실시간 서버 연결(Firebase)</b>을 설정하세요<br>
+    기본 연결: <b>FIREBASE LIVE</b> — 참가자는 <b>?room=방코드</b> 링크만 열면 서로 다른 스마트폰이 실시간으로 이 관제판에 나타납니다 · 서버를 바꾸거나 로컬 데모로 되돌리려면 <b>실시간 서버 연결</b>을 누르세요<br>
     eeunspeechLab · INSTRUCTOR CONTROL ROOM — 광고·추적 없음, 저장한 서버 설정은 이 기기에만 남습니다
   </p>
 </main>
@@ -817,7 +817,7 @@ body.host-body{--maxw:1320px; padding-bottom:max(28px, env(safe-area-inset-botto
 <div class="modal" id="fbModal" hidden role="dialog" aria-modal="true" aria-labelledby="fbTitle">
   <div class="modal-card fb-card">
     <h2 id="fbTitle">실시간 서버 연결 · Firebase Realtime Database</h2>
-    <p class="modal-desc">연결하면 서로 다른 스마트폰 30~100대가 같은 방 코드로 실시간 동기화됩니다. 공개 URL만 입력하면 되고, 3분이면 무료로 만들 수 있습니다.</p>
+    <p class="modal-desc">연결하면 서로 다른 스마트폰 30~100대가 같은 방 코드로 실시간 동기화됩니다. <b>기본 내장 서버</b>가 자동으로 연결되어 있어 보통은 설정 없이 바로 사용할 수 있고, 다른 Firebase 프로젝트의 공개 URL로 바꾸려면 아래에 입력하세요.</p>
     <ol class="fb-steps">
       <li><b>console.firebase.google.com</b> → 새 프로젝트 만들기 → 빌드 → <b>Realtime Database</b> → 데이터베이스 만들기</li>
       <li>위치를 고르고 보안 규칙은 <b>‘테스트 모드’</b>로 시작합니다. (수업 후에는 규칙을 잠그거나 데이터베이스를 삭제하세요)</li>
@@ -828,7 +828,7 @@ body.host-body{--maxw:1320px; padding-bottom:max(28px, env(safe-area-inset-botto
     <label class="field-label" for="fbProject">프로젝트 ID (선택)</label>
     <input id="fbProject" class="text-input" type="text" autocomplete="off" spellcheck="false" placeholder="예: my-speech-class" />
     <div id="fbStatus" class="notice-soft" hidden role="status"></div>
-    <p class="fb-note">비밀번호·Database Secret은 넣지 마세요. 이 URL은 공개 설정으로, 저장 후 참가자 링크(?fb=…)에 자동으로 포함됩니다. 설정은 이 기기 브라우저에만 저장됩니다.</p>
+    <p class="fb-note">비밀번호·Database Secret은 넣지 마세요. 이 URL은 공개 설정으로, 다른 서버로 바꾼 경우에만 참가자 링크(?fb=…)에 자동으로 포함됩니다. 기본 내장 서버일 때 참가자 링크는 <b>?room=방코드</b>만 들어갑니다. 설정은 이 기기 브라우저에만 저장됩니다.</p>
     <div class="fb-actions">
       <button id="fbTest" class="btn ghost" type="button">연결 테스트</button>
       <button id="fbSave" class="btn primary" type="button">저장하고 실시간 연결</button>
@@ -858,7 +858,7 @@ body.host-body{--maxw:1320px; padding-bottom:max(28px, env(safe-area-inset-botto
   var state = {
     room: ROOM_RE.test(Q.room || '') ? Q.room : LS.genRoom(),
     joinSlug: LS.MODULES[0].slug,
-    cfg: LS.getFirebaseConfig(),
+    cfg: LS.resolveConfig(Q),
     spotlightId: null,
     participants: {},
     demoOn: false,
@@ -905,7 +905,7 @@ body.host-body{--maxw:1320px; padding-bottom:max(28px, env(safe-area-inset-botto
   function joinUrlNow() { return LS.joinUrl(state.room, state.joinSlug, state.cfg); }
   function spotlightUrlNow() {
     var u = '../spotlight/?room=' + encodeURIComponent(state.room);
-    if (state.cfg) { var enc = LS.encodeConfig(state.cfg); if (enc) u += '&fb=' + enc; }
+    if (state.cfg && !LS.isDefaultConfig(state.cfg)) { var enc = LS.encodeConfig(state.cfg); if (enc) u += '&fb=' + enc; }
     return u;
   }
 
@@ -929,6 +929,8 @@ body.host-body{--maxw:1320px; padding-bottom:max(28px, env(safe-area-inset-botto
     if (msg.kind === 'STATE') {
       var st = msg.state || msg;
       if (!st || !st.id) return;
+      /* Firebase keeps the last state of a room; ignore entries left over from an earlier session */
+      if (st.ts && Date.now() - Number(st.ts) > 60000) return;
       var id = String(st.id);
       state.participants[id] = {
         id: id,
@@ -998,6 +1000,7 @@ body.host-body{--maxw:1320px; padding-bottom:max(28px, env(safe-area-inset-botto
     p.textContent = '';
     p.appendChild(el('i'));
     p.appendChild(el('span', null, fb ? 'FIREBASE LIVE · 다중 기기 실시간' : 'LOCAL DEMO · 같은 기기 탭 동기화'));
+    p.title = fb ? ('실시간 서버: ' + state.cfg.databaseURL + (LS.isDefaultConfig(state.cfg) ? ' (기본 연결)' : '')) : '같은 기기 탭끼리만 동기화';
     var demoBtn = $('addDemo');
     demoBtn.disabled = fb;
     demoBtn.title = fb ? '데모 미리보기는 LOCAL DEMO 모드에서만 동작합니다' : '연출용 데모 참가자 3명을 추가합니다';
