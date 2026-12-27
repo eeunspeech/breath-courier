@@ -1453,15 +1453,346 @@ var StudioAudio = (function () {
   function isSkipChar(ch) {
     return /[\s.,!?;:'"·…~()\-—“”‘’\[\]{}<>\/\\|]/.test(ch);
   }
-  function normalizeWithMap(text) {
-    var norm = '', map = [];
-    for (var i = 0; i < text.length; i++) {
-      var ch = text.charAt(i);
-      if (isSkipChar(ch)) { map.push(-1); continue; }
-      norm += ch.toLowerCase();
-      map.push(norm.length - 1);
+  /* =========================================================
+     2) Text diff — 한국어 숫자·기호 정규화 + char level Levenshtein alignment
+        (2026-12-27) 목표 문장과 음성 인식 결과를 같은 "규범형(norm)"으로 바꿔 비교한다.
+        - 화면 표시 문장(text)은 절대 바꾸지 않는다. 비교 스트림만 정규화한다.
+        - 565조 ↔ 오백육십오조 → "565조" / 3.2% ↔ 삼 점 이 퍼센트 → "3.2퍼센트" / 2시 ↔ 두 시 → "2시"
+        - 기호: % → 퍼센트, ℃·°C → 도, ㎞·km → 킬로미터, kg → 킬로그램, $ → 달러, ₩ → 원 …
+        - 쉼표 숫자 1,250 → 1250 / 잘못 읽은 숫자(564조·3.5%·세 시)는 다른 글자로 남아 그대로 감점.
+     ========================================================= */
+  var KO_SINO_DIG = { '영': 0, '일': 1, '이': 2, '삼': 3, '사': 4, '오': 5, '육': 6, '칠': 7, '팔': 8, '구': 9 };
+  var KO_SINO_SMALL = { '십': 10, '백': 100, '천': 1000 };
+  var KO_SINO_BIG = { '만': 10000, '억': 100000000, '조': 1000000000000 };
+  var KO_NATIVE_TENS = [['스물', 20], ['스무', 20], ['서른', 30], ['마흔', 40], ['쉰', 50], ['예순', 60], ['일흔', 70], ['여든', 80], ['아흔', 90], ['열', 10]];
+  var KO_NATIVE_ONES = [['하나', 1], ['한', 1], ['둘', 2], ['두', 2], ['셋', 3], ['세', 3], ['넷', 4], ['네', 4], ['다섯', 5], ['여섯', 6], ['일곱', 7], ['여덟', 8], ['아홉', 9]];
+  var KO_NATIVE_DETERS = { '한': 1, '두': 1, '세': 1, '네': 1 };
+  var KO_NATIVE_UNITS = ['시간', '사람', '마리', '켤레', '가지', '송이', '그릇', '조각', '군데', '봉지', '방울', '접시', '자루', '차례', '나이', '살', '시', '개', '명', '번', '권', '병', '대', '곳', '잔', '장', '벌', '달', '해', '날', '끼', '통', '알', '채', '쌍', '포기', '마디', '걸음', '주', '회', '곡', '편', '쪽', '줄', '컵', '척', '필', '족', '손', '냥', '돈', '푼', '배', '번째'];
+  var KO_TAIL_UNITS = ['킬로그램', '킬로미터', '센티미터', '밀리미터', '밀리리터', '퍼센트', '포인트', '그램', '리터', '달러', '유로', '위안', '시간', '사람', '마리', '켤레', '가지', '송이', '그릇', '조각', '군데', '봉지', '방울', '접시', '자루', '차례', '나이', '학년', '개월', '년도', '주년', '세기', '짜리', '번째', '정도', '가량', '섭씨', '화씨', '칼로리', '헥타르', '와트', '볼트', '암페어', '년', '월', '일', '분', '초', '층', '호', '등', '원', '엔', '톤', '배', '점', '도', '씨', '개', '명', '번', '살', '권', '병', '대', '곳', '잔', '장', '벌', '시', '프로', '명'];
+  var KO_TAIL_PARTICLES = ['입니다', '이에요', '예요', '이다', '이고', '이며', '이면', '이지만', '이면서', '이므로', '이라고', '이라는', '이라도', '이라서', '이란', '이야', '이지', '이든', '이든지', '인지', '인가', '이랑', '이나', '이나마', '에서', '에게', '한테', '으로', '까지', '부터', '마다', '처럼', '보다', '만큼', '하고', '밖에', '조차', '마저', '커녕', '치고', '으로는', '에서는', '에도', '에만', '까지는', '부터는', '넘게', '넘는', '은', '는', '가', '을', '를', '의', '에', '로', '도', '만', '쯤', '씩', '째', '랑', '반', '여'];
+  var KO_UNIT_SYMBOLS = { '%': '퍼센트', '％': '퍼센트', '℃': '도', '㎞': '킬로미터', '㎏': '킬로그램', '㎝': '센티미터', '㎜': '밀리미터', '㎖': '밀리리터', '㎡': '제곱미터', 'ℓ': '리터', '㎥': '세제곱미터', '㏄': '씨씨', '㎉': '킬로칼로리', '$': '달러', '＄': '달러', '₩': '원', '￦': '원', '¥': '엔', '￥': '엔', '€': '유로' };
+  var KO_ASCII_UNITS = { km: '킬로미터', kg: '킬로그램', cm: '센티미터', mm: '밀리미터', ml: '밀리리터', mL: '밀리리터', m: '미터', g: '그램', l: '리터', L: '리터', t: '톤' };
+  var KO_PREFIX_CURRENCY = { '$': '달러', '＄': '달러', '₩': '원', '￦': '원', '¥': '엔', '￥': '엔', '€': '유로' };
+  var KO_BI0 = BigInt(0), KO_BI1 = BigInt(1), KO_BI10 = BigInt(10);
+  var KO_BI_MAN = BigInt(10000), KO_BI_EOK = BigInt(100000000), KO_BI_JO = BigInt(1000000000000);
+
+  function koHas(obj, k) { return Object.prototype.hasOwnProperty.call(obj, k); }
+  function koStartsWithAny(text, idx, list) {
+    for (var i = 0; i < list.length; i++) if (list[i] && text.substr(idx, list[i].length) === list[i]) return list[i];
+    return '';
+  }
+  function koSkipSpaces(text, j) { while (j < text.length && text.charAt(j) === ' ') j++; return j; }
+  function koPrevNonSpace(text, p) { var k = p - 1; while (k >= 0 && text.charAt(k) === ' ') k--; return k >= 0 ? text.charAt(k) : ''; }
+
+  function koFmtValue(v) {
+    var neg = v < KO_BI0; if (neg) v = -v;
+    var out = '';
+    var jo = v / KO_BI_JO; v = v % KO_BI_JO;
+    var eok = v / KO_BI_EOK; v = v % KO_BI_EOK;
+    var man = v / KO_BI_MAN; v = v % KO_BI_MAN;
+    if (jo > KO_BI0) out += jo.toString() + '조';
+    if (eok > KO_BI0) out += eok.toString() + '억';
+    if (man > KO_BI0) out += man.toString() + '만';
+    if (v > KO_BI0) out += v.toString();
+    if (!out) out = '0';
+    return (neg ? '-' : '') + out;
+  }
+
+  function koUnitSymbolAt(text, idx, afterNum) {
+    var ch = text.charAt(idx);
+    if (koHas(KO_UNIT_SYMBOLS, ch)) return { out: KO_UNIT_SYMBOLS[ch], len: 1 };
+    if (ch === '°') {
+      var nx = text.charAt(idx + 1);
+      if (nx === 'C' || nx === 'c') return { out: '도', len: 2 };
+      return { out: '도', len: 1 };
     }
-    return { norm: norm, map: map };
+    if (afterNum && /[A-Za-z]/.test(ch)) {
+      var m = /^(km|kg|cm|mm|ml|mL|m|g|l|L|t)(?![A-Za-z])/.exec(text.slice(idx));
+      if (m && koHas(KO_ASCII_UNITS, m[1])) return { out: KO_ASCII_UNITS[m[1]], len: m[1].length };
+    }
+    return null;
+  }
+
+  function koIsNumTail(text, idx) {
+    if (idx >= text.length) return true;
+    var ch = text.charAt(idx);
+    if (isSkipChar(ch)) return true;
+    if (koStartsWithAny(text, idx, KO_TAIL_UNITS)) return true;
+    if (koStartsWithAny(text, idx, KO_TAIL_PARTICLES)) return true;
+    return false;
+  }
+  function koNumSuffixOk(text, idx, strong) {
+    if (idx >= text.length) return true;
+    var ch = text.charAt(idx);
+    if (koUnitSymbolAt(text, idx, true)) return true;
+    if (isSkipChar(ch)) {
+      if (strong) return true;
+      var k = koSkipSpaces(text, idx);
+      if (k >= text.length) return true;
+      var c2 = text.charAt(k);
+      if (isSkipChar(c2)) return true;
+      return koIsNumTail(text, k);
+    }
+    return koIsNumTail(text, idx);
+  }
+  function koPrevBoundary(text, p) {
+    if (p <= 0) return true;
+    var prev = text.charAt(p - 1);
+    if (prev === '제') return true;
+    return isSkipChar(prev);
+  }
+
+  function koAtomAt(text, j) {
+    if (j >= text.length) return null;
+    var ch = text.charAt(j);
+    if (ch >= '0' && ch <= '9') {
+      var m = /^(?:\d{1,3}(?:,\d{3})+|\d+)/.exec(text.slice(j));
+      var raw = m[0].replace(/,/g, '');
+      return { kind: 'num', arabic: true, raw: raw, zero: false, val: BigInt(raw), len: m[0].length, ch: ch };
+    }
+    if (koHas(KO_SINO_DIG, ch)) return { kind: 'num', arabic: false, val: BigInt(KO_SINO_DIG[ch]), zero: false, len: 1, ch: ch };
+    if (ch === '공') return { kind: 'num', arabic: false, zero: true, val: KO_BI0, len: 1, ch: ch };
+    if (koHas(KO_SINO_SMALL, ch)) return { kind: 'small', val: BigInt(KO_SINO_SMALL[ch]), len: 1, ch: ch };
+    if (koHas(KO_SINO_BIG, ch)) return { kind: 'big', val: BigInt(KO_SINO_BIG[ch]), len: 1, ch: ch };
+    return null;
+  }
+  function koReadAtoms(text, p) {
+    var atoms = [], j = p, lastEnd = p, guard = 0;
+    while (j < text.length && guard++ < 80) {
+      var a = koAtomAt(text, j);
+      if (!a) {
+        if (text.charAt(j) === ' ') {
+          var k = koSkipSpaces(text, j);
+          if (koAtomAt(text, k)) { j = k; continue; }
+        }
+        break;
+      }
+      a.start = j; a.end = j + a.len;
+      atoms.push(a); lastEnd = a.end; j = a.end;
+    }
+    return { atoms: atoms, end: lastEnd };
+  }
+  function koEvalAtoms(atoms) {
+    var result = KO_BI0, section = KO_BI0, pending = null, used = 0, hasUnit = false;
+    for (var i = 0; i < atoms.length; i++) {
+      var a = atoms[i];
+      if (a.kind === 'num') {
+        if (a.zero) break;
+        if (pending !== null) break;
+        pending = a.val; used++;
+      } else if (a.kind === 'small') {
+        if (pending === null) pending = KO_BI1;
+        else if (pending >= KO_BI10) break;
+        section += pending * a.val; pending = null; used++; hasUnit = true;
+      } else {
+        var coeff = section + (pending === null ? (section === KO_BI0 ? KO_BI1 : KO_BI0) : pending);
+        result += coeff * a.val; section = KO_BI0; pending = null; used++; hasUnit = true;
+      }
+    }
+    result += section + (pending === null ? KO_BI0 : pending);
+    return { used: used, value: result, hasUnit: hasUnit };
+  }
+
+  function koMatchNativeOnes(text, k) {
+    var i, o;
+    for (i = 0; i < KO_NATIVE_ONES.length; i++) {
+      o = KO_NATIVE_ONES[i];
+      if (text.substr(k, o[0].length) === o[0]) return { val: o[1], len: o[0].length };
+    }
+    return null;
+  }
+  function koMatchNativeToken(text, j) {
+    var i, t, o, val = -1, k = j, spaced = false;
+    for (i = 0; i < KO_NATIVE_TENS.length; i++) {
+      t = KO_NATIVE_TENS[i];
+      if (text.substr(k, t[0].length) === t[0]) { val = t[1]; k += t[0].length; break; }
+    }
+    o = koMatchNativeOnes(text, k);
+    if (o) { val = (val < 0 ? o.val : val + o.val); k += o.len; }
+    else if (val >= 0) {
+      /* '열 두 시'처럼 십 단위와 일 단위 사이에 띄어쓴 경우 (뒤에 단위가 올 때만 인정) */
+      var sp = koSkipSpaces(text, k);
+      if (sp > k) { var o2 = koMatchNativeOnes(text, sp); if (o2) { val = val + o2.val; k = sp + o2.len; spaced = true; } }
+    }
+    if (val < 0) return null;
+    return { value: val, end: k, token: text.slice(j, k), spaced: spaced, det: !spaced && k === j + 1 && koHas(KO_NATIVE_DETERS, text.charAt(j)) };
+  }
+  function koTryNative(text, p) {
+    if (!koPrevBoundary(text, p)) return null;
+    var tok = koMatchNativeToken(text, p);
+    if (!tok || tok.value < 1) return null;
+    var k = koSkipSpaces(text, tok.end);
+    var unit = koStartsWithAny(text, k, KO_NATIVE_UNITS);
+    if (unit) {
+      var after = k + unit.length;
+      if (koIsNumTail(text, after)) return { end: tok.end, out: String(tok.value) };
+      return null;
+    }
+    /* 관형사형(한·두·세·네)·띄어쓴 십+일 단위는 단위가 꼭 있어야 하고, 홀로 쓰인 수사(하나·둘·다섯·스물…)는 단어 경계면 숫자로 */
+    if (!tok.det && !tok.spaced && tok.token.length >= 2 && koIsNumTail(text, tok.end)) return { end: tok.end, out: String(tok.value) };
+    return null;
+  }
+
+  function koTrySino(text, p) {
+    var res = koReadAtoms(text, p);
+    var atoms = res.atoms;
+    if (!atoms.length) return null;
+    var end = res.end, i;
+    /* --- 소수: 삼 점 이 / 3.2 --- */
+    var k = koSkipSpaces(text, end);
+    if (text.charAt(k) === '점' && !atoms[0].arabic) {
+      var k2 = koSkipSpaces(text, k + 1);
+      var fc = text.charAt(k2);
+      if (fc && (koHas(KO_SINO_DIG, fc) || fc === '공')) {
+        var evd = koEvalAtoms(atoms), intVal = null;
+        if (atoms.length === 1 && atoms[0].zero) intVal = KO_BI0;
+        else if (evd.used === atoms.length) intVal = evd.value;
+        if (intVal !== null) {
+          var frac = '', j = k2, guard = 0;
+          while (j < text.length && guard++ < 12) {
+            var c = text.charAt(j), dv = null;
+            if (koHas(KO_SINO_DIG, c)) dv = KO_SINO_DIG[c];
+            else if (c === '공') dv = 0;
+            if (dv === null) {
+              if (c === ' ') {
+                var mm = koSkipSpaces(text, j), c2 = text.charAt(mm), dv2 = null;
+                if (koHas(KO_SINO_DIG, c2)) dv2 = KO_SINO_DIG[c2]; else if (c2 === '공') dv2 = 0;
+                if (dv2 !== null) { j = mm; continue; }
+              }
+              break;
+            }
+            frac += String(dv); j++;
+          }
+          if (frac && koNumSuffixOk(text, j, true)) return { end: j, out: koFmtValue(intVal) + '.' + frac };
+        }
+      }
+    }
+    if (text.charAt(end) === '.' && /[0-9]/.test(text.charAt(end + 1) || '')) {
+      var evd2 = koEvalAtoms(atoms), intVal2 = null;
+      if (atoms.length === 1 && atoms[0].zero) intVal2 = KO_BI0;
+      else if (evd2.used === atoms.length) intVal2 = evd2.value;
+      if (intVal2 !== null) {
+        var fm = /^[0-9]+/.exec(text.slice(end + 1));
+        var fend = end + 1 + fm[0].length;
+        if (koNumSuffixOk(text, fend, true)) return { end: fend, out: koFmtValue(intVal2) + '.' + fm[0] };
+      }
+    }
+    /* --- 단위 포함 여부 확인 --- */
+    var hasUnit = false, anyZero = false, allSyll = true;
+    for (i = 0; i < atoms.length; i++) {
+      if (atoms[i].kind !== 'num') hasUnit = true;
+      if (atoms[i].kind === 'num' && atoms[i].zero) anyZero = true;
+      if (atoms[i].kind === 'num' && atoms[i].arabic) allSyll = false;
+    }
+    if (!hasUnit) {
+      if (allSyll) {
+        if (atoms.length === 1) {
+          if (anyZero) return null;
+          if (!koNumSuffixOk(text, end, false)) return null;
+          return { end: end, out: String(KO_SINO_DIG[atoms[0].ch]) };
+        }
+        var seq = '';
+        for (i = 0; i < atoms.length; i++) seq += (atoms[i].zero ? '0' : String(KO_SINO_DIG[atoms[i].ch]));
+        if (!koNumSuffixOk(text, end, true)) return null;
+        if (koPrevNonSpace(text, p) === '월' && atoms[atoms.length - 1].ch === '일') {
+          return { end: end, out: seq.slice(0, seq.length - 1) + '일' };
+        }
+        return { end: end, out: seq };
+      }
+      var a0 = atoms[0];
+      if (a0.zero) return null;
+      if (a0.arabic) {
+        if (a0.raw.length > 1 && a0.raw.charAt(0) === '0') return { end: a0.end, out: a0.raw };
+        return { end: a0.end, out: koFmtValue(a0.val) };
+      }
+      return null;
+    }
+    /* --- 자리값 평가 (565조 · 3억5000만 · 380 …) --- */
+    var ev = koEvalAtoms(atoms);
+    if (ev.used < 1) return null;
+    var usedEnd = atoms[ev.used - 1].end;
+    var strong = (ev.used >= 2) || ev.hasUnit;
+    if (!koNumSuffixOk(text, usedEnd, strong)) return null;
+    if (atoms[0].kind === 'big') {
+      /* '만 원'·'만 명'처럼 큰 단위로 시작하는 수는 뒤에 단위가 붙을 때만 (조사 '만'과 구분) */
+      var kk = koSkipSpaces(text, usedEnd);
+      if (!koStartsWithAny(text, kk, KO_TAIL_UNITS)) return null;
+    }
+    return { end: usedEnd, out: koFmtValue(ev.value) };
+  }
+
+  function koTryNumber(text, p) {
+    var ch = text.charAt(p);
+    if (ch === '첫') {
+      if (!koPrevBoundary(text, p)) return null;
+      if (koIsNumTail(text, p + 1)) return { end: p + 1, out: '1' };
+      return null;
+    }
+    var isDigit = (ch >= '0' && ch <= '9');
+    var isSino = koHas(KO_SINO_DIG, ch) || koHas(KO_SINO_SMALL, ch) || koHas(KO_SINO_BIG, ch) || ch === '공';
+    if (!isDigit && !isSino) return koTryNative(text, p);
+    if (!isDigit && !koPrevBoundary(text, p)) return null;
+    return koTrySino(text, p);
+  }
+
+  function normalizeWithMap(text) {
+    text = String(text == null ? '' : text);
+    var n = text.length, i;
+    var outChars = [];
+    var map = new Array(n), span = new Array(n);
+    for (i = 0; i < n; i++) { map[i] = -1; span[i] = 0; }
+    function setRange(oi, s, e) {
+      if (oi < 0 || oi >= n) return;
+      if (e < s) e = s;
+      map[oi] = s; span[oi] = e - s;
+    }
+    function emit(str, os, oe) {
+      var k0 = outChars.length, C = str.length, L = oe - os, q, t;
+      for (q = 0; q < C; q++) outChars.push(str.charAt(q));
+      if (L <= 0) return;
+      if (L === 1) { setRange(os, k0, k0 + C); return; }
+      for (t = 0; t < L; t++) {
+        var s = k0 + Math.floor(t * C / L);
+        var e = k0 + Math.floor((t + 1) * C / L);
+        if (e <= s) e = Math.min(k0 + C, s + 1);
+        if (s >= k0 + C) s = k0 + C - 1;
+        setRange(os + t, s, e);
+      }
+    }
+    var lastWasNum = false;
+    i = 0;
+    while (i < n) {
+      var ch = text.charAt(i);
+      if (isSkipChar(ch)) { i++; continue; }
+      /* 통화 기호가 숫자 앞에 온 경우: $50 → 50달러, ₩5,000 → 5000원 */
+      if (koHas(KO_PREFIX_CURRENCY, ch)) {
+        var pn = koSkipSpaces(text, i + 1);
+        var pNum = (text.charAt(pn) >= '0' && text.charAt(pn) <= '9') ? koTrySino(text, pn) : null;
+        if (pNum && pNum.end > pn) {
+          emit(pNum.out + KO_PREFIX_CURRENCY[ch], i, pNum.end);
+          i = pNum.end; lastWasNum = false;
+          continue;
+        }
+      }
+      var num = koTryNumber(text, i);
+      if (num && num.end > i) {
+        emit(num.out, i, num.end);
+        i = num.end; lastWasNum = true;
+        continue;
+      }
+      var su = koUnitSymbolAt(text, i, lastWasNum);
+      if (su) { emit(su.out, i, i + su.len); i += su.len; lastWasNum = false; continue; }
+      if (lastWasNum) {
+        if (text.substr(i, 2) === '프로' && (i + 2 >= n || isSkipChar(text.charAt(i + 2)) || koStartsWithAny(text, i + 2, KO_TAIL_PARTICLES))) {
+          emit('퍼센트', i, i + 2); i += 2; lastWasNum = false; continue;
+        }
+        if (text.substr(i, 2) === '도씨') { emit('도', i, i + 2); i += 2; lastWasNum = false; continue; }
+      }
+      emit(ch.toLowerCase(), i, i + 1);
+      lastWasNum = false;
+      i++;
+    }
+    return { norm: outChars.join(''), map: map, span: span };
   }
   function normalizeOnly(text) { return normalizeWithMap(text).norm; }
 
@@ -1805,8 +2136,12 @@ var StudioAudio = (function () {
       return;
     }
     var words = text.split(/\s+/).filter(Boolean);
+    var nmFull = normalizeWithMap(text);
+    var wordRe = /\S+/g, wm;
     for (var i = 0; i < words.length; i++) {
       var w = words[i];
+      wm = wordRe.exec(text);
+      var wStart = wm ? wm.index : 0;
       var wrap = document.createElement('span');
       wrap.className = 'eojeol-item eojeol-future';
       var main = document.createElement('span');
@@ -1822,7 +2157,7 @@ var StudioAudio = (function () {
         }
       }
       tpWordEls.push(wrap);
-      tpWordNorms.push(normalizeOnly(w).length);
+      tpWordNorms.push(normLengthOfRange(nmFull, wStart, wStart + w.length));
       teleprompterWords.appendChild(wrap);
     }
     applyWordStates(highlightOn ? 0 : -1);
@@ -1839,25 +2174,43 @@ var StudioAudio = (function () {
     return tpWordNorms.length;
   }
 
+  function charStatusOf(nm, al, i) {
+    var sp = nm.span[i];
+    if (!sp) return null;
+    var s = nm.map[i];
+    for (var k = s; k < s + sp; k++) if (al.status[k] !== 'ok') return 'bad';
+    return 'ok';
+  }
+  function normLengthOfRange(nm, start, end) {
+    var first = -1, last = -1;
+    for (var k = start; k < end; k++) {
+      if (nm.span[k] > 0) {
+        if (first < 0) first = nm.map[k];
+        var e = nm.map[k] + nm.span[k];
+        if (e > last) last = e;
+      }
+    }
+    return first < 0 ? 0 : Math.max(0, last - first);
+  }
   function renderDiffTeleprompter(text, nm, al) {
     tpLegend.hidden = false;
     teleprompterWords.className = 'tp-words tp-diff';
     teleprompterWords.textContent = '';
     var i = 0;
     while (i < text.length) {
-      var nIdx = nm.map[i];
-      if (nIdx < 0) {
+      var st = charStatusOf(nm, al, i);
+      if (st === null) {
         var plain = '';
-        while (i < text.length && nm.map[i] < 0) { plain += text.charAt(i); i++; }
+        while (i < text.length && charStatusOf(nm, al, i) === null) { plain += text.charAt(i); i++; }
         var sp0 = document.createElement('span');
         sp0.className = 'd-plain';
         sp0.textContent = plain;
         teleprompterWords.appendChild(sp0);
         continue;
       }
-      var ok = al.status[nIdx] === 'ok';
+      var ok = st === 'ok';
       var buf = '';
-      while (i < text.length && nm.map[i] >= 0 && (al.status[nm.map[i]] === 'ok') === ok) {
+      while (i < text.length && charStatusOf(nm, al, i) === (ok ? 'ok' : 'bad')) {
         buf += text.charAt(i); i++;
       }
       var sp = document.createElement('span');
@@ -2191,9 +2544,9 @@ var StudioAudio = (function () {
     while ((m = re.exec(text))) {
       var w = m[0], ok = 0, bad = 0;
       for (var k = m.index; k < m.index + w.length; k++) {
-        var ni = nm.map[k];
-        if (ni < 0) continue;
-        if (wasManual || al.status[ni] === 'ok') ok++; else bad++;
+        var st = charStatusOf(nm, al, k);
+        if (st === null) continue;
+        if (wasManual || st === 'ok') ok++; else bad++;
       }
       out.push({ word: w, ok: ok, bad: bad, graded: (ok + bad) > 0 });
     }
@@ -2950,6 +3303,9 @@ var StudioAudio = (function () {
     }
   }
   requestAnimationFrame(waveFrame);
+
+  /* verification hook (read-only helpers; no UI effect) */
+  try { window.__dictionNorm = { normalize: normalizeOnly, map: normalizeWithMap, align: align }; } catch (e) {}
 
   /* =========================================================
      15) Init
