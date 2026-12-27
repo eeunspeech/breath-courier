@@ -75,12 +75,19 @@
   }
   function clip(s, n) { s = String(s || ''); return s.length > n ? s.slice(0, n - 1) + '…' : s; }
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function isRootIndexPage() {
+    /* 숨결 배달부(01) lives at the suite root. On GitHub Pages that URL is /breath-courier/,
+       so its last path segment is the repo name rather than a slug. */
+    try { return !!(document.getElementById('game') && document.getElementById('startOverlay') && document.getElementById('playerName')); } catch (e) { return false; }
+  }
   function moduleFromPath(pathname) {
     var p = String(pathname === undefined ? location.pathname : pathname).replace(/\/+$/, '');
     var seg = p.split('/').pop() || '';
     if (seg === 'index.html') seg = '';
     if (!seg) return 'index';
-    return MODULE_BY_SLUG[seg] ? seg : '';
+    if (MODULE_BY_SLUG[seg]) return seg;
+    if (isRootIndexPage()) return 'index';
+    return '';
   }
   function genRoom() { return String(1000 + Math.floor(Math.random() * 9000)); }
 
@@ -177,6 +184,9 @@
         return location.origin + '/' + (prefix ? prefix + '/' : '');
       }
     }
+    /* suite root on GitHub Pages: /breath-courier/ (repo name, no known folder segment) */
+    var dir = location.pathname.replace(/[^/]*$/, '');
+    if (dir && dir !== '/') return location.origin + dir;
     return location.origin + '/';
   }
   function joinUrl(room, slug, cfg) {
