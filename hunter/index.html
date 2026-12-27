@@ -685,6 +685,46 @@
       .btn-reset { padding: 8px 9px; font-size: 11px; }
       .sens-control { gap: 5px; font-size: 10.5px; }
     }
+
+    /* =========================================
+       SHARED MIC-SELECT BAR — 하단 독 첫 줄
+    ========================================= */
+    #bottom-dock > .mcs-wrap {
+      max-width: none;
+      margin: 0;
+      padding: 0;
+      z-index: 3;
+    }
+    #bottom-dock .mcs-bar { justify-content: flex-start; gap: 8px; }
+    #bottom-dock .mcs-drawer {
+      top: auto;
+      bottom: calc(100% + 8px);
+      left: 0;
+      right: auto;
+      width: min(360px, calc(100vw - 36px));
+      max-height: min(64dvh, 520px);
+      overflow-y: auto;
+    }
+    @media (max-width: 420px) {
+      #bottom-dock .mcs-chip-v { max-width: 104px; }
+    }
+    /* 시작 모달 안 — 시작 전에 마이크 선택 가능(드로어는 위로 펼침) */
+    #start-modal .mcs-wrap {
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      padding: 0 2px;
+      z-index: 9;
+    }
+    #start-modal .mcs-bar { justify-content: center; }
+    #start-modal .mcs-drawer {
+      top: auto;
+      bottom: calc(100% + 8px);
+      left: 0;
+      width: 100%;
+      max-height: min(56dvh, 420px);
+      overflow-y: auto;
+    }
   </style>
 </head>
 <body>
@@ -1154,7 +1194,10 @@ class StudioSoundEngine {
 }
 
 /* =========================================================================
-   2. DUAL-BAND MICROPHONE STACCATO BREATH DETECTOR (AUTO-CALIBRATED)
+   2. AIR-TURBULENCE STACCATO BREATH DETECTOR (AUTO-CALIBRATED · NO VOICE DSP)
+   — "훗!"(짧은 파열) · "후~"(지속 바람) 모두 즉시 발사.
+   — 통화용 에코/소음 억제(DSP)를 모두 끄고, 저역(목소리) 대비 공기 마찰
+     대역(1.2–7 kHz) 비율로 말소리·웅성거림을 걸러 낸다.
    ========================================================================= */
 class BreathDetector {
   constructor(soundRef, onPuff) {
@@ -1165,31 +1208,64 @@ class BreathDetector {
     this.ctx = null;
     this.analyser = null;
     this.timeData = null;
-    this.freqData = null;
+    this.freqData = null;      // Uint8   (HUD 24-bar 스펙트럼)
+    this.freqDb = null;        // Float32 dB (공기 대역 계산)
     this.sensitivity = 56;
-    this.noiseFloor = 0.015;
+    this.noiseFloor = 0.00008; // 보정된 주변 "공기 점수" 바닥
     this.calibratingUntil = 0;
     this.calibSamples = [];
     this.lastTrigger = 0;
+    this.lastResumeTry = 0;
     this.prevScore = 0;
+    this.lastScore = 0;
+    this.rawScore = 0;
+    this.lastAirRatio = 0;
+    this.voiceUntil = 0;
+    this.pendingAt = 0;
+    this.pendingScore = 0;
+    this.armed = true;
     this.liveLevel = 0;
     this.spectrum = new Float32Array(24);
+    this.gumConstraints = null;
   }
 
   async start() {
     if (this.active) return true;
+    if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== 'function') {
+      console.warn('getUserMedia unavailable');
+      return false;
+    }
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return false;
     try {
-      const constraints = {
-        audio: { echoCancellation: true, noiseSuppression: false, autoGainControl: false }
-      };
-      try {
-        this.stream = await navigator.mediaDevices.getUserMedia(constraints);
-      } catch (_) {
-        this.stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      }
+      // AudioContext는 마이크 대기(await) 전에 사용자 제스처 안에서 만들고 깨운다.
+      // await 뒤에 만들면 모바일에서 suspended로 남아 analyser가 0만 내는 경우가 있다.
+      if (!this.ctx || this.ctx.state === 'closed') this.ctx = new AC();
+      if (this.ctx.state === 'suspended') { try { await this.ctx.resume(); } catch (_) {} }
 
-      const AC = window.AudioContext || window.webkitAudioContext;
-      this.ctx = new AC();
+      // 바람·호흡("훗!", "후~")은 통화용 음성 처리(에코 제거·소음 억제·자동 이득)가
+      // 잡음으로 깎아 먹으므로 반드시 모두 끈다. (mic-select.js는 페이지가 준 값을 보존한다)
+      const noDsp = { echoCancellation: false, noiseSuppression: false, autoGainControl: false };
+      const tries = [
+        { audio: { channelCount: 1, ...noDsp } },
+        { audio: { ...noDsp } },
+        { audio: true }
+      ];
+      let lastErr = null;
+      for (const c of tries) {
+        try {
+          this.stream = await navigator.mediaDevices.getUserMedia(c);
+          this.gumConstraints = c;
+          break;
+        } catch (e) {
+          lastErr = e;
+          const nm = (e && e.name) || '';
+          // 권한 거부·장치 없음은 제약을 바꿔도 결과가 같으므로 바로 중단
+          if (/NotAllowed|Permission|NotFound|NotReadable|Security/i.test(nm)) break;
+        }
+      }
+      if (!this.stream) throw lastErr || new Error('getUserMedia failed');
+
       const src = this.ctx.createMediaStreamSource(this.stream);
       this.analyser = this.ctx.createAnalyser();
       this.analyser.fftSize = 1024;
@@ -1198,7 +1274,18 @@ class BreathDetector {
 
       this.timeData = new Float32Array(this.analyser.fftSize);
       this.freqData = new Uint8Array(this.analyser.frequencyBinCount);
+      this.freqDb = new Float32Array(this.analyser.frequencyBinCount);
+
+      if (this.ctx.state === 'suspended') { try { await this.ctx.resume(); } catch (_) {} }
+
       this.active = true;
+      this.armed = true;
+      this.prevScore = 0;
+      this.lastScore = 0;
+      this.rawScore = 0;
+      this.lastTrigger = 0;
+      this.pendingAt = 0;
+      this.voiceUntil = 0;
       this.calibSamples = [];
       this.calibratingUntil = performance.now() + 520;
       return true;
@@ -1220,11 +1307,20 @@ class BreathDetector {
       this.ctx.close().catch(() => {});
       this.ctx = null;
     }
+    this.analyser = null;
+  }
+
+  // 사용자 제스처(터치·키)나 백그라운드 복귀 시 잠든 AudioContext를 깨운다.
+  resume() {
+    if (this.ctx && this.ctx.state === 'suspended') {
+      try { this.ctx.resume().catch(() => {}); } catch (_) {}
+    }
   }
 
   getThreshold() {
-    const base = 0.018 + ((100 - this.sensitivity) / 100) * 0.145;
-    return Math.max(base, this.noiseFloor * 1.75);
+    const g = (100 - this.sensitivity) / 100;    // 0.12(민감 88) ~ 0.85(둔감 15), 기본 0.44
+    const base = 0.000012 + g * 0.0001;           // 무음 환경 절대 바닥
+    return Math.max(base, this.noiseFloor * (1.7 + g * 3.2));
   }
 
   update(now) {
@@ -1234,7 +1330,14 @@ class BreathDetector {
       return;
     }
 
+    // 백그라운드 복귀·통화 등으로 잠들면 0.4초에 한 번씩 다시 깨운다.
+    if (this.ctx && this.ctx.state === 'suspended' && now - this.lastResumeTry > 400) {
+      this.lastResumeTry = now;
+      this.resume();
+    }
+
     this.analyser.getFloatTimeDomainData(this.timeData);
+    this.analyser.getFloatFrequencyData(this.freqDb);
     this.analyser.getByteFrequencyData(this.freqData);
 
     let sumSq = 0;
@@ -1242,56 +1345,91 @@ class BreathDetector {
     const rms = Math.sqrt(sumSq / this.timeData.length);
 
     const nyq = this.ctx.sampleRate / 2;
-    const binHz = nyq / this.freqData.length;
-    const lowEnd = Math.max(1, Math.floor(600 / binHz));
-    const hfStart = Math.floor(1500 / binHz);
-    const hfEnd = Math.min(this.freqData.length - 1, Math.floor(8000 / binHz));
-
-    let lfSum = 0;
-    for (let i = 1; i <= lowEnd; i++) lfSum += this.freqData[i];
-    const lfAvg = lfSum / lowEnd / 255;
-
-    let hfSum = 0;
-    for (let i = hfStart; i <= hfEnd; i++) hfSum += this.freqData[i];
-    const hfAvg = hfSum / Math.max(1, hfEnd - hfStart + 1) / 255;
+    const binHz = nyq / this.freqDb.length;
+    const bandAvg = (lo, hi) => {
+      const a = Math.max(1, Math.floor(lo / binHz));
+      const b = Math.min(this.freqDb.length - 1, Math.floor(hi / binHz));
+      if (b < a) return 0;
+      let s = 0;
+      for (let i = a; i <= b; i++) s += Math.pow(10, this.freqDb[i] / 20);
+      return s / (b - a + 1);
+    };
+    const lowAvg = bandAvg(60, 700);      // 목소리·저역 험
+    const airAvg = bandAvg(1200, 7000);   // 바람 "훗!"의 공기 마찰 대역
 
     // Populate 24-bar live spectrum for HUD meter
-    const step = Math.max(1, Math.floor((hfEnd - 2) / 24));
+    const hfEndB = Math.min(this.freqData.length - 1, Math.floor(8000 / binHz));
+    const step = Math.max(1, Math.floor((hfEndB - 2) / 24));
     for (let i = 0; i < 24; i++) {
       const val = (this.freqData[2 + i * step] || 0) / 255;
       this.spectrum[i] = this.spectrum[i] * 0.55 + val * 0.45;
     }
 
-    // Air-turbulence ratio guards against low-frequency voice/ambient hum
-    const airRatio = hfAvg / (lfAvg + 0.08);
-    const airWeight = airRatio > 0.35 ? 1.0 : 0.62;
-    const score = (rms * 0.65 + hfAvg * 0.55) * airWeight;
+    // 공기 비율: 말소리(유성·저역 지배)와 배경 웅성거림은 ~0.02–0.16, 바람은 0.5~100+
+    const airRatio = airAvg / (lowAvg + 1e-7);
+    const airWeight = clamp((airRatio - 0.18) / 0.16, 0, 1);
+    const rawScore = airAvg + rms * 0.012;   // 게이트 전 원점수(진단·바닥 추종용)
+    const score = rawScore * airWeight;
 
+    this.rawScore = rawScore;
+    this.lastAirRatio = airRatio;
+    this.lastScore = score;
+
+    const threshold0 = this.getThreshold();
+    const airLike = airWeight >= 0.45;                              // 공기 소리다움
+    const voicedLike = !airLike && rawScore > threshold0 * 1.6;     // 말소리(유성) 있음
+    if (voicedLike) this.voiceUntil = now + 260;
+
+    // 자동 보정: 시작 직후 520ms 동안의 주변 "공기" 프레임 rawScore의 중간값.
+    // 말소리 프레임은 건너뛰므로 말소리가 바닥을 올리지 않는다.
     if (now < this.calibratingUntil) {
-      this.calibSamples.push(score);
+      if (airLike) this.calibSamples.push(rawScore);
       if (this.calibSamples.length > 5) {
-        const avg = this.calibSamples.reduce((a, b) => a + b, 0) / this.calibSamples.length;
-        this.noiseFloor = Math.min(0.06, avg);
+        const s = this.calibSamples.slice().sort((a, b) => a - b);
+        this.noiseFloor = clamp(s[s.length >> 1], 0.0000015, 0.0035);
       }
-      this.liveLevel = Math.min(1, score * 4.0);
+      this.liveLevel = clamp(score / Math.max(1e-7, threshold0 * 1.25), 0, 1);
       return;
     }
 
-    this.liveLevel = Math.min(1, score * 4.0);
-
-    const sfxGap = now - this.soundRef.lastSfxAt;
-    const feedbackGuard = (this.soundRef.enabled && sfxGap < 95) ? 1.8 : 1.0;
-    const threshold = this.getThreshold() * feedbackGuard;
-
-    const cooldown = 128;
-    const isOnset = score > this.prevScore * 1.07 || score > threshold * 1.42;
-
-    if (score > threshold && isOnset && (now - this.lastTrigger) > cooldown) {
-      this.lastTrigger = now;
-      this.onPuff(Math.min(1.6, score / threshold));
+    // 주변 바닥 추종(발사 직후 260ms·말소리 프레임은 건너뜀): 오르는 건 느리게, 내리는 건 빠르게.
+    if (!voicedLike && now - this.lastTrigger > 260) {
+      const k = rawScore > this.noiseFloor ? 0.015 : 0.05;
+      this.noiseFloor = clamp(this.noiseFloor * (1 - k) + rawScore * k, 0.0000015, 0.0035);
     }
 
-    this.prevScore = score * 0.68 + this.prevScore * 0.32;
+    this.liveLevel = clamp(score / Math.max(1e-7, threshold0 * 1.25), 0, 1);
+
+    // 발사 직후 게임 효과음 스피커→마이크 잔향 구간은 더 높게, 말소리가 최근(260ms) 있었으면 1.8배
+    const sfxGap = now - this.soundRef.lastSfxAt;
+    const feedbackGuard = (this.soundRef.enabled && sfxGap >= 0 && sfxGap < 140) ? 1.8 : 1.0;
+    const voiceGuard = now < this.voiceUntil ? 1.8 : 1.0;
+    const threshold = threshold0 * feedbackGuard * voiceGuard;
+    const cooldown = 110;
+    const PENDING_MS = 70;
+
+    // 후보 확정: 임계를 넘어도 70ms 기다려, 그 사이 유성(말) 소리가 섞이거나(말소리)
+    // 사그라들면 취소한다. 말소리의 파열음·음절 경계 소리는 여기서 걸러진다.
+    if (this.pendingAt) {
+      if (voicedLike || now - this.pendingAt > 240) {
+        this.pendingAt = 0;
+      } else if (now - this.pendingAt >= PENDING_MS) {
+        const ratio = this.pendingScore / threshold;
+        this.pendingAt = 0;
+        this.lastTrigger = now;
+        this.armed = false;
+        this.onPuff(clamp(ratio, 0.85, 1.6));
+      }
+    } else if (this.armed && score > threshold && now - this.lastTrigger > cooldown) {
+      this.pendingAt = now;
+      this.pendingScore = score;
+    }
+
+    // 상승 에지(발사) → 바람이 잦아들어(임계 55% 아래) 재무장 → 다음 "훗!" 즉시 후보.
+    // 지속 "후~"는 한 번만 발사되고, "훗! 훗! 훗!"처럼 끊어 불면 매번 발사된다.
+    if (!this.armed && score < threshold0 * 0.55) this.armed = true;
+
+    this.prevScore = score * 0.6 + this.prevScore * 0.4;
   }
 }
 
@@ -3196,6 +3334,7 @@ async function enableMic() {
 }
 
 document.getElementById('btn-start-mic').addEventListener('click', async () => {
+  placeMicBar('dock');
   sound.init();
   sound.playUIClick(1400);
   await enableMic();
@@ -3206,6 +3345,7 @@ document.getElementById('btn-start-mic').addEventListener('click', async () => {
 });
 
 document.getElementById('btn-start-touch').addEventListener('click', () => {
+  placeMicBar('dock');
   sound.init();
   sound.playUIClick(1240);
   startModal.classList.add('hidden');
@@ -3305,13 +3445,32 @@ window.__hunter = {
   },
   startTouch: () => { startModal.classList.add('hidden'); started = true; seedField(5); maintainEcosystem(); },
   state: () => ({
-    started, mode, breathPuffs, breathKills, totalKills, score, bestPuffStreak,
+    started, mode, breathPuffs, breathKills, totalKills, totalShots, score, bestPuffStreak,
     tier: TIER_PAL[tierIdxNow].key, bugs: bugs.length, darts: darts.length,
     particles: particles.length, rings: rings.length, banner: banner ? banner.main : null,
     pal: curPal.primary.map((v) => Math.round(v)), hit: +hitFlash.toFixed(3),
     fc: flashCol.map((v) => Math.round(v)), flashes: flashes.length
+  }),
+  mic: () => ({
+    active: mic.active,
+    ctxState: mic.ctx ? mic.ctx.state : null,
+    sensitivity: mic.sensitivity,
+    threshold: mic.getThreshold(),
+    noiseFloor: mic.noiseFloor,
+    score: mic.lastScore,
+    rawScore: mic.rawScore,
+    airRatio: mic.lastAirRatio,
+    liveLevel: mic.liveLevel,
+    armed: mic.armed,
+    calibrating: performance.now() < mic.calibratingUntil,
+    gumConstraints: mic.gumConstraints
   })
 };
+
+// 모바일 오디오 잠금 해제 — 터치·키 입력마다 잠든 AudioContext를 깨운다.
+['pointerdown', 'touchstart', 'keydown'].forEach((evt) => {
+  window.addEventListener(evt, () => mic.resume(), { passive: true });
+});
 
 window.onload = function () {
   buildSprites();
@@ -3324,5 +3483,22 @@ window.onload = function () {
 
   </script>
 <script src="../shared/live-sync.js"></script>
+<script src="../shared/mic-select.js" data-mic-mode="analysis" data-mic-theme="studio"></script>
+<script>
+  // 공용 마이크 선택 바(#mcsWrap) 배치 — 시작 전에는 시작 모달 안, 시작 후에는 하단 독 첫 줄.
+  // (mic-select.js가 DOMContentLoaded에 #mcsWrap을 만든다 — 그 뒤에 실행되도록 리스너를 나중에 등록)
+  function placeMicBar(where) {
+    var w = document.getElementById('mcsWrap');
+    if (!w) return;
+    if (where === 'start') {
+      var card = document.querySelector('#start-modal .modal-card');
+      var cta = document.getElementById('btn-start-mic');
+      if (card && cta && cta.parentNode === card) { card.insertBefore(w, cta); return; }
+    }
+    var d = document.getElementById('bottom-dock');
+    if (d && w.parentNode !== d) d.insertBefore(w, d.firstChild);
+  }
+  document.addEventListener('DOMContentLoaded', function () { placeMicBar('start'); });
+</script>
 </body>
 </html>
