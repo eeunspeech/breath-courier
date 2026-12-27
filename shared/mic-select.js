@@ -27,7 +27,17 @@
        head-right : 헤더 여백이 없는 페이지(속말 온도계)에서 .head 우측 상단에
                     겹쳐 놓아 본문 높이를 1px도 밀지 않는다.
 
-   공개 API(window.MicSelect): refresh(), open(), close(), effective(), state()
+   입력 게인 (v1.2)
+     갤럭시 등 내장 마이크가 너무 크게 울릴 때를 위한 입력 감쇠·증폭(20%~200%, 기본 100%).
+     마이크 드로어 안 슬라이더 + localStorage `eeun_mic_gain_pct` 저장.
+     Web Audio 로 소리를 분석하는 도구는 `MicSelect.applyGain(ctx, src, dest)` 로
+     소스 → GainNode → 분석기 사이에 실제 GainNode 를 끼워 넣는다. 슬라이더를 움직이면
+     연결된 모든 GainNode 에 즉시 반영된다. SpeechRecognition(STT) 은 OS 기본 마이크를
+     쓰므로 게인이 STT 입력 자체를 바꾸지는 못한다(드로어에 한 줄 안내).
+
+   공개 API(window.MicSelect): refresh(), open(), close(), effective(), state(),
+     getGain() / getGainPct() / setGain(pct) / resetGain() / onGainChange(fn) /
+     applyGain(audioCtx, sourceNode, destNode)
    ========================================================================== */
 (function () {
   'use strict';
@@ -41,12 +51,17 @@
 
   var LS_DEVICE = 'eeun_mic_device_id';
   var LS_PREFER = 'eeun_mic_prefer_external';
+  var LS_GAIN = 'eeun_mic_gain_pct';
+  var GAIN_MIN = 20, GAIN_MAX = 200, GAIN_STEP = 5, GAIN_DEF = 100;
   var STT_NOTE = '※ 실시간 받아쓰기(STT)는 브라우저 특성상 기기 기본 마이크를 따라가요. 블루투스가 안 잡히면 USB-C 유선 수신기(예: DJI Mic RX)를 꽂아 주세요.';
   var ANALYSIS_NOTE = '※ 이 도구의 소리 분석은 위에서 고른 마이크로 이 기기에서 실행됩니다. 이미 시작한 측정에는 다음 시작부터 적용됩니다.';
+  var GAIN_NOTE_ANALYSIS = '내장 마이크가 너무 크게 울리면 낮춰 주세요. 분석 입력에 바로 반영됩니다.';
+  var GAIN_NOTE_STT = '받아쓰기(STT)는 기기 기본 마이크를 따르므로, 이 게인은 STT 입력에 적용되지 않아요.';
 
   var state = {
     selected: '',      // '' = 자동 | 'default' = 내장·기본 강제 | deviceId
     prefer: true,      // 유선 외장 우선(자동) 사용 (기본 ON)
+    gainPct: GAIN_DEF, // 입력 게인 % (20~200, 기본 100)
     devices: [],       // audioinput 목록 [{id, label, groupId, kind: 'wired'|'bt'|'builtin', external}]
     supported: !!(navigator.mediaDevices && typeof navigator.mediaDevices.enumerateDevices === 'function'),
     open: false,
@@ -65,6 +80,73 @@
     state.selected = (d === null) ? '' : String(d);
     var p = lsGet(LS_PREFER);
     state.prefer = (p === null) ? true : (p === '1');
+    var g = lsGet(LS_GAIN);
+    state.gainPct = (g === null || g === '') ? GAIN_DEF : clampGainPct(g);
+  }
+
+  /* ------------------------------------------------------------ 입력 게인 */
+  function clampGainPct(pct) {
+    var n = Number(pct);
+    if (!isFinite(n)) n = GAIN_DEF;
+    n = Math.round((n - GAIN_MIN) / GAIN_STEP) * GAIN_STEP + GAIN_MIN;
+    return Math.max(GAIN_MIN, Math.min(GAIN_MAX, n));
+  }
+  function gainValue() { return state.gainPct / 100; }
+  function gainText(pct) {
+    var db = 20 * Math.log10(pct / 100);
+    var txt = (Math.abs(db) < 0.05) ? '0.0' : ((db > 0 ? '+' : '-') + Math.abs(db).toFixed(1));
+    return pct + '% · ' + txt + ' dB';
+  }
+
+  var gainNodes = [];      // applyGain() 으로 연결된 {ctx, node} — ctx 가 닫히면 자동 정리
+  var gainListeners = [];
+  function pruneGainNodes() {
+    for (var i = gainNodes.length - 1; i >= 0; i--) {
+      var g = gainNodes[i];
+      if (!g.ctx || g.ctx.state === 'closed') gainNodes.splice(i, 1);
+    }
+    while (gainNodes.length > 48) gainNodes.shift();
+  }
+  function syncGainNodes() {
+    pruneGainNodes();
+    var v = gainValue();
+    for (var i = 0; i < gainNodes.length; i++) {
+      try { gainNodes[i].node.gain.value = v; } catch (e) {}
+    }
+  }
+  /* 소스 → GainNode → (dest: analyser 등). 슬라이더 값이 이 GainNode 에 즉시 반영된다. */
+  function applyGain(ctx, src, dest) {
+    if (!ctx || !src || typeof ctx.createGain !== 'function') return null;
+    try {
+      var g = ctx.createGain();
+      g.gain.value = gainValue();
+      src.connect(g);
+      if (dest) g.connect(dest);
+      gainNodes.push({ ctx: ctx, node: g });
+      pruneGainNodes();
+      return g;
+    } catch (e) { return null; }
+  }
+  function setGain(pct, opts) {
+    var next = clampGainPct(pct);
+    state.gainPct = next;
+    lsSet(LS_GAIN, String(next));
+    syncGainNodes();
+    updateGainUI();
+    updateGainBadge();
+    for (var i = 0; i < gainListeners.length; i++) {
+      try { gainListeners[i](next, next / 100); } catch (e) {}
+    }
+    if (opts && opts.toast) toast('마이크 입력 게인 ' + next + '%');
+    return next;
+  }
+  function onGainChange(fn) {
+    if (typeof fn !== 'function') return function () {};
+    gainListeners.push(fn);
+    return function () {
+      var i = gainListeners.indexOf(fn);
+      if (i !== -1) gainListeners.splice(i, 1);
+    };
   }
 
   /* 장치 이름 분류 — 자동 우선순위: wired(유선 외장) > bt(블루투스·무선) > builtin(내장) */
@@ -241,6 +323,39 @@
     '.mcs-theme-kd .mcs-sw-txt small,.mcs-theme-kd .mcs-opt-sub,.mcs-theme-kd .mcs-empty{color:var(--ink-muted,#8B95A1);}',
     '.mcs-theme-kd .mcs-slider{background:rgba(25,31,40,.16);}',
     '.mcs-theme-kd .mcs-switch input:checked + .mcs-slider{background:var(--brand-blue,#3182F6);}',
+    /* 입력 게인 — 칩 옆 배지 + 드로어 슬라이더 */
+    '.mcs-gainbadge{display:inline-flex; align-items:center; gap:4px; flex:0 0 auto; height:26px; padding:0 8px; border-radius:999px; border:1px solid rgba(245,158,11,.45); background:rgba(245,158,11,.12); color:#FCD34D; font:inherit; font-size:10.5px; font-weight:800; font-variant-numeric:tabular-nums; cursor:pointer; white-space:nowrap; -webkit-tap-highlight-color:transparent;}',
+    '.mcs-gainbadge::before{content:""; width:5px; height:5px; border-radius:50%; background:currentColor; opacity:.9; flex:0 0 auto;}',
+    '.mcs-gainbadge:focus-visible{outline:2px solid var(--gold,#F59E0B); outline-offset:2px;}',
+    '.mcs-gainbadge[hidden]{display:none !important;}',
+    '.mcs-theme-kd .mcs-gainbadge{color:var(--brand-light-text,#1B64DA); background:var(--brand-light-bg,#E8F3FF); border-color:transparent;}',
+    '.mcs-gain{margin:8px 0 6px; padding:9px 10px 8px; border-radius:12px; background:rgba(214,240,233,.06); border:1px solid rgba(214,240,233,.1);}',
+    '.mcs-gain-head{display:flex; align-items:center; gap:8px; margin-bottom:4px;}',
+    '.mcs-gain-title{font-size:12px; font-weight:800; white-space:nowrap;}',
+    '.mcs-gain-val{margin-left:auto; font-size:11.5px; font-weight:800; font-variant-numeric:tabular-nums; color:var(--ink,#F8FAFC); white-space:nowrap; cursor:pointer; user-select:none; -webkit-user-select:none;}',
+    '.mcs-gain-reset{height:22px; padding:0 8px; border-radius:999px; border:1px solid rgba(214,240,233,.18); background:transparent; color:var(--ink-dim,#B9CDD0); font:inherit; font-size:10.5px; font-weight:700; cursor:pointer; white-space:nowrap;}',
+    '.mcs-gain-reset:disabled{opacity:.38; cursor:default;}',
+    '.mcs-gain-reset:focus-visible{outline:2px solid var(--gold,#F59E0B); outline-offset:2px;}',
+    '.mcs-gain-range{-webkit-appearance:none; appearance:none; display:block; width:100%; height:26px; margin:0; padding:0; background:transparent; cursor:pointer; touch-action:pan-y;}',
+    '.mcs-gain-range:focus{outline:none;}',
+    '.mcs-gain-range:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px rgba(245,158,11,.5);}',
+    '.mcs-gain-range::-webkit-slider-runnable-track{height:6px; border-radius:999px; background:linear-gradient(90deg, var(--gc,#10B981) 0%, var(--gc,#10B981) var(--gp,44.4%), rgba(214,240,233,.16) var(--gp,44.4%));}',
+    '.mcs-gain-range::-webkit-slider-thumb{-webkit-appearance:none; appearance:none; width:20px; height:20px; margin-top:-7px; border-radius:50%; background:#F8FAFC; border:3px solid var(--gc,#10B981); box-shadow:0 2px 8px rgba(0,0,0,.45);}',
+    '.mcs-gain-range::-moz-range-track{height:6px; border-radius:999px; background:rgba(214,240,233,.16);}',
+    '.mcs-gain-range::-moz-range-progress{height:6px; border-radius:999px; background:var(--gc,#10B981);}',
+    '.mcs-gain-range::-moz-range-thumb{width:16px; height:16px; border-radius:50%; background:#F8FAFC; border:3px solid var(--gc,#10B981);}',
+    '.mcs-gain-scale{display:flex; justify-content:space-between; padding:0 1px; margin-top:-4px; font-size:9.5px; font-weight:700; color:var(--ink-faint,#7E959A); font-variant-numeric:tabular-nums;}',
+    '.mcs-gain-note{margin:5px 0 0; font-size:10.5px; line-height:1.45; color:var(--ink-faint,#7E959A); font-weight:600; word-break:keep-all;}',
+    '.mcs-gain-note.warn{color:#FCD34D;}',
+    '.mcs-theme-kd .mcs-gain{background:var(--bg-subtle,#F8FAFC); border-color:var(--border-card,#E8EDF3);}',
+    '.mcs-theme-kd .mcs-gain-val{color:var(--ink-primary,#191F28);}',
+    '.mcs-theme-kd .mcs-gain-reset{color:var(--ink-muted,#8B95A1); border-color:var(--border-card,#E8EDF3);}',
+    '.mcs-theme-kd .mcs-gain-range::-webkit-slider-runnable-track{background:linear-gradient(90deg, var(--brand-blue,#3182F6) 0%, var(--brand-blue,#3182F6) var(--gp,44.4%), rgba(25,31,40,.12) var(--gp,44.4%));}',
+    '.mcs-theme-kd .mcs-gain-range::-webkit-slider-thumb{border-color:var(--brand-blue,#3182F6); background:#fff; box-shadow:0 2px 6px rgba(25,31,40,.22);}',
+    '.mcs-theme-kd .mcs-gain-range::-moz-range-progress{background:var(--brand-blue,#3182F6);}',
+    '.mcs-theme-kd .mcs-gain-range::-moz-range-thumb{border-color:var(--brand-blue,#3182F6); background:#fff;}',
+    '.mcs-theme-kd .mcs-gain-scale,.mcs-theme-kd .mcs-gain-note{color:var(--ink-muted,#8B95A1);}',
+    '.mcs-theme-kd .mcs-gain-note.warn{color:#B45309;}',
     '.mcs-theme-kd .mcs-opt{background:var(--bg-card,#fff); border-color:var(--border-card,#E8EDF3); color:var(--ink-primary,#191F28);}',
     '.mcs-theme-kd .mcs-radio{border-color:rgba(25,31,40,.22);}',
     '.mcs-theme-kd .mcs-opt[aria-checked="true"]{border-color:var(--brand-blue,#3182F6); background:var(--brand-light-bg,#E8F3FF);}',
@@ -262,6 +377,10 @@
     '  .mcs-drawer{left:12px; width:calc(100vw - 24px); max-height:72dvh; overflow-y:auto; -webkit-overflow-scrolling:touch;}',
     '  .mcs-float{padding:0;}',
     '  .mcs-float .mcs-drawer{left:auto; right:-2px; width:min(340px,calc(100vw - 24px));}',
+    '  .mcs-gainbadge{height:24px; padding:0 7px; font-size:10px;}',
+    '  .mcs-float .mcs-gainbadge{height:24px; padding:0 7px; font-size:10px;}',
+    '  .mcs-inline .mcs-gainbadge{display:none !important;}',
+    '  .mcs-theme-kd .mcs-gain-range::-webkit-slider-thumb{border-color:var(--brand-blue,#3182F6);}',
     '  .mcs-wrap.mcs-inline{position:relative; flex:0 0 auto; align-self:center; width:auto; margin:0; padding:0;}',
     '  .mcs-inline .mcs-bar{gap:0;}',
     '  .mcs-inline .mcs-chip{height:24px; width:32px; min-width:32px; padding:0; justify-content:center; gap:0; border-radius:999px;}',
@@ -307,13 +426,14 @@
     chip.title = MODE === 'stt'
       ? STT_NOTE
       : '마이크 입력 선택 · 유선 외장 마이크가 연결되면 최우선으로 씁니다';
+    var gainBadge = el('button', { type: 'button', class: 'mcs-gainbadge', id: 'mcsGainBadge', hidden: '', 'aria-label': '마이크 입력 게인 — 마이크 설정 열기' });
     var badgeExt = el('button', { type: 'button', class: 'mcs-badge ext', id: 'mcsBadgeExt', hidden: '' }, '<i></i>유선 외장 연결됨');
     var badgeDet = el('button', { type: 'button', class: 'mcs-badge det', id: 'mcsBadgeDet', hidden: '' }, '<i></i>외부 마이크 감지됨');
     var badgeWait = el('button', { type: 'button', class: 'mcs-badge wait', id: 'mcsBadgeWait', hidden: '' }, '유선 외장 대기');
     badgeExt.setAttribute('aria-label', '유선 외장 마이크 연결됨 — 마이크 설정 열기');
     badgeDet.setAttribute('aria-label', '외부 마이크 감지됨 — 마이크 설정 열기');
     badgeWait.setAttribute('aria-label', '유선 외장 마이크 연결 대기 중 — 마이크 설정 열기');
-    bar.appendChild(chip); bar.appendChild(badgeExt); bar.appendChild(badgeDet); bar.appendChild(badgeWait);
+    bar.appendChild(chip); bar.appendChild(gainBadge); bar.appendChild(badgeExt); bar.appendChild(badgeDet); bar.appendChild(badgeWait);
     wrap.appendChild(bar);
 
     var drawer = el('div', { class: 'mcs-drawer', id: 'mcsDrawer', role: 'dialog', 'aria-label': '마이크 입력 설정', hidden: '' });
@@ -338,10 +458,12 @@
     }
 
     refs.wrap = wrap; refs.chip = chip; refs.chipV = wrap.querySelector('#mcsChipV');
+    refs.gainBadge = gainBadge;
     refs.badgeExt = badgeExt; refs.badgeDet = badgeDet; refs.badgeWait = badgeWait;
     refs.drawer = drawer;
 
     chip.addEventListener('click', function (ev) { ev.stopPropagation(); toggle(); });
+    gainBadge.addEventListener('click', function (ev) { ev.stopPropagation(); open(); });
     badgeExt.addEventListener('click', function (ev) { ev.stopPropagation(); open(); });
     badgeDet.addEventListener('click', function (ev) { ev.stopPropagation(); open(); });
     badgeWait.addEventListener('click', function (ev) { ev.stopPropagation(); open(); });
@@ -371,6 +493,31 @@
     toastTimer = setTimeout(function () { refs.toast.classList.remove('show'); }, 3200);
   }
 
+  function updateGainBadge() {
+    if (!refs.gainBadge) return;
+    var show = state.gainPct !== GAIN_DEF;
+    refs.gainBadge.hidden = !show;
+    if (show) {
+      refs.gainBadge.textContent = state.gainPct + '%';
+      refs.gainBadge.setAttribute('aria-label', '마이크 입력 게인 ' + state.gainPct + '% — 마이크 설정 열기');
+    }
+  }
+
+  function updateGainUI() {
+    if (!refs.drawer) return;
+    var gr = refs.drawer.querySelector('#mcsGainRange');
+    if (!gr) return;
+    var p = state.gainPct;
+    if (String(gr.value) !== String(p)) gr.value = p;
+    var pos = (p - GAIN_MIN) / (GAIN_MAX - GAIN_MIN) * 100;
+    gr.style.setProperty('--gp', pos.toFixed(1) + '%');
+    gr.style.setProperty('--gc', p > GAIN_DEF ? '#F59E0B' : '#10B981');
+    var gv = refs.drawer.querySelector('#mcsGainVal');
+    if (gv) gv.textContent = gainText(p);
+    var grs = refs.drawer.querySelector('#mcsGainReset');
+    if (grs) grs.disabled = (p === GAIN_DEF);
+  }
+
   /* ---------------------------------------------------------------- render */
   function render() {
     if (!refs.wrap) return;
@@ -378,6 +525,7 @@
     var extEff = !!eff.external;
     var best = firstExternal();       // 지금 자동 선택 대상(유선 외장 → 블루투스)
     var extHere = !!best;
+    updateGainBadge();
 
     // 칩 표기
     var v = '';
@@ -419,8 +567,22 @@
     return b;
   }
 
-  function renderDrawer() {
+  var drawerSig = '';
+  function drawerSignature() {
+    var parts = [state.selected, state.prefer ? '1' : '0', MODE, THEME];
+    for (var i = 0; i < state.devices.length; i++) {
+      var dv = state.devices[i];
+      parts.push(dv.id + '|' + dv.kind + '|' + dv.label);
+    }
+    return parts.join('§');
+  }
+
+  function renderDrawer(force) {
     var d = refs.drawer;
+    var sig = drawerSignature();
+    // 3초마다 도는 기기 재조회로 드로어를 다시 그리면 게인 슬라이더 드래그가 끊긴다 →
+    // 장치/선택 상태가 그대로면 DOM 을 유지하고 게인 표시만 맞춘다.
+    if (!force && sig === drawerSig && d.firstChild) { updateGainUI(); return; }
     var eff = effective();
     var extEff = !!eff.external;
     var extDev = firstExternal();
@@ -455,11 +617,22 @@
     }
     html += st;
 
+    // 입력 게인 — 소리를 분석하는 도구는 실제 GainNode 에 반영된다
+    html += '<div class="mcs-gain" id="mcsGainBox">'
+      + '<div class="mcs-gain-head"><span class="mcs-gain-title">마이크 입력 게인</span>'
+      + '<span class="mcs-gain-val" id="mcsGainVal" title="두 번 탭하면 100%로 초기화"></span>'
+      + '<button type="button" class="mcs-gain-reset" id="mcsGainReset" title="100%로 초기화">초기화</button></div>'
+      + '<input type="range" class="mcs-gain-range" id="mcsGainRange" min="' + GAIN_MIN + '" max="' + GAIN_MAX + '" step="' + GAIN_STEP + '" value="' + state.gainPct + '" aria-label="마이크 입력 게인 (%)">'
+      + '<div class="mcs-gain-scale"><span>' + GAIN_MIN + '%</span><span>100% 기본</span><span>' + GAIN_MAX + '%</span></div>'
+      + '<p class="mcs-gain-note' + (MODE === 'stt' ? ' warn' : '') + '" id="mcsGainNote">' + esc(MODE === 'stt' ? GAIN_NOTE_STT : GAIN_NOTE_ANALYSIS) + '</p>'
+      + '</div>';
+
     // 솔직한 안내
     if (MODE === 'analysis') html += '<p class="mcs-note">' + esc(ANALYSIS_NOTE) + '</p>';
     html += '<p class="mcs-note" id="mcsSttNote">' + esc(STT_NOTE) + '</p>';
 
     d.innerHTML = html;
+    drawerSig = sig;
 
     // 목록 채우기 — 자동 우선순위: 유선 외장 → 블루투스 → 내장
     var list = d.querySelector('#mcsList');
@@ -481,6 +654,20 @@
     }
 
     d.querySelector('#mcsClose').addEventListener('click', function (ev) { ev.stopPropagation(); close(); });
+    var gr = d.querySelector('#mcsGainRange');
+    if (gr) {
+      gr.addEventListener('input', function (ev) { ev.stopPropagation(); setGain(parseInt(gr.value, 10)); });
+      gr.addEventListener('change', function (ev) { ev.stopPropagation(); toast('마이크 입력 게인 ' + state.gainPct + '%'); });
+      gr.addEventListener('click', function (ev) { ev.stopPropagation(); });
+    }
+    var gv = d.querySelector('#mcsGainVal');
+    if (gv) {
+      gv.addEventListener('click', function (ev) { ev.stopPropagation(); });
+      gv.addEventListener('dblclick', function (ev) { ev.stopPropagation(); setGain(GAIN_DEF, { toast: true }); });
+    }
+    var grs = d.querySelector('#mcsGainReset');
+    if (grs) grs.addEventListener('click', function (ev) { ev.stopPropagation(); setGain(GAIN_DEF, { toast: true }); });
+    updateGainUI();
     var pref = d.querySelector('#mcsPrefer');
     pref.addEventListener('change', function () {
       state.prefer = !!pref.checked;
@@ -528,7 +715,7 @@
     state.open = true;
     refs.drawer.hidden = false;
     refs.chip.setAttribute('aria-expanded', 'true');
-    renderDrawer();
+    renderDrawer(true);
     refresh();
   }
   function close() {
@@ -648,7 +835,15 @@
     open: open,
     close: close,
     effective: effective,
-    state: function () { return { selected: state.selected, prefer: state.prefer, devices: state.devices.slice(), open: state.open, mode: MODE, mount: MOUNT, safe: MODE === 'stt' }; },
+    state: function () { return { selected: state.selected, prefer: state.prefer, gainPct: state.gainPct, devices: state.devices.slice(), open: state.open, mode: MODE, mount: MOUNT, safe: MODE === 'stt' }; },
+    getGain: function () { return gainValue(); },
+    getGainPct: function () { return state.gainPct; },
+    setGain: function (pct) { return setGain(pct); },
+    resetGain: function () { return setGain(GAIN_DEF, { toast: true }); },
+    onGainChange: onGainChange,
+    applyGain: applyGain,
+    gainNodeCount: function () { pruneGainNodes(); return gainNodes.length; },
+    gainNodeValues: function () { pruneGainNodes(); return gainNodes.map(function (g) { return g.node.gain.value; }); },
     isExternalLabel: isExternalLabel,
     devKind: devKind,
     kindLabel: kindLabel,

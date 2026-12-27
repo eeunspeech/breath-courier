@@ -330,7 +330,7 @@ button{cursor:pointer;}
   </div>
 </div>
 
-<script src="../shared/mic-select.js" data-mic-mode="analysis" data-mic-mount="after-header"></script>
+<script src="../shared/mic-select.js?v=1.2" data-mic-mode="analysis" data-mic-mount="after-header"></script>
 <script>
 'use strict';
 
@@ -648,6 +648,7 @@ class BreathAnalyzer {
     this.score = 0;
     this.wind = 0;
     this.rawRms = 0;
+    this.gainNode = null;
   }
   async start() {
     if (this.active) return true;
@@ -667,7 +668,11 @@ class BreathAnalyzer {
       this.analyser = this.ctx.createAnalyser();
       this.analyser.fftSize = 1024;
       this.analyser.smoothingTimeConstant = 0.18;
-      src.connect(this.analyser);
+      // 입력 게인: source → GainNode(마이크 드로어 20~200%, 기본 100%) → analyser
+      this.gainNode = (window.MicSelect && typeof window.MicSelect.applyGain === 'function')
+        ? window.MicSelect.applyGain(this.ctx, src, this.analyser)
+        : null;
+      if (!this.gainNode) src.connect(this.analyser);
       this.timeData = new Float32Array(this.analyser.fftSize);
       this.freqData = new Uint8Array(this.analyser.frequencyBinCount);
       this.active = true;
@@ -687,6 +692,7 @@ class BreathAnalyzer {
     if (this.stream) { try { this.stream.getTracks().forEach((t) => t.stop()); } catch (e) {} this.stream = null; }
     if (this.ctx) { try { this.ctx.close(); } catch (e) {} this.ctx = null; }
     this.analyser = null;
+    this.gainNode = null;
   }
   startCalibration() {
     if (!this.active) return;

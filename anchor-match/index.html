@@ -1975,7 +1975,9 @@ var MicLevel = (function () {
         analyser = ctx.createAnalyser();
         analyser.fftSize = 1024;
         analyser.smoothingTimeConstant = 0.6;
-        src.connect(analyser);
+        // 입력 게인: source → GainNode(마이크 드로어 20~200%, 기본 100%) → analyser
+        if (window.MicSelect && typeof window.MicSelect.applyGain === 'function') window.MicSelect.applyGain(ctx, src, analyser);
+        else src.connect(analyser);
         fbuf = new Float32Array(analyser.fftSize);
         bbuf = new Uint8Array(analyser.fftSize);
         freqArr = new Uint8Array(analyser.frequencyBinCount);
@@ -2936,7 +2938,7 @@ document.addEventListener('DOMContentLoaded', function () {
 })();
 
 </script>
-<script src="../shared/mic-select.js" data-mic-mode="analysis" data-mic-mount="head-right"></script>
+<script src="../shared/mic-select.js?v=1.2" data-mic-mode="analysis" data-mic-mount="head-right"></script>
 <script src="../shared/live-sync.js"></script>
 </body>
 </html>

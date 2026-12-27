@@ -1214,7 +1214,9 @@ body.win-open{overflow:hidden;}
       analyser = micCtx.createAnalyser();
       analyser.fftSize = 2048;
       analyser.smoothingTimeConstant = 0.25;
-      src.connect(analyser);
+      // 입력 게인: source → GainNode(마이크 드로어 20~200%, 기본 100%) → analyser
+      if (window.MicSelect && typeof window.MicSelect.applyGain === 'function') window.MicSelect.applyGain(micCtx, src, analyser);
+      else src.connect(analyser);
       micSrc = src;
       useFloat = !!(analyser.getFloatTimeDomainData);
       timeFbuf = useFloat ? new Float32Array(analyser.fftSize) : null;
@@ -1823,7 +1825,7 @@ body.win-open{overflow:hidden;}
   else init();
 })();
 </script>
-<script src="../shared/mic-select.js" data-mic-mode="analysis" data-mic-theme="studio"></script>
+<script src="../shared/mic-select.js?v=1.2" data-mic-mode="analysis" data-mic-theme="studio"></script>
 <script src="../shared/live-sync.js"></script>
 </body>
 </html>

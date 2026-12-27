@@ -1207,6 +1207,7 @@ class BreathDetector {
     this.stream = null;
     this.ctx = null;
     this.analyser = null;
+    this.gainNode = null;
     this.timeData = null;
     this.freqData = null;      // Uint8   (HUD 24-bar 스펙트럼)
     this.freqDb = null;        // Float32 dB (공기 대역 계산)
@@ -1270,7 +1271,11 @@ class BreathDetector {
       this.analyser = this.ctx.createAnalyser();
       this.analyser.fftSize = 1024;
       this.analyser.smoothingTimeConstant = 0.22;
-      src.connect(this.analyser);
+      // 입력 게인: source → GainNode(마이크 드로어 20~200%, 기본 100%) → analyser
+      this.gainNode = (window.MicSelect && typeof window.MicSelect.applyGain === 'function')
+        ? window.MicSelect.applyGain(this.ctx, src, this.analyser)
+        : null;
+      if (!this.gainNode) src.connect(this.analyser);
 
       this.timeData = new Float32Array(this.analyser.fftSize);
       this.freqData = new Uint8Array(this.analyser.frequencyBinCount);
@@ -1308,6 +1313,7 @@ class BreathDetector {
       this.ctx = null;
     }
     this.analyser = null;
+    this.gainNode = null;
   }
 
   // 사용자 제스처(터치·키)나 백그라운드 복귀 시 잠든 AudioContext를 깨운다.
@@ -3462,6 +3468,8 @@ window.__hunter = {
     airRatio: mic.lastAirRatio,
     liveLevel: mic.liveLevel,
     armed: mic.armed,
+    hasGainNode: !!mic.gainNode,
+    gainValue: mic.gainNode ? mic.gainNode.gain.value : null,
     calibrating: performance.now() < mic.calibratingUntil,
     gumConstraints: mic.gumConstraints
   })
@@ -3483,7 +3491,7 @@ window.onload = function () {
 
   </script>
 <script src="../shared/live-sync.js"></script>
-<script src="../shared/mic-select.js" data-mic-mode="analysis" data-mic-theme="studio"></script>
+<script src="../shared/mic-select.js?v=1.2" data-mic-mode="analysis" data-mic-theme="studio"></script>
 <script>
   // 공용 마이크 선택 바(#mcsWrap) 배치 — 시작 전에는 시작 모달 안, 시작 후에는 하단 독 첫 줄.
   // (mic-select.js가 DOMContentLoaded에 #mcsWrap을 만든다 — 그 뒤에 실행되도록 리스너를 나중에 등록)

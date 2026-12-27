@@ -491,7 +491,7 @@ body[data-phase="winner"] .mw-led{background:#FFC94D; box-shadow:0 0 10px #FFC94
   </div>
 </div>
 
-<script src="../shared/mic-select.js" data-mic-mode="analysis" data-mic-theme="kd"></script>
+<script src="../shared/mic-select.js?v=1.2" data-mic-mode="analysis" data-mic-theme="kd"></script>
 <script src="../shared/qr-generator.js"></script>
 <script>
 /* ==========================================================================
@@ -676,7 +676,9 @@ body[data-phase="winner"] .mw-led{background:#FFC94D; box-shadow:0 0 10px #FFC94
         analyser = actx.createAnalyser();
         analyser.fftSize = 2048;
         analyser.smoothingTimeConstant = 0.12;
-        cur.connect(analyser);
+        // 입력 게인: source → GainNode(마이크 드로어 20~200%, 기본 100%) → analyser
+        if (window.MicSelect && typeof window.MicSelect.applyGain === 'function') window.MicSelect.applyGain(actx, cur, analyser);
+        else cur.connect(analyser);
         useFloat = !!analyser.getFloatTimeDomainData;
         fbuf = useFloat ? new Float32Array(analyser.fftSize) : null;
         bbuf = useFloat ? null : new Uint8Array(analyser.fftSize);
