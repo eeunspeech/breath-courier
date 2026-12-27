@@ -85,3 +85,7 @@
 - 마이크 입력은 Web Audio API로 소리 크기/간격을 기기 안에서만 분석하며, 녹음 파일을 저장하거나 전송하지 않습니다.
 - 모든 그래픽은 `<canvas>`의 HiDPI(최대 3×) 스케일링으로 4K·레티나 화면에서도 선명하게 그립니다.
 - 기록·문장 팩·체크리스트는 브라우저 `localStorage`에만 저장됩니다.
+
+## 변경 기록
+
+- 2026-12-27: `/diction/`을 K-DICTION 스타일 새 디자인으로 교체(주소·`localStorage` 키 유지). 구버전 사본은 `work/diction-legacy-20261227/index.html`에 보존, 비교용 프리뷰 `preview/diction-kdiction/`는 그대로 둠.
