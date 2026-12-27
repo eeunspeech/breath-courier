@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta name="theme-color" content="#090A0D" />
+<title>스피치 스튜디오 — eeunspeechLab</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23090A0D'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%23D4B886' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='16' r='2.4' fill='%23D4B886'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Serif+KR:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#090A0D;
+  --surface:#111318;
+  --line:rgba(255,255,255,.08);
+  --line-2:rgba(255,255,255,.14);
+  --ink:#F5F3EE;
+  --ink-2:#C4C6CD;
+  --muted:#8F94A0;
+  --faint:#5C616D;
+  --gold:#D4B886;
+  --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+  --serif:"Noto Serif KR","Nanum Myeongjo",Georgia,serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html{-webkit-text-size-adjust:100%;background:#090A0D;}
+body{
+  margin:0;min-height:100dvh;color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.5;
+  letter-spacing:-.01em;-webkit-font-smoothing:antialiased;font-feature-settings:"tnum";
+  background:
+    radial-gradient(120% 52% at 50% -6%, rgba(212,184,134,.05), transparent 62%),
+    #090A0D;
+  background-attachment:fixed;
+}
+a{color:inherit;text-decoration:none;}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;}
+:focus-visible{outline:1px solid var(--gold);outline-offset:4px;border-radius:2px;}
+::selection{background:rgba(212,184,134,.28);color:#fff;}
+
+.page{width:100%;max-width:1120px;margin:0 auto;padding:env(safe-area-inset-top) 24px 30px;}
+
+/* ── top ───────────────────────────────────────────── */
+.top{display:flex;align-items:center;justify-content:space-between;height:64px;}
+.brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;}
+.brand .mark{width:18px;height:18px;display:block;color:var(--gold);transition:transform .5s var(--ease);}
+.brand:hover .mark{transform:rotate(45deg);}
+.brand .word{font-size:12.5px;font-weight:500;letter-spacing:.05em;color:rgba(245,243,238,.86);}
+.origlink{font-size:12px;color:var(--muted);letter-spacing:.02em;padding:10px 0 10px 14px;min-height:44px;display:inline-flex;align-items:center;transition:color .2s;}
+.origlink i{font-style:normal;display:inline-block;margin-left:5px;font-family:var(--mono);font-size:11px;transition:transform .28s var(--ease);}
+.origlink:hover{color:var(--ink);}
+.origlink:hover i{transform:translate(2px,-2px);}
+
+/* ── hero ──────────────────────────────────────────── */
+.hero{padding-top:46px;}
+.rule{display:block;width:26px;height:1px;background:var(--gold);opacity:.9;margin-bottom:20px;}
+h1{margin:0;font-family:var(--serif);font-weight:500;font-size:34px;line-height:1.26;letter-spacing:-.015em;color:var(--ink);}
+
+/* ── filter tabs ───────────────────────────────────── */
+.tabs{display:flex;gap:24px;margin-top:30px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none;}
+.tabs::-webkit-scrollbar{display:none;}
+.tab{position:relative;padding:2px 0 12px;font-size:13.5px;font-weight:500;letter-spacing:.02em;color:var(--muted);white-space:nowrap;transition:color .25s;}
+.tab:hover{color:var(--ink-2);}
+.tab.is-on{color:var(--ink);}
+.tab.is-on::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--gold);}
+
+/* ── list ──────────────────────────────────────────── */
+.list{margin-top:4px;}
+.group{margin-top:28px;}
+.group[hidden]{display:none;}
+.ghead{margin:0 0 6px;font-size:11px;font-weight:500;letter-spacing:.24em;line-height:1.5;color:var(--muted);}
+.tool{
+  position:relative;display:grid;grid-template-columns:38px 1fr auto;align-items:start;
+  padding:12px 0 11px;border-top:1px solid var(--line);
+}
+.group .tool:last-of-type{border-bottom:1px solid var(--line);}
+.tool::before{
+  content:"";position:absolute;inset:0 -12px;pointer-events:none;opacity:0;transition:opacity .3s;
+  background:linear-gradient(90deg, rgba(245,243,238,.04), rgba(245,243,238,0) 72%);
+}
+.tool:hover::before,.tool:active::before{opacity:1;}
+.no{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.06em;line-height:22px;padding-top:1px;color:var(--gold);font-variant-numeric:tabular-nums;}
+.txt{display:flex;flex-direction:column;min-width:0;padding-right:10px;}
+.t{font-size:17px;font-weight:500;letter-spacing:-.015em;line-height:22px;color:var(--ink);word-break:keep-all;transition:color .25s;}
+.s{margin-top:5px;font-size:12.5px;font-weight:400;line-height:17px;letter-spacing:0;color:var(--muted);}
+.side{display:flex;align-items:center;gap:14px;height:22px;line-height:22px;}
+.prev{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--gold);white-space:nowrap;}
+.prev::before{content:"";width:3px;height:3px;border-radius:50%;background:var(--gold);}
+.arw{display:inline-flex;width:18px;height:18px;color:rgba(245,243,238,.3);transition:transform .28s var(--ease), color .25s;}
+.arw svg{width:100%;height:100%;display:block;}
+.tool:hover .arw,.tool:active .arw{color:var(--gold);transform:translateX(3px);}
+.tool:hover .t{color:#fff;}
+
+/* ── footer ────────────────────────────────────────── */
+.foot{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:42px;padding-top:16px;border-top:1px solid var(--line);font-family:var(--mono);font-size:9px;letter-spacing:.18em;color:#555A66;text-transform:uppercase;}
+
+@media (prefers-reduced-motion: no-preference){
+  .group:not([hidden]){animation:fadeUp .34s var(--ease) both;}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:none;}}
+}
+
+/* ── desktop ───────────────────────────────────────── */
+@media (min-width:960px){
+  .page{padding-left:56px;padding-right:56px;padding-bottom:22px;}
+  .top{height:62px;}
+  .intro{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;padding-top:24px;}
+  .hero{padding-top:0;}
+  .rule{margin-bottom:15px;}
+  h1{font-size:44px;}
+  .tabs{margin-top:0;border-bottom:0;padding-bottom:4px;gap:30px;flex:0 0 auto;overflow:visible;}
+  .tab{padding-bottom:9px;font-size:13px;}
+  .list{display:grid;grid-template-columns:1fr 1fr;column-gap:76px;margin-top:20px;}
+  .group{margin-top:0;margin-bottom:20px;}
+  .ghead{margin-bottom:1px;}
+  .tool{grid-template-columns:34px 1fr auto;padding:6px 0 5px;}
+  .no{line-height:21px;}
+  .t{font-size:16px;line-height:21px;}
+  .s{margin-top:3px;font-size:11.5px;line-height:15px;}
+  .side{height:21px;line-height:21px;gap:12px;}
+  .foot{margin-top:14px;padding-top:14px;}
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <a class="brand" href="./" aria-label="스피치 스튜디오">
+      <svg class="mark" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7.6" stroke="currentColor" stroke-opacity=".55" stroke-width="1.1"/><circle cx="10" cy="10" r="2.3" fill="currentColor"/></svg>
+      <span class="word">eeunspeechLab</span>
+    </a>
+    <a class="origlink" href="https://eeunspeech.github.io/breath-courier/hub/" target="_blank" rel="noopener">원본 보기<i aria-hidden="true">↗</i></a>
+  </header>
+
+  <section class="intro">
+    <div class="hero">
+      <span class="rule" aria-hidden="true"></span>
+      <h1>스피치 스튜디오</h1>
+    </div>
+    <nav class="tabs" id="tabs" role="group" aria-label="영역별 보기">
+      <button class="tab is-on" type="button" data-cat="all" aria-pressed="true">전체</button>
+      <button class="tab" type="button" data-cat="breath" aria-pressed="false">호흡</button>
+      <button class="tab" type="button" data-cat="diction" aria-pressed="false">발음</button>
+      <button class="tab" type="button" data-cat="structure" aria-pressed="false">구조화</button>
+      <button class="tab" type="button" data-cat="quick" aria-pressed="false">순발력</button>
+      <button class="tab" type="button" data-cat="review" aria-pressed="false">복습</button>
+    </nav>
+  </section>
+
+  <main class="list" id="list">
+    <section class="group" data-cat="breath" aria-label="호흡">
+      <h2 class="ghead">호흡</h2>
+      <a class="tool" href="./breath.html" data-preview>
+        <span class="no">01</span>
+        <span class="txt"><span class="t">숨결 배달부</span><span class="s">호흡 미로</span></span>
+        <span class="side"><span class="prev">미리보기</span><i class="arw" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M3.5 10h12M11 5.5l4.5 4.5L11 14.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></span>
+      </a>
+      <a class="tool" href="https://eeunspeech.github.io/breath-courier/longtone/" target="_blank" rel="noopener">
+        <span class="no">02</span>
+        <span class="txt"><span class="t">롱톤 타이머</span><span class="s">지속 발성</span></span>
+        <span class="side"><i class="arw" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M3.5 10h12M11 5.5l4.5 4.5L11 14.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></span>
+      </a>
+      <a class="tool" href="https://eeunspeech.github.io/breath-courier/hunter/" target="_blank" rel="noopener">
+        <span class="no">13</span>
+        <span class="txt"><span class="t">독침 쏘기 · 원브레스 헌터</span><span class="s">스타카토 연타</span></span>
+        <span class="side"><i class="arw" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M3.5 10h12M11 5.5l4.5 4.5L11 14.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></span>
+      </a>
+    </section>
+
+    <section class="group" data-cat="diction" aria-label="발음·발성">
+      <h2 class="ghead">발음·발성</h2>
+      <a class="tool" href="./diction.html" data-preview>
+        <span class="no">05</span>
+        <span class="txt"><span class="t">발음 배틀</span><span class="s">AI 명료도 진단</span></span>
+        <span class="side"><span class="prev">미리보기</span><i class="arw" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M3.5 10h12M11 5.5l4.5 4.5L11 14.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></span>
+      </a>
+      <a class="tool" href="https://eeunspeech.github.io/breath-courier/pace-meter/" target="_blank" rel="noopener">
+        <span class="no">03</span>
+        <span class="txt"><span class="t">속말 온도계</span><span class="s">말속도 측정</span></span>
+        <span class="side"><i class="arw" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M3.5 10h12M11 5.5l4.5 4.5L11 14.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></span>
+      </a>
+      <a class="tool" href="https://eeunspeech.github.io/breath-courier/anchor-match/" target="_blank" rel="noopener">
+        <span class="no">12</span>
+        <span class="txt"><span class="t">AI 앵커 파형 매칭</span><span class="s">호흡·억양 비교</span></span>
+        <span class="side"><i class="arw" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M3.5 10h12M11 5.5l4.5 4.5L11 14.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></span>
+      </a>
+    </section>
+
+    <section class="group" data-cat="structure" aria-label="구조화">
+      <h2 class="ghead">구조화</h2>
+      <a class="tool" href="https://eeunspeech.github.io/breath-courier/roulette/" target="_blank" rel="noopener">
+        <span class="no">04</span>
+        <span class="txt"><span class="t">1분 스피치 룰렛</span><span class="s">즉석 구조화</span></span>
+        <span class="side"><i class="arw" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M3.5 10h12M11 5.5l4.5 4.5L11 14.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></span>
+      </a>
+      <a class="tool" href="https://eeunspeech.github.io/breath-courier/audit-defense/" target="_blank" rel="noopener">
+        <span class="no">09</span>
+        <span class="txt"><span class="t">국정감사 3문장 디펜스</span><span class="s">핵심 반박 훈련</span></span>
+        <span class="side"><i class="arw" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M3.5 10h12M11 5.5l4.5 4.5L11 14.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></span>
+      </a>
+      <a class="tool" href="https://eeunspeech.github.io/breath-courier/policy-pitch/" target="_blank" rel="noopener">
+        <span class="no">10</span>
+        <span class="txt"><span class="t">한 줄 정책 브리핑</span><span class="s">메시지 압축</span></span>
+        <span class="side"><i class="arw" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M3.5 10h12M11 5.5l4.5 4.5L11 14.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></span>
+      </a>
+    </section>
+
+    <section class="group" data-cat="quick" aria-label="순발력">
+      <h2 class="ghead">순발력</h2>
+      <a class="tool" href="https://eeunspeech.github.io/breath-courier/adlib-board/" target="_blank" rel="noopener">
+        <span class="no">06</span>
+        <span class="txt"><span class="t">애드리브 보드</span><span class="s">키워드 전환</span></span>
+        <span class="side"><i class="arw" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M3.5 10h12M11 5.5l4.5 4.5L11 14.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></span>
+      </a>
+      <a class="tool" href="./press-qa.html" data-preview>
+        <span class="no">08</span>
+        <span class="txt"><span class="t">60초 기자회견 압박 Q&amp;A</span><span class="s">질의응답 훈련</span></span>
+        <span class="side"><span class="prev">미리보기</span><i class="arw" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M3.5 10h12M11 5.5l4.5 4.5L11 14.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></span>
+      </a>
+      <a class="tool" href="https://eeunspeech.github.io/breath-courier/crisis-radar/" target="_blank" rel="noopener">
+        <span class="no">11</span>
+        <span class="txt"><span class="t">위기 대응 말실수 레이더</span><span class="s">표현 리스크 점검</span></span>
+        <span class="side"><i class="arw" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M3.5 10h12M11 5.5l4.5 4.5L11 14.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></span>
+      </a>
+    </section>
+
+    <section class="group" data-cat="review" aria-label="복습">
+      <h2 class="ghead">복습</h2>
+      <a class="tool" href="https://eeunspeech.github.io/breath-courier/review/" target="_blank" rel="noopener">
+        <span class="no">07</span>
+        <span class="txt"><span class="t">복습 1장 치트키</span><span class="s">핵심 요약</span></span>
+        <span class="side"><i class="arw" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M3.5 10h12M11 5.5l4.5 4.5L11 14.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></span>
+      </a>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>eeunspeechLab</span>
+    <span>Minimal Edition</span>
+  </footer>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var groups = Array.prototype.slice.call(document.querySelectorAll('.group'));
+  function apply(cat){
+    tabs.forEach(function(t){
+      var on = t.getAttribute('data-cat') === cat;
+      t.classList.toggle('is-on', on);
+      t.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    groups.forEach(function(g){
+      var show = cat === 'all' || g.getAttribute('data-cat') === cat;
+      if (show) g.removeAttribute('hidden'); else g.setAttribute('hidden', '');
+    });
+  }
+  tabs.forEach(function(t){
+    t.addEventListener('click', function(){ apply(t.getAttribute('data-cat')); });
+  });
+  apply('all');
+})();
+</script>
+</body>
+</html>
