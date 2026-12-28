@@ -3331,7 +3331,9 @@ document.addEventListener('DOMContentLoaded', function () {
       }
       return { ratio: 0, calib: true };
     }
-    if (!voicedLike && now - B.lastTrigger > 260) {   /* 주변 바닥 추종 */
+    /* 주변 바닥 추종 — 지속 측정 중 ‘후~’가 이어지는 동안에는 바닥을 올리지 않는다
+       (hunter 는 짧은 ‘훗!’ 연타용이라 바닥이 서서히 오르지만, 5초 지속 측정에서는 호흡을 깎아 먹는다) */
+    if (!voicedLike && now - B.lastTrigger > 260 && !(M && M.blowing)) {
       var k = rawScore > B.noiseFloor ? 0.015 : 0.05;
       B.noiseFloor = U.clamp(B.noiseFloor * (1 - k) + rawScore * k, 0.0000015, 0.0035);
     }
