@@ -1571,10 +1571,10 @@ body::after{
     <div class="ck-actions">
       <button class="btn primary ck-copy" id="ckCopyBtn" type="button">전체 요약 복사하기</button>
       <div class="ck-actions-row">
-        <button class="btn ghost" id="ckSaveBtn" type="button">성적표 텍스트 저장</button>
+        <button class="btn ghost" id="ckSaveBtn" type="button">PDF 저장</button>
         <button class="btn ghost" id="ckRetryBtn" type="button">다시 진단하기</button>
       </div>
-      <p class="ck-print-hint">브라우저 메뉴의 인쇄·PDF 저장으로 이 성적표를 그대로 출력할 수 있습니다.</p>
+      <p class="ck-print-hint">‘PDF 저장’을 누르면 A4 두 쪽 성적표 파일이 바로 내려받아집니다.</p>
     </div>
   </section>
 
@@ -4633,14 +4633,6 @@ document.addEventListener('DOMContentLoaded', function () {
     return L.join('\n');
   }
 
-  function checkupFileName() {
-    var nm = '수진자';
-    try { nm = SpeechName.getName() || '수진자'; } catch (e) {}
-    nm = nm.replace(/[\\\/:*?"<>|\s]+/g, '_');
-    var d = state.checkupIssuedAt || new Date();
-    return '스피치_건강검진_성적표_' + serialDayKey(d) + '_' + nm + '.txt';
-  }
-
   function copyTextFallback(txt) {
     try {
       var ta = document.createElement('textarea');
@@ -4658,7 +4650,7 @@ document.addEventListener('DOMContentLoaded', function () {
   function copyCheckupText() {
     var txt = buildCheckupText(); if (!txt) return;
     function done() { U.showBanner('성적표 전체 요약을 복사했습니다.', 'good'); }
-    function fail() { U.showBanner('복사가 막혔습니다. [성적표 텍스트 저장]으로 파일을 받아 주세요.', 'warn'); }
+    function fail() { U.showBanner('복사가 막혔습니다. [PDF 저장]으로 파일을 받아 주세요.', 'warn'); }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       try {
         navigator.clipboard.writeText(txt).then(done, function () { if (copyTextFallback(txt)) done(); else fail(); });
@@ -4668,21 +4660,510 @@ document.addEventListener('DOMContentLoaded', function () {
     if (copyTextFallback(txt)) done(); else fail();
   }
 
-  function downloadCheckupText() {
-    var txt = buildCheckupText(); if (!txt) return;
-    try {
-      var blob = new Blob([txt], { type: 'text/plain;charset=utf-8' });
-      var url = URL.createObjectURL(blob);
-      var a = document.createElement('a');
-      a.href = url; a.download = checkupFileName();
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 2000);
-      U.showBanner('성적표를 텍스트 파일로 저장했습니다.', 'good');
-    } catch (e) {
-      U.showBanner('저장하지 못했습니다. 브라우저 메뉴의 인쇄·PDF 저장을 이용해 주세요.', 'warn');
+  /* ==========================================================================
+     6-C) 성적표 A4 PDF 저장 — 브라우저 안에서 직접 조판한다
+          · Canvas 2D 로 A4(210×297mm) 두 쪽을 300dpi(2480×3508)로 그린 뒤
+            최소 PDF 1.4(페이지마다 JPEG 1장)로 묶어 바로 내려받는다.
+          · 외부 라이브러리·네트워크 없음. 한글 글꼴은 페이지가 이미 불러온
+            웹폰트(Pretendard Variable · Noto Serif KR · JetBrains Mono)를 그대로 쓴다.
+          · 1쪽: 머리말·총점·도장·5축 레이더/막대·단계별 검진 결과
+            2쪽: 가장 약한 축 처방·총점 기준 가이드·단계별 기준 가이드·발문
+     ========================================================================== */
+  var PDF_W = 794, PDF_H = 1123;                 /* A4 @96dpi (210×297mm) */
+  var PDF_OUT_W = 2480, PDF_SCALE = PDF_OUT_W / PDF_W;   /* 300dpi 출력 */
+  var PDF_OUT_H = Math.round(PDF_H * PDF_SCALE);         /* 3508 */
+  var PDF_PT_W = 595.28, PDF_PT_H = 841.89;      /* PDF 포인트(A4) */
+  var PDF_ML = 46, PDF_CW = 702, PDF_CR = PDF_ML + PDF_CW;   /* 좌우 여백 46 · 본문 폭 702 */
+  var PDF_CX = PDF_W / 2;
+  var PDF_LIMIT_Y = 1068;                        /* 본문이 넘지 않아야 할 아래 선 */
+
+  var PDF_FONT = {
+    sans: '"Pretendard Variable", Pretendard, "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif',
+    serif: '"Noto Serif KR", "Nanum Myeongjo", Georgia, serif',
+    mono: '"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'
+  };
+  var PDF_COL = {
+    ink: '#162421', ink2: '#22302E', body: '#2C3A37', sub: '#5D6A66', gold: '#7A6A45',
+    emerald: '#0F6B57', line: '#C9BFAA', lineSoft: '#D6CCB7', rule: '#22302E',
+    paperA: '#FCF8EE', paperB: '#F6F0E1', paperC: '#EFE6D3', border: '#D8CEB8',
+    stamp: '#B4362B', weakBg: '#EDE3CC', weakBd: '#CDBF9F', curBg: '#E9DFC5', track: '#E2D9C4'
+  };
+  var PDF_TIER = {
+    t1: { bg: '#F5E3B8', bd: '#D9AF55', fg: '#7A5206' },
+    t2: { bg: '#D5EEE2', bd: '#85C7AE', fg: '#0B5E49' },
+    t3: { bg: '#D6EBF0', bd: '#8FC2CE', fg: '#145A6B' },
+    t4: { bg: '#F7E1B9', bd: '#DCA75C', fg: '#8A4D10' },
+    t5: { bg: '#F4D5CF', bd: '#D89387', fg: '#9B2C20' }
+  };
+  var PDF_GRADE_TIER = { S: 't1', A: 't2', B: 't3', C: 't4', D: 't5' };
+
+  /* ---------- 그리기 도우미 ---------- */
+  function pdfFont(c, size, weight, fam, ls) {
+    c.font = weight + ' ' + size + 'px ' + (PDF_FONT[fam] || PDF_FONT.sans);
+    try { c.letterSpacing = (ls || 0) + 'px'; } catch (e) {}
+  }
+  function pdfText(c, str, x, y, o) {
+    o = o || {};
+    pdfFont(c, o.size || 14, o.weight || 700, o.fam || 'sans', o.ls || 0);
+    c.fillStyle = o.color || PDF_COL.ink;
+    c.textAlign = o.align || 'left';
+    c.textBaseline = 'alphabetic';
+    c.fillText(String(str == null ? '' : str), x, y);
+  }
+  function pdfWidth(c, str, size, weight, fam, ls) {
+    pdfFont(c, size, weight, fam, ls || 0);
+    return c.measureText(String(str == null ? '' : str)).width;
+  }
+  function pdfWrap(c, str, maxW, size, weight, fam, ls) {
+    pdfFont(c, size, weight, fam, ls || 0);
+    var out = [], paras = String(str == null ? '' : str).split('\n');
+    for (var p = 0; p < paras.length; p++) {
+      var words = paras[p].split(' ').filter(function (w) { return w.length > 0; });
+      if (!words.length) { out.push(''); continue; }
+      var line = '';
+      for (var i = 0; i < words.length; i++) {
+        var test = line ? line + ' ' + words[i] : words[i];
+        if (c.measureText(test).width <= maxW) { line = test; continue; }
+        if (line) { out.push(line); line = ''; }
+        if (c.measureText(words[i]).width > maxW) {
+          var chunk = '', chars = Array.from(words[i]);
+          for (var k = 0; k < chars.length; k++) {
+            if (chunk && c.measureText(chunk + chars[k]).width > maxW) { out.push(chunk); chunk = chars[k]; }
+            else chunk += chars[k];
+          }
+          line = chunk;
+        } else line = words[i];
+      }
+      if (line) out.push(line);
     }
+    return out;
+  }
+  function pdfRadius(c, x, y, w, h, r) {
+    r = Math.min(r, w / 2, h / 2);
+    c.beginPath();
+    c.moveTo(x + r, y); c.lineTo(x + w - r, y); c.quadraticCurveTo(x + w, y, x + w, y + r);
+    c.lineTo(x + w, y + h - r); c.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    c.lineTo(x + r, y + h); c.quadraticCurveTo(x, y + h, x, y + h - r);
+    c.lineTo(x, y + r); c.quadraticCurveTo(x, y, x + r, y);
+    c.closePath();
+  }
+  /* 알약(pill) 칩 — x는 왼쪽, y는 위. 칩 폭을 돌려준다 */
+  function pdfPill(c, label, x, y, h, o) {
+    o = o || {};
+    var size = o.size || 12.3, weight = o.weight || 800, fam = o.fam || 'sans';
+    var padX = o.padX != null ? o.padX : 8;
+    var w = pdfWidth(c, label, size, weight, fam, 0) + padX * 2;
+    pdfRadius(c, x, y, w, h, o.radius != null ? o.radius : Math.min(h / 2, 8));
+    c.fillStyle = o.bg || '#EEE6D2'; c.fill();
+    if (o.bd) { c.lineWidth = 1; c.strokeStyle = o.bd; c.stroke(); }
+    pdfText(c, label, x + w / 2, y + h / 2 + size * 0.36, { size: size, weight: weight, fam: fam, color: o.fg || PDF_COL.ink, align: 'center' });
+    return w;
+  }
+  function pdfHLine(c, x, y, w, thick, color) {
+    c.fillStyle = color; c.fillRect(x, y - thick / 2, w, thick);
+  }
+
+  /* ---------- 종이 바탕 · 쪽 번호 ---------- */
+  function pdfPaper(c, pageNo, totalPages) {
+    var g = c.createRadialGradient(PDF_CX, 0, 0, PDF_CX, 0, 820);
+    g.addColorStop(0, PDF_COL.paperA); g.addColorStop(0.52, PDF_COL.paperB); g.addColorStop(1, PDF_COL.paperC);
+    c.fillStyle = g; c.fillRect(0, 0, PDF_W, PDF_H);
+    c.lineWidth = 1; c.strokeStyle = PDF_COL.border; c.strokeRect(18.5, 18.5, PDF_W - 37, PDF_H - 37);
+    if (totalPages > 1) {
+      pdfText(c, pageNo + ' / ' + totalPages, PDF_CX, PDF_H - 28, { size: 9.5, weight: 800, fam: 'mono', color: '#8A7C5E', align: 'center', ls: 0.6 });
+    }
+  }
+
+  /* ---------- 붉은 원형 도장 (살짝 기울임 · 이중 원) ---------- */
+  function pdfStamp(c, cx, cy, dia, grade, word) {
+    var r = dia / 2;
+    c.save();
+    c.translate(cx, cy);
+    c.rotate(-6 * Math.PI / 180);
+    c.globalAlpha = 0.92;
+    c.strokeStyle = PDF_COL.stamp;
+    c.lineWidth = 3; c.beginPath(); c.arc(0, 0, r - 1.5, 0, Math.PI * 2); c.stroke();
+    c.lineWidth = 1.4; c.beginPath(); c.arc(0, 0, r - 4.8, 0, Math.PI * 2); c.stroke();
+    pdfText(c, grade, 0, r * 0.16, { size: dia * 0.46, weight: 900, fam: 'serif', color: PDF_COL.stamp, align: 'center' });
+    pdfText(c, word, 0, r * 0.56, { size: dia * 0.125, weight: 800, fam: 'sans', color: PDF_COL.stamp, align: 'center', ls: 0.5 });
+    c.restore();
+  }
+
+  /* ---------- 5축 레이더 (SVG 대신 캔버스에 직접) ---------- */
+  function pdfRadar(c, cx, cy, R, vals) {
+    var n = AXES.length, i;
+    function pt(idx, rad) { var a = -Math.PI / 2 + idx * 2 * Math.PI / n; return [cx + Math.cos(a) * rad, cy + Math.sin(a) * rad]; }
+    function ring(rad) {
+      c.beginPath();
+      for (i = 0; i < n; i++) { var p = pt(i, rad); if (i === 0) c.moveTo(p[0], p[1]); else c.lineTo(p[0], p[1]); }
+      c.closePath();
+    }
+    c.lineWidth = 1; c.strokeStyle = '#CFC4AC';
+    for (var k = 1; k <= 5; k++) {
+      ring(R * k / 5);
+      if (k === 5) { c.fillStyle = 'rgba(15,107,87,0.045)'; c.fill(); }
+      c.stroke();
+    }
+    for (i = 0; i < n; i++) { var e = pt(i, R); c.beginPath(); c.moveTo(cx, cy); c.lineTo(e[0], e[1]); c.stroke(); }
+    c.beginPath();
+    for (i = 0; i < n; i++) {
+      var q = pt(i, R * Math.max(0.05, Math.min(1, vals[i] / 20)));
+      if (i === 0) c.moveTo(q[0], q[1]); else c.lineTo(q[0], q[1]);
+    }
+    c.closePath();
+    c.fillStyle = 'rgba(16,131,107,0.24)'; c.fill();
+    c.lineWidth = 2.4; c.lineJoin = 'round'; c.strokeStyle = '#0F6B57'; c.stroke();
+    for (i = 0; i < n; i++) {
+      var d = pt(i, R * Math.max(0.05, Math.min(1, vals[i] / 20)));
+      c.beginPath(); c.arc(d[0], d[1], 4, 0, Math.PI * 2); c.fillStyle = '#0F6B57'; c.fill();
+    }
+    var f = R / 84, LR = R + 22 * f;
+    for (i = 0; i < n; i++) {
+      var a = -Math.PI / 2 + i * 2 * Math.PI / n;
+      var lx = cx + Math.cos(a) * LR, ly = cy + Math.sin(a) * LR;
+      var anchor = 'center', ny = ly - 4 * f, sy = ly + 16 * f;
+      if (i === 1) { anchor = 'left'; ny = ly + 4 * f; sy = ly + 24 * f; }
+      else if (i === 2) { anchor = 'left'; ny = ly + 14 * f; sy = ly + 34 * f; }
+      else if (i === 3) { anchor = 'right'; ny = ly + 14 * f; sy = ly + 34 * f; }
+      else if (i === 4) { anchor = 'right'; ny = ly + 4 * f; sy = ly + 24 * f; }
+      pdfText(c, AXES[i].name, lx, ny, { size: 15 * f, weight: 800, fam: 'sans', color: PDF_COL.ink, align: anchor });
+      pdfText(c, vals[i] + '점', lx, sy, { size: 14 * f, weight: 800, fam: 'mono', color: PDF_COL.emerald, align: anchor });
+    }
+  }
+
+  /* ---------- 절 제목 + 한 줄 설명 ---------- */
+  function pdfSectionHead(c, title, sub, top) {
+    pdfText(c, title, PDF_ML, top + 18, { size: 19, weight: 900, fam: 'serif', color: PDF_COL.ink, ls: -0.5 });
+    var tw = pdfWidth(c, title, 19, 900, 'serif', -0.5);
+    pdfHLine(c, PDF_ML + tw + 12, top + 9, PDF_CR - (PDF_ML + tw + 12), 1, PDF_COL.line);
+    var y = top + 18;
+    if (sub) {
+      pdfText(c, sub, PDF_ML, top + 39, { size: 12.3, weight: 600, fam: 'sans', color: '#606D69' });
+      y = top + 41;
+    }
+    return y;
+  }
+
+  /* ---------- 1쪽: 머리말 · 총점 · 레이더/막대 · 검진 결과 ---------- */
+  function pdfDrawPage1(c, v, compact) {
+    /* 머리말 */
+    pdfText(c, 'EEUNSPEECHLAB · SPEECH CHECKUP', PDF_CX, 58, { size: 10.5, weight: 800, fam: 'mono', color: PDF_COL.emerald, align: 'center', ls: 2.2 });
+    pdfText(c, '스피치 건강검진 성적표', PDF_CX, 94, { size: 31, weight: 900, fam: 'serif', color: PDF_COL.ink, align: 'center', ls: -1 });
+    var mx = PDF_CX - 150, rows = [['수진자', v.name], ['발급일', v.date], ['발급번호', v.serial]];
+    for (var r = 0; r < rows.length; r++) {
+      var by = 121 + r * 20;
+      pdfText(c, rows[r][0], mx, by, { size: 12.5, weight: 800, fam: 'sans', color: PDF_COL.sub });
+      pdfText(c, rows[r][1], mx + 74, by, { size: 14, weight: 800, fam: 'sans', color: PDF_COL.ink });
+    }
+    var ruleY = 175;
+    pdfHLine(c, PDF_ML, ruleY, PDF_CW, 2, PDF_COL.rule);
+
+    /* 총점 · 도장 · 판정 */
+    var numStr = String(v.total), smStr = ' / 100점';
+    var numS = compact ? 78 : 84, numW = pdfWidth(c, numStr, numS, 900, 'serif', -2), smW = pdfWidth(c, smStr, 20, 800, 'sans', 0);
+    var nx0 = PDF_CX - (numW + 4 + smW) / 2, numBase = ruleY + (compact ? 72 : 78);
+    pdfText(c, numStr, nx0, numBase, { size: numS, weight: 900, fam: 'serif', color: PDF_COL.ink, ls: -2 });
+    pdfText(c, smStr, nx0 + numW + 4, numBase, { size: 20, weight: 800, fam: 'sans', color: PDF_COL.sub });
+    pdfStamp(c, PDF_CR - 48, ruleY + 60, 94, v.band.g, v.band.stamp);
+    pdfText(c, '총점 ' + v.total + '점 · ' + v.band.min + '~' + v.band.max + '점 구간', PDF_CX, numBase + 24, { size: 11.5, weight: 800, fam: 'mono', color: PDF_COL.emerald, align: 'center', ls: 0.8 });
+    pdfText(c, v.band.g + ' · ' + v.band.name + ' — ' + v.band.level, PDF_CX, numBase + 46, { size: 15.5, weight: 800, fam: 'sans', color: '#33423F', align: 'center' });
+    var y = numBase + 46;
+    var vSize = compact ? 21 : 22, vLh = compact ? 28 : 30;
+    var vl = pdfWrap(c, v.band.verdict, 600, vSize, 900, 'serif', -0.5);
+    y += compact ? 8 : 10;
+    for (var i = 0; i < vl.length; i++) { y += vLh; pdfText(c, vl[i], PDF_CX, y, { size: vSize, weight: 900, fam: 'serif', color: '#111D1B', align: 'center', ls: -0.5 }); }
+    var dSize = compact ? 13.8 : 14.2, dLh = compact ? 22 : 23;
+    var dl = pdfWrap(c, v.band.desc, 620, dSize, 600, 'sans', 0);
+    y += compact ? 9 : 11;
+    for (i = 0; i < dl.length; i++) { y += dLh; pdfText(c, dl[i], PDF_CX, y, { size: dSize, weight: 600, fam: 'sans', color: '#3A4845', align: 'center' }); }
+    y += 21;
+    pdfText(c, v.extremes, PDF_CX, y, { size: 13.8, weight: 800, fam: 'sans', color: PDF_COL.emerald, align: 'center' });
+
+    /* 다섯 축 — 레이더(왼쪽) + 막대(오른쪽) */
+    var s1Top = y + (compact ? 10 : 12);
+    var s1Body = pdfSectionHead(c, '다섯 축 한눈에 보기', '각 축 20점 만점 · 바깥쪽일수록 점수가 높습니다. 초록 영역이 넓을수록 균형이 잡힌 것입니다.', s1Top);
+    var radW = compact ? 256 : 280, radH = radW * 292 / 340;
+    var radTop = s1Body + 6, radCx = PDF_ML + radW / 2, radCy = radTop + radW * 150 / 340, radR = radW * 84 / 340;
+    pdfRadar(c, radCx, radCy, radR, v.vals);
+    /* 막대 5개 */
+    var bx = PDF_ML + radW + 24, bw = PDF_CR - bx, rowH = 26;
+    var barsTop = radCy - rowH * AXES.length / 2;
+    for (i = 0; i < AXES.length; i++) {
+      var bv = v.vals[i], bt = axisTierOf(bv), ts = PDF_TIER[bt.cls];
+      var ry = barsTop + i * rowH;
+      pdfText(c, AXES[i].name, bx, ry + 17, { size: 13.5, weight: 800, fam: 'sans', color: PDF_COL.ink2 });
+      var tx = bx + 56, tw = bw - 56 - 118;
+      pdfRadius(c, tx, ry + 8, tw, 9, 4.5); c.fillStyle = PDF_COL.track; c.fill();
+      var fw = Math.max(9, tw * Math.max(0, Math.min(1, bv / 20)));
+      var bg = c.createLinearGradient(tx, 0, tx + tw, 0); bg.addColorStop(0, '#12836B'); bg.addColorStop(1, '#34B48F');
+      pdfRadius(c, tx, ry + 8, fw, 9, 4.5); c.fillStyle = bg; c.fill();
+      /* 값 텍스트 — 오른쪽 정렬 조립 */
+      var s1 = String(bv), s2 = '/20 · ', s3 = bt.label;
+      var w1 = pdfWidth(c, s1, 14, 800, 'mono', 0), w2 = pdfWidth(c, s2, 11, 800, 'mono', 0), w3 = pdfWidth(c, s3, 12.3, 800, 'sans', 0);
+      var vx = PDF_CR - (w1 + w2 + w3);
+      pdfText(c, s1, vx, ry + 17, { size: 14, weight: 800, fam: 'mono', color: PDF_COL.ink });
+      pdfText(c, s2, vx + w1, ry + 17, { size: 11, weight: 800, fam: 'mono', color: '#33423F' });
+      pdfText(c, s3, vx + w1 + w2, ry + 17, { size: 12.3, weight: 800, fam: 'sans', color: ts.fg });
+    }
+    var s1End = Math.max(radTop + radH, barsTop + rowH * AXES.length);
+
+    /* 단계별 검진 결과 */
+    var s2Top = s1End + (compact ? 10 : 12);
+    var yy = pdfSectionHead(c, '단계별 검진 결과', '5축 점수 기준 — 18~20 매우 우수 · 15~17 우수 · 11~14 보통 · 7~10 부족 · 0~6 노력 필요', s2Top) + 2;
+    var rxSize = compact ? 12.3 : 12.8, rxLh = compact ? 17.5 : 18.5, headGap = compact ? 13 : 15, padB = compact ? 5 : 7;
+    for (i = 0; i < AXES.length; i++) {
+      var av = v.vals[i], at = axisTierOf(av), ats = PDF_TIER[at.cls];
+      pdfText(c, String(i + 1), PDF_ML, yy + 14, { size: 12, weight: 800, fam: 'mono', color: '#8A7C5E' });
+      var nmX = PDF_ML + 14, nmW = pdfWidth(c, AXES[i].name, 15.5, 800, 'sans', -0.4);
+      pdfText(c, AXES[i].name, nmX, yy + 14, { size: 15.5, weight: 800, fam: 'sans', color: PDF_COL.ink, ls: -0.4 });
+      if (i === v.ex.imin) pdfText(c, '← 가장 약한 축', nmX + nmW + 8, yy + 14, { size: 11.3, weight: 800, fam: 'sans', color: PDF_COL.stamp });
+      var chipW = pdfWidth(c, at.label, 11.3, 800, 'sans', 0) + 14;
+      var chipX = PDF_CR - chipW;
+      pdfPill(c, at.label, chipX, yy + 1, 18, { size: 11.3, padX: 7, bg: ats.bg, bd: ats.bd, fg: ats.fg });
+      var sc2 = ' / 20', scW2 = pdfWidth(c, sc2, 11.5, 800, 'mono', 0), scW1 = pdfWidth(c, String(av), 16.5, 800, 'mono', 0);
+      var scX = chipX - 9 - (scW1 + scW2);
+      pdfText(c, String(av), scX, yy + 15, { size: 16.5, weight: 800, fam: 'mono', color: PDF_COL.ink });
+      pdfText(c, sc2, scX + scW1, yy + 15, { size: 11.5, weight: 800, fam: 'mono', color: '#3A4845' });
+      var rxl = pdfWrap(c, axisRxOf(AXES[i].key, av), PDF_CW, rxSize, 600, 'sans', 0);
+      var ry2 = yy + 14 + headGap;
+      for (var li = 0; li < rxl.length; li++) { ry2 += rxLh; pdfText(c, rxl[li], PDF_ML, ry2, { size: rxSize, weight: 600, fam: 'sans', color: PDF_COL.body }); }
+      yy = ry2 + padB;
+      if (i < AXES.length - 1) pdfHLine(c, PDF_ML, yy, PDF_CW, 1, PDF_COL.lineSoft);
+      yy += compact ? 6 : 8;
+    }
+    return Math.max(s2Top, yy - (compact ? 6 : 8));
+  }
+
+  /* ---------- 2쪽: 한 줄 처방 · 기준 가이드 두 표 · 발문 ---------- */
+  function pdfDrawPage2(c, v) {
+    /* 쪽 머리 */
+    pdfText(c, '스피치 건강검진 성적표', PDF_ML, 62, { size: 14.5, weight: 900, fam: 'serif', color: PDF_COL.ink, ls: -0.4 });
+    pdfText(c, v.serial + ' · ' + v.name, PDF_CR, 62, { size: 10.3, weight: 800, fam: 'mono', color: PDF_COL.sub, align: 'right', ls: 0.4 });
+    pdfHLine(c, PDF_ML, 74, PDF_CW, 1, PDF_COL.line);
+
+    /* 가장 약한 축 · 한 줄 처방 */
+    var wt = axisTierOf(v.vals[v.ex.imin]);
+    var weakName = AXES[v.ex.imin].name + ' ' + v.vals[v.ex.imin] + '/20 · ' + wt.label;
+    var wrx = axisRxOf(AXES[v.ex.imin].key, v.vals[v.ex.imin]);
+    var wl = pdfWrap(c, wrx, PDF_CW - 40, 14.8, 700, 'sans', 0), wLh = 22.5;
+    var boxTop = 90, padX = 19, inner = PDF_CW - padX * 2;
+    var boxH = 14 + 12 + 8 + 21 + 7 + wl.length * wLh + 12;
+    pdfRadius(c, PDF_ML, boxTop, PDF_CW, boxH, 10);
+    c.fillStyle = PDF_COL.weakBg; c.fill(); c.lineWidth = 1; c.strokeStyle = PDF_COL.weakBd; c.stroke();
+    pdfText(c, '가장 약한 축 · 한 줄 처방', PDF_ML + padX, boxTop + 24, { size: 11, weight: 800, fam: 'sans', color: PDF_COL.gold, ls: 0.6 });
+    pdfText(c, weakName, PDF_ML + padX, boxTop + 47, { size: 16, weight: 800, fam: 'sans', color: PDF_COL.ink, ls: -0.3 });
+    var wy = boxTop + 47 + 7;
+    for (var i = 0; i < wl.length; i++) { wy += wLh; pdfText(c, wl[i], PDF_ML + padX, wy, { size: 14.8, weight: 700, fam: 'sans', color: '#1F2D2A' }); }
+    var y = boxTop + boxH;
+
+    /* 총점 기준 가이드 표 */
+    var tTop = y + 24;
+    var hb = pdfSectionHead(c, '총점 기준 가이드', '내 점수가 어느 구간인지, 다음 구간으로 가려면 무엇이 필요한지 보여 줍니다.', tTop);
+    var c1x = PDF_ML, c2x = PDF_ML + 104, c3x = PDF_ML + 296;
+    var c1w = 104, c2w = 192, c3w = PDF_CR - c3x - 2;
+    var tt = hb + 5;
+    pdfText(c, '총점', c1x + 8, tt + 12, { size: 11, weight: 800, fam: 'sans', color: PDF_COL.gold, ls: 0.3 });
+    pdfText(c, '등급', c2x + 6, tt + 12, { size: 11, weight: 800, fam: 'sans', color: PDF_COL.gold, ls: 0.3 });
+    pdfText(c, '어떤 수준인가', c3x + 2, tt + 12, { size: 11, weight: 800, fam: 'sans', color: PDF_COL.gold, ls: 0.3 });
+    pdfHLine(c, PDF_ML, tt + 20, PDF_CW, 1.5, PDF_COL.rule);
+    var ry = tt + 20;
+    var descSize = 12.3, descLh = 18.6;
+    for (i = 0; i < CHECKUP_BANDS.length; i++) {
+      var b = CHECKUP_BANDS[i], cur = (b.g === v.band.g), gts = PDF_TIER[PDF_GRADE_TIER[b.g]];
+      var dline = pdfWrap(c, b.guide, c3w, descSize, 600, 'sans', 0);
+      var rh = Math.max(dline.length * descLh + 2, 42) + 18;
+      if (cur) {
+        c.fillStyle = PDF_COL.curBg; c.fillRect(PDF_ML, ry, PDF_CW, rh);
+        c.fillStyle = PDF_COL.emerald; c.fillRect(PDF_ML, ry, 4, rh);
+      }
+      pdfText(c, b.min + '~' + b.max + '점', c1x + 10, ry + 23, { size: 12.5, weight: 800, fam: 'mono', color: cur ? '#0B5E49' : PDF_COL.ink2 });
+      if (cur) pdfText(c, '내 구간', c1x + 10, ry + 38, { size: 10.3, weight: 800, fam: 'sans', color: PDF_COL.emerald });
+      pdfPill(c, b.g + ' · ' + b.name, c2x + 6, ry + 9, 21, { size: 12.3, padX: 8, radius: 7, bg: gts.bg, bd: gts.bd, fg: gts.fg });
+      pdfText(c, b.level, c2x + 6, ry + 9 + 21 + 15, { size: 11.8, weight: 700, fam: 'sans', color: PDF_COL.sub });
+      var dy = ry + 9 + 12;
+      for (var li = 0; li < dline.length; li++) { dy += 0; pdfText(c, dline[li], c3x + 2, ry + 9 + 12 + li * descLh, { size: descSize, weight: 600, fam: 'sans', color: PDF_COL.body }); }
+      pdfHLine(c, PDF_ML, ry + rh, PDF_CW, 1, PDF_COL.lineSoft);
+      ry += rh;
+    }
+    pdfHLine(c, PDF_ML, ry, PDF_CW, 1, PDF_COL.line);
+
+    /* 단계별 기준 가이드 표 */
+    var aTop = ry + 22;
+    var ab = pdfSectionHead(c, '단계별 기준 가이드', '각 축은 20점 만점입니다.', aTop);
+    var d1x = PDF_ML, d2x = PDF_ML + 120, d3x = PDF_ML + 258, d1w = 120, d3w = PDF_CR - d3x - 2;
+    var at = ab + 5;
+    pdfText(c, '단계 점수', d1x + 8, at + 12, { size: 11, weight: 800, fam: 'sans', color: PDF_COL.gold, ls: 0.3 });
+    pdfText(c, '등급', d2x + 6, at + 12, { size: 11, weight: 800, fam: 'sans', color: PDF_COL.gold, ls: 0.3 });
+    pdfText(c, '의미', d3x + 2, at + 12, { size: 11, weight: 800, fam: 'sans', color: PDF_COL.gold, ls: 0.3 });
+    pdfHLine(c, PDF_ML, at + 20, PDF_CW, 1.5, PDF_COL.rule);
+    var ay = at + 20;
+    for (i = AXIS_TIERS.length - 1; i >= 0; i--) {
+      var tr = AXIS_TIERS[i], tts = PDF_TIER[tr.cls];
+      var al = pdfWrap(c, tr.guide, d3w, descSize, 600, 'sans', 0);
+      var arh = Math.max(al.length * descLh + 2, 22) + 16;
+      pdfText(c, tr.min + '~' + tr.max + '점', d1x + 10, ay + 24, { size: 12.5, weight: 800, fam: 'mono', color: PDF_COL.ink2 });
+      pdfPill(c, tr.label, d2x + 6, ay + 8, 21, { size: 12.3, padX: 8, radius: 7, bg: tts.bg, bd: tts.bd, fg: tts.fg });
+      for (li = 0; li < al.length; li++) pdfText(c, al[li], d3x + 2, ay + 8 + 13 + li * descLh, { size: descSize, weight: 600, fam: 'sans', color: PDF_COL.body });
+      pdfHLine(c, PDF_ML, ay + arh, PDF_CW, 1, PDF_COL.lineSoft);
+      ay += arh;
+    }
+    pdfHLine(c, PDF_ML, ay, PDF_CW, 1, PDF_COL.line);
+
+    /* 발문 · 브랜드 — 쪽 아래에 붙인다 (표가 짧아도 종이 끝에서 마무리) */
+    var fy = Math.max(ay + 24, 984);
+    pdfHLine(c, PDF_ML, fy, PDF_CW, 2, PDF_COL.rule);
+    var n1 = pdfWrap(c, '이 성적표는 무료 5단계 진단의 결과입니다. 5단계 이상의 정밀 진단과 1:1 교정은 강의에서 진행합니다. 입력하신 음성은 저장되지 않으며, 채점은 이 기기 안에서만 이뤄집니다.', PDF_CW, 11.8, 600, 'sans', 0);
+    var ny = fy + 18;
+    for (i = 0; i < n1.length; i++) { pdfText(c, n1[i], PDF_ML, ny + i * 18, { size: 11.8, weight: 600, fam: 'sans', color: PDF_COL.sub }); }
+    var brandBase = ny + (n1.length - 1) * 18 + 34;
+    pdfText(c, '이은스피치랩', PDF_ML, brandBase, { size: 17, weight: 900, fam: 'serif', color: PDF_COL.ink, ls: -0.4 });
+    pdfText(c, 'eeunspeechLab', PDF_ML + pdfWidth(c, '이은스피치랩', 17, 900, 'serif', -0.4) + 9, brandBase, { size: 11, weight: 800, fam: 'mono', color: PDF_COL.emerald, ls: 0.5 });
+    return brandBase;
+  }
+
+  /* ---------- 두 쪽 그리기 ---------- */
+  function pdfNewPage() {
+    var cv = document.createElement('canvas');
+    cv.width = PDF_OUT_W; cv.height = PDF_OUT_H;
+    var c = cv.getContext('2d');
+    c.scale(PDF_SCALE, PDF_SCALE);
+    return { cv: cv, c: c };
+  }
+  function checkupPdfModel() {
+    var lr = state.lastResult; if (!lr) return null;
+    var when = state.checkupIssuedAt || new Date();
+    if (!state.checkupSerial) { state.checkupIssuedAt = when; state.checkupSerial = nextCheckupSerial(when); }
+    var band = checkupBandOf(lr.total), vals = axisVals(lr), ex = extremesOf(vals);
+    return { band: band, vals: vals, ex: ex, when: when, name: recipientName(), date: fmtKrDate(when), serial: state.checkupSerial || '', total: lr.total, extremes: extremesText(vals, ex) };
+  }
+  /* 검증·미리보기용: 두 쪽 캔버스를 그대로 돌려준다 */
+  function renderCheckupPdfPages() {
+    var v = checkupPdfModel(); if (!v) return [];
+    var p1 = pdfNewPage();
+    pdfPaper(p1.c, 1, 2);
+    var end1 = pdfDrawPage1(p1.c, v, false);
+    if (end1 > PDF_LIMIT_Y) {
+      p1.cv.width = 0;
+      p1 = pdfNewPage(); pdfPaper(p1.c, 1, 2);
+      end1 = pdfDrawPage1(p1.c, v, true);
+    }
+    var p2 = pdfNewPage();
+    pdfPaper(p2.c, 2, 2);
+    var end2 = pdfDrawPage2(p2.c, v);
+    return [{ cv: p1.cv, endY: end1 }, { cv: p2.cv, endY: end2 }];
+  }
+
+  /* ---------- JPEG 바이트 뽑기 ---------- */
+  function pdfCanvasJpeg(cv, quality) {
+    var url = cv.toDataURL('image/jpeg', quality || 0.92);
+    var b64 = url.slice(url.indexOf(',') + 1), bin = atob(b64), n = bin.length, u8 = new Uint8Array(n);
+    for (var i = 0; i < n; i++) u8[i] = bin.charCodeAt(i);
+    return u8;
+  }
+
+  /* ---------- 최소 PDF 1.4 기록 (페이지마다 JPEG 1장 · DCTDecode) ---------- */
+  function pdfAsciiBytes(s) { var a = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) a[i] = s.charCodeAt(i) & 0xFF; return a; }
+  function pdfUtf16Hex(s) {
+    var hex = 'FEFF';
+    for (var i = 0; i < s.length; i++) { var h = s.charCodeAt(i).toString(16).toUpperCase(); hex += ('0000' + h).slice(-4); }
+    return '<' + hex + '>';
+  }
+  function buildCheckupPdf(imgs, meta) {
+    var chunks = [], pos = 0, offsets = {};
+    function put(x) { var u = (typeof x === 'string') ? pdfAsciiBytes(x) : x; chunks.push(u); pos += u.length; return u.length; }
+    function begin(id) { offsets[id] = pos; put(id + ' 0 obj\n'); }
+    function end() { put('\nendobj\n'); }
+    put('%PDF-1.4\n'); put(pdfAsciiBytes('%\u00E2\u00E3\u00CF\u00D3\n')); put('\n');
+    var n = imgs.length, k, kids = [];
+    for (k = 0; k < n; k++) kids.push((4 + k * 3) + ' 0 R');
+    begin(1); put('<< /Type /Catalog /Pages 2 0 R >>'); end();
+    begin(2); put('<< /Type /Pages /Kids [' + kids.join(' ') + '] /Count ' + n + ' >>'); end();
+    begin(3); put('<< /Title ' + pdfUtf16Hex(meta.title || '스피치 건강검진 성적표') + ' /Author ' + pdfUtf16Hex('이은스피치랩 eeunspeechLab') +
+      ' /Creator ' + pdfUtf16Hex('eeunspeechLab · SPEECH CHECKUP') + ' /Producer ' + pdfUtf16Hex('eeunspeechLab diagnose (canvas)') + ' >>'); end();
+    for (k = 0; k < n; k++) {
+      var pid = 4 + k * 3, cid = 5 + k * 3, iid = 6 + k * 3;
+      begin(pid);
+      put('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + PDF_PT_W + ' ' + PDF_PT_H + '] /Resources << /XObject << /Im0 ' + iid + ' 0 R >> >> /Contents ' + cid + ' 0 R >>');
+      end();
+      var cs = 'q ' + PDF_PT_W + ' 0 0 ' + PDF_PT_H + ' 0 0 cm /Im0 Do Q';
+      begin(cid); put('<< /Length ' + cs.length + ' >>\nstream\n' + cs + '\nendstream'); end();
+      var im = imgs[k];
+      begin(iid);
+      put('<< /Type /XObject /Subtype /Image /Width ' + im.w + ' /Height ' + im.h + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + im.bytes.length + ' >>\nstream\n');
+      put(im.bytes); put('\nendstream'); end();
+    }
+    var xrefPos = pos, size = 4 + n * 3;
+    var xref = 'xref\n0 ' + size + '\n0000000000 65535 f \n';
+    for (var id = 1; id < size; id++) xref += ('0000000000' + offsets[id]).slice(-10) + ' 00000 n \n';
+    put(xref);
+    put('trailer\n<< /Size ' + size + ' /Root 1 0 R /Info 3 0 R >>\nstartxref\n' + xrefPos + '\n%%EOF\n');
+    return new Blob(chunks, { type: 'application/pdf' });
+  }
+
+  function checkupPdfFileName() {
+    var nm = '수진자';
+    try { nm = SpeechName.getName() || '수진자'; } catch (e) {}
+    nm = nm.replace(/[\\\/:*?"<>|\s]+/g, '_');
+    var serial = state.checkupSerial || serialDayKey(state.checkupIssuedAt || new Date());
+    return '스피치_건강검진_성적표_' + serial + '_' + nm + '.pdf';
+  }
+
+  /* 웹폰트가 캔버스에 실릴 때까지 기다린다 (최대 2.5초) */
+  function ensureCheckupPdfFonts() {
+    if (!document.fonts || !document.fonts.load) return Promise.resolve();
+    var jobs = [], sample = '스피치 건강검진 성적표 호흡 발성 발음 순발력 위기관리 0123456789 ESL';
+    try {
+      jobs.push(document.fonts.load('900 31px "Noto Serif KR"', sample));
+      jobs.push(document.fonts.load('700 20px "Noto Serif KR"', sample));
+      jobs.push(document.fonts.load('800 12px "JetBrains Mono"', sample));
+      jobs.push(document.fonts.load('400 14px "Pretendard Variable"', sample));
+      jobs.push(document.fonts.load('600 14px "Pretendard Variable"', sample));
+      jobs.push(document.fonts.load('800 14px "Pretendard Variable"', sample));
+    } catch (e) {}
+    var waitFonts = Promise.all(jobs.map(function (p) { return p && p.then ? p.catch(function () {}) : Promise.resolve(); }));
+    var timeout = new Promise(function (res) { setTimeout(res, 2500); });
+    return Promise.race([waitFonts, timeout]).then(function () {
+      return document.fonts.ready && document.fonts.ready.then ? document.fonts.ready.catch(function () {}) : null;
+    });
+  }
+
+  function saveCheckupPdf() {
+    if (state.pdfBusy || !state.lastResult) return;
+    var btn = el.ckSaveBtn;
+    var oldLabel = btn ? (btn.getAttribute('data-label') || btn.textContent) : 'PDF 저장';
+    state.pdfBusy = true;
+    if (btn) { btn.setAttribute('data-label', oldLabel); btn.disabled = true; btn.textContent = 'PDF 생성 중…'; btn.setAttribute('aria-busy', 'true'); }
+    function restore() {
+      state.pdfBusy = false;
+      if (btn) { btn.disabled = false; btn.textContent = oldLabel; btn.removeAttribute('aria-busy'); }
+    }
+    function fallback(err) {
+      restore();
+      try { if (window.console && console.warn) console.warn('[checkup pdf]', err); } catch (e) {}
+      U.showBanner('PDF를 만들지 못했습니다. 브라우저 인쇄 창에서 ‘PDF로 저장’을 골라 주세요.', 'warn');
+      setTimeout(function () { try { window.print(); } catch (e) {} }, 80);
+    }
+    try { renderCheckup(); } catch (e) {}
+    ensureCheckupPdfFonts()
+      .then(function () { return new Promise(function (res) { setTimeout(res, 50); }); })
+      .then(function () {
+        var pages = renderCheckupPdfPages();
+        if (!pages.length) throw new Error('no-checkup-result');
+        var imgs = [];
+        for (var i = 0; i < pages.length; i++) {
+          imgs.push({ bytes: pdfCanvasJpeg(pages[i].cv, 0.92), w: PDF_OUT_W, h: PDF_OUT_H });
+          try { pages[i].cv.width = 0; pages[i].cv.height = 0; } catch (e) {}
+        }
+        var blob = buildCheckupPdf(imgs, { title: '스피치 건강검진 성적표 ' + (state.checkupSerial || '') });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url; a.download = checkupPdfFileName();
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 4000);
+        restore();
+        U.showBanner('성적표를 A4 PDF 파일로 저장했습니다.', 'good');
+      })
+      .catch(fallback);
   }
 
   /* ==========================================================================
@@ -4856,7 +5337,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (el.ckBackBtn) el.ckBackBtn.addEventListener('click', function () { StudioAudio.tap(); if (state.lastResult) showScreen('screenResult'); });
     if (el.ckRetryBtn) el.ckRetryBtn.addEventListener('click', function () { StudioAudio.tap(); resetAll(); });
     if (el.ckCopyBtn) el.ckCopyBtn.addEventListener('click', function () { StudioAudio.tap(); copyCheckupText(); });
-    if (el.ckSaveBtn) el.ckSaveBtn.addEventListener('click', function () { StudioAudio.tap(); downloadCheckupText(); });
+    if (el.ckSaveBtn) el.ckSaveBtn.addEventListener('click', function () { StudioAudio.tap(); saveCheckupPdf(); });
     el.screenStageEl = el.screenStage;
     el.screenStage.addEventListener('click', onStageClick);
 
@@ -4918,6 +5399,8 @@ document.addEventListener('DOMContentLoaded', function () {
     dictLimitSec: dictLimitSec, goStep: goStep, finishAll: finishAll, resetAll: resetAll,
     openCheckup: openCheckup, renderCheckup: renderCheckup, buildCheckupText: buildCheckupText,
     nextCheckupSerial: nextCheckupSerial, radarSvg: radarSvg,
+    renderCheckupPdfPages: renderCheckupPdfPages, checkupPdfFileName: checkupPdfFileName, saveCheckupPdf: saveCheckupPdf,
+    buildCheckupPdf: buildCheckupPdf,
     drawWheel: drawWheel, drawGauge: drawGauge
   };
 })();
