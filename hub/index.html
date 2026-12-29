@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
 <meta name="theme-color" content="#040B0E" />
 <title>스피치 강의 도구 모음 · 18종 — AI시대 말하기 | eeunspeechLab</title>
+<!-- Open Graph — 카카오톡 등 링크 공유 시 제목·설명 -->
+<meta property="og:type" content="website" />
+<meta property="og:title" content="스피치 강의 도구 모음 · 18종 — eeunspeechLab" />
+<meta property="og:description" content="AI시대 말하기 강의용 실시간 실습 도구 18종 모음 (마이크 사용 시 크롬·사파리 자동 연결)" />
+<meta property="og:url" content="https://eeunspeech.github.io/breath-courier/hub/" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Noto+Serif+KR:wght@500;700;900&display=swap" rel="stylesheet" />
 <style>
@@ -868,6 +873,59 @@ body::after{
 @media (max-width:359px){
   .lab.cat .tool .go{display:none;}
 }
+
+/* ---------- KakaoTalk in-app browser → external browser escape overlay ----------
+   KAKAOTALK UA일 때만 표시. 일반 브라우저(크롬·사파리 등)에서는 hidden 유지. */
+#kakaotalkEscapeOverlay{
+  position:fixed; inset:0; z-index:300; display:flex; align-items:center; justify-content:center;
+  padding:24px 18px max(24px, env(safe-area-inset-bottom));
+  background:
+    radial-gradient(ellipse 80% 55% at 50% 0%, rgba(245,158,11,.14), transparent 70%),
+    radial-gradient(ellipse 60% 50% at 50% 100%, rgba(6,95,70,.22), transparent 70%),
+    rgba(2, 8, 10,.88);
+  backdrop-filter:blur(14px) saturate(130%); -webkit-backdrop-filter:blur(14px) saturate(130%);
+  animation:fadeIn .28s ease;
+}
+#kakaotalkEscapeOverlay[hidden]{display:none !important;}
+.kte-card{
+  width:100%; max-width:420px; padding:28px 22px 18px; border-radius:28px; text-align:center;
+  background:linear-gradient(160deg, rgba(10, 22, 26,.97), rgba(5, 12, 16,.99));
+  border:1px solid rgba(245,158,11,.34);
+  box-shadow:var(--shadow-deep), 0 0 0 1px rgba(245,158,11,.07), inset 0 1px 0 rgba(255,255,255,.16);
+  animation:popIn .36s var(--ease-spring);
+}
+.kte-ico{
+  display:inline-flex; align-items:center; justify-content:center; width:54px; height:54px; margin-bottom:14px;
+  border-radius:17px; color:var(--gold-3);
+  background:linear-gradient(160deg, rgba(245,158,11,.24), rgba(245,158,11,.06));
+  border:1px solid rgba(245,158,11,.4);
+  box-shadow:0 12px 26px -14px rgba(245,158,11,.55), inset 0 1px 0 rgba(255,255,255,.16);
+}
+.kte-ico svg{width:26px; height:26px;}
+.kte-eyebrow{font-family:var(--font-mono); font-size:9.5px; font-weight:700; letter-spacing:.16em; color:var(--gold); margin-bottom:8px;}
+.kte-card h2{margin:0 0 8px; font-size:22px; font-weight:800; letter-spacing:-.6px; color:#fff;}
+.kte-desc{margin:0 auto 18px; max-width:320px; font-size:14px; line-height:1.6; font-weight:600; color:var(--ink-dim);}
+.kte-actions{display:flex; flex-direction:column; gap:8px;}
+.kte-btn{
+  display:flex; align-items:center; justify-content:center; min-height:54px; padding:0 16px; border-radius:16px;
+  font-size:16px; font-weight:800; letter-spacing:-.2px; text-decoration:none; color:var(--ink);
+  border:1px solid rgba(214, 240, 233,.16); background:rgba(255,255,255,.04);
+  transition:transform .18s var(--ease-out), filter .18s, border-color .18s;
+}
+.kte-btn[hidden]{display:none !important;}
+.kte-btn:active{transform:scale(.97);}
+.kte-btn.kte-primary{
+  color:#1C1206; border-color:transparent;
+  background:linear-gradient(180deg, #FCD34D 0%, #F59E0B 55%, #D97706 100%);
+  box-shadow:0 14px 30px -12px rgba(245,158,11,.55), inset 0 1px 0 rgba(255,255,255,.55);
+}
+.kte-btn.kte-primary:active{filter:brightness(.96);}
+.kte-hint{margin:14px 0 0; font-size:12px; font-weight:600; color:var(--ink-faint); line-height:1.5;}
+.kte-close{
+  margin-top:6px; padding:10px 14px; min-height:44px; border:0; background:transparent; cursor:pointer;
+  font-size:13px; font-weight:700; color:var(--ink-dim); text-decoration:underline; text-underline-offset:3px;
+}
+.kte-close:active{color:var(--ink);}
 </style>
 </head>
 <body>
@@ -1295,6 +1353,27 @@ body::after{
       <button class="btn ghost" id="nameCancel" type="button">취소</button>
       <button class="btn primary" id="nameSave" type="button">저장</button>
     </div>
+  </div>
+</div>
+
+<!-- KakaoTalk in-app browser escape overlay (KAKAOTALK UA일 때만 스크립트가 표시) -->
+<div id="kakaotalkEscapeOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="kteTitle" aria-describedby="kteDesc">
+  <div class="kte-card">
+    <span class="kte-ico" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M13.5 4.5h6v6" /><path d="M19.5 4.5 11 13" />
+        <path d="M18.2 13.8v3.7a2.2 2.2 0 0 1-2.2 2.2H6.2A2.2 2.2 0 0 1 4 17.5V7.7a2.2 2.2 0 0 1 2.2-2.2h3.7" />
+      </svg>
+    </span>
+    <div class="kte-eyebrow">KAKAOTALK · IN-APP BROWSER</div>
+    <h2 id="kteTitle">외부 브라우저로 열어 주세요</h2>
+    <p id="kteDesc" class="kte-desc">마이크·PDF 저장 기능을 원활히 쓰려면 크롬(또는 사파리)에서 여는 게 좋아요.</p>
+    <div class="kte-actions">
+      <a class="kte-btn kte-primary" id="kteChromeBtn" href="#" rel="noopener">크롬으로 열기</a>
+      <a class="kte-btn kte-secondary" id="kteExternalBtn" href="#" rel="noopener">다른 브라우저로 열기</a>
+    </div>
+    <p class="kte-hint">안 열리면 우측 하단 ··· → 다른 브라우저로 열기</p>
+    <button class="kte-close" id="kteCloseBtn" type="button">여기서 계속 보기</button>
   </div>
 </div>
 
@@ -2027,6 +2106,65 @@ document.addEventListener('DOMContentLoaded', function () {
   var tiles = document.querySelectorAll('.tool');
   for (var i = 0; i < tiles.length; i++) {
     tiles[i].addEventListener('pointerdown', function () { StudioAudio.unlock(); StudioAudio.tap(); });
+  }
+})();
+</script>
+
+<script>
+/* ==========================================================================
+   KAKAOTALK in-app browser → external browser escape
+   - 일반 브라우저(크롬·사파리 등): 아무 동작 없음 (오버레이는 hidden 유지)
+   - KAKAOTALK UA일 때만: 1회 자동 외부 열기 시도 + 수동 버튼 오버레이 표시
+   ========================================================================== */
+(function () {
+  'use strict';
+  var overlay = document.getElementById('kakaotalkEscapeOverlay');
+  if (!overlay) return;
+  var ua = String(navigator.userAgent || '');
+  if (!/kakaotalk/i.test(ua)) { overlay.hidden = true; return; }
+
+  var isIOS = /iphone|ipad|ipod/i.test(ua);
+  var here = location.href;
+  var externalUrl = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(here);
+  var intentUrl = 'intent://' + location.host + location.pathname + location.search + location.hash +
+    '#Intent;scheme=https;package=com.android.chrome;end';
+
+  var chromeBtn = document.getElementById('kteChromeBtn');
+  var externalBtn = document.getElementById('kteExternalBtn');
+  var closeBtn = document.getElementById('kteCloseBtn');
+
+  if (chromeBtn) chromeBtn.setAttribute('href', intentUrl);
+  if (externalBtn) externalBtn.setAttribute('href', externalUrl);
+
+  if (isIOS) {
+    /* iOS는 intent:// 크롬 직행이 안 되므로 사파리·외부 브라우저(openExternal)를 메인 버튼으로 */
+    if (chromeBtn) chromeBtn.hidden = true;
+    if (externalBtn) {
+      externalBtn.classList.remove('kte-secondary');
+      externalBtn.classList.add('kte-primary');
+      externalBtn.textContent = '사파리·외부 브라우저로 열기';
+    }
+  }
+
+  overlay.hidden = false;
+  try { document.documentElement.style.overflow = 'hidden'; } catch (e) {}
+
+  /* 자동 이동 1회만 (sessionStorage 가드 → 중복 실행·무한 루프 방지) */
+  var GUARD_KEY = 'speechSuite.kakaoEscape.v1';
+  var tried = false;
+  try { tried = sessionStorage.getItem(GUARD_KEY) === '1'; } catch (e) {}
+  if (!tried) {
+    try { sessionStorage.setItem(GUARD_KEY, '1'); } catch (e) {}
+    setTimeout(function () {
+      try { window.location.href = externalUrl; } catch (e) {}
+    }, 300);
+  }
+
+  if (closeBtn) {
+    closeBtn.addEventListener('click', function () {
+      overlay.hidden = true;
+      try { document.documentElement.style.overflow = ''; } catch (e) {}
+    });
   }
 })();
 </script>
