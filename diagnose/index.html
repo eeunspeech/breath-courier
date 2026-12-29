@@ -936,6 +936,7 @@ body::after{
 .grade-big.gA{background:linear-gradient(160deg,#6EE7B7,#10B981); box-shadow:0 18px 40px -16px rgba(16,185,129,.6), inset 0 1px 0 rgba(255,255,255,.5); color:#022018;}
 .grade-big.gB{background:linear-gradient(160deg,#67E8F9,#0E7490); box-shadow:0 18px 40px -16px rgba(34,211,238,.5), inset 0 1px 0 rgba(255,255,255,.5); color:#04222B;}
 .grade-big.gC{background:linear-gradient(160deg,#FDA4AF,#E11D48); box-shadow:0 18px 40px -16px rgba(244,63,94,.5), inset 0 1px 0 rgba(255,255,255,.4); color:#fff;}
+.grade-big.gD{background:linear-gradient(160deg,#9F1D1D,#5B0F12); box-shadow:0 18px 40px -16px rgba(153,27,27,.65), inset 0 1px 0 rgba(255,255,255,.3); color:#ffe4e1;}
 .res-verdict{font-size:clamp(16px, 2.4vw, 20px); font-weight:800; color:#E2E8F0; margin-top:4px; letter-spacing:-.3px; word-break:keep-all;}
 .rx-box{
   margin:16px auto 0; max-width:740px; padding:15px 18px 16px; border-radius:20px; text-align:left;
@@ -946,8 +947,8 @@ body::after{
 .rx-label{display:flex; align-items:center; gap:7px; font-family:var(--font-mono); font-size:10.5px; font-weight:800; letter-spacing:.2em; color:#FCD34D; margin-bottom:6px;}
 .rx-label::before{content:""; width:7px; height:7px; border-radius:50%; background:#F59E0B; box-shadow:0 0 10px rgba(245,158,11,.8);}
 .rx-text{margin:0; font-size:clamp(18.5px, 2.7vw, 24px); font-weight:800; line-height:1.46; letter-spacing:-.5px; color:#fff; word-break:keep-all;}
-.res-cta{display:flex; justify-content:center; gap:8px; flex-wrap:wrap; margin-top:16px;}
-.res-cta .btn{min-height:50px; font-size:14.5px; border-radius:16px;}
+.res-cta{display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:6px; max-width:600px; margin:14px auto 0;}
+.res-cta .btn{min-height:48px; font-size:13.5px; border-radius:15px; padding:0 6px; white-space:nowrap;}
 .detail-fold{margin:18px auto 0; max-width:780px; text-align:left; border-radius:16px; border:1px solid rgba(255,255,255,.10); background:rgba(255,255,255,.03);}
 .detail-fold summary{cursor:pointer; list-style:none; padding:14px 16px; font-size:13.5px; font-weight:800; color:var(--ink-dim); display:flex; align-items:center; gap:8px;}
 .detail-fold summary::-webkit-details-marker{display:none;}
@@ -1106,11 +1107,174 @@ body::after{
 .res-brand{margin:14px auto 0; max-width:640px;}
 .res-brand-main{font-size:16px; font-weight:800; letter-spacing:-.3px; color:#F0FDF4;}
 .res-brand-sub{margin-top:3px; font-size:12px; font-weight:600; color:var(--ink-faint); line-height:1.45;}
-.res-cta .btn{width:auto; flex:1 1 0; min-width:0; min-height:48px; font-size:14.5px; border-radius:16px;}
+.res-cta .btn{width:auto; flex:none; min-width:0; min-height:48px; font-size:13.5px; border-radius:15px; padding:0 6px; white-space:nowrap;}
 
 @media (max-width:760px){
   .step-head .screen-title{font-size:20px;}
   .topbar .el-word small{display:none;}
+}
+
+/* ==========================================================================
+   CHECKUP REPORT · 스피치 건강검진 성적표 (2026-12-29)
+   아이보리 A4 종이 · 먹색 잉크 · 녹색(emerald) · 붉은 직인(seal)
+   ========================================================================== */
+#screenCheckup{text-align:left; padding:2px 0 0;}
+#screenCheckup[hidden]{display:none !important;}
+
+/* ---------- top bar above the sheet ---------- */
+.ck-topbar{display:flex; align-items:center; gap:10px; max-width:760px; margin:0 auto 10px;}
+.ck-topbar #ckBackBtn{min-height:40px; padding:0 14px; font-size:13px;}
+.ck-topbar-tag{margin-left:auto; display:inline-flex; align-items:center; gap:6px; font-family:var(--font-mono); font-size:10.5px; font-weight:800; letter-spacing:.16em; color:#6EE7B7; white-space:nowrap;}
+.ck-topbar-tag::before{content:""; width:7px; height:7px; border-radius:50%; background:#34D399; box-shadow:0 0 10px rgba(52,211,153,.8);}
+
+/* ---------- A4 ivory sheet ---------- */
+.ck-sheet{
+  position:relative; max-width:760px; margin:0 auto; padding:26px 20px 22px; border-radius:6px;
+  color:#22302E;
+  background:
+    radial-gradient(120% 55% at 50% 0%, #FCF8EE 0%, #F6F0E1 52%, #EFE6D3 100%);
+  border:1px solid #D8CEB8;
+  box-shadow:0 34px 80px -34px rgba(0,0,0,.9), 0 1px 0 #FFFDF8 inset, 0 0 0 1px rgba(255,255,255,.35) inset;
+  -webkit-print-color-adjust:exact; print-color-adjust:exact;
+}
+.ck-sheet p{margin:0;}
+
+/* header */
+.ck-head{text-align:center; padding-bottom:14px; border-bottom:2px solid #22302E;}
+.ck-kicker{font-family:var(--font-mono); font-size:10.5px; font-weight:800; letter-spacing:.2em; color:#0F6B57; white-space:nowrap;}
+.ck-title{margin:8px 0 14px; font-family:var(--font-serif); font-size:clamp(25px, 7.4vw, 36px); font-weight:900; letter-spacing:-1.1px; line-height:1.2; color:#162421; word-break:keep-all;}
+.ck-meta{margin:0 auto; max-width:360px; display:grid; gap:5px; text-align:left;}
+.ck-meta div{display:flex; align-items:baseline; gap:10px;}
+.ck-meta dt{flex:0 0 70px; font-size:14.5px; font-weight:800; color:#5D6A66; letter-spacing:.02em; white-space:nowrap;}
+.ck-meta dd{margin:0; font-size:15.5px; font-weight:800; color:#162421; letter-spacing:-.1px; font-variant-numeric:tabular-nums; word-break:keep-all;}
+
+/* hero — total, verdict, seal */
+.ck-hero{text-align:center; padding:20px 0 4px;}
+.ck-total{font-family:var(--font-serif); font-size:clamp(66px, 19vw, 96px); font-weight:900; line-height:.92; letter-spacing:-3px; color:#162421; font-variant-numeric:tabular-nums;}
+.ck-total small{font-family:var(--font); font-size:.25em; font-weight:800; letter-spacing:-.2px; color:#5D6A66; margin-left:6px;}
+.ck-bandcue{margin-top:9px; font-family:var(--font-mono); font-size:12px; font-weight:800; letter-spacing:.08em; color:#0F6B57;}
+.ck-gradehead{margin-top:5px; font-size:15px; font-weight:800; letter-spacing:-.2px; color:#33423F;}
+.ck-verdict{margin:12px auto 0; max-width:580px; font-family:var(--font-serif); font-size:clamp(21px, 5.8vw, 28px); font-weight:900; line-height:1.42; letter-spacing:-.7px; color:#111D1B; word-break:keep-all;}
+.ck-desc{margin:10px auto 0; max-width:580px; font-size:15.5px; font-weight:600; line-height:1.68; color:#3A4845; word-break:keep-all;}
+.ck-extremes{margin:10px auto 0; max-width:580px; font-size:15px; font-weight:800; line-height:1.55; color:#0F6B57; word-break:keep-all;}
+.ck-stamp{
+  width:98px; height:98px; margin:18px auto 4px; border-radius:50%;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  color:#B4362B; border:3px solid #B4362B; transform:rotate(-6deg);
+  box-shadow:inset 0 0 0 3px #F4EEDF, inset 0 0 0 4.5px #B4362B;
+  opacity:.92;
+}
+.ck-stamp b{font-family:var(--font-serif); font-size:46px; font-weight:900; line-height:1; letter-spacing:0;}
+.ck-stamp span{margin-top:2px; font-size:12.5px; font-weight:800; letter-spacing:.06em;}
+
+/* sections */
+.ck-sec{margin-top:26px;}
+.ck-h3{display:flex; align-items:center; gap:10px; margin:0 0 6px; font-family:var(--font-serif); font-size:21px; font-weight:900; letter-spacing:-.5px; color:#162421;}
+.ck-h3::after{content:""; flex:1; height:1px; background:#C9BFAA;}
+.ck-sub{margin:0 0 12px; font-size:15px; font-weight:600; line-height:1.55; color:#606D69; word-break:keep-all;}
+
+/* radar */
+.ck-radar{display:flex; justify-content:center;}
+.ck-radar svg{display:block; width:100%; max-width:348px; height:auto;}
+.ck-radar text{font-family:var(--font);}
+.ck-radar .rl-name{font-size:16px; font-weight:800; fill:#162421;}
+.ck-radar .rl-score{font-size:15px; font-weight:800; fill:#0F6B57; font-family:var(--font-mono);}
+
+/* 5 bars */
+.ck-bars{margin-top:12px; display:grid; gap:9px;}
+.ck-bar{display:grid; grid-template-columns:52px 1fr 132px; align-items:center; gap:8px;}
+.ck-bar-name{font-size:15px; font-weight:800; color:#22302E; white-space:nowrap;}
+.ck-bar-track{display:block; height:10px; border-radius:999px; background:#E2D9C4; overflow:hidden;}
+.ck-bar-track i{display:block; height:100%; border-radius:999px; background:linear-gradient(90deg,#12836B,#34B48F);}
+.ck-bar-val{font-family:var(--font-mono); font-size:13.5px; font-weight:800; color:#33423F; text-align:right; white-space:nowrap;}
+.ck-bar-val b{font-size:15px; color:#162421;}
+.ck-bar-val em{font-style:normal; font-family:var(--font); font-size:14px; font-weight:800;}
+
+/* tier colours (chips · bar labels · guide chips) */
+.ck-chip{display:inline-flex; align-items:center; padding:3px 9px; border-radius:999px; font-size:13px; font-weight:800; letter-spacing:-.1px; white-space:nowrap; border:1px solid transparent;}
+.ck-chip.t1,.ck-gchip.g-s{background:#F5E3B8; border-color:#D9AF55; color:#7A5206;}
+.ck-chip.t2,.ck-gchip.g-a{background:#D5EEE2; border-color:#85C7AE; color:#0B5E49;}
+.ck-chip.t3,.ck-gchip.g-b{background:#D6EBF0; border-color:#8FC2CE; color:#145A6B;}
+.ck-chip.t4,.ck-gchip.g-c{background:#F7E1B9; border-color:#DCA75C; color:#8A4D10;}
+.ck-chip.t5,.ck-gchip.g-d{background:#F4D5CF; border-color:#D89387; color:#9B2C20;}
+.ck-bar-val em.t1{color:#8A5A08;} .ck-bar-val em.t2{color:#0B5E49;} .ck-bar-val em.t3{color:#145A6B;}
+.ck-bar-val em.t4{color:#8A4D10;} .ck-bar-val em.t5{color:#9B2C20;}
+
+/* per-axis check results */
+.ck-items{list-style:none; margin:0; padding:0;}
+.ck-item{padding:13px 0 12px; border-top:1px solid #D6CCB7;}
+.ck-item:first-child{border-top:0; padding-top:2px;}
+.ck-item-head{display:flex; align-items:center; gap:8px; flex-wrap:wrap;}
+.ck-item-no{font-family:var(--font-mono); font-size:13px; font-weight:800; color:#8A7C5E;}
+.ck-item-name{font-size:17px; font-weight:800; letter-spacing:-.4px; color:#162421;}
+.ck-item-weak{font-size:12.5px; font-weight:800; color:#B4362B; white-space:nowrap;}
+.ck-item-score{margin-left:auto; font-family:var(--font-mono); font-size:13px; font-weight:800; color:#3A4845; white-space:nowrap;}
+.ck-item-score b{font-size:19px; font-weight:800; color:#162421;}
+.ck-item-rx{margin:5px 0 0; font-size:15.5px; font-weight:600; line-height:1.62; color:#2C3A37; word-break:keep-all;}
+
+/* weakest-axis shaded box */
+.ck-weakbox{margin-top:22px; padding:15px 17px 16px; border-radius:10px; border:1px solid #CDBF9F; background:#EDE3CC;}
+.ck-weak-label{font-size:13px; font-weight:800; letter-spacing:.05em; color:#7A6A45;}
+.ck-weak-name{margin-top:6px; font-size:17px; font-weight:800; letter-spacing:-.3px; color:#162421;}
+.ck-weak-rx{margin:6px 0 0; font-size:16px; font-weight:700; line-height:1.62; color:#1F2D2A; word-break:keep-all;}
+
+/* guide tables — fixed layout, no horizontal scroll */
+.ck-table{width:100%; table-layout:fixed; border-collapse:collapse; font-size:15px;}
+.ck-table th{padding:8px 5px; text-align:left; font-size:12.5px; font-weight:800; letter-spacing:.04em; color:#7A6A45; border-bottom:1.5px solid #22302E; white-space:nowrap;}
+.ck-table td{padding:11px 5px; vertical-align:top; border-bottom:1px solid #D6CCB7; line-height:1.55; color:#2C3A37;}
+.ck-table col.c-range{width:20%;}
+.ck-table col.c-grade{width:34%;}
+.ck-guide-axis col.c-range{width:24%;}
+.ck-guide-axis col.c-grade{width:25%;}
+.ck-td-range{font-family:var(--font-mono); font-size:13.5px; font-weight:800; color:#22302E; white-space:nowrap;}
+.ck-now{display:block; margin-top:4px; font-family:var(--font); font-size:11.5px; font-weight:800; color:#0F6B57;}
+.ck-gchip{display:inline-block; padding:3px 8px; border-radius:7px; font-size:13px; font-weight:800; line-height:1.35; border:1px solid transparent; word-break:keep-all;}
+.ck-td-grade .ck-chip{white-space:normal; line-height:1.35; text-align:center;}
+.ck-td-level{display:block; margin-top:5px; font-size:14.5px; font-weight:700; line-height:1.45; color:#5D6A66; word-break:keep-all;}
+.ck-td-desc{font-size:15px; line-height:1.62; word-break:keep-all;}
+.ck-table tr.is-current td{background:#E9DFC5;}
+.ck-table tr.is-current td:first-child{box-shadow:inset 4px 0 0 #0F6B57;}
+.ck-table tr.is-current .ck-td-range{color:#0B5E49;}
+.ck-table tbody tr:last-child td{border-bottom:1px solid #C9BFAA;}
+
+/* footnote + brand */
+.ck-foot{margin-top:24px; padding-top:14px; border-top:2px solid #22302E;}
+.ck-foot-note{font-size:15px; font-weight:600; line-height:1.68; color:#5D6A66; word-break:keep-all;}
+.ck-foot-brand{display:flex; align-items:baseline; gap:9px; margin-top:12px;}
+.ck-foot-brand b{font-family:var(--font-serif); font-size:19px; font-weight:900; letter-spacing:-.4px; color:#162421;}
+.ck-foot-brand span{font-family:var(--font-mono); font-size:12px; font-weight:800; letter-spacing:.05em; color:#0F6B57;}
+
+/* actions below the sheet */
+.ck-actions{max-width:760px; margin:14px auto 0; display:grid; gap:8px;}
+.ck-actions .btn{min-height:54px; font-size:16px; border-radius:16px;}
+.ck-actions-row{display:grid; grid-template-columns:1fr 1fr; gap:8px;}
+.ck-actions-row .btn{min-height:50px; font-size:14px; border-radius:15px; padding:0 8px;}
+.ck-print-hint{margin:4px 2px 0; text-align:center; font-size:12px; font-weight:600; line-height:1.5; color:var(--ink-faint);}
+
+@media (max-width:420px){
+  .ck-sheet{padding:22px 16px 18px;}
+  .ck-bar{grid-template-columns:50px 1fr 132px; gap:7px;}
+  .ck-meta dt{flex-basis:68px;}
+  .ck-table td{padding:10px 4px;}
+  .ck-gchip{padding:3px 6px;}
+}
+
+/* ==========================================================================
+   PRINT · 성적표만 A4로 출력 (브라우저 인쇄·PDF 저장)
+   ========================================================================== */
+@media print{
+  @page{size:A4; margin:11mm;}
+  html, body{background:#fff !important; min-height:0 !important; padding:0 !important;}
+  body > *{display:none !important;}
+  body > .wrap{display:block !important; max-width:none !important; padding:0 !important;}
+  .wrap > *{display:none !important;}
+  .wrap > #screenCheckup:not([hidden]){display:block !important; animation:none !important;}
+  #screenCheckup .ck-topbar, #screenCheckup .ck-actions, #screenCheckup .ck-print-hint{display:none !important;}
+  #screenCheckup .ck-sheet{max-width:none !important; width:auto; margin:0; padding:12mm 11mm; border-radius:0; border:1px solid #C9BFAA; box-shadow:none !important;}
+  #screenCheckup .ck-hero, #screenCheckup .ck-item, #screenCheckup .ck-weakbox, #screenCheckup .ck-sec{break-inside:avoid;}
+  #screenCheckup .ck-table tr{break-inside:avoid;}
+  #screenCheckup .ck-h3{break-after:avoid;}
+  *{-webkit-print-color-adjust:exact !important; print-color-adjust:exact !important;}
 }
 </style>
 </head>
@@ -1331,11 +1495,87 @@ body::after{
       <div class="res-brand-sub">이은스피치랩 · eeunspeechLab — 호흡부터 무대 위기관리까지, 아나운서의 말하기</div>
     </div>
     <div class="res-cta">
-      <button class="btn primary" id="retryBtn" type="button">다시 진단</button>
+      <button class="btn primary" id="reportBtn" type="button">성적표 보기</button>
+      <button class="btn ghost" id="retryBtn" type="button">다시 진단</button>
       <a class="btn ghost" id="hubBtn" href="../hub/">도구 모음</a>
     </div>
     <p class="res-free">무료로 진단해 드립니다.</p>
     <p class="res-local">모든 채점은 이 브라우저에서만 처리됩니다 · 음성은 저장되지 않아요</p>
+  </section>
+
+  <!-- ============ CHECKUP REPORT · 스피치 건강검진 성적표 ============ -->
+  <section class="screen checkup" id="screenCheckup" hidden aria-labelledby="ckTitle">
+    <div class="ck-topbar">
+      <button class="mini-btn" id="ckBackBtn" type="button">← 진단 요약</button>
+      <span class="ck-topbar-tag">SPEECH CHECKUP REPORT</span>
+    </div>
+
+    <article class="ck-sheet" id="ckSheet">
+      <header class="ck-head">
+        <div class="ck-kicker">EEUNSPEECHLAB · SPEECH CHECKUP</div>
+        <h2 class="ck-title" id="ckTitle">스피치 건강검진 성적표</h2>
+        <dl class="ck-meta">
+          <div><dt>수진자</dt><dd id="ckName">—</dd></div>
+          <div><dt>발급일</dt><dd id="ckDate">—</dd></div>
+          <div><dt>발급번호</dt><dd id="ckSerial">—</dd></div>
+        </dl>
+      </header>
+
+      <section class="ck-hero" aria-label="총점과 종합 판정">
+        <div class="ck-total" id="ckTotal">0<small> / 100점</small></div>
+        <div class="ck-bandcue" id="ckBandCue"></div>
+        <div class="ck-gradehead" id="ckGradeHead"></div>
+        <p class="ck-verdict" id="ckVerdict"></p>
+        <p class="ck-desc" id="ckDesc"></p>
+        <p class="ck-extremes" id="ckExtremes"></p>
+        <div class="ck-stamp" id="ckStamp" aria-label="등급 도장"><b id="ckStampGrade">-</b><span id="ckStampWord"></span></div>
+      </section>
+
+      <section class="ck-sec">
+        <h3 class="ck-h3">다섯 축 한눈에 보기</h3>
+        <p class="ck-sub">각 축 20점 만점 · 바깥쪽일수록 점수가 높습니다. 초록 영역이 넓을수록 균형이 잡힌 것입니다.</p>
+        <div class="ck-radar" id="ckRadar"></div>
+        <div class="ck-bars" id="ckBars"></div>
+      </section>
+
+      <section class="ck-sec">
+        <h3 class="ck-h3">단계별 검진 결과</h3>
+        <p class="ck-sub">5축 점수 기준 — 18~20 매우 우수 · 15~17 우수 · 11~14 보통 · 7~10 부족 · 0~6 노력 필요</p>
+        <ol class="ck-items" id="ckItems"></ol>
+      </section>
+
+      <section class="ck-weakbox" aria-label="가장 약한 축 한 줄 처방">
+        <div class="ck-weak-label">가장 약한 축 · 한 줄 처방</div>
+        <div class="ck-weak-name" id="ckWeakName"></div>
+        <p class="ck-weak-rx" id="ckWeakRx"></p>
+      </section>
+
+      <section class="ck-sec">
+        <h3 class="ck-h3">총점 기준 가이드</h3>
+        <p class="ck-sub">내 점수가 어느 구간인지, 다음 구간으로 가려면 무엇이 필요한지 보여 줍니다.</p>
+        <div id="ckGuideTotal"></div>
+      </section>
+
+      <section class="ck-sec">
+        <h3 class="ck-h3">단계별 기준 가이드</h3>
+        <p class="ck-sub">각 축은 20점 만점입니다.</p>
+        <div id="ckGuideAxis"></div>
+      </section>
+
+      <footer class="ck-foot">
+        <p class="ck-foot-note">이 성적표는 무료 5단계 진단의 결과입니다. 5단계 이상의 정밀 진단과 1:1 교정은 강의에서 진행합니다. 입력하신 음성은 저장되지 않으며, 채점은 이 기기 안에서만 이뤄집니다.</p>
+        <div class="ck-foot-brand"><b>이은스피치랩</b><span>eeunspeechLab</span></div>
+      </footer>
+    </article>
+
+    <div class="ck-actions">
+      <button class="btn primary ck-copy" id="ckCopyBtn" type="button">전체 요약 복사하기</button>
+      <div class="ck-actions-row">
+        <button class="btn ghost" id="ckSaveBtn" type="button">성적표 텍스트 저장</button>
+        <button class="btn ghost" id="ckRetryBtn" type="button">다시 진단하기</button>
+      </div>
+      <p class="ck-print-hint">브라우저 메뉴의 인쇄·PDF 저장으로 이 성적표를 그대로 출력할 수 있습니다.</p>
+    </div>
   </section>
 
   <p class="foot" id="footNote">5단계 무료 스피치 진단 · 채점은 <b>이 기기 안에서만</b> · <a href="../hub/">허브로 돌아가기</a></p>
@@ -2532,6 +2772,7 @@ document.addEventListener('DOMContentLoaded', function () {
 /* ==========================================================================
    18 · 스피치 진단 (diagnose) — 무료 5단계 스피치 진단
    흐름: 표지 → 01 호흡 → 02 발성 → 03 발음 → 04 순발력 → 05 위기관리 → 스피치 진단(100점)
+         → 스피치 건강검진 성적표 (총점 5구간 · 5축 레이더 · 축별 검진 결과 · 기준 가이드)
 
    재사용 엔진
    · 01 호흡   — hunter BreathDetector: 공기 대역(1.2–7kHz) 대비 저역 비율(airWeight) ·
@@ -2630,6 +2871,83 @@ document.addEventListener('DOMContentLoaded', function () {
     diction: '발음 — 받침이 만나는 자리(창살은[창쌀은])부터 붙잡으세요. 한 박자씩, 또박또박.',
     agility: '순발력 — 30초에 45어절입니다. 룰렛 단어로 “결론 한 문장 → 이유 → 예시”를 매일 세 번 말해 보세요.',
     crisis: '위기관리 — ‘검토 중·확인 중·아마도’를 지우고, 결론 → 근거 → 기한(까지 하겠습니다) 순서로 답하십시오.'
+  };
+
+  /* ---------- 스피치 건강검진 성적표 — 총점 5구간 (0~39 D · 40~59 C · 60~74 B · 75~89 A · 90~100 S) ---------- */
+  var CHECKUP_BANDS = [
+    { g: 'D', min: 0, max: 39, name: '전문 진단 필요', level: '발표 기초 다지기 수준', stamp: '기초', cls: 'gD',
+      verdict: '당신은 발표 기초를 다지는 단계입니다. 지금부터가 진짜 시작입니다.',
+      desc: '호흡·발성·발음의 기초가 아직 서지 않았습니다. 욕심내지 말고 호흡 하나부터 순서대로 채워 가십시오.',
+      summary: 'D등급 — 지금은 기초를 다질 때입니다. 호흡부터.',
+      guide: '발표의 기초 체력부터 다시 세워야 하는 단계입니다. 작은 습관 하나를 고치는 것만으로도 다음 구간에 올라설 수 있습니다.' },
+    { g: 'C', min: 40, max: 59, name: '주목', level: '발표 난점 수준', stamp: '주목', cls: 'gC',
+      verdict: '당신의 발표에는 손볼 곳이 또렷합니다. 순서대로 고치면 빠르게 달라집니다.',
+      desc: '두세 축이 크게 비어 있습니다. 가장 낮은 축부터 하나씩 채우면 전체 인상이 빠르게 달라집니다.',
+      summary: 'C등급 — 손볼 곳이 또렷합니다. 하나씩 고치세요.',
+      guide: '아직은 말이 끊기거나 밀리는 순간이 생깁니다. 지금은 실전보다 기본기를 채우는 데 집중할 때입니다.' },
+    { g: 'B', min: 60, max: 74, name: '보통', level: '발표 상승 수준', stamp: '보통', cls: 'gB',
+      verdict: '당신은 발표 성장 구간에 있습니다. 기본기는 있고, 손볼 축도 분명히 보입니다.',
+      desc: '말이 끊기거나 힘이 빠지는 축이 보입니다. 우선순위를 정해 하나씩 고치면 점수가 빠르게 오릅니다.',
+      summary: 'B등급 — 기본기는 갖췄고, 약한 축이 보입니다.',
+      guide: '기본기는 갖춘 상태지만 무대에서 힘이 빠지는 축이 남아 있습니다. 약한 축 하나를 고치면 바로 다음 구간으로 올라섭니다.' },
+    { g: 'A', min: 75, max: 89, name: '우수', level: '발표 실전 가능 수준', stamp: '우수', cls: 'gA',
+      verdict: '당신은 발표 실전 수준입니다. 약한 축 하나만 다듬으면 무대가 한결 편해집니다.',
+      desc: '기본기는 이미 갖춰져 있습니다. 가장 낮은 축 하나를 2주만 집중 교정하면 무대가 내 편이 됩니다.',
+      summary: 'A등급 — 실전에서 통하는 발표자입니다.',
+      guide: '실제 발표 자리에 서도 흔들리지 않는 수준입니다. 남은 한두 축을 다듬으면 무대가 내 편이 됩니다.' },
+    { g: 'S', min: 90, max: 100, name: '최우수', level: '발표 전문가 수준', stamp: '최우수', cls: '',
+      verdict: '당신의 말은 무대 위에서 이미 완성형입니다. 남은 건 이 감각을 지키는 일입니다.',
+      desc: '다섯 축이 고르게 받쳐 줍니다. 지금의 리듬을 지키며 현장 변수만 가볍게 점검하십시오.',
+      summary: 'S등급 — 무대 위에서 말의 체력이 통합니다.',
+      guide: '다섯 축이 고르게 받쳐 주는 수준입니다. 무대의 변수만 점검해 두면 흔들림이 없습니다.' }
+  ];
+
+  /* ---------- 축별 5단계 (18~20 매우 우수 · 15~17 우수 · 11~14 보통 · 7~10 부족 · 0~6 노력 필요) ---------- */
+  var AXIS_TIERS = [
+    { cls: 't5', label: '노력 필요', min: 0, max: 6, guide: '처음부터 다시 세워야 하는 단계입니다. 하루 5분 기초 훈련을 권합니다.' },
+    { cls: 't4', label: '부족', min: 7, max: 10, guide: '힘이 빠지거나 끊기는 순간이 보입니다. 이 축부터 따로 연습하십시오.' },
+    { cls: 't3', label: '보통', min: 11, max: 14, guide: '기본은 되어 있습니다. 반복 훈련으로 안정감을 더할 때입니다.' },
+    { cls: 't2', label: '우수', min: 15, max: 17, guide: '실전에서 힘이 실리는 수준입니다. 조금만 다듬으면 완성형에 닿습니다.' },
+    { cls: 't1', label: '매우 우수', min: 18, max: 20, guide: '무대에서도 흔들리지 않는 수준입니다. 이 감각을 유지하며 표현을 더해 가십시오.' }
+  ];
+
+  /* 축 × 단계별 한 줄 처방 (25개) — 축별로 그 점수 구간에서 바로 할 수 있는 것 하나 */
+  var AXIS_TIER_RX = {
+    breath: {
+      t5: '5초 유지가 안 됩니다. 어깨 힘을 빼고 ‘쉬~’ 소리로 10초 버티기부터 하루 세 번 하십시오.',
+      t4: '5초를 채우기 전에 숨이 끊깁니다. ‘쉬~’ 하며 7초를 버티는 연습을 시작하십시오.',
+      t3: '기준 5초는 버텨 내지만 후반에 힘이 빠집니다. ‘후~’를 7초로 늘려 하루 세 번 해 보십시오.',
+      t2: '끝까지 공기가 버텨 줍니다. 문장 끝을 살짝 길게 늘여 마무리하는 연습을 더해 보십시오.',
+      t1: '5초를 넘겨도 숨이 흔들리지 않습니다. 문장 전체를 한 호흡에 읽는 연습으로 넓혀 보십시오.'
+    },
+    voice: {
+      t5: '소리가 목에 머물고 있습니다. 아침마다 ‘아~’ 4초, 배에 손을 얹고 밀어 올리는 연습부터 하십시오.',
+      t4: '음량이 작고 금방 꺾입니다. ‘아~’를 지르지 말고 배로 밀어 강의실 뒷벽까지 보내 보십시오.',
+      t3: '소리는 나오지만 오래 버티지 못합니다. ‘아~’를 4초씩 세 번, 끝까지 같은 크기로 내 보십시오.',
+      t2: '뒷자리까지 닿는 소리가 나옵니다. 문장 끝의 음량이 처지지 않게만 신경 쓰십시오.',
+      t1: '3초 이상, 뒷자리까지 닿는 소리입니다. 높낮이를 바꿔 말하는 톤 연습으로 넓혀 보십시오.'
+    },
+    diction: {
+      t5: '글자를 삼키는 곳이 많습니다. 하루 한 문장을 또박또박 소리 내어 읽고 녹음해 비교해 보십시오.',
+      t4: '정확도가 낮습니다. 문장을 반으로 끊어 천천히 읽으며 받침을 끝까지 발음해 보십시오.',
+      t3: '절반 넘게 정확했지만 받침에서 흔들립니다. 받침이 겹치는 말(쌍창살·외창살)부터 붙잡으십시오.',
+      t2: '받침 대부분을 정확히 발음했습니다. 틀린 단어만 따로 세 번씩 소리 내어 익히십시오.',
+      t1: '정확도가 거의 100%입니다. 속도를 조금 올려도 또박함이 유지되는지 확인해 보십시오.'
+    },
+    agility: {
+      t5: '분량도 속도도 아직 자리가 잡히지 않았습니다. 좋아하는 주제 하나로 30초 말하기를 매일 세 번 녹음하며 하십시오.',
+      t4: '30초를 채우기 전에 말이 끊깁니다. 30초를 10초씩 세 토막 내어 한 토막에 한 문장씩 꽉 채워 보십시오.',
+      t3: '말은 이어지지만 중간에 끊기거나 빨라집니다. 룰렛 단어로 ‘결론 한 문장 → 이유 → 예시’를 매일 세 번 말해 보십시오.',
+      t2: '분량과 속도가 고르게 나옵니다. 군말만 줄이면 훨씬 또렷해집니다.',
+      t1: '30초를 끝까지 채우고 속도도 안정적입니다. 결론을 첫 문장에 두는 연습을 더해 보십시오.'
+    },
+    crisis: {
+      t5: '회피 표현과 추측이 답을 덮고 있습니다. 질문을 듣고 3초 멈춘 뒤 ‘결론 → 근거 → 기한’ 순서로만 말해 보십시오.',
+      t4: '‘검토 중·아마도’ 같은 표현이 먼저 나옵니다. 회피 표현을 지우고 결론부터 말하는 연습을 하십시오.',
+      t3: '결론과 대책은 있었지만 근거가 약했습니다. 답하기 전 ‘사실 → 원인 → 하겠습니다’ 세 칸을 머릿속에 그려 보십시오.',
+      t2: '구조는 잡혔고 회피 표현도 적습니다. 마무리 기한을 한 문장 더 분명히 밝히면 완성됩니다.',
+      t1: '결론·근거·대책을 모두 갖춰 답했습니다. 어떤 질문이 와도 이 틀을 유지하십시오.'
+    }
   };
 
   var STEPS = [
@@ -3184,12 +3502,28 @@ document.addEventListener('DOMContentLoaded', function () {
     };
   }
 
-  /* --- 등급 --- */
+  /* --- 등급 (기존 4구간 함수 — 검증용으로 유지) --- */
   function gradeOf(total) {
     if (total >= 90) return { g: 'S', cls: '', verdict: 'S등급 — 무대 위에서 통하는 말의 체력이 갖춰졌습니다.' };
     if (total >= 80) return { g: 'A', cls: 'gA', verdict: 'A등급 — 강점이 또렷합니다. 약한 축 하나만 다듬으면 됩니다.' };
     if (total >= 68) return { g: 'B', cls: 'gB', verdict: 'B등급 — 기본기는 있습니다. 무대에서 흔들리는 축이 보입니다.' };
     return { g: 'C', cls: 'gC', verdict: 'C등급 — 지금 말습관 그대로라면 청중이 놓칩니다.' };
+  }
+
+  /* --- 등급 (총점 5구간 — summary 결과 화면과 건강검진 성적표가 같은 등급을 쓴다) --- */
+  function checkupBandOf(total) {
+    var t = Number(total) || 0;
+    for (var i = CHECKUP_BANDS.length - 1; i >= 0; i--) if (t >= CHECKUP_BANDS[i].min) return CHECKUP_BANDS[i];
+    return CHECKUP_BANDS[0];
+  }
+  function axisTierOf(v) {
+    var n = Number(v) || 0;
+    for (var i = AXIS_TIERS.length - 1; i >= 0; i--) if (n >= AXIS_TIERS[i].min) return AXIS_TIERS[i];
+    return AXIS_TIERS[0];
+  }
+  function axisRxOf(key, v) {
+    var t = axisTierOf(v);
+    return (AXIS_TIER_RX[key] && AXIS_TIER_RX[key][t.cls]) || '';
   }
 
   /* ==========================================================================
@@ -3201,7 +3535,8 @@ document.addEventListener('DOMContentLoaded', function () {
     details: {}, mode: 'mic', sttSupported: true,
     audio: { stream: null, ctx: null, src: null, analyser: null, timeBuf: null, freqDb: null, sessionReady: false, error: null },
     word: '', wheelRot: 0, spinning: false, crisis: null,
-    dictionBuilt: false, lastResult: null
+    dictionBuilt: false, lastResult: null,
+    checkupSerial: null, checkupIssuedAt: null
   };
 
   var el = {};
@@ -3211,7 +3546,7 @@ document.addEventListener('DOMContentLoaded', function () {
   var lastWheelIdx = -1;
 
   function cacheDom() {
-    ['screenCover', 'screenStage', 'screenResult', 'footNote',
+    ['screenCover', 'screenStage', 'screenResult', 'screenCheckup', 'footNote',
      'goStartBtn', 'prevBtn', 'stepDots', 'stepCounter', 'stepEyebrow', 'stepTitle', 'stepDesc',
      'panelBreath', 'panelVoice', 'panelDiction', 'panelAgility', 'panelCrisis',
      'breathGauge', 'breathSec', 'breathMsg', 'breathBar', 'breathBtn', 'breathNotice', 'breathResult',
@@ -3223,11 +3558,15 @@ document.addEventListener('DOMContentLoaded', function () {
      'crisisCard', 'crisisTag', 'crisisSit', 'crisisQ', 'crisisSpeakBtn', 'crisisLabel', 'crisisTimer',
      'crisisTimerWrap', 'crisisLive', 'crisisText', 'crisisBtn', 'crisisTypeToggle', 'crisisNotice', 'crisisResult', 'crisisCtl',
      'resScore', 'resScoreBig', 'resGrade', 'resVerdict', 'resName', 'axisList', 'resWeak', 'resRx',
-     'retryBtn', 'hubBtn', 'banner', 'nameModal'
+     'reportBtn', 'retryBtn', 'hubBtn', 'banner', 'nameModal',
+     'ckBackBtn', 'ckSheet', 'ckName', 'ckDate', 'ckSerial', 'ckTotal', 'ckBandCue', 'ckGradeHead',
+     'ckVerdict', 'ckDesc', 'ckExtremes', 'ckStamp', 'ckStampGrade', 'ckStampWord',
+     'ckRadar', 'ckBars', 'ckItems', 'ckWeakName', 'ckWeakRx', 'ckGuideTotal', 'ckGuideAxis',
+     'ckCopyBtn', 'ckSaveBtn', 'ckRetryBtn'
     ].forEach(function (id) { el[id] = $(id); });
   }
 
-  var SCREENS = ['screenCover', 'screenStage', 'screenResult'];
+  var SCREENS = ['screenCover', 'screenStage', 'screenResult', 'screenCheckup'];
   function showScreen(id) {
     SCREENS.forEach(function (s) { if (el[s]) el[s].hidden = (s !== id); });
     state.screen = id;
@@ -4026,15 +4365,15 @@ document.addEventListener('DOMContentLoaded', function () {
       if (v < wv) { wv = v; weak = AXES[i].key; }
     }
     total = Math.round(total);
-    var g = gradeOf(total);
+    var g = checkupBandOf(total);
     state.lastResult = { total: total, grade: g, weakest: weak, scores: JSON.parse(JSON.stringify(state.scores)) };
     el.resScore.textContent = String(total);
-    el.resScoreBig.classList.toggle('low', total < 68);
+    el.resScoreBig.classList.toggle('low', total < 60);
     el.resGrade.textContent = g.g;
     el.resGrade.className = 'grade-big' + (g.cls ? ' ' + g.cls : '');
-    el.resVerdict.textContent = g.verdict;
+    el.resVerdict.textContent = g.summary || g.verdict;
     var nm = SpeechName.display();
-    el.resName.textContent = nm ? (nm + ' 님의 5단계 스피치 진단') : '5단계 스피치 진단 결과';
+    el.resName.textContent = nm ? (/(님|씨)$/.test(nm) ? nm + '의 5단계 스피치 진단' : nm + ' 님의 5단계 스피치 진단') : '5단계 스피치 진단 결과';
     var html = '';
     for (var k = 0; k < AXES.length; k++) {
       var a = AXES[k], val = state.scores[a.key] || 0;
@@ -4057,6 +4396,7 @@ document.addEventListener('DOMContentLoaded', function () {
     stopAnalysis(); abortAllTalks(); stopTts();
     state.scores = { breath: null, voice: null, diction: null, agility: null, crisis: null };
     state.details = {};
+    state.lastResult = null; state.checkupSerial = null; state.checkupIssuedAt = null;
     state.crisis = null; state.word = ''; state.wheelRot = 0; state.spinning = false;
     ['breathResult', 'voiceResult', 'dicResult', 'aglResult', 'crisisResult'].forEach(function (id) {
       el[id].hidden = true; el[id].innerHTML = '';
@@ -4075,6 +4415,274 @@ document.addEventListener('DOMContentLoaded', function () {
     setTalkIdle(T.diction); setTalkIdle(T.agility); setTalkIdle(T.crisis);
     drawWheel(0);
     goStep(1);
+  }
+
+  /* ==========================================================================
+     6-B) 스피치 건강검진 성적표 (CHECKUP REPORT)
+          발급번호 ESL-YYYYMMDD-NNN (날짜별 카운터 · 그날 첫 진단 001)
+     ========================================================================== */
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function pad3(n) { return (n < 10 ? '00' : (n < 100 ? '0' : '')) + n; }
+  function serialDayKey(d) { return d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()); }
+  function fmtKrDate(d) { return d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일'; }
+  var SERIAL_PREFIX = 'eeun_diagnose_serial_';
+  var serialMem = {};
+  function nextCheckupSerial(d) {
+    d = d || new Date();
+    var dk = serialDayKey(d), n = 0;
+    try { n = parseInt(localStorage.getItem(SERIAL_PREFIX + dk) || '0', 10) || 0; } catch (e) { n = serialMem[dk] || 0; }
+    n += 1;
+    try { localStorage.setItem(SERIAL_PREFIX + dk, String(n)); } catch (e) { serialMem[dk] = n; }
+    return 'ESL-' + dk + '-' + pad3(n);
+  }
+  function recipientName() {
+    var nm = '', t = '';
+    try { nm = SpeechName.display(); t = SpeechName.getTitle(); } catch (e) {}
+    if (!nm) return '익명의 수진자';
+    return t ? nm : (nm + ' 님');
+  }
+  function axisVals(lr) {
+    var out = [];
+    for (var i = 0; i < AXES.length; i++) out.push(Math.round(Number((lr && lr.scores && lr.scores[AXES[i].key]) || 0)));
+    return out;
+  }
+  function extremesOf(vals) {
+    var imax = 0, imin = 0;
+    for (var i = 1; i < vals.length; i++) {
+      if (vals[i] > vals[imax]) imax = i;
+      if (vals[i] < vals[imin]) imin = i;
+    }
+    return { imax: imax, imin: imin };
+  }
+  function extremesText(vals, ex) {
+    if (ex.imax === ex.imin) return '다섯 축이 모두 ' + vals[0] + '/20으로 고르게 나왔습니다.';
+    return '가장 강한 축은 ' + AXES[ex.imax].name + ' ' + vals[ex.imax] + '/20, 가장 약한 축은 ' + AXES[ex.imin].name + ' ' + vals[ex.imin] + '/20입니다.';
+  }
+
+  function radarSvg(vals) {
+    var W = 340, H = 292, cx = 170, cy = 150, R = 84, n = AXES.length;
+    function pt(i, rad) { var a = -Math.PI / 2 + i * 2 * Math.PI / n; return [cx + Math.cos(a) * rad, cy + Math.sin(a) * rad]; }
+    var aria = '다섯 축 레이더 — ';
+    for (var i = 0; i < n; i++) aria += (i ? ', ' : '') + AXES[i].name + ' ' + vals[i] + '점';
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + U.esc(aria) + '">';
+    for (var ring = 1; ring <= 5; ring++) {
+      var rr = R * ring / 5, pts = [];
+      for (i = 0; i < n; i++) { var p = pt(i, rr); pts.push(p[0].toFixed(1) + ',' + p[1].toFixed(1)); }
+      s += '<polygon points="' + pts.join(' ') + '" fill="' + (ring === 5 ? 'rgba(15,107,87,.045)' : 'none') + '" stroke="#CFC4AC" stroke-width="1"/>';
+    }
+    for (i = 0; i < n; i++) {
+      var e = pt(i, R);
+      s += '<line x1="' + cx + '" y1="' + cy + '" x2="' + e[0].toFixed(1) + '" y2="' + e[1].toFixed(1) + '" stroke="#CFC4AC" stroke-width="1"/>';
+    }
+    var dp = [], dots = '';
+    for (i = 0; i < n; i++) {
+      var f = Math.max(0.05, Math.min(1, vals[i] / 20));
+      var q = pt(i, R * f);
+      dp.push(q[0].toFixed(1) + ',' + q[1].toFixed(1));
+      dots += '<circle data-axis="' + AXES[i].key + '" data-val="' + vals[i] + '" cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="4" fill="#0F6B57"/>';
+    }
+    s += '<polygon class="rl-area" points="' + dp.join(' ') + '" fill="rgba(16,131,107,.24)" stroke="#0F6B57" stroke-width="2.4" stroke-linejoin="round"/>' + dots;
+    var LR = R + 22;
+    for (i = 0; i < n; i++) {
+      var a = -Math.PI / 2 + i * 2 * Math.PI / n;
+      var lx = cx + Math.cos(a) * LR, ly = cy + Math.sin(a) * LR;
+      var anchor = 'middle', ny = ly - 4, sy = ly + 16;
+      if (i === 1) { anchor = 'start'; ny = ly + 4; sy = ly + 24; }
+      else if (i === 2) { anchor = 'start'; ny = ly + 14; sy = ly + 34; }
+      else if (i === 3) { anchor = 'end'; ny = ly + 14; sy = ly + 34; }
+      else if (i === 4) { anchor = 'end'; ny = ly + 4; sy = ly + 24; }
+      s += '<text class="rl-name" x="' + lx.toFixed(1) + '" y="' + ny.toFixed(1) + '" text-anchor="' + anchor + '">' + U.esc(AXES[i].name) + '</text>'
+        + '<text class="rl-score" x="' + lx.toFixed(1) + '" y="' + sy.toFixed(1) + '" text-anchor="' + anchor + '">' + vals[i] + '점</text>';
+    }
+    return s + '</svg>';
+  }
+
+  function checkupBarsHtml(vals) {
+    var html = '';
+    for (var i = 0; i < AXES.length; i++) {
+      var v = vals[i], t = axisTierOf(v), pct = Math.round(U.clamp(v / 20, 0, 1) * 100);
+      html += '<div class="ck-bar" data-axis="' + AXES[i].key + '">'
+        + '<span class="ck-bar-name">' + U.esc(AXES[i].name) + '</span>'
+        + '<span class="ck-bar-track"><i style="width:' + pct + '%"></i></span>'
+        + '<span class="ck-bar-val"><b>' + v + '</b>/20 · <em class="' + t.cls + '">' + U.esc(t.label) + '</em></span></div>';
+    }
+    return html;
+  }
+
+  function checkupItemsHtml(vals, weakIdx) {
+    var html = '';
+    for (var i = 0; i < AXES.length; i++) {
+      var a = AXES[i], v = vals[i], t = axisTierOf(v);
+      html += '<li class="ck-item' + (i === weakIdx ? ' is-weak' : '') + '" data-axis="' + a.key + '">'
+        + '<div class="ck-item-head">'
+        + '<span class="ck-item-no">' + (i + 1) + '</span>'
+        + '<span class="ck-item-name">' + U.esc(a.name) + '</span>'
+        + (i === weakIdx ? '<span class="ck-item-weak">← 가장 약한 축</span>' : '')
+        + '<span class="ck-item-score"><b>' + v + '</b> / 20</span>'
+        + '<span class="ck-chip ' + t.cls + '">' + U.esc(t.label) + '</span>'
+        + '</div><p class="ck-item-rx">' + U.esc(axisRxOf(a.key, v)) + '</p></li>';
+    }
+    return html;
+  }
+
+  function checkupGuideTotalHtml(band) {
+    var h = '<table class="ck-table ck-guide-total"><colgroup><col class="c-range"><col class="c-grade"><col></colgroup>'
+      + '<thead><tr><th>총점</th><th>등급</th><th>어떤 수준인가</th></tr></thead><tbody>';
+    for (var i = 0; i < CHECKUP_BANDS.length; i++) {
+      var b = CHECKUP_BANDS[i], cur = (b.g === band.g);
+      h += '<tr' + (cur ? ' class="is-current" aria-current="true"' : '') + ' data-band="' + b.g + '">'
+        + '<td class="ck-td-range">' + b.min + '~' + b.max + '점' + (cur ? '<span class="ck-now">내 구간</span>' : '') + '</td>'
+        + '<td class="ck-td-grade"><span class="ck-gchip g-' + b.g.toLowerCase() + '">' + b.g + ' · ' + U.esc(b.name) + '</span><span class="ck-td-level">' + U.esc(b.level) + '</span></td>'
+        + '<td class="ck-td-desc">' + U.esc(b.guide) + '</td></tr>';
+    }
+    return h + '</tbody></table>';
+  }
+
+  function checkupGuideAxisHtml() {
+    var h = '<table class="ck-table ck-guide-axis"><colgroup><col class="c-range"><col class="c-grade"><col></colgroup>'
+      + '<thead><tr><th>단계 점수</th><th>등급</th><th>의미</th></tr></thead><tbody>';
+    for (var i = AXIS_TIERS.length - 1; i >= 0; i--) {
+      var t = AXIS_TIERS[i];
+      h += '<tr data-tier="' + t.cls + '"><td class="ck-td-range">' + t.min + '~' + t.max + '점</td>'
+        + '<td class="ck-td-grade"><span class="ck-chip ' + t.cls + '">' + U.esc(t.label) + '</span></td>'
+        + '<td class="ck-td-desc">' + U.esc(t.guide) + '</td></tr>';
+    }
+    return h + '</tbody></table>';
+  }
+
+  function renderCheckup() {
+    var lr = state.lastResult; if (!lr) return;
+    var band = checkupBandOf(lr.total), vals = axisVals(lr), ex = extremesOf(vals);
+    var when = state.checkupIssuedAt || new Date();
+    if (!state.checkupSerial) { state.checkupIssuedAt = when; state.checkupSerial = nextCheckupSerial(when); }
+    el.ckName.textContent = recipientName();
+    el.ckDate.textContent = fmtKrDate(when);
+    el.ckSerial.textContent = state.checkupSerial;
+    el.ckTotal.innerHTML = String(lr.total) + '<small> / 100점</small>';
+    el.ckBandCue.textContent = '총점 ' + lr.total + '점 · ' + band.min + '~' + band.max + '점 구간';
+    el.ckGradeHead.textContent = band.g + ' · ' + band.name + ' — ' + band.level;
+    el.ckVerdict.textContent = band.verdict;
+    el.ckDesc.textContent = band.desc;
+    el.ckExtremes.textContent = extremesText(vals, ex);
+    el.ckStamp.className = 'ck-stamp stamp-' + band.g.toLowerCase();
+    el.ckStampGrade.textContent = band.g;
+    el.ckStampWord.textContent = band.stamp;
+    el.ckRadar.innerHTML = radarSvg(vals);
+    el.ckBars.innerHTML = checkupBarsHtml(vals);
+    el.ckItems.innerHTML = checkupItemsHtml(vals, ex.imin);
+    var wt = axisTierOf(vals[ex.imin]);
+    el.ckWeakName.textContent = AXES[ex.imin].name + ' ' + vals[ex.imin] + '/20 · ' + wt.label;
+    el.ckWeakRx.textContent = axisRxOf(AXES[ex.imin].key, vals[ex.imin]);
+    el.ckGuideTotal.innerHTML = checkupGuideTotalHtml(band);
+    el.ckGuideAxis.innerHTML = checkupGuideAxisHtml();
+  }
+
+  function openCheckup() {
+    if (!state.lastResult) return;
+    renderCheckup();
+    showScreen('screenCheckup');
+  }
+
+  function buildCheckupText() {
+    var lr = state.lastResult; if (!lr) return '';
+    var band = checkupBandOf(lr.total), vals = axisVals(lr), ex = extremesOf(vals);
+    var when = state.checkupIssuedAt || new Date();
+    var L = [];
+    L.push('스피치 건강검진 성적표');
+    L.push('EEUNSPEECHLAB · SPEECH CHECKUP');
+    L.push('');
+    L.push('수진자   ' + recipientName());
+    L.push('발급일   ' + fmtKrDate(when));
+    L.push('발급번호 ' + (state.checkupSerial || ''));
+    L.push('');
+    L.push('────────────────────────────────');
+    L.push('■ 종합 판정 — 총점 ' + lr.total + ' / 100점');
+    L.push('  ' + band.g + ' · ' + band.name + ' — ' + band.level + ' (' + band.min + '~' + band.max + '점 구간)');
+    L.push('  ' + band.verdict);
+    L.push('  ' + band.desc);
+    L.push('  ' + extremesText(vals, ex));
+    L.push('');
+    L.push('■ 다섯 축 점수 (각 20점)');
+    for (var i = 0; i < AXES.length; i++) {
+      var t = axisTierOf(vals[i]);
+      L.push('  ' + (i + 1) + '. ' + AXES[i].name + '  ' + vals[i] + ' / 20 · ' + t.label);
+      L.push('     ' + axisRxOf(AXES[i].key, vals[i]));
+    }
+    L.push('');
+    L.push('■ 가장 약한 축 · 한 줄 처방');
+    var wt = axisTierOf(vals[ex.imin]);
+    L.push('  ' + AXES[ex.imin].name + ' ' + vals[ex.imin] + ' / 20 · ' + wt.label);
+    L.push('  ' + axisRxOf(AXES[ex.imin].key, vals[ex.imin]));
+    L.push('');
+    L.push('■ 총점 기준 가이드');
+    for (i = 0; i < CHECKUP_BANDS.length; i++) {
+      var b = CHECKUP_BANDS[i], cur = (b.g === band.g);
+      L.push('  ' + (cur ? '▶ 내 구간  ' : '  ') + b.min + '~' + b.max + '점 · ' + b.g + ' · ' + b.name + ' (' + b.level + ')');
+      L.push('     ' + b.guide);
+    }
+    L.push('');
+    L.push('■ 단계별 기준 가이드 (각 축 20점 만점)');
+    for (i = AXIS_TIERS.length - 1; i >= 0; i--) {
+      var tr = AXIS_TIERS[i];
+      L.push('  ' + tr.min + '~' + tr.max + '점 · ' + tr.label + ' — ' + tr.guide);
+    }
+    L.push('');
+    L.push('※ 이 성적표는 무료 5단계 스피치 진단 결과입니다. 5단계 이상의 정밀 진단과 1:1 교정은 강의에서 진행합니다.');
+    L.push('※ 입력하신 음성은 저장되지 않으며, 채점은 이 기기 안에서만 이뤄집니다.');
+    L.push('이은스피치랩 eeunspeechLab');
+    return L.join('\n');
+  }
+
+  function checkupFileName() {
+    var nm = '수진자';
+    try { nm = SpeechName.getName() || '수진자'; } catch (e) {}
+    nm = nm.replace(/[\\\/:*?"<>|\s]+/g, '_');
+    var d = state.checkupIssuedAt || new Date();
+    return '스피치_건강검진_성적표_' + serialDayKey(d) + '_' + nm + '.txt';
+  }
+
+  function copyTextFallback(txt) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = txt; ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed; left:-9999px; top:0; opacity:0;';
+      document.body.appendChild(ta);
+      ta.focus(); ta.select();
+      var yes = false;
+      try { yes = document.execCommand('copy'); } catch (e2) { yes = false; }
+      document.body.removeChild(ta);
+      return yes;
+    } catch (e) { return false; }
+  }
+
+  function copyCheckupText() {
+    var txt = buildCheckupText(); if (!txt) return;
+    function done() { U.showBanner('성적표 전체 요약을 복사했습니다.', 'good'); }
+    function fail() { U.showBanner('복사가 막혔습니다. [성적표 텍스트 저장]으로 파일을 받아 주세요.', 'warn'); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      try {
+        navigator.clipboard.writeText(txt).then(done, function () { if (copyTextFallback(txt)) done(); else fail(); });
+        return;
+      } catch (e) {}
+    }
+    if (copyTextFallback(txt)) done(); else fail();
+  }
+
+  function downloadCheckupText() {
+    var txt = buildCheckupText(); if (!txt) return;
+    try {
+      var blob = new Blob([txt], { type: 'text/plain;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = checkupFileName();
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 2000);
+      U.showBanner('성적표를 텍스트 파일로 저장했습니다.', 'good');
+    } catch (e) {
+      U.showBanner('저장하지 못했습니다. 브라우저 메뉴의 인쇄·PDF 저장을 이용해 주세요.', 'warn');
+    }
   }
 
   /* ==========================================================================
@@ -4244,11 +4852,18 @@ document.addEventListener('DOMContentLoaded', function () {
       speak(state.crisis.sit + ' ' + state.crisis.q);
     });
     el.retryBtn.addEventListener('click', function () { StudioAudio.tap(); resetAll(); });
+    if (el.reportBtn) el.reportBtn.addEventListener('click', function () { StudioAudio.tap(); openCheckup(); });
+    if (el.ckBackBtn) el.ckBackBtn.addEventListener('click', function () { StudioAudio.tap(); if (state.lastResult) showScreen('screenResult'); });
+    if (el.ckRetryBtn) el.ckRetryBtn.addEventListener('click', function () { StudioAudio.tap(); resetAll(); });
+    if (el.ckCopyBtn) el.ckCopyBtn.addEventListener('click', function () { StudioAudio.tap(); copyCheckupText(); });
+    if (el.ckSaveBtn) el.ckSaveBtn.addEventListener('click', function () { StudioAudio.tap(); downloadCheckupText(); });
     el.screenStageEl = el.screenStage;
     el.screenStage.addEventListener('click', onStageClick);
 
     SpeechName.onChange(function () {
-      if (state.screen === 'screenResult' && state.lastResult) finishAll();
+      if (!state.lastResult) return;
+      if (state.screen === 'screenResult') finishAll();
+      else if (state.screen === 'screenCheckup') renderCheckup();
     });
     window.addEventListener('pagehide', function () {
       stopTts();
@@ -4294,11 +4909,15 @@ document.addEventListener('DOMContentLoaded', function () {
   window.Diagnose = {
     state: state, AXES: AXES, AXIS_RX: AXIS_RX, WORDS: WORDS, CRISES: CRISES, STEPS: STEPS,
     DIC_SENTENCE: DIC_SENTENCE, DIC_HINTS: DIC_HINTS,
+    CHECKUP_BANDS: CHECKUP_BANDS, AXIS_TIERS: AXIS_TIERS, AXIS_TIER_RX: AXIS_TIER_RX,
     scoreBreath: scoreBreath, scoreVoice: scoreVoice, scoreDiction: scoreDiction,
     scoreAgility: scoreAgility, scoreCrisis: scoreCrisis, gradeOf: gradeOf,
+    checkupBandOf: checkupBandOf, axisTierOf: axisTierOf, axisRxOf: axisRxOf,
     paceScore100: paceScore100, eojeolCount: eojeolCount, countFillers: countFillers,
     findHedgeMatches: findHedgeMatches, normalizeOnly: normalizeOnly, align: align,
     dictLimitSec: dictLimitSec, goStep: goStep, finishAll: finishAll, resetAll: resetAll,
+    openCheckup: openCheckup, renderCheckup: renderCheckup, buildCheckupText: buildCheckupText,
+    nextCheckupSerial: nextCheckupSerial, radarSvg: radarSvg,
     drawWheel: drawWheel, drawGauge: drawGauge
   };
 })();
