@@ -133,6 +133,7 @@ button,textarea,input{font:inherit; color:inherit;}
 .rules-list{margin:6px 0 0; padding:0; list-style:none; display:grid; gap:5px;}
 .rules-list li{display:flex; gap:8px; font-size:12.5px; line-height:1.55; color:var(--ink-2); font-weight:500;}
 .rules-list li b{flex:0 0 62px; color:var(--ink); font-weight:800;}
+.rules-files{margin:8px 0 0; font-size:12px; line-height:1.55; color:var(--ink-3); font-weight:600;}
 
 /* ---------- result head ---------- */
 .res-head{padding:4px 2px 0;}
@@ -320,7 +321,7 @@ button,textarea,input{font:inherit; color:inherit;}
     <div class="card input-card">
       <label class="sr-only" for="srcText">원고 입력</label>
       <textarea id="srcText" maxlength="20000" spellcheck="false" autocomplete="off"
-        placeholder="원고를 붙여넣거나 파일을 올려 주세요. (.txt · .md · .docx)"></textarea>
+        placeholder="원고를 붙여넣거나 파일을 올려 주세요. (.txt · .md · .docx · .hwp · .hwpx)"></textarea>
       <div class="input-foot">
         <span class="char-count" id="charCountWrap"><b id="charCount">0</b> / 20,000자</span>
         <div class="input-actions">
@@ -329,7 +330,7 @@ button,textarea,input{font:inherit; color:inherit;}
             파일 올리기
           </label>
           <input id="fileInput" class="sr-only" type="file"
-            accept=".txt,.md,.markdown,.docx,text/plain,text/markdown,application/vnd.openxmlformats-officedocument.wordprocessingml.document" />
+            accept=".txt,.md,.markdown,.docx,.hwp,.hwpx,text/plain,text/markdown,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/x-hwp,application/hwp+zip,application/haansofthwp,application/haansofthwpx" />
           <button type="button" class="btn ghost small" id="sampleBtn">예시 원고</button>
         </div>
       </div>
@@ -356,6 +357,7 @@ button,textarea,input{font:inherit; color:inherit;}
         <li><b>숫자 읽기</b>2.3%→이 점 삼 퍼센트, 1,400명→천사백 명처럼 괄호로 낭독 힌트 병기</li>
         <li><b>긴 문장</b>20어절을 넘고 접속사로 이어진 문장은 아나운서 대본처럼 둘로 나누기</li>
       </ul>
+      <p class="rules-files">파일은 .txt · .md · .docx · .hwp · .hwpx를 브라우저 안에서만 읽습니다 — 한글(hwp · hwpx) 원고도 이 기기 밖으로 나가지 않아요.</p>
     </details>
   </section>
 
@@ -423,9 +425,9 @@ button,textarea,input{font:inherit; color:inherit;}
 
 <script>
 /* ==========================================================================
-   eeunspeechLab · 19 아나운서 대본 첨삭 — 100% 브라우저 로컬 규칙 엔진 (v1.0)
+   eeunspeechLab · 19 아나운서 대본 첨삭 — 100% 브라우저 로컬 규칙 엔진 (v1.1)
    · 서버 호출 없음 · 원고를 저장하거나 전송하지 않음
-   · 파일(.txt/.md/.docx)은 브라우저 안에서만 읽습니다
+   · 파일(.txt/.md/.docx/.hwp/.hwpx)은 브라우저 안에서만 읽습니다
    ========================================================================== */
 (function (global) {
   'use strict';
@@ -1240,7 +1242,8 @@ button,textarea,input{font:inherit; color:inherit;}
   }
 
   /* ==========================================================================
-     8) 파일 읽기 — .txt/.md (UTF-8·EUC-KR) · .docx (ZIP + DecompressionStream)
+     8) 파일 읽기 — .txt/.md (UTF-8·EUC-KR) · .docx (ZIP) · .hwpx (OWPML ZIP)
+        · .hwp (한글 5.0 바이너리 · OLE2 CFB) — 모두 브라우저 안에서만 읽습니다
      ========================================================================== */
   function decodeTextBytes(buf) {
     var bytes = new Uint8Array(buf);
@@ -1263,7 +1266,8 @@ button,textarea,input{font:inherit; color:inherit;}
     return s.replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
   }
 
-  function docxToText(arrayBuffer) {
+  /* ---------- ZIP (중앙 디렉터리) — 지정한 항목만 꺼내 압축 해제 ---------- */
+  function zipReadEntries(arrayBuffer, want) {
     return new Promise(function (resolve, reject) {
       try {
         if (typeof DecompressionStream === 'undefined') { reject(new Error('no-decompression')); return; }
@@ -1275,7 +1279,7 @@ button,textarea,input{font:inherit; color:inherit;}
         if (eocd < 0) { reject(new Error('not-zip')); return; }
         var count = dv.getUint16(eocd + 10, true);
         var p = dv.getUint32(eocd + 16, true);
-        var target = null;
+        var jobs = [];
         for (var n = 0; n < count; n++) {
           if (p + 46 > u8.length || dv.getUint32(p, true) !== 0x02014b50) break;
           var method = dv.getUint16(p + 10, true);
@@ -1283,24 +1287,346 @@ button,textarea,input{font:inherit; color:inherit;}
           var fnLen = dv.getUint16(p + 28, true), exLen = dv.getUint16(p + 30, true), cmLen = dv.getUint16(p + 32, true);
           var lho = dv.getUint32(p + 42, true);
           var fn = new TextDecoder('utf-8').decode(u8.subarray(p + 46, p + 46 + fnLen));
-          if (fn === 'word/document.xml') { target = { method: method, csize: csize, lho: lho }; break; }
+          if (want(fn)) jobs.push({ name: fn, method: method, csize: csize, lho: lho });
           p += 46 + fnLen + exLen + cmLen;
         }
-        if (!target) { reject(new Error('no-document')); return; }
-        if (dv.getUint32(target.lho, true) !== 0x04034b50) { reject(new Error('bad-local')); return; }
-        var lfn = dv.getUint16(target.lho + 26, true), lex = dv.getUint16(target.lho + 28, true);
-        var dataStart = target.lho + 30 + lfn + lex;
-        var comp = u8.subarray(dataStart, dataStart + target.csize);
-        var finish = function (bytes) {
-          try { resolve(docxXmlToText(new TextDecoder('utf-8').decode(bytes))); } catch (e) { reject(e); }
-        };
-        if (target.method === 0) { finish(comp); return; }
-        if (target.method !== 8) { reject(new Error('zip-method')); return; }
-        var ds = new DecompressionStream('deflate-raw');
-        var stream = new Blob([comp]).stream().pipeThrough(ds);
-        new Response(stream).arrayBuffer().then(function (ab) { finish(new Uint8Array(ab)); }, reject);
-      } catch (e) { reject(e); }
+        if (!jobs.length) { reject(new Error('no-entry')); return; }
+        var out = {}, pending = jobs.length, failed = false;
+        var fail = function (err) { if (!failed) { failed = true; reject(err); } };
+        jobs.forEach(function (job) {
+          var done = function (bytes) {
+            if (failed) return;
+            out[job.name] = bytes;
+            pending -= 1;
+            if (pending === 0) resolve(out);
+          };
+          try {
+            if (job.lho + 30 > u8.length || dv.getUint32(job.lho, true) !== 0x04034b50) { fail(new Error('bad-local')); return; }
+            var lfn = dv.getUint16(job.lho + 26, true), lex = dv.getUint16(job.lho + 28, true);
+            var start = job.lho + 30 + lfn + lex;
+            var comp = u8.subarray(start, start + job.csize);
+            if (job.method === 0) { done(comp); return; }
+            if (job.method !== 8) { fail(new Error('zip-method')); return; }
+            var stream = new Blob([comp]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+            new Response(stream).arrayBuffer().then(function (ab) { done(new Uint8Array(ab)); }, fail);
+          } catch (err) { fail(err); }
+        });
+      } catch (err) { reject(err); }
     });
+  }
+
+  function docxToText(arrayBuffer) {
+    return zipReadEntries(arrayBuffer, function (name) { return name === 'word/document.xml'; })
+      .then(function (files) { return docxXmlToText(new TextDecoder('utf-8').decode(files['word/document.xml'])); });
+  }
+
+  /* 추출한 글 정리 — 탭은 공백, 줄 끝 공백·빈 줄 정리 */
+  function cleanExtractedText(s) {
+    var t = String(s == null ? '' : s).replace(/\r\n?/g, '\n').replace(/\t/g, ' ')
+      .replace(/[ ]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+    if (!t) throw new Error('empty');
+    return t;
+  }
+
+  /* ---------- .hwpx (OWPML) — Contents/sectionN.xml 의 <hp:p> · <hp:t> ---------- */
+  function hwpxSectionXmlToText(xml) {
+    var doc = new DOMParser().parseFromString(String(xml), 'application/xml');
+    if (!doc || !doc.documentElement || doc.documentElement.nodeName === 'parsererror' || doc.getElementsByTagName('parsererror').length) throw new Error('bad-xml');
+    var out = [];
+    function local(el) { return el.localName || String(el.nodeName || '').replace(/^[^:]+:/, ''); }
+    (function walk(node) {
+      for (var c = node.firstChild; c; c = c.nextSibling) {
+        if (c.nodeType !== 1) continue;
+        var ln = local(c);
+        if (ln === 't') { out.push(c.textContent || ''); continue; }
+        if (ln === 'tab') { out.push('\t'); continue; }
+        if (ln === 'lineBreak' || ln === 'br') { out.push('\n'); continue; }
+        walk(c);
+        if (ln === 'p') out.push('\n');
+      }
+    })(doc.documentElement);
+    return out.join('');
+  }
+
+  function hwpxToText(arrayBuffer) {
+    return zipReadEntries(arrayBuffer, function (name) { return /^Contents\/section\d+\.xml$/i.test(name); })
+      .then(function (files) {
+        var names = Object.keys(files).sort(function (a, b) {
+          return parseInt(/(\d+)\.xml$/i.exec(a)[1], 10) - parseInt(/(\d+)\.xml$/i.exec(b)[1], 10);
+        });
+        var parts = [];
+        for (var i = 0; i < names.length; i++) parts.push(hwpxSectionXmlToText(new TextDecoder('utf-8').decode(files[names[i]])));
+        return cleanExtractedText(parts.join('\n'));
+      });
+  }
+
+  /* ---------- .hwp (한글 5.0 바이너리) — OLE2 CFB 컨테이너 ---------- */
+  function isCfb(u8) {
+    if (u8.length < 512) return false;
+    var sig = [0xD0, 0xCF, 0x11, 0xE0, 0xA1, 0xB1, 0x1A, 0xE1];
+    for (var i = 0; i < 8; i++) if (u8[i] !== sig[i]) return false;
+    return true;
+  }
+
+  function bytesConcat(chunks, size) {
+    var total = 0, i;
+    for (i = 0; i < chunks.length; i++) total += chunks[i].length;
+    if (size == null || size > total) size = total;
+    var out = new Uint8Array(size), off = 0;
+    for (i = 0; i < chunks.length && off < size; i++) {
+      var take = Math.min(chunks[i].length, size - off);
+      out.set(chunks[i].subarray(0, take), off);
+      off += take;
+    }
+    return out;
+  }
+
+  /* CFB 헤더 → FAT · 디렉터리 · 미니 FAT 을 거쳐 스트림 이름별 바이트를 돌려줍니다 */
+  function cfbRead(u8) {
+    if (!isCfb(u8)) throw new Error('not-cfb');
+    var dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength);
+    var secShift = dv.getUint16(30, true), miniShift = dv.getUint16(32, true);
+    if (secShift < 7 || secShift > 16 || miniShift < 3 || miniShift > secShift) throw new Error('bad-cfb');
+    var secSize = 1 << secShift, miniSize = 1 << miniShift;
+    var numFat = dv.getUint32(44, true);
+    var dirStart = dv.getUint32(48, true);
+    var miniCutoff = dv.getUint32(56, true);
+    var miniFatStart = dv.getUint32(60, true);
+    var difatStart = dv.getUint32(68, true);
+    var secPos = function (n) { return (n + 1) * secSize; };
+
+    // DIFAT — FAT 섹터 목록: 헤더 앞 109개 + 추가 DIFAT 섹터 체인
+    var fatSectors = [];
+    for (var i = 0; i < 109; i++) fatSectors.push(dv.getUint32(76 + i * 4, true));
+    var nx = difatStart, guard = 0;
+    while (nx < 0xFFFFFFFA && guard++ < 1000) {
+      var doff = secPos(nx);
+      if (doff + secSize > u8.length) break;
+      var per = secSize / 4 - 1;
+      for (var j = 0; j < per; j++) fatSectors.push(dv.getUint32(doff + j * 4, true));
+      nx = dv.getUint32(doff + secSize - 4, true);
+    }
+    // FAT
+    var fat = [];
+    for (var f = 0; f < numFat && f < fatSectors.length; f++) {
+      var fs = fatSectors[f];
+      if (fs >= 0xFFFFFFFA) continue;
+      var foff = secPos(fs);
+      if (foff + secSize > u8.length) continue;
+      for (var k = 0; k < secSize / 4; k++) fat.push(dv.getUint32(foff + k * 4, true));
+    }
+    var chain = function (start, table) {
+      var list = [], n = start, g = 0;
+      while (n < 0xFFFFFFFA && n < table.length && g++ < 1048576) { list.push(n); n = table[n]; }
+      return list;
+    };
+    var readFatStream = function (start, size) {
+      var list = chain(start, fat), chunks = [];
+      for (var q = 0; q < list.length; q++) {
+        var o = secPos(list[q]);
+        if (o >= u8.length) break;
+        chunks.push(u8.subarray(o, Math.min(o + secSize, u8.length)));
+      }
+      return bytesConcat(chunks, size);
+    };
+
+    // 디렉터리 엔트리 (128바이트씩)
+    var dir = readFatStream(dirStart);
+    var utf16 = new TextDecoder('utf-16le');
+    var entries = [];
+    for (var e = 0; e + 128 <= dir.length; e += 128) {
+      var edv = new DataView(dir.buffer, dir.byteOffset + e, 128);
+      var nlen = edv.getUint16(64, true);
+      var name = nlen >= 2 ? utf16.decode(dir.subarray(e, e + Math.min(64, nlen - 2))) : '';
+      entries.push({
+        name: name, type: dir[e + 66],
+        left: edv.getUint32(68, true), right: edv.getUint32(72, true), child: edv.getUint32(76, true),
+        start: edv.getUint32(116, true), size: edv.getUint32(120, true) + edv.getUint32(124, true) * 4294967296
+      });
+    }
+    var root = null;
+    for (var r = 0; r < entries.length; r++) if (entries[r].type === 5) { root = entries[r]; break; }
+    if (!root) throw new Error('bad-cfb');
+
+    // 미니 스트림(작은 스트림 저장소) + 미니 FAT
+    var miniStream = root.size ? readFatStream(root.start, root.size) : new Uint8Array(0);
+    var miniFat = [];
+    var miniList = chain(miniFatStart, fat);
+    for (var m = 0; m < miniList.length; m++) {
+      var mo = secPos(miniList[m]);
+      if (mo + secSize > u8.length) continue;
+      for (var k2 = 0; k2 < secSize / 4; k2++) miniFat.push(dv.getUint32(mo + k2 * 4, true));
+    }
+    var readMini = function (start, size) {
+      var list = chain(start, miniFat), chunks = [];
+      for (var q2 = 0; q2 < list.length; q2++) {
+        var o2 = list[q2] * miniSize;
+        if (o2 >= miniStream.length) break;
+        chunks.push(miniStream.subarray(o2, Math.min(o2 + miniSize, miniStream.length)));
+      }
+      return bytesConcat(chunks, size);
+    };
+    var readEntry = function (en) {
+      if (en.size < miniCutoff) return readMini(en.start, en.size);
+      return readFatStream(en.start, en.size);
+    };
+
+    // 디렉터리 트리 순회 → 'BodyText/Section0' 같은 경로 이름으로 스트림 수집
+    var streams = {};
+    var seen = new Uint8Array(entries.length);
+    (function walk(idx, prefix, depth) {
+      if (idx >= entries.length || seen[idx] || depth > 64) return;
+      seen[idx] = 1;
+      var en = entries[idx];
+      if (en.left !== 0xFFFFFFFF) walk(en.left, prefix, depth + 1);
+      if (en.type === 1 && en.name) walk(en.child, prefix + en.name + '/', depth + 1);
+      else if (en.type === 2) streams[prefix + en.name] = readEntry(en);
+      if (en.right !== 0xFFFFFFFF) walk(en.right, prefix, depth + 1);
+    })(root.child, '', 0);
+    return streams;
+  }
+
+  /* HWPTAG_PARA_TEXT(67) 레코드의 UTF-16LE 단위열 → 글자
+     · 0x000D 문단 끝 · 0x000A 줄 나누기 → 줄바꿈, 0x0009 탭 → 공백
+     · 그 밖의 제어문자는 [코드 + 정보 6단위 + 코드] 16바이트 블록(탭 블록도 같은 길이) → 통째로 건너뜀 */
+  function hwpParaTextToText(bytes) {
+    var n = Math.floor(bytes.length / 2), out = [], i = 0;
+    var unit = function (k) { return bytes[k * 2] | (bytes[k * 2 + 1] << 8); };
+    while (i < n) {
+      var u = unit(i);
+      if (u === 0x0D || u === 0x0A) { out.push('\n'); i += 1; continue; }
+      if (u === 0x00) { i += 1; continue; }
+      if (u === 0x09) {
+        if (i + 7 < n && unit(i + 7) === 0x09 && unit(i + 4) === 0 && unit(i + 5) === 0 && unit(i + 6) === 0) i += 8;
+        else i += 1;
+        out.push(' ');
+        continue;
+      }
+      if (u < 0x20) {
+        i += (i + 7 < n && unit(i + 7) === u) ? 8 : 1;
+        continue;
+      }
+      out.push(String.fromCharCode(u)); i += 1;
+    }
+    return out.join('');
+  }
+
+  /* 본문 섹션 스트림 → 레코드 순회 (tagID 10bit · level 10bit · size 12bit, size=0xFFF면 다음 4바이트가 실제 크기) */
+  function hwpSectionToText(raw) {
+    var dv = new DataView(raw.buffer, raw.byteOffset, raw.byteLength);
+    var pos = 0, len = raw.length, out = [], guard = 0;
+    while (pos + 4 <= len && guard++ < 2000000) {
+      var h = dv.getUint32(pos, true); pos += 4;
+      var tag = h & 0x3FF, size = (h >>> 20) & 0xFFF;
+      if (size === 0xFFF) {
+        if (pos + 4 > len) break;
+        size = dv.getUint32(pos, true); pos += 4;
+      }
+      if (pos + size > len) break;
+      if (tag === 67) { // HWPTAG_PARA_TEXT
+        try { out.push(hwpParaTextToText(raw.subarray(pos, pos + size))); } catch (err) { /* 깨진 레코드는 건너뜀 */ }
+      }
+      pos += size;
+    }
+    return out.join('');
+  }
+
+  function inflateStrict(bytes, format) {
+    return new Promise(function (resolve, reject) {
+      try {
+        if (typeof DecompressionStream === 'undefined') { reject(new Error('no-decompression')); return; }
+        var stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream(format));
+        new Response(stream).arrayBuffer().then(function (ab) { resolve(new Uint8Array(ab)); }, reject);
+      } catch (err) { reject(err); }
+    });
+  }
+
+  /* DecompressionStream 이 스트림 끝의 꼬리 때문에 오류를 내도 이미 풀린 데이터가 있으면 그만큼 살립니다 */
+  function inflateLenient(bytes, format) {
+    return new Promise(function (resolve, reject) {
+      try {
+        if (typeof DecompressionStream === 'undefined') { reject(new Error('no-decompression')); return; }
+        var ds = new DecompressionStream(format);
+        var writer = ds.writable.getWriter(), reader = ds.readable.getReader();
+        var parts = [], total = 0;
+        var failed = function () { if (total) resolve(bytesConcat(parts)); else reject(new Error('inflate-failed')); };
+        var step = function (res) {
+          if (res.done) { resolve(bytesConcat(parts)); return; }
+          parts.push(new Uint8Array(res.value)); total += res.value.length;
+          reader.read().then(step, failed);
+        };
+        reader.read().then(step, failed);
+        try { writer.write(bytes).catch(function () {}); } catch (e) {}
+        try { writer.close().catch(function () {}); } catch (e2) {}
+      } catch (err) { reject(err); }
+    });
+  }
+
+  /* 한글 5.0 압축 스트림은 deflate 끝에 8바이트 꼬리(해시)가 붙는 경우가 대부분 —
+     그대로 풀어 보고, 실패하면 꼬리를 잘라 재시도, 그래도 안 되면 풀린 만큼만 살립니다. */
+  function inflateBytes(bytes, format) {
+    return inflateStrict(bytes, format).catch(function (err) {
+      if (err && err.message === 'no-decompression') throw err;
+      if (bytes.length > 8) {
+        return inflateStrict(bytes.subarray(0, bytes.length - 8), format).catch(function () { return inflateLenient(bytes, format); });
+      }
+      return inflateLenient(bytes, format);
+    });
+  }
+
+  /* .hwp → { text, preview }. 실패 코드: not-hwp · old-hwp · password · distribution · drm · empty */
+  function hwpExtract(arrayBuffer) {
+    return new Promise(function (resolve, reject) {
+      try {
+        var u8 = new Uint8Array(arrayBuffer);
+        if (!isCfb(u8)) { reject(new Error('not-hwp')); return; }
+        var streams = cfbRead(u8);
+        var fh = streams['FileHeader'];
+        if (!fh || fh.length < 40) { reject(new Error('not-hwp')); return; }
+        var sig = '';
+        for (var i = 0; i < 32 && fh[i]; i++) sig += String.fromCharCode(fh[i]);
+        if (sig.indexOf('HWP Document File') !== 0) { reject(new Error('not-hwp')); return; }
+        var fdv = new DataView(fh.buffer, fh.byteOffset, fh.byteLength);
+        var version = fdv.getUint32(32, true), props = fdv.getUint32(36, true);
+        if (((version >>> 24) & 0xFF) < 5) { reject(new Error('old-hwp')); return; }
+        if (props & 2) { reject(new Error('password')); return; }
+        if (props & 4) { reject(new Error('distribution')); return; }
+        if (props & 16) { reject(new Error('drm')); return; }
+        var compressed = !!(props & 1);
+        var names = [];
+        for (var key in streams) {
+          if (Object.prototype.hasOwnProperty.call(streams, key) && /^BodyText\/Section\d+$/i.test(key)) names.push(key);
+        }
+        names.sort(function (a, b) { return parseInt(/(\d+)$/.exec(a)[1], 10) - parseInt(/(\d+)$/.exec(b)[1], 10); });
+        var jobs = names.map(function (name) {
+          var raw = streams[name];
+          // 한글 본문 스트림은 보통 zlib 헤더 없는 raw deflate — 실패하면 zlib(deflate)로 한 번 더
+          var step = compressed
+            ? inflateBytes(raw, 'deflate-raw').catch(function () { return inflateBytes(raw, 'deflate'); })
+            : Promise.resolve(raw);
+          return step.then(function (bytes) {
+            try { return hwpSectionToText(bytes); } catch (err) { return ''; }
+          }, function () { return ''; });
+        });
+        Promise.all(jobs).then(function (parts) {
+          var txt = '';
+          try { txt = cleanExtractedText(parts.join('')); } catch (err) { txt = ''; }
+          if (txt) { resolve({ text: txt, preview: false }); return; }
+          // 보조책 — 미리보기 텍스트 스트림(PrvText, UTF-16LE)
+          var pv = streams['PrvText'];
+          if (pv && pv.length) {
+            var prev = new TextDecoder('utf-16le').decode(pv).replace(/\u0000/g, '').replace(/\r\n?/g, '\n')
+              .replace(/\n{3,}/g, '\n\n').trim();
+            if (prev) { resolve({ text: prev, preview: true }); return; }
+          }
+          reject(new Error('empty'));
+        });
+      } catch (err) { reject(err); }
+    });
+  }
+
+  function hwpToText(arrayBuffer) {
+    return hwpExtract(arrayBuffer).then(function (r) { return r.text; });
   }
 
   /* ==========================================================================
@@ -1381,11 +1707,43 @@ button,textarea,input{font:inherit; color:inherit;}
       }).catch(function () { setNotice('파일을 읽지 못했습니다.', true); });
       return;
     }
-    if (/\.(doc|hwp|hwpx|pdf)$/.test(name)) {
-      setNotice('.doc · .hwp · .pdf는 지원하지 않습니다. 텍스트를 복사해 붙여넣거나 .txt · .docx로 저장해 올려 주세요.', true);
+    if (/\.(hwp|hwpx)$/.test(name)) {
+      if (typeof DecompressionStream === 'undefined') {
+        setNotice('이 브라우저에서는 한글(.hwp · .hwpx) 문서를 열 수 없어요. 한글에서 .txt로 저장해 올려 주세요.', true);
+        return;
+      }
+      file.arrayBuffer().then(function (buf) {
+        var u8 = new Uint8Array(buf);
+        // 확장자가 .hwp여도 실제 내용이 ZIP(OWPML)인 경우가 있어 파일 앞머리로 판별합니다.
+        var zip = u8.length >= 4 && u8[0] === 0x50 && u8[1] === 0x4B && (u8[2] === 0x03 || u8[2] === 0x05 || u8[2] === 0x07);
+        if (zip) return hwpxToText(buf).then(function (txt) { return { text: txt, kind: 'hwpx', preview: false }; });
+        return hwpExtract(buf).then(function (r) { return { text: r.text, kind: 'hwp', preview: r.preview }; });
+      }).then(function (r) {
+        if (!r.text || !r.text.trim()) { setNotice('문서에서 글을 찾지 못했습니다.', true); return; }
+        loadTextIntoInput(r.text, r.preview
+          ? '.hwp 미리보기 텍스트만 불러왔습니다 — 문서 앞부분만 들어 있을 수 있어요.'
+          : '.' + r.kind + ' 문서에서 글을 불러왔습니다.');
+      }).catch(function (err) {
+        var code = err && err.message;
+        if (code === 'password' || code === 'distribution' || code === 'drm') {
+          setNotice('배포용·암호 문서는 열 수 없어요 — 한글에서 다른 이름으로 저장 후 올려 주세요.', true);
+        } else if (code === 'old-hwp') {
+          setNotice('구형 한글 문서(한글 2002 이하)는 열 수 없어요 — 한글에서 다른 이름으로 저장 후 올려 주세요.', true);
+        } else if (code === 'no-decompression') {
+          setNotice('이 브라우저에서는 한글(.hwp · .hwpx) 문서를 열 수 없어요. 한글에서 .txt로 저장해 올려 주세요.', true);
+        } else if (/\.hwpx$/.test(name)) {
+          setNotice('.hwpx를 읽지 못했습니다. 한글에서 .txt 또는 .docx로 저장해 올려 주세요.', true);
+        } else {
+          setNotice('.hwp를 읽지 못했습니다. 한글에서 .txt 또는 .docx로 저장해 올려 주세요.', true);
+        }
+      });
       return;
     }
-    setNotice('지원하지 않는 형식입니다 — .txt · .md · .docx만 올릴 수 있어요.', true);
+    if (/\.(doc|pdf)$/.test(name)) {
+      setNotice('.doc · .pdf는 지원하지 않습니다. 텍스트를 복사해 붙여넣거나 .txt · .docx · .hwp · .hwpx로 저장해 올려 주세요.', true);
+      return;
+    }
+    setNotice('지원하지 않는 형식입니다 — .txt · .md · .docx · .hwp · .hwpx만 올릴 수 있어요.', true);
   }
 
   function switchTab(tab) {
@@ -1559,7 +1917,7 @@ button,textarea,input{font:inherit; color:inherit;}
 
   /* 검증·디버그용 공개 API */
   global.ScriptEdit = {
-    version: '1.0',
+    version: '1.1',
     MAX_CHARS: MAX_CHARS,
     MAX_CHUNK: MAX_CHUNK,
     LONG_SENT: LONG_SENT,
@@ -1577,6 +1935,13 @@ button,textarea,input{font:inherit; color:inherit;}
     readNumStr: readNumStr,
     sinoInt: sinoInt,
     docxToText: docxToText,
+    hwpxToText: hwpxToText,
+    hwpToText: hwpToText,
+    hwpExtract: hwpExtract,
+    hwpParaTextToText: hwpParaTextToText,
+    hwpSectionToText: hwpSectionToText,
+    hwpxSectionXmlToText: hwpxSectionXmlToText,
+    cfbRead: cfbRead,
     decodeTextBytes: decodeTextBytes
   };
 })(window);
