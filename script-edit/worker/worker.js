@@ -1,0 +1,327 @@
+/* ==========================================================================
+   이은스피치랩 · 아나운서 대본 첨삭 — Cloudflare Worker API (v3.0 · 2026-12-31)
+   라우트
+     POST /api/edit         {text, tone, tier, code}
+         → basic   : {ok, editedText, coachComment}
+         → premium : {ok, editedText, diagnosis[9], totalScore, maxScore:90, sticker,
+                      elementTable[], reasons, questions[], replacements[], coachComment}
+     POST /api/verify-code  {code} → {ok:true, type, exp?} | {ok:false, message}
+     POST /api/apply        {name, contact, kind, memo} → {ok:true} (KV) | {ok:false, fallbackMailto}
+     GET  /                 → 상태 확인
+
+   AI (무료 등급만 — 카드 없음, 자동 과금 없음)
+     · 기본: Workers AI 바인딩 env.AI  (무료 10,000 뉴런/일)   env.AI_PROVIDER=http-ai(기본)
+     · 선택: Gemini 무료 등급 env.GEMINI_API_KEY (Flash-Lite 15 RPM / 500 RPD)
+             → wrangler.toml [vars] AI_PROVIDER = "gemini", MODEL = "gemini-2.5-flash-lite"
+     · 모델명은 env.MODEL 로 바꾼다.
+   강사 코드
+     · VOICE777 (비상용) · ESL1.<payload>.<서명> 라이선스 키(shared/trial-gate.js 와 같은 공개키)
+   ========================================================================== */
+
+import { buildMessages, PROMPT_VERSION, TONES, CRITERIA } from "./prompt.js";
+
+const VERSION = "3.0.0";
+const INSTRUCTOR_CODE = "VOICE777";
+const LICENSE_PREFIX = "ESL1";
+/* shared/trial-gate.js 의 LICENSE_PUB_JWK 와 같은 공개키 (서명 검증 전용) */
+const LICENSE_PUB_JWK = {
+  kty: "EC", crv: "P-256",
+  x: "jw7yYcF5SKNr5SWHwW7we94XTTK6NrH143-XipldGCE",
+  y: "YbwAa4WFIT8uONQOcM0fK1yb1oT1um5CwCKa94CjI6A"
+};
+const DEFAULT_MODEL_WORKERS_AI = "@cf/meta/llama-3.1-8b-instruct";
+const DEFAULT_MODEL_GEMINI = "gemini-2.5-flash-lite";
+const DEFAULT_ORIGINS = "https://eeunspeech.github.io,http://localhost:8000,http://127.0.0.1:8000";
+
+class ApiError extends Error {
+  constructor(status, message) { super(message); this.status = status; }
+}
+
+/* ---------------- CORS ---------------- */
+function pickOrigin(request, env) {
+  const origin = request.headers.get("Origin") || "";
+  const list = String(env.ALLOWED_ORIGINS || DEFAULT_ORIGINS).split(",").map(s => s.trim()).filter(Boolean);
+  if (!origin) return list[0] || "*";
+  if (list.includes("*") || list.includes(origin)) return origin;
+  /* GitHub Pages 미리보기(github.io 하위)는 허용 */
+  try { if (/^https:\/\/[a-z0-9-]+\.github\.io$/i.test(new URL(origin).origin)) return origin; } catch (e) {}
+  return list[0] || "*";
+}
+function corsHeaders(origin) {
+  return {
+    "Access-Control-Allow-Origin": origin,
+    "Access-Control-Allow-Methods": "POST, GET, OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type",
+    "Access-Control-Max-Age": "86400",
+    "Vary": "Origin"
+  };
+}
+function json(data, status, origin, extra) {
+  return new Response(JSON.stringify(data), {
+    status: status || 200,
+    headers: Object.assign({ "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" }, corsHeaders(origin), extra || {})
+  });
+}
+
+/* ---------------- 유틸 ---------------- */
+function asText(v) {
+  if (v == null) return "";
+  if (Array.isArray(v)) return v.map(x => (typeof x === "string" ? x : JSON.stringify(x))).join("\n");
+  if (typeof v === "object") return JSON.stringify(v);
+  return String(v);
+}
+function clampInt(n, lo, hi) {
+  const x = Math.round(Number(n));
+  if (!isFinite(x)) return lo;
+  return Math.max(lo, Math.min(hi, x));
+}
+function b64uToBytes(str) {
+  const t = String(str).replace(/-/g, "+").replace(/_/g, "/") + "===".slice((String(str).length + 3) % 4);
+  const bin = atob(t);
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+function utf8Decode(bytes) { return new TextDecoder("utf-8").decode(bytes); }
+
+/* ---------------- 강사 코드 · 라이선스 ---------------- */
+async function verifyLicense(rawKey) {
+  const key = String(rawKey || "").replace(/\s+/g, "");
+  const parts = key.split(".");
+  if (parts.length !== 3 || parts[0].toUpperCase() !== LICENSE_PREFIX) return { ok: false, reason: "format" };
+  let pbytes, sig;
+  try { pbytes = b64uToBytes(parts[1]); sig = b64uToBytes(parts[2]); } catch (e) { return { ok: false, reason: "format" }; }
+  if (!pbytes.length || sig.length !== 64) return { ok: false, reason: "format" };
+  try {
+    const k = await crypto.subtle.importKey("jwk", LICENSE_PUB_JWK, { name: "ECDSA", namedCurve: "P-256" }, false, ["verify"]);
+    const ok = await crypto.subtle.verify({ name: "ECDSA", hash: { name: "SHA-256" } }, k, sig, pbytes);
+    if (!ok) return { ok: false, reason: "signature" };
+    const p = utf8Decode(pbytes).split("|");
+    if (p.length !== 3 || p[0] !== "1" || !/^[A-Z0-9]{4,12}$/.test(p[1]) || !/^\d{8}$/.test(p[2])) return { ok: false, reason: "format" };
+    const y = +p[2].slice(0, 4), m = +p[2].slice(4, 6), d = +p[2].slice(6, 8);
+    const expMs = Date.UTC(y, m - 1, d, 14, 59, 59);   /* 만료일 당일 23:59:59 KST */
+    if (!(expMs > 0)) return { ok: false, reason: "format" };
+    if (Date.now() > expMs) return { ok: false, reason: "expired", id: p[1], exp: p[2] };
+    return { ok: true, id: p[1], exp: p[2] };
+  } catch (e) { return { ok: false, reason: "error" }; }
+}
+async function checkCode(raw) {
+  const clean = String(raw || "").replace(/\s+/g, "").toUpperCase();
+  if (!clean) return { ok: false, message: "강사 코드를 입력해 주세요." };
+  if (clean === INSTRUCTOR_CODE) return { ok: true, type: "instructor" };
+  if (clean.indexOf(LICENSE_PREFIX + ".") === 0) {
+    const r = await verifyLicense(raw);
+    if (r.ok) return { ok: true, type: "license", id: r.id, exp: r.exp };
+    if (r.reason === "expired") return { ok: false, message: "만료된 라이선스예요 (" + r.exp + "). 새 키를 입력해 주세요." };
+    if (r.reason === "signature") return { ok: false, message: "라이선스 서명이 올바르지 않습니다." };
+    return { ok: false, message: "라이선스 키 형식을 확인해 주세요." };
+  }
+  return { ok: false, message: "코드가 올바르지 않습니다." };
+}
+
+/* ---------------- AI 어댑터 2개 ---------------- */
+function pickProvider(env) {
+  const p = String(env.AI_PROVIDER || "").trim().toLowerCase();
+  if (p === "gemini") return "gemini";
+  if (p === "workers-ai" || p === "workers_ai" || p === "ai") return "workers-ai";
+  if (env.GEMINI_API_KEY && !env.AI) return "gemini";
+  return "workers-ai";
+}
+async function fetchWithTimeout(url, options, ms) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), ms || 55000);
+  try { return await fetch(url, Object.assign({}, options, { signal: ctrl.signal })); }
+  finally { clearTimeout(timer); }
+}
+async function callWorkersAI(env, messages, maxTokens) {
+  if (!env.AI || typeof env.AI.run !== "function") {
+    throw new ApiError(503, "AI 바인딩(env.AI)이 연결되지 않았습니다. wrangler.toml 의 [ai] binding = \"AI\" 를 확인해 주세요.");
+  }
+  const model = env.MODEL || DEFAULT_MODEL_WORKERS_AI;
+  let out;
+  try {
+    out = await env.AI.run(model, { messages, max_tokens: maxTokens, temperature: Number(env.TEMPERATURE || 0.2) });
+  } catch (e) {
+    throw mapAiError(e);
+  }
+  if (typeof out === "string") return out;
+  if (out && typeof out.response === "string") return out.response;
+  if (out && out.choices && out.choices[0] && out.choices[0].message) return out.choices[0].message.content || "";
+  if (out && out.result && typeof out.result.response === "string") return out.result.response;
+  return JSON.stringify(out || "");
+}
+async function callGemini(env, messages, maxTokens) {
+  if (!env.GEMINI_API_KEY) throw new ApiError(503, "GEMINI_API_KEY 가 설정되지 않았습니다. wrangler secret put GEMINI_API_KEY 로 넣어 주세요.");
+  const model = env.MODEL || DEFAULT_MODEL_GEMINI;
+  const sys = messages.filter(m => m.role === "system").map(m => m.content).join("\n");
+  const usr = messages.filter(m => m.role !== "system").map(m => m.content).join("\n");
+  const url = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent?key=" + encodeURIComponent(env.GEMINI_API_KEY);
+  const body = {
+    system_instruction: { parts: [{ text: sys }] },
+    contents: [{ role: "user", parts: [{ text: usr }] }],
+    generationConfig: { temperature: Number(env.TEMPERATURE || 0.2), maxOutputTokens: maxTokens, responseMimeType: "application/json" }
+  };
+  let r;
+  try { r = await fetchWithTimeout(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }, 55000); }
+  catch (e) { throw new ApiError(502, "Gemini 서버에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요."); }
+  if (!r.ok) {
+    let msg = "";
+    try { const j = await r.json(); msg = (j.error && j.error.message) || ""; } catch (e) {}
+    if (r.status === 429) throw new ApiError(429, "오늘 무료 AI 한도를 넘었습니다. 잠시 후 다시 시도해 주세요.");
+    throw new ApiError(502, "Gemini 오류 (" + r.status + ")" + (msg ? ": " + msg.slice(0, 120) : ""));
+  }
+  const j = await r.json();
+  const parts = (((j.candidates || [])[0] || {}).content || {}).parts || [];
+  return parts.map(p => p.text || "").join("");
+}
+function mapAiError(e) {
+  const s = String((e && e.message) || e || "");
+  if (/429|rate|limit|quota|exceed/i.test(s)) return new ApiError(429, "오늘 무료 AI 한도를 넘었습니다. 잠시 후 다시 시도해 주세요.");
+  return new ApiError(502, "AI 서버가 응답하지 않았습니다. 잠시 후 다시 시도해 주세요.");
+}
+async function callAI(env, messages, maxTokens) {
+  const provider = pickProvider(env);
+  if (provider === "gemini") return callGemini(env, messages, maxTokens);
+  return callWorkersAI(env, messages, maxTokens);
+}
+
+/* ---------------- 모델 응답 JSON 파싱 · 정규화 ---------------- */
+function parseModelJson(raw) {
+  let s = String(raw || "").trim();
+  if (!s) throw new ApiError(502, "AI가 빈 응답을 보냈습니다. 다시 시도해 주세요.");
+  s = s.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/i, "").trim();
+  const a = s.indexOf("{"), b = s.lastIndexOf("}");
+  if (a < 0 || b <= a) throw new ApiError(502, "AI 응답을 해석하지 못했습니다. 다시 시도해 주세요.");
+  s = s.slice(a, b + 1);
+  try { return JSON.parse(s); }
+  catch (e) {
+    /* 흔한 깨짐: 스마트 따옴표 · 후행 쉼표 · 줄바꿈 없는 문자열 내부 개행 */
+    try {
+      return JSON.parse(s.replace(/[\u201C\u201D]/g, '"').replace(/,\s*([}\]])/g, "$1"));
+    } catch (e2) {
+      throw new ApiError(502, "AI 응답(JSON)을 해석하지 못했습니다. 다시 시도해 주세요.");
+    }
+  }
+}
+function normalizeDiagnosis(list) {
+  const src = Array.isArray(list) ? list : [];
+  const out = [];
+  for (let i = 0; i < CRITERIA.length; i++) {
+    let hit = null;
+    for (const x of src) {
+      if (x && typeof x === "object" && String(x.name || "").replace(/\s+/g, "") === CRITERIA[i].replace(/\s+/g, "")) { hit = x; break; }
+    }
+    if (!hit && src[i] && typeof src[i] === "object") hit = src[i];   /* 이름이 조금 달라도 순서대로 */
+    out.push({
+      name: CRITERIA[i],
+      score: hit ? clampInt(hit.score, 0, 10) : 0,
+      comment: hit ? asText(hit.comment || hit.reason || "") : "이 기준의 진단이 AI 응답에 없었습니다."
+    });
+  }
+  return out;
+}
+function normalizeEditResult(parsed, tier) {
+  if (!parsed || typeof parsed !== "object") throw new ApiError(502, "AI 응답 형식이 올바르지 않습니다.");
+  const editedText = typeof parsed.editedText === "string" ? parsed.editedText.trim() : "";
+  if (!editedText) throw new ApiError(502, "AI 응답에 첨삭 대본(editedText)이 없습니다. 다시 시도해 주세요.");
+  if (tier !== "premium") {
+    return { ok: true, editedText, coachComment: asText(parsed.coachComment || "") };
+  }
+  const diagnosis = normalizeDiagnosis(parsed.diagnosis);
+  const totalScore = diagnosis.reduce((n, x) => n + x.score, 0);
+  const elementTable = (Array.isArray(parsed.elementTable) ? parsed.elementTable : [])
+    .filter(r => r && typeof r === "object")
+    .map(r => ({ section: asText(r.section), keyword: asText(r.keyword), tone: asText(r.tone), tempo: asText(r.tempo) }));
+  const questions = (Array.isArray(parsed.questions) ? parsed.questions : []).map(asText).filter(Boolean).slice(0, 4);
+  const seen = {};
+  const replacements = (Array.isArray(parsed.replacements) ? parsed.replacements : [])
+    .filter(r => r && typeof r === "object" && r.from != null && r.to != null && String(r.from) !== String(r.to))
+    .filter(r => { const k = String(r.from) + "→" + String(r.to); if (seen[k]) return false; seen[k] = 1; return true; })
+    .slice(0, 30)
+    .map(r => ({ from: asText(r.from), to: asText(r.to) }));
+  return {
+    ok: true,
+    editedText,
+    diagnosis,
+    totalScore,
+    maxScore: 90,
+    sticker: asText(parsed.sticker || ""),
+    elementTable,
+    reasons: asText(parsed.reasons || ""),
+    questions,
+    replacements,
+    coachComment: asText(parsed.coachComment || "")
+  };
+}
+
+/* ---------------- 라우트 ---------------- */
+async function handleEdit(request, env) {
+  let body;
+  try { body = await request.json(); } catch (e) { throw new ApiError(400, "요청 형식이 올바르지 않습니다."); }
+  const text = String((body && body.text) || "").trim();
+  const tone = String((body && body.tone) || "행사 사회").trim();
+  const tier = String((body && body.tier) || "basic").trim();
+  const code = body && body.code ? String(body.code) : "";
+  if (!text) throw new ApiError(400, "원고를 입력해 주세요.");
+  if (text.length > 20000) throw new ApiError(413, "원고가 너무 깁니다 (최대 10,000자).");
+  if (TONES.indexOf(tone) < 0) throw new ApiError(400, "상황 모드 값이 올바르지 않습니다: " + tone);
+  if (tier !== "basic" && tier !== "premium") throw new ApiError(400, "첨삭 단계 값이 올바르지 않습니다: " + tier);
+  if (tier === "premium") {
+    const c = await checkCode(code);
+    if (!c.ok) throw new ApiError(403, "프리미엄 첨삭은 강사 코드가 필요합니다. " + (c.message || ""));
+  }
+  const messages = buildMessages({ text, tone, tier });
+  const maxTokens = tier === "premium" ? Number(env.MAX_TOKENS_PREMIUM || 5000) : Number(env.MAX_TOKENS_BASIC || 2600);
+  const raw = await callAI(env, messages, maxTokens);
+  const parsed = parseModelJson(raw);
+  const out = normalizeEditResult(parsed, tier);
+  out.provider = pickProvider(env);
+  out.promptVersion = PROMPT_VERSION;
+  return out;
+}
+
+export default {
+  async fetch(request, env, ctx) {
+    const origin = pickOrigin(request, env);
+    const url = new URL(request.url);
+    const path = url.pathname.replace(/\/+$/, "") || "/";
+    if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeaders(origin) });
+    try {
+      if (path === "/" || path === "/api") {
+        if (request.method !== "GET") throw new ApiError(405, "GET 만 지원합니다.");
+        return json({ ok: true, name: "eeun-script-edit-api", version: VERSION, promptVersion: PROMPT_VERSION, tones: TONES, criteria: CRITERIA, provider: pickProvider(env), model: env.MODEL || (pickProvider(env) === "gemini" ? DEFAULT_MODEL_GEMINI : DEFAULT_MODEL_WORKERS_AI) }, 200, origin);
+      }
+      if (path === "/api/edit") {
+        if (request.method !== "POST") throw new ApiError(405, "POST 만 지원합니다.");
+        const out = await handleEdit(request, env);
+        return json(out, 200, origin);
+      }
+      if (path === "/api/verify-code") {
+        if (request.method !== "POST") throw new ApiError(405, "POST 만 지원합니다.");
+        let body; try { body = await request.json(); } catch (e) { throw new ApiError(400, "요청 형식이 올바르지 않습니다."); }
+        const c = await checkCode(body && body.code);
+        return json(c, c.ok ? 200 : 403, origin);
+      }
+      if (path === "/api/apply") {
+        if (request.method !== "POST") throw new ApiError(405, "POST 만 지원합니다.");
+        let body; try { body = await request.json(); } catch (e) { throw new ApiError(400, "요청 형식이 올바르지 않습니다."); }
+        const name = String((body && body.name) || "").trim();
+        const contact = String((body && body.contact) || "").trim();
+        const kind = String((body && body.kind) || "").trim();
+        const memo = String((body && body.memo) || "").trim();
+        if (!name || !contact) throw new ApiError(400, "이름과 연락처를 입력해 주세요.");
+        if (!env.APPLIES || typeof env.APPLIES.put !== "function") {
+          return json({ ok: false, fallbackMailto: "contact@eeunspeechlab.com", message: "신청 저장소(KV)가 아직 연결되지 않았습니다. 메일로 신청해 주세요." }, 200, origin);
+        }
+        const rec = { name: name.slice(0, 80), contact: contact.slice(0, 120), kind: kind.slice(0, 80), memo: memo.slice(0, 2000), ts: Date.now(), ua: (request.headers.get("User-Agent") || "").slice(0, 160) };
+        const key = "apply:" + new Date().toISOString().slice(0, 10) + ":" + Date.now() + "-" + Math.random().toString(36).slice(2, 8);
+        await env.APPLIES.put(key, JSON.stringify(rec), { expirationTtl: 60 * 60 * 24 * 90 });
+        return json({ ok: true, message: "신청이 접수됐습니다. 확인 후 연락드리겠습니다." }, 200, origin);
+      }
+      throw new ApiError(404, "없는 경로입니다.");
+    } catch (e) {
+      if (e instanceof ApiError) return json({ ok: false, message: e.message }, e.status, origin);
+      return json({ ok: false, message: "서버 오류가 있었습니다. 잠시 후 다시 시도해 주세요." }, 500, origin);
+    }
+  }
+};
