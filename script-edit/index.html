@@ -1227,7 +1227,7 @@ $("runBtn").addEventListener("click", async () => {
         throw e1;
       } else {
         viaFallback = true;
-        note = "AI 서버에 연결하지 못해 이 기기의 규칙 엔진으로 첨삭했습니다.";
+        note = "AI 서버에 연결하지 못해 이 기기의 규칙 엔진으로 첨삭했습니다." + (e1 && e1.message ? " (사유: " + e1.message + ")" : "");
         d = localEdit({ text, tone: currentTone, tier, code: store.code, clipped });
       }
     }
