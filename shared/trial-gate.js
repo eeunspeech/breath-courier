@@ -1,9 +1,12 @@
 /* ==========================================================================
-   eeunspeechLab · TRIAL GATE (shared) — v1.0
-   강의 도구 무료 체험 횟수 제한 + 강사 코드 잠금 해제
+   eeunspeechLab · TRIAL GATE (shared) — v1.1
+   강의 도구 무료 체험 횟수 제한 + 강사별 라이선스 키(기한부) 잠금 해제
 
-   ▶ 강사 코드 바꾸는 곳 : 바로 아래 INSTRUCTOR_CODE 한 줄만 고치면 됩니다.
    ▶ 무료 체험 횟수 바꾸는 곳 : FREE_TRIALS 숫자.
+   ▶ 비상용 강사 코드 : INSTRUCTOR_CODE (이 기기 영구 해제 · 대표님 현장용)
+   ▶ 라이선스 키 : 강사별로 발급하는 기한부 서명 키 (ESL1.<payload>.<서명>)
+     — 검증에 쓰는 공개키는 아래 LICENSE_PUB_JWK (비밀값 아님).
+     — 비밀키와 발급기는 work/breath-courier-license/issue_key.py (공개 저장소에 없음).
 
    · 도구 페이지(기본 consume 모드) — 페이지에 들어올 때마다 1회 차감.
      체험 횟수를 다 쓰면 다음 진입(=4번째)부터 잠금 화면을 띄우고 도구 사용을 막습니다.
@@ -17,10 +20,25 @@
   'use strict';
 
   /* ─── 설정 ────────────────────────────────────────────────────────────── */
-  var INSTRUCTOR_CODE = 'VOICE777';   // ←★ 강사 코드 (대소문자·공백·하이픈 무시)
+  var INSTRUCTOR_CODE = 'VOICE777';   // ← 비상용 강사 코드 (이 기기 영구 해제 · 대소문자·공백·하이픈 무시)
   var FREE_TRIALS     = 3;            // ← 무료 체험 횟수
   var MAX_FAILS       = 5;            // 코드를 이만큼 틀리면 잠깐 대기
   var COOLDOWN_MS     = 30000;        // 대기 시간 (30초)
+
+  /* ─── 라이선스 키 (강사별 기한부 · 오프라인 서명 검증) ──────────────────
+     · 형식   : ESL1.<payload b64url>.<서명 b64url>
+       payload = "1|<키ID>|<만료일 YYYYMMDD>"  — 만료일 당일 23:59:59(KST)까지 유효
+     · 서명   : ECDSA P-256 / SHA-256 (WebCrypto). 여기 있는 건 공개키뿐입니다.
+     · 발급   : python3 work/breath-courier-license/issue_key.py issue --name "강사명"
+     · 저장   : localStorage eeun_license_v1 = { key, id, exp, expMs, ts }                */
+  var LICENSE_PREFIX  = 'ESL1';
+  var LICENSE_PUB_JWK = {
+    kty: 'EC', crv: 'P-256',
+    x: 'jw7yYcF5SKNr5SWHwW7we94XTTK6NrH143-XipldGCE',
+    y: 'YbwAa4WFIT8uONQOcM0fK1yb1oT1um5CwCKa94CjI6A'
+  };
+  var K_LICENSE    = 'eeun_license_v1';
+  var DB_LIC_NODE  = 'license_activations';   // {키ID}/{기기ID} = 인증 기록(선택)
 
   /* ─── 저장소 ──────────────────────────────────────────────────────────── */
   var DB_URL  = 'https://realtime-database-3f3ce-default-rtdb.asia-southeast1.firebasedatabase.app';
@@ -171,6 +189,88 @@
   }
   var CODE_FOLD = foldCode(INSTRUCTOR_CODE);
 
+  /* ─── 라이선스 키 검증·저장 ───────────────────────────────────────────── */
+  function cleanKey(s) {
+    /* 키 안의 공백·줄바꿈·보이지 않는 문자만 제거 (base64url 은 대소문자를 구분하므로 건드리지 않음) */
+    return String(s == null ? '' : s).replace(/[\s\u200b-\u200f\ufeff]/g, '');
+  }
+  function fmtYmd(s) {
+    s = String(s || '');
+    return s.length === 8 ? (s.slice(0, 4) + '.' + s.slice(4, 6) + '.' + s.slice(6, 8)) : s;
+  }
+  function b64uToBytes(str) {
+    var t = String(str).replace(/-/g, '+').replace(/_/g, '/');
+    while (t.length % 4) t += '=';
+    var bin = global.atob(t);
+    var out = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  function expToMs(yyyymmdd) {
+    var y = +yyyymmdd.slice(0, 4), m = +yyyymmdd.slice(4, 6), d = +yyyymmdd.slice(6, 8);
+    if (!(y >= 2020 && y <= 2100) || !(m >= 1 && m <= 12) || !(d >= 1 && d <= 31)) return NaN;
+    /* 만료일 당일 23:59:59 (KST = UTC+9) 까지 유효 */
+    return Date.UTC(y, m - 1, d, 14, 59, 59);
+  }
+  function utf8Decode(bytes) {
+    try { if (typeof TextDecoder !== 'undefined') return new TextDecoder('utf-8').decode(bytes); } catch (e) {}
+    var s = '';
+    for (var i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]);
+    return s;
+  }
+
+  function verifyLicense(rawKey) {
+    var key = cleanKey(rawKey);
+    if (!key) return Promise.resolve({ ok: false, reason: 'empty' });
+    var parts = key.split('.');
+    if (parts.length !== 3 || parts[0].toUpperCase() !== LICENSE_PREFIX) return Promise.resolve({ ok: false, reason: 'format' });
+    var pbytes, sig;
+    try { pbytes = b64uToBytes(parts[1]); sig = b64uToBytes(parts[2]); }
+    catch (e) { return Promise.resolve({ ok: false, reason: 'format' }); }
+    if (!pbytes.length || sig.length !== 64) return Promise.resolve({ ok: false, reason: 'format' });
+    if (typeof global.crypto === 'undefined' || !global.crypto.subtle) return Promise.resolve({ ok: false, reason: 'nocrypto' });
+    return global.crypto.subtle.importKey('jwk', LICENSE_PUB_JWK, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['verify'])
+      .then(function (k) {
+        return global.crypto.subtle.verify({ name: 'ECDSA', hash: { name: 'SHA-256' } }, k, sig, pbytes);
+      })
+      .then(function (ok) {
+        if (!ok) return { ok: false, reason: 'signature' };
+        var p = utf8Decode(pbytes).split('|');
+        if (p.length !== 3 || p[0] !== '1' || !/^[A-Z0-9]{4,12}$/.test(p[1]) || !/^\d{8}$/.test(p[2])) return { ok: false, reason: 'format' };
+        var expMs = expToMs(p[2]);
+        if (!(expMs > 0)) return { ok: false, reason: 'format' };
+        if (Date.now() > expMs) return { ok: false, reason: 'expired', id: p[1], exp: p[2], expMs: expMs, key: key };
+        return { ok: true, id: p[1], exp: p[2], expMs: expMs, key: key };
+      })
+      .catch(function () { return { ok: false, reason: 'nocrypto' }; });
+  }
+
+  function loadLic() {
+    var o = null;
+    try { o = JSON.parse(lsGet(K_LICENSE) || 'null'); } catch (e) { o = null; }
+    if (!o || typeof o !== 'object' || !o.key) return null;
+    return o;
+  }
+  function saveLic(r) {
+    lsSet(K_LICENSE, JSON.stringify({ key: r.key, id: r.id, exp: r.exp, expMs: r.expMs, ts: Date.now() }));
+  }
+  function clearLic() { try { global.localStorage.removeItem(K_LICENSE); } catch (e) {} }
+  function licActive() {
+    var l = loadLic();
+    return (l && typeof l.expMs === 'number' && l.expMs > Date.now()) ? l : null;
+  }
+  function recordLicenseActivation(r, state) {
+    /* 어느 키가 어느 기기에서 언제 인증됐는지만 Firebase에 남긴다(실패해도 조용히 무시) */
+    if (!global.fetch) return;
+    var dev = (state && state.id) ? state.id : 'unknown';
+    var url = DB_URL + '/' + DB_LIC_NODE + '/' + encodeURIComponent(r.id) + '/' + encodeURIComponent(dev) + '.json';
+    var body = JSON.stringify({ keyId: r.id, exp: r.exp, device: dev, ts: Date.now() });
+    try {
+      fetchTimeout(url, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: body }, NET_TIMEOUT_MS)
+        .catch(function () {});
+    } catch (e) {}
+  }
+
   /* ─── 잠금 화면 스타일 (한 번만 주입) ─────────────────────────────────── */
   var STYLE_ID = 'tgStyle';
   var LOCK_CSS = [
@@ -211,7 +311,7 @@
     '#tgRoot .tg-input{display:block; width:100%; height:54px; padding:0 14px; border-radius:14px;',
     '  border:1px solid rgba(214,240,233,.18); background:rgba(255,255,255,.045); color:#F8FAFC;',
     '  font-family:"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;',
-    '  font-size:17px; font-weight:600; letter-spacing:.2em; text-align:center; text-transform:uppercase;',
+    '  font-size:16px; font-weight:600; letter-spacing:.1em; text-align:center;',
     '  outline:none; -webkit-appearance:none; appearance:none; caret-color:#FCD34D;',
     '  transition:border-color .2s, box-shadow .2s, background .2s;}',
     '#tgRoot .tg-input::placeholder{color:rgba(185,205,208,.45); letter-spacing:.06em; font-weight:500; text-transform:none;}',
@@ -225,6 +325,7 @@
     '#tgRoot .tg-btn:disabled{cursor:default; opacity:.42; filter:grayscale(.35);}',
     '#tgRoot .tg-msg{min-height:20px; margin-top:12px; font-size:13.5px; font-weight:600; line-height:1.5; color:#FB7185; word-break:keep-all;}',
     '#tgRoot .tg-msg.tg-ok{color:#34D399;}',
+    '#tgRoot .tg-msg.tg-note{color:#FCD34D;}',
     '#tgRoot .tg-foot{margin-top:20px; padding-top:16px; border-top:1px solid rgba(214,240,233,.08);',
     '  font-family:"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;',
     '  font-size:9.5px; font-weight:600; letter-spacing:.22em; text-transform:uppercase; color:rgba(126,149,154,.72);}',
@@ -241,8 +342,8 @@
     (document.head || document.documentElement).appendChild(st);
   }
 
-  function lockMarkup() {
-    var title = '무료 체험 ' + FREE_TRIALS + '회를 모두 사용했어요.';
+  function lockMarkup(mode) {
+    var title = mode === 'license' ? '라이선스 인증' : ('무료 체험 ' + FREE_TRIALS + '회를 모두 사용했어요.');
     return [
       '<div class="tg-card" role="document">',
       '  <div class="tg-kicker">Speech Studio · Free Trial</div>',
@@ -255,12 +356,12 @@
       '    </svg>',
       '  </div>',
       '  <div class="tg-title" id="tgTitle" role="heading" aria-level="1">' + title + '</div>',
-      '  <p class="tg-sub" id="tgSub">강의에서 안내받은 코드를 입력해 주세요.</p>',
+      '  <p class="tg-sub" id="tgSub">강의에서 안내받은 라이선스 키를 입력해 주세요.</p>',
       '  <form class="tg-form" id="tgForm" novalidate autocomplete="off">',
-      '    <label class="tg-sr" for="tgCode">강사 코드</label>',
+      '    <label class="tg-sr" for="tgCode">라이선스 키 또는 강사 코드</label>',
       '    <input class="tg-input" id="tgCode" name="tg-code" type="text" inputmode="text"',
-      '      autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false"',
-      '      maxlength="24" placeholder="코드 입력" aria-describedby="tgSub" />',
+      '      autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"',
+      '      maxlength="400" placeholder="라이선스 키 입력" aria-describedby="tgSub" />',
       '    <button class="tg-btn" id="tgSubmit" type="submit">확인</button>',
       '    <div class="tg-msg" id="tgMsg" role="alert" aria-live="polite"></div>',
       '  </form>',
@@ -305,11 +406,11 @@
   }
   function lockElWrap() { return document.getElementById('tgStyle'); }
 
-  function setMsg(text, ok) {
+  function setMsg(text, kind) {
     var m = document.getElementById('tgMsg');
     if (!m) return;
     m.textContent = text || '';
-    m.className = 'tg-msg' + (ok ? ' tg-ok' : '');
+    m.className = 'tg-msg' + (kind === true || kind === 'ok' ? ' tg-ok' : kind === 'note' ? ' tg-note' : '');
   }
 
   function openLock(state, opts) {
@@ -325,7 +426,7 @@
     lockEl.setAttribute('aria-modal', 'true');
     lockEl.setAttribute('aria-labelledby', 'tgTitle');
     lockEl.setAttribute('aria-describedby', 'tgSub');
-    lockEl.innerHTML = lockMarkup();
+    lockEl.innerHTML = lockMarkup(opts && opts.mode);
     document.body.appendChild(lockEl);
 
     prevHtmlOverflow = document.documentElement.style.overflow;
@@ -346,6 +447,8 @@
     input.addEventListener('input', function () {
       if (input.classList.contains('tg-shake')) input.classList.remove('tg-shake');
     });
+
+    if (opts && opts.note) setMsg(opts.note, 'note');
 
     /* 이미 대기 중이면 바로 대기 화면 */
     var g = loadGuard();
@@ -378,6 +481,29 @@
     tick();
   }
 
+  function wrongAttempt(msg) {
+    var input = document.getElementById('tgCode');
+    var g = loadGuard();
+    var now = Date.now();
+    g.fails = g.fails + 1;
+    if (g.fails >= MAX_FAILS) {
+      g.fails = 0;
+      g.until = now + COOLDOWN_MS;
+      saveGuard(g);
+      startCooldown(g.until);
+    } else {
+      saveGuard(g);
+      setMsg(msg || '코드나 라이선스 키가 맞지 않아요. 다시 확인해 주세요.');
+      if (input) {
+        input.classList.remove('tg-shake');
+        /* reflow 후 다시 추가해 애니메이션 재생 */
+        void input.offsetWidth;
+        input.classList.add('tg-shake');
+        try { input.select(); } catch (e) {}
+      }
+    }
+  }
+
   function trySubmit() {
     if (!lockOpen || !lockState) return;
     var btn = document.getElementById('tgSubmit');
@@ -389,8 +515,44 @@
     if (g.until && g.until <= now) { g.until = 0; g.fails = 0; saveGuard(g); }
 
     var typed = input ? input.value : '';
-    if (foldCode(typed) === CODE_FOLD && normalizeCode(typed).length > 0) {
-      /* 정답 — 이 기기 영구 해제 */
+    var key = cleanKey(typed);
+    if (!key) { setMsg('키를 입력해 주세요.'); return; }
+
+    /* 1) 라이선스 키 (ESL1.… ) — 서명 검증 + 기한 확인 → 만료일까지 전체 도구 열림 */
+    if (key.slice(0, 5).toUpperCase() === LICENSE_PREFIX + '.') {
+      if (typeof global.crypto === 'undefined' || !global.crypto.subtle) {
+        setMsg('이 브라우저에서는 라이선스 키를 확인할 수 없어요. 크롬·사파리의 HTTPS 주소로 열어 주세요.');
+        return;
+      }
+      if (btn) btn.disabled = true;
+      verifyLicense(key).then(function (r) {
+        if (!lockOpen || !lockState) return;
+        var btn2 = document.getElementById('tgSubmit');
+        var inp = document.getElementById('tgCode');
+        if (r.ok) {
+          saveLic(r);
+          recordLicenseActivation(r, lockState);
+          saveGuard({ fails: 0, until: 0 });
+          if (btn2) btn2.disabled = true;
+          setMsg('라이선스가 인증되었어요. ' + fmtYmd(r.exp) + '까지 이용할 수 있어요.', true);
+          setTimeout(function () { closeLock(true); }, 750);
+        } else if (r.reason === 'expired') {
+          if (btn2) btn2.disabled = false;
+          setMsg('만료된 라이선스예요 (' + fmtYmd(r.exp) + '). 새 키를 입력해 주세요.');
+          if (inp) { inp.classList.remove('tg-shake'); void inp.offsetWidth; inp.classList.add('tg-shake'); }
+        } else if (r.reason === 'nocrypto') {
+          if (btn2) btn2.disabled = false;
+          setMsg('이 브라우저에서는 라이선스 키를 확인할 수 없어요. 크롬·사파리의 HTTPS 주소로 열어 주세요.');
+        } else {
+          if (btn2) btn2.disabled = false;
+          wrongAttempt(null);
+        }
+      });
+      return;
+    }
+
+    /* 2) 비상용 강사 코드 — 이 기기 영구 해제 (대표님 현장용) */
+    if (foldCode(typed) === CODE_FOLD) {
       lockState.unlocked = true;
       saveState(lockState);
       saveGuard({ fails: 0, until: 0 });
@@ -401,24 +563,7 @@
       return;
     }
 
-    /* 오답 */
-    g.fails = g.fails + 1;
-    if (g.fails >= MAX_FAILS) {
-      g.fails = 0;
-      g.until = now + COOLDOWN_MS;
-      saveGuard(g);
-      startCooldown(g.until);
-    } else {
-      saveGuard(g);
-      setMsg('코드가 맞지 않아요. 다시 확인해 주세요.');
-      if (input) {
-        input.classList.remove('tg-shake');
-        /* reflow 후 다시 추가해 애니메이션 재생 */
-        void input.offsetWidth;
-        input.classList.add('tg-shake');
-        try { input.select(); } catch (e) {}
-      }
-    }
+    wrongAttempt(null);
   }
 
   function closeLock(unlocked) {
@@ -443,13 +588,18 @@
   }
 
   /* ─── 모드별 진입 ─────────────────────────────────────────────────────── */
-  function initConsume() {
-    var state = loadState();
-    if (state.unlocked) return;                      // 강사 인증 기기 — 무제한
+  function expiredNote(exp) {
+    return '라이선스가 만료되었어요 (' + fmtYmd(exp) + '). 갱신 키를 입력해 주세요.';
+  }
+
+  function decide(state, expiredExp) {
+    /* 라이선스가 없는(또는 만료된) 기기 — 체험 횟수 게이트 */
+    if (state.unlocked) return;
+    var lockOpts = expiredExp ? { note: expiredNote(expiredExp) } : null;
 
     if (state.used >= FREE_TRIALS) {
       /* 이미 체험 끝 → 4번째 진입부터 잠금 화면 */
-      openLock(state);
+      openLock(state, lockOpts);
       /* 혹시 원격에 해제 기록이 있으면 조용히 닫는다 */
       pullRemote(state.id).then(function (r) {
         if (r && r.unlocked) {
@@ -472,13 +622,43 @@
       if (r.used > state.used) {
         state.used = r.used;
         saveState(state);
-        if (state.used >= FREE_TRIALS) { openLock(state); return; }
+        if (state.used >= FREE_TRIALS) { openLock(state, lockOpts); return; }
       }
       pushRemote(state);
     }).catch(function () { pushRemote(state); });
   }
 
-  function refreshHubBadge(state) {
+  function initConsume() {
+    var state = loadState();
+    if (state.unlocked) return;                      // 강사 코드 인증 기기 — 무제한
+
+    var lic = loadLic();
+    if (lic) {
+      if (typeof lic.expMs === 'number' && lic.expMs > Date.now()) {
+        /* 유효해 보이는 라이선스 — 먼저 통과시키고, 서명은 뒤에서 다시 확인 */
+        verifyLicense(lic.key).then(function (r) {
+          if (r.ok) {
+            if (r.expMs !== lic.expMs || r.id !== lic.id) saveLic(r);
+          } else if (r.reason === 'expired') {
+            clearLic();
+            decide(loadState(), r.exp);
+          } else if (r.reason !== 'nocrypto') {
+            clearLic();
+            decide(loadState(), null);
+          }
+        });
+        return;
+      }
+      /* 저장된 라이선스가 이미 만료 → 다시 체험/잠금 상태로 + 만료 안내 */
+      var exp = lic.exp;
+      clearLic();
+      decide(state, exp);
+      return;
+    }
+    decide(state, null);
+  }
+
+  function refreshHubBadge(state, lic) {
     var meta = document.getElementById('tgHubMeta');
     if (state.unlocked) {
       if (meta) meta.style.display = 'none';
@@ -498,44 +678,68 @@
     var chipEl = document.getElementById('tgHubMetaChip');
     chipEl.style.gap = '0px';   /* 허브 .hero-meta span 의 flex gap 이 글자 사이를 벌리지 않게 */
     meta.style.display = '';
-    var remaining = Math.max(0, FREE_TRIALS - state.used);
-    if (remaining > 0) {
-      chipEl.innerHTML = '남은 체험 <b>' + remaining + '</b>회';
+    if (lic && typeof lic.expMs === 'number' && lic.expMs > Date.now()) {
+      chipEl.innerHTML = '라이선스 인증 · <b>' + fmtYmd(lic.exp) + '</b>까지';
       chipEl.removeAttribute('role');
       chipEl.removeAttribute('tabindex');
       chipEl.style.cursor = 'default';
-    } else {
-      chipEl.innerHTML = '체험 ' + FREE_TRIALS + '회 사용 완료 · <b>코드 입력</b>';
-      chipEl.setAttribute('role', 'button');
-      chipEl.setAttribute('tabindex', '0');
-      chipEl.style.cursor = 'pointer';
+      return;
     }
+    var remaining = Math.max(0, FREE_TRIALS - state.used);
+    if (remaining > 0) {
+      chipEl.innerHTML = '남은 체험 <b>' + remaining + '</b>회 · 라이선스 인증';
+    } else {
+      chipEl.innerHTML = '체험 ' + FREE_TRIALS + '회 사용 완료 · <b>라이선스 인증</b>';
+    }
+    chipEl.setAttribute('role', 'button');
+    chipEl.setAttribute('tabindex', '0');
+    chipEl.style.cursor = 'pointer';
+  }
+
+  var hubExpiredHint = '';
+
+  function syncHub() {
+    var state = loadState();
+    var lic = loadLic();
+    if (!state.unlocked && lic) {
+      if (typeof lic.expMs === 'number' && lic.expMs > Date.now()) {
+        refreshHubBadge(state, lic);
+        verifyLicense(lic.key).then(function (r) {
+          if (r.ok) {
+            if (r.expMs !== lic.expMs || r.id !== lic.id) saveLic(r);
+          } else if (r.reason !== 'nocrypto') {
+            if (r.reason === 'expired') hubExpiredHint = r.exp;
+            clearLic();
+            syncHub();
+          }
+        });
+        return;
+      }
+      hubExpiredHint = lic.exp;
+      clearLic();
+    }
+    refreshHubBadge(state, null);
   }
 
   function initDisplay() {
-    var state = loadState();
-    refreshHubBadge(state);
+    syncHub();
     var chip = document.getElementById('tgHubMetaChip');
-    if (chip) {
-      var openFromBadge = function () {
-        if (lockOpen) return;
-        var s = loadState();
-        if (s.unlocked) { refreshHubBadge(s); return; }
-        openLock(s, {
-          onUnlocked: function () {
-            var s2 = loadState();
-            refreshHubBadge(s2);
-          }
-        });
-      };
-      chip.addEventListener('click', function () {
-        if (state.unlocked) return;
-        if (Math.max(0, FREE_TRIALS - state.used) === 0) openFromBadge();
+    if (!chip) return;
+    var openFromBadge = function () {
+      if (lockOpen) return;
+      var s = loadState();
+      if (s.unlocked || licActive()) { syncHub(); return; }
+      var exhausted = Math.max(0, FREE_TRIALS - s.used) === 0;
+      openLock(s, {
+        mode: exhausted ? '' : 'license',
+        note: hubExpiredHint ? expiredNote(hubExpiredHint) : '',
+        onUnlocked: function () { hubExpiredHint = ''; syncHub(); }
       });
-      chip.addEventListener('keydown', function (ev) {
-        if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); openFromBadge(); }
-      });
-    }
+    };
+    chip.addEventListener('click', openFromBadge);
+    chip.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); openFromBadge(); }
+    });
   }
 
   function init() {
@@ -557,13 +761,19 @@
 
   /* 바깥에서 쓸 수 있는 최소한의 API (허브 배지·검증용) */
   global.TrialGate = {
-    version: '1.0',
+    version: '1.1',
     freeTrials: FREE_TRIALS,
     remaining: function () {
       var s = loadState();
-      return s.unlocked ? Infinity : Math.max(0, FREE_TRIALS - s.used);
+      if (s.unlocked || licActive()) return Infinity;
+      return Math.max(0, FREE_TRIALS - s.used);
     },
     isUnlocked: function () { return loadState().unlocked === true; },
+    license: function () {
+      var l = licActive();
+      return l ? { id: l.id, exp: l.exp, expMs: l.expMs } : null;
+    },
+    verifyLicense: verifyLicense,
     state: function () { var s = loadState(); return { used: s.used, unlocked: s.unlocked }; }
   };
 
