@@ -11,7 +11,7 @@ binding = "AI"
 
 [vars]
 AI_PROVIDER = "workers-ai"                          # "gemini" 로 바꾸면 아래 GEMINI_API_KEY 를 쓴다
-MODEL = "@cf/meta/llama-3.1-8b-instruct"           # 바꾸고 싶은 모델명으로 (예: "@cf/meta/llama-3.3-70b-instruct-fp8-fast")
+MODEL = "@cf/google/gemma-4-26b-a4b-it"           # 2026-12: llama-3.1-8b 는 폐기 · gemma-4 는 thinking 끄기(worker.js 내장)
 ALLOWED_ORIGINS = "https://eeunspeech.github.io,http://localhost:8000,http://127.0.0.1:8000"
 # MAX_TOKENS_BASIC = "2600"
 # MAX_TOKENS_PREMIUM = "5000"

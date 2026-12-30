@@ -29,7 +29,7 @@ const LICENSE_PUB_JWK = {
   x: "jw7yYcF5SKNr5SWHwW7we94XTTK6NrH143-XipldGCE",
   y: "YbwAa4WFIT8uONQOcM0fK1yb1oT1um5CwCKa94CjI6A"
 };
-const DEFAULT_MODEL_WORKERS_AI = "@cf/meta/llama-3.1-8b-instruct";
+const DEFAULT_MODEL_WORKERS_AI = "@cf/google/gemma-4-26b-a4b-it";
 const DEFAULT_MODEL_GEMINI = "gemini-2.5-flash-lite";
 const DEFAULT_ORIGINS = "https://eeunspeech.github.io,http://localhost:8000,http://127.0.0.1:8000";
 
@@ -139,8 +139,11 @@ async function callWorkersAI(env, messages, maxTokens) {
   }
   const model = env.MODEL || DEFAULT_MODEL_WORKERS_AI;
   let out;
+  const aiOpts = { messages, max_tokens: maxTokens, temperature: Number(env.TEMPERATURE || 0.2) };
+  /* Gemini 계열 추론 모델은 기본으로 생각(thinking)부터 하느라 답이 잘린다 → 끈다 */
+  if (/gemma-4/i.test(model)) aiOpts.chat_template_kwargs = { enable_thinking: false };
   try {
-    out = await env.AI.run(model, { messages, max_tokens: maxTokens, temperature: Number(env.TEMPERATURE || 0.2) });
+    out = await env.AI.run(model, aiOpts);
   } catch (e) {
     throw mapAiError(e);
   }
