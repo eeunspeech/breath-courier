@@ -7,6 +7,7 @@
 <title>아나운서 대본 첨삭 — Essential·Executive 미디어 스피치 첨삭 | 이은스피치랩</title>
 <meta name="description" content="AI가 쓴 원고를 25년차 아나운서가 읽는 대본으로 — Essential 핵심 6규칙과 Executive 미디어 스피치 8대 심화 기준·리포트(지시문 분리·구어체 축약·표준발음·장단음·어휘 순화·경어법·OBC·공적 리스크). 파일은 기기 밖으로 나가지 않습니다." />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.min.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&display=swap" />
 <style>
 /* ==========================================================================
    이은스피치랩 · 19 아나운서 대본 첨삭 — EEUN EDITORIAL
@@ -22,6 +23,7 @@
   --warn:#7A5200; --warn-bg:#FBF0DA; --warn-line:rgba(122,82,0,.24);
   --font:Pretendard, "Pretendard Variable", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
   --mono:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --serif:"Noto Serif KR", Georgia, serif;
   --maxw:860px;
   --ease:cubic-bezier(.22,1,.36,1);
   --radius:16px;
@@ -100,7 +102,7 @@ button,textarea,input{font:inherit; color:inherit;}
 .hc-k{display:block; font-family:var(--mono); font-size:9px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:#A79C95; margin-bottom:4px;}
 .hero-card.edit .hc-k{color:var(--brand);}
 .hero-card p{margin:0; font-size:12.5px; line-height:1.68; font-weight:500; word-break:keep-all;}
-.hero-card.edit p{font-weight:600;}
+.hero-card.edit p{font-weight:600; font-family:var(--serif); line-height:1.72;}
 .hero-card.edit strong{font-weight:800; color:var(--hi); background:linear-gradient(transparent 58%, var(--hi-bg) 58%); border-bottom:1.5px solid var(--brand); padding:0 1px;}
 .hero-card .hcut{font-family:var(--mono); font-weight:800; color:var(--brand); margin:0 .06em; white-space:nowrap;}
 .hero-steps{display:flex; flex-wrap:wrap; gap:6px 14px; list-style:none; margin:14px 0 0; padding:0;}
@@ -238,6 +240,8 @@ button,textarea,input{font:inherit; color:inherit;}
 
 .manuscript{margin:0; font-family:var(--font); font-weight:500; font-size:18px; line-height:2.02; letter-spacing:-.01em; color:var(--ink); word-break:keep-all; overflow-wrap:anywhere;}
 .manuscript p{margin:0 0 1.05em; padding:0;}
+/* 첨삭본 본문 — 아나운서가 빨간 펜으로 첨삭한 원고 종이 (명조) · 제목·버튼·그래프·이유 메모는 Pretendard 유지 */
+.manuscript p.ms-sent{font-family:var(--serif); font-weight:500; line-height:2.02; letter-spacing:-.01em;}
 .manuscript p:last-child{margin-bottom:0;}
 .manuscript p.cue-p, .readtext p.cue-p{margin:0 0 .7em; line-height:1.5;}
 .ms-cue{display:inline-block; font-size:.72em; font-weight:600; color:var(--muted); background:rgba(29,26,24,.035); border:1px dashed var(--line-2); border-radius:7px; padding:2px 8px; letter-spacing:-.01em; word-break:keep-all; overflow-wrap:anywhere;}
@@ -318,7 +322,7 @@ button,textarea,input{font:inherit; color:inherit;}
 }
 .toggle-big[aria-pressed="true"]{background:var(--brand); border-color:var(--brand); color:#fff;}
 .toggle-big .aa{font-weight:900; font-size:13px;}
-.readtext{margin:0; font-family:var(--font); font-weight:600; font-size:19px; line-height:1.96; letter-spacing:-.01em; color:var(--ink); word-break:keep-all; overflow-wrap:anywhere;}
+.readtext{margin:0; font-family:var(--serif); font-weight:600; font-size:19px; line-height:1.96; letter-spacing:-.01em; color:var(--ink); word-break:keep-all; overflow-wrap:anywhere;}
 .readtext p{margin:0 0 1em;}
 .readtext p:last-child{margin-bottom:0;}
 .readtext .ms-cut{font-size:.66em;}
@@ -400,7 +404,11 @@ button,textarea,input{font:inherit; color:inherit;}
 /* actions + upsell + plans */
 .res-actions{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px;}
 .res-actions .btn{min-height:48px; font-size:14px; padding:0 10px;}
+.res-actions #prompterBtn{grid-column:1 / -1; background:linear-gradient(180deg, #2E2926 0%, #1D1A18 100%); box-shadow:0 16px 28px -18px rgba(29,26,24,.85), inset 0 1px 0 rgba(255,255,255,.14); font-size:16px;}
+.res-actions #prompterBtn svg{width:16px; height:16px; color:#F2A78F; flex:0 0 auto;}
 .res-actions #copyBtn{grid-column:1 / -1; }
+.res-actions #downloadBtn{font-size:12.5px; letter-spacing:-.02em; padding:0 6px;}
+.res-actions #backBtn{grid-column:1 / -1;}
 .res-actions .btn.primary{width:auto; margin-top:0; min-height:48px; font-size:15px; flex-direction:row;}
 .res-actions #copyBtn.done{background:linear-gradient(180deg, #2F6B4F, #265A42);}
 .upsell{margin:14px 0 2px; text-align:center; font-size:12px; font-weight:600; color:var(--muted); letter-spacing:-.005em; word-break:keep-all;}
@@ -432,15 +440,86 @@ button,textarea,input{font:inherit; color:inherit;}
 .plan-contact a{color:var(--brand-2); font-weight:700; text-decoration:none; white-space:nowrap;}
 .plans-foot{margin:12px 0 0; font-size:11.5px; font-weight:500; line-height:1.55; color:var(--muted); word-break:keep-all;}
 .plans-act{margin-top:10px;}
+/* compare — 한눈에 보는 체크 비교표 (4열 · 390px 맞춤 · 에디토리얼) */
+.compare{margin-top:16px; padding-top:14px; border-top:1px solid var(--line);}
+.compare-head{display:flex; align-items:baseline; justify-content:space-between; gap:8px; padding:0 2px 8px;}
+.compare-head h3{margin:0; font-size:16px; font-weight:800; letter-spacing:-.03em; color:var(--ink); word-break:keep-all;}
+.cmp-table{width:100%; table-layout:fixed; border-collapse:collapse; background:var(--paper); border:1px solid var(--line); font-family:var(--font);}
+.cmp-table th, .cmp-table td{padding:8px 4px; border-bottom:1px solid var(--line); border-right:1px solid var(--line); vertical-align:middle; text-align:center; word-break:keep-all; overflow-wrap:anywhere; line-height:1.38; letter-spacing:-.02em;}
+.cmp-table tr th:last-child, .cmp-table tr td:last-child{border-right:0;}
+.cmp-table tbody tr:last-child th, .cmp-table tbody tr:last-child td{border-bottom:0;}
+.cmp-table col.cmp-c1{width:36%;}
+.cmp-table thead th{background:var(--dark); color:#fff; font-size:11.5px; font-weight:800; padding:9px 3px;}
+.cmp-table thead th.cmp-th-label{background:var(--dark-2); color:#CFC6BF; font-size:10.5px; font-weight:700;}
+.cmp-table thead th.cmp-th-exec{background:var(--brand);}
+.cmp-table tbody th{width:36%; padding-left:7px; text-align:left; font-size:11.5px; font-weight:700; color:var(--body); background:var(--canvas);}
+.cmp-table tbody td{font-size:12px; font-weight:700; color:var(--ink);}
+.cmp-table td.cmp-yes{color:var(--brand); font-size:15px; font-weight:800; line-height:1;}
+.cmp-table td.cmp-no{color:var(--faint); font-size:13px; font-weight:700;}
+.cmp-table tr.cmp-cost th{color:var(--ink);}
+.cmp-table tr.cmp-cost td{font-size:11.5px; font-weight:800; color:var(--brand-2); background:var(--wash);}
 .foot{margin:18px 0 0; padding:14px 4px 0; border-top:1px solid var(--line); text-align:center; font-family:var(--font); font-size:11px; font-weight:600; letter-spacing:-.01em; line-height:1.65; color:var(--muted); word-break:keep-all;}
 .toast{position:fixed; left:50%; bottom:calc(22px + env(safe-area-inset-bottom)); transform:translateX(-50%) translateY(12px); z-index:999;
   padding:10px 16px; border-radius:12px; background:var(--dark); color:#fff; font-size:13px; font-weight:700; opacity:0; pointer-events:none;
   transition:opacity .2s, transform .2s; box-shadow:0 16px 34px -14px rgba(0,0,0,.55); white-space:nowrap;}
 .toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+/* ==========================================================================
+   전체화면 스크롤 프롬프터 — 따져씨 프롬프터 방식 (다크 스테이지 #121110 · 크림 #F7F4F1 · 테라코타 #C24A30)
+   본문은 Pretendard 유지 — 움직이는 글에서 가장 선명한 고딕
+   ========================================================================== */
+.prompter{position:fixed; inset:0; z-index:1200; display:flex; flex-direction:column; background:#121110; color:#F7F4F1; overflow:hidden; font-family:var(--font);}
+.pr-top{display:flex; align-items:center; gap:6px; padding:max(8px, env(safe-area-inset-top)) 10px 8px 12px; background:#121110; border-bottom:1px solid rgba(255,255,255,.08);}
+.pr-hint{flex:1 1 auto; min-width:0; margin:0; font-family:var(--font); font-size:11px; font-weight:600; line-height:1.4; color:#B9ACA5; letter-spacing:-.01em; word-break:keep-all;}
+.pr-hint b{color:#F2A78F; font-weight:800; margin-right:4px;}
+.pr-hint-x{flex:0 0 auto; width:30px; height:30px; border-radius:8px; border:1px solid rgba(255,255,255,.14); background:transparent; color:#B9ACA5; font-size:14px; line-height:1; cursor:pointer;}
+.pr-x{flex:0 0 auto; width:38px; height:38px; border-radius:10px; border:1px solid rgba(255,255,255,.18); background:#1D1A18; color:#F7F4F1; font-size:18px; font-weight:700; line-height:1; cursor:pointer;}
+.pr-stage{position:relative; flex:1 1 auto; min-height:0; overflow-y:auto; overflow-x:hidden; -webkit-overflow-scrolling:touch; touch-action:pan-y; scrollbar-width:none; background:#121110; cursor:pointer;}
+.pr-stage::-webkit-scrollbar{display:none;}
+.pr-guide{position:absolute; left:0; right:0; top:50%; height:calc(var(--pr-fs, 34px) * 1.62); margin-top:calc(var(--pr-fs, 34px) * -0.81); background:rgba(194,74,48,.13); border-top:1px solid rgba(194,74,48,.28); border-bottom:1px solid rgba(194,74,48,.28); pointer-events:none; z-index:1;}
+.pr-track{position:relative; z-index:2; padding:37vh 18px 65vh; font-family:var(--font); font-size:34px; line-height:1.62; font-weight:600; letter-spacing:-.02em; color:#F7F4F1; word-break:keep-all; overflow-wrap:anywhere;}
+.pr-track p{margin:0 0 .7em;}
+.pr-track p:last-child{margin-bottom:0;}
+.pr-track .ms-cut{font-family:var(--mono); font-size:.72em; font-weight:700; color:#F2A78F; opacity:.95; letter-spacing:-.04em; margin:0 .06em; white-space:nowrap;}
+.pr-track .ms-cut.long{color:#F2A78F; letter-spacing:-.12em;}
+.pr-track .ms-cut.end{opacity:.45;}
+.pr-track .ms-breath{font-family:var(--mono); font-size:.6em; font-weight:800; color:#FFB199; letter-spacing:.01em; white-space:nowrap;}
+.pr-track strong.ms-em{font-weight:800; color:#FFC4B0; background:rgba(194,74,48,.22); border-bottom:2px solid #C24A30; padding:0 1px; border-radius:2px;}
+.pr-track .ms-emv{font-weight:800; padding:0 1px; border-radius:2px;}
+.pr-track .ms-emv.slow{color:#F7F4F1; border-bottom:3px double #F2A78F;}
+.pr-track .ms-emv.weak{color:#D6CCC5; font-weight:700; border-bottom:1.5px solid rgba(255,255,255,.32); background:rgba(255,255,255,.07);}
+.pr-track .emb{font-size:.42em; margin-left:2px;}
+.pr-track .emb-strong{background:#C24A30; color:#fff;}
+.pr-track .emb-slow{background:#F7F4F1; color:#1D1A18;}
+.pr-track .emb-weak{background:rgba(255,255,255,.18); color:#F7F4F1;}
+.pr-track .nar-badge{color:#F7F4F1; background:rgba(255,255,255,.12); border-color:rgba(255,255,255,.22);}
+.pr-track .ms-gloss{color:#A79C95;}
+.pr-track .ms-ph{color:#FFC4B0; background:rgba(194,74,48,.16); border-color:rgba(194,74,48,.4);}
+.pr-track .ms-ph.long, .pr-track .ms-ph.surname{color:#FFD3A3; background:rgba(180,120,20,.2); border-color:rgba(255,190,90,.35);}
+.pr-track .ms-nh{color:#F2A78F;}
+.pr-track .ms-rep{color:#FFC4B0; text-decoration-color:rgba(242,167,143,.8);}
+.pr-track .ms-warn{text-decoration-color:rgba(242,167,143,.8);}
+.pr-track .ms-warnb{background:#C24A30;}
+.pr-track .ms-cue{color:#B9ACA5; background:rgba(255,255,255,.06); border-color:rgba(255,255,255,.22);}
+.prompter.mirror .pr-track{transform:scaleX(-1);}
+.pr-progress{height:3px; background:rgba(255,255,255,.08);}
+.pr-progress i{display:block; height:100%; width:0%; background:#C24A30;}
+.pr-dock{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:7px 7px; padding:8px 10px 10px; padding-bottom:max(10px, env(safe-area-inset-bottom)); background:#0E0D0C; border-top:1px solid rgba(255,255,255,.10);}
+.pr-mainrow{grid-column:1 / -1; display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:6px;}
+.pr-btn{min-height:44px; padding:0 6px; border-radius:10px; border:1px solid rgba(255,255,255,.18); background:#1D1A18; color:#F7F4F1; font-family:var(--font); font-size:13px; font-weight:800; letter-spacing:-.01em; white-space:nowrap; cursor:pointer;}
+.pr-btn.pr-play{background:#C24A30; border-color:#C24A30; color:#fff;}
+.pr-btn[aria-pressed="true"]{background:#C24A30; border-color:#C24A30; color:#fff;}
+.pr-seg{display:flex; align-items:center; gap:5px; min-width:0; min-height:40px; padding:0 8px; border-radius:10px; background:#1A1816; border:1px solid rgba(255,255,255,.10);}
+.pr-seg span{flex:0 0 auto; font-size:11px; font-weight:700; color:#A79C95; white-space:nowrap;}
+.pr-seg output{flex:0 0 auto; min-width:32px; text-align:right; font-family:var(--mono); font-size:11px; font-weight:700; color:#F7F4F1;}
+.pr-seg input[type="range"]{flex:1 1 auto; width:100%; min-width:0; height:30px; margin:0; accent-color:#C24A30;}
 .print-head{display:none;}
 
 @media (min-width:760px){
   .wrap{padding:0 24px;}
+  .cmp-table col.cmp-c1{width:30%;}
+  .cmp-table tbody th{width:30%; padding-left:10px; font-size:12px;}
+  .cmp-table tbody td{font-size:12px;}
+  .cmp-table thead th{font-size:12.5px;}
   .hero{padding:22px 2px 14px;}
   .hero-dark{padding:30px 0 28px;}
   .hero-cards{grid-template-columns:1fr 1fr; gap:12px;}
@@ -450,8 +529,10 @@ button,textarea,input{font:inherit; color:inherit;}
   .sheet{padding:26px 30px 30px; margin-top:10px;}
   .manuscript{font-size:19.5px; line-height:2.06;}
   .readtext{font-size:20px;}
-  .res-actions{grid-template-columns:auto auto 1fr; justify-content:start;}
-  .res-actions #copyBtn{grid-column:auto; min-width:190px;}
+  .res-actions{grid-template-columns:auto auto auto auto auto; justify-content:start;}
+  .res-actions #prompterBtn{grid-column:auto;}
+  .res-actions #copyBtn{grid-column:auto; min-width:170px;}
+  .res-actions #backBtn{grid-column:auto;}
   .res-actions .spacer{display:block;}
   .rep-score{grid-template-columns:130px 1fr;}
   .plan-cols{grid-template-columns:repeat(3, minmax(0, 1fr)); gap:12px;}
@@ -472,7 +553,7 @@ button,textarea,input{font:inherit; color:inherit;}
   body{-webkit-print-color-adjust:exact !important; print-color-adjust:exact !important;}
   body > *:not(.wrap){display:none !important;}
   .wrap{max-width:none !important; width:auto !important; padding:0 !important; margin:0 !important;}
-  #screenInput, .tabs, .res-tools, .res-actions, .upsell, .plans, .foot, .toast, .topbar, .hero, .toast{display:none !important;}
+  #screenInput, .tabs, .res-tools, .res-actions, .upsell, .plans, .foot, .toast, .topbar, .hero, .toast, .prompter{display:none !important;}
   .res-head{padding:0 0 4mm !important;}
   .res-head h1{font-size:17pt !important;}
   .sheet{display:none !important; margin:0 !important; padding:0 !important; border:0 !important; border-radius:0 !important; box-shadow:none !important; background:#fff !important;}
@@ -705,11 +786,16 @@ button,textarea,input{font:inherit; color:inherit;}
     </article>
 
     <div class="res-actions">
+      <button type="button" class="btn primary" id="prompterBtn">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+        프롬프터로 읽기
+      </button>
       <button type="button" class="btn primary" id="copyBtn">첨삭본 복사</button>
       <button type="button" class="btn ghost" id="printBtn">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8.5V4h10v4.5"/><rect x="4" y="8.5" width="16" height="8" rx="2"/><path d="M7 14.5h10V20H7z"/></svg>
         인쇄 · PDF
       </button>
+      <button type="button" class="btn ghost" id="downloadBtn">대본 다운로드 (.txt)</button>
       <button type="button" class="btn ghost" id="backBtn">다시 분석하기</button>
     </div>
     <p class="upsell">AI 첨삭 · 아나운서 직접 첨삭은 <b>강의에서 이어집니다</b>.</p>
@@ -757,6 +843,36 @@ button,textarea,input{font:inherit; color:inherit;}
           <p class="plan-contact"><a href="mailto:contact@eeunspeechlab.com">contact@eeunspeechlab.com</a> · <a href="tel:027205805">02-720-5805</a></p>
         </article>
       </div>
+      <div class="compare" id="compareTable" aria-labelledby="compareTitle">
+        <div class="compare-head">
+          <h3 id="compareTitle">한눈에 보는 체크 비교표</h3>
+        </div>
+        <table class="cmp-table">
+          <caption class="sr-only">Essential · Executive · 1:1 원장 직강 다이렉트 체크 비교표</caption>
+          <colgroup><col class="cmp-c1" /><col /><col /><col /></colgroup>
+          <thead>
+            <tr>
+              <th scope="col" class="cmp-th-label">구분</th>
+              <th scope="col">Essential</th>
+              <th scope="col" class="cmp-th-exec">Executive</th>
+              <th scope="col">1:1 직강</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">첨삭 범위</th><td>문장·호흡 기본</td><td>문맥·전달 실전</td><td>전면 맞춤 재작성</td></tr>
+            <tr><th scope="row">끊어 읽기 · (숨) · 구어체</th><td class="cmp-yes">✓</td><td class="cmp-yes">✓</td><td class="cmp-yes">✓</td></tr>
+            <tr><th scope="row">강조 3종(강·느림·약) · 어조 그래프</th><td class="cmp-yes">✓</td><td class="cmp-yes">✓</td><td class="cmp-yes">✓</td></tr>
+            <tr><th scope="row">.hwp·.hwpx·.docx 브라우저 열기</th><td class="cmp-yes">✓</td><td class="cmp-yes">✓</td><td class="cmp-yes">✓</td></tr>
+            <tr><th scope="row">큰 글씨 낭독 대본 · 복사 · PDF</th><td class="cmp-yes">✓</td><td class="cmp-yes">✓</td><td class="cmp-yes">✓</td></tr>
+            <tr><th scope="row">8대 심화 기준 · OBC 구조 · 리포트</th><td class="cmp-no">—</td><td class="cmp-yes">✓</td><td class="cmp-yes">✓</td></tr>
+            <tr><th scope="row">전달 코칭 메모 · 발음/단위·시사어 풀이</th><td class="cmp-no">—</td><td class="cmp-yes">✓</td><td class="cmp-yes">✓</td></tr>
+            <tr><th scope="row">종결 어미 3연속 · 말투 혼용 진단</th><td class="cmp-no">—</td><td class="cmp-yes">✓</td><td class="cmp-yes">✓</td></tr>
+            <tr><th scope="row">시선·표정·제스처·목소리 직접 교정</th><td class="cmp-no">—</td><td class="cmp-no">—</td><td class="cmp-yes">✓</td></tr>
+            <tr><th scope="row">예상 질문 · 돌발/애드리브 맞춤 대비</th><td class="cmp-no">—</td><td class="cmp-no">—</td><td class="cmp-yes">✓</td></tr>
+            <tr class="cmp-cost"><th scope="row">비용</th><td>안내 예정</td><td>안내 예정</td><td>별도 협의</td></tr>
+          </tbody>
+        </table>
+      </div>
       <p class="plans-foot">※ 안내용 구성이며, 실제 이용권 가격·기간은 이은스피치랩 상담을 통해 확정됩니다. · 부가세 별도</p>
       <div class="plans-act"><a class="btn ghost small" href="https://www.eeunspeechlab.com/inc_html/index.html" target="_blank" rel="noopener">이은스피치랩 상담 · 문의</a></div>
     </section>
@@ -767,6 +883,29 @@ button,textarea,input{font:inherit; color:inherit;}
 </main>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- ============ FULLSCREEN PROMPTER · 따져씨 프롬프터 방식 자동 스크롤 ============ -->
+<div class="prompter" id="prompter" role="dialog" aria-modal="true" aria-label="아나운서 대본 프롬프터" hidden>
+  <div class="pr-top">
+    <p class="pr-hint" id="prHint"><b>기본 세팅</b>입꼬리·윗니 6개 이상 보이게 시작 · 마지막 음절 호흡까지 입모양 유지</p>
+    <button type="button" class="pr-hint-x" id="prHintClose" aria-label="기본 세팅 힌트 숨기기">×</button>
+    <button type="button" class="pr-x" id="prClose" aria-label="프롬프터 닫기">×</button>
+  </div>
+  <div class="pr-stage" id="prStage" tabindex="-1">
+    <div class="pr-guide" aria-hidden="true"></div>
+    <div class="pr-track" id="prTrack"></div>
+  </div>
+  <div class="pr-progress" aria-hidden="true"><i id="prProgress"></i></div>
+  <div class="pr-dock">
+    <div class="pr-mainrow">
+      <button type="button" class="pr-btn pr-play" id="prPlay" aria-pressed="false">재생</button>
+      <button type="button" class="pr-btn" id="prReset">처음으로</button>
+      <button type="button" class="pr-btn" id="prMirror" aria-pressed="false">거울 반전</button>
+    </div>
+    <label class="pr-seg"><span>속도</span><input type="range" id="prSpeed" min="0.5" max="3" step="0.1" value="1" aria-label="자동 스크롤 속도" /><output id="prSpeedVal">1.0×</output></label>
+    <label class="pr-seg"><span>글자</span><input type="range" id="prSize" min="22" max="52" step="1" value="34" aria-label="글자 크기" /><output id="prSizeVal">34</output></label>
+  </div>
+</div>
 
 <script>
 /* ==========================================================================
@@ -3457,6 +3596,109 @@ button,textarea,input{font:inherit; color:inherit;}
     } catch (e) { toast('복사하지 못했습니다 — 길게 눌러 직접 복사해 주세요'); }
   }
 
+  /* ==========================================================================
+     전체화면 스크롤 프롬프터 (따져씨 프롬프터 방식) + 대본 .txt 다운로드
+     · 서버 없음 · 같은 페이지 안에서만 동작 (Blob · requestAnimationFrame)
+     ========================================================================== */
+  var PR_BASE_PX = 40;   // 1.0×에서 초당 40px — 따져씨 프롬프터와 같은 기준
+  var prS = { open: false, playing: false, speed: 1, size: 34, mirror: false, raf: 0, last: 0, prevHtml: '', prevBody: '' };
+
+  function prMaxScroll() {
+    var st = $('prStage');
+    return st ? Math.max(0, st.scrollHeight - st.clientHeight) : 0;
+  }
+  function prPaint() {
+    var st = $('prStage'), bar = $('prProgress');
+    if (!st || !bar) return;
+    var max = prMaxScroll();
+    var pct = max > 0 ? Math.min(100, Math.max(0, (st.scrollTop / max) * 100)) : 0;
+    bar.style.width = pct.toFixed(2) + '%';
+  }
+  function prSyncLabels() {
+    var sv = $('prSpeedVal'), zv = $('prSizeVal');
+    if (sv) sv.textContent = prS.speed.toFixed(1) + '×';
+    if (zv) zv.textContent = String(Math.round(prS.size));
+    var sp = $('prSpeed'), sz = $('prSize');
+    if (sp) sp.value = String(prS.speed);
+    if (sz) sz.value = String(prS.size);
+  }
+  function prSetPlaying(on) {
+    if (on && prS.playing) return;
+    prS.playing = !!on;
+    var btn = $('prPlay');
+    if (btn) {
+      btn.textContent = prS.playing ? '일시정지' : '재생';
+      btn.setAttribute('aria-pressed', prS.playing ? 'true' : 'false');
+    }
+    if (prS.playing) {
+      prS.last = 0;
+      prS.raf = requestAnimationFrame(prTick);
+    } else if (prS.raf) {
+      cancelAnimationFrame(prS.raf);
+      prS.raf = 0;
+    }
+  }
+  function prTick(ts) {
+    if (!prS.playing || !prS.open) return;
+    var st = $('prStage');
+    if (!st) return;
+    if (!prS.last) prS.last = ts;
+    var dt = Math.min(0.1, (ts - prS.last) / 1000);
+    prS.last = ts;
+    st.scrollTop += PR_BASE_PX * prS.speed * dt;
+    prPaint();
+    if (st.scrollTop >= prMaxScroll() - 0.5) { prSetPlaying(false); return; }
+    prS.raf = requestAnimationFrame(prTick);
+  }
+  function prOpen(mode) {
+    if (!state.result) return;
+    var p = $('prompter'), st = $('prStage'), tk = $('prTrack');
+    if (!p || !st || !tk) return;
+    tk.innerHTML = toHtml(state.result, mode === 'read' ? 'read' : 'edit');
+    tk.style.fontSize = prS.size + 'px';
+    p.style.setProperty('--pr-fs', prS.size + 'px');
+    p.hidden = false;
+    p.classList.toggle('mirror', prS.mirror);
+    st.scrollTop = 0;
+    prS.open = true;
+    prS.last = 0;
+    prS.prevHtml = document.documentElement.style.overflow;
+    prS.prevBody = document.body.style.overflow;
+    document.documentElement.style.overflow = 'hidden';
+    document.body.style.overflow = 'hidden';
+    prSetPlaying(false);
+    prSyncLabels();
+    prPaint();
+    try { $('prClose').focus({ preventScroll: true }); } catch (e) {}
+  }
+  function prClose() {
+    var p = $('prompter');
+    if (!p || !prS.open) return;
+    prSetPlaying(false);
+    p.hidden = true;
+    prS.open = false;
+    document.documentElement.style.overflow = prS.prevHtml || '';
+    document.body.style.overflow = prS.prevBody || '';
+    try { $('prompterBtn').focus({ preventScroll: true }); } catch (e) {}
+  }
+  function downloadText(text, filename) {
+    try {
+      var blob = new Blob(['\ufeff' + text], { type: 'text/plain;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = filename || '이은스피치랩-첨삭대본.txt';
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 1500);
+      toast('대본을 .txt 파일로 저장했습니다');
+    } catch (e) {
+      toast('대본을 저장하지 못했습니다 — 복사 버튼을 이용해 주세요');
+    }
+  }
+
   function init() {
     var ta = $('srcText');
     if (ta) {
@@ -3519,6 +3761,53 @@ button,textarea,input{font:inherit; color:inherit;}
       else if (state.tab === 'diff') copyText(toDiffPlain(state.result), '전후 비교를 복사했습니다');
       else copyText(reportText(state.result), '리포트를 복사했습니다');
     });
+    $('prompterBtn').addEventListener('click', function () { prOpen(state.tab === 'read' ? 'read' : 'edit'); });
+    $('downloadBtn').addEventListener('click', function () {
+      if (!state.result) return;
+      var txt;
+      if (state.tab === 'read') txt = toPlain(state.result, 'read');
+      else if (state.tab === 'diff') txt = toDiffPlain(state.result);
+      else if (state.tab === 'report') txt = reportText(state.result);
+      else txt = toPlain(state.result, 'edit');
+      downloadText(txt, '이은스피치랩-첨삭대본.txt');
+    });
+    $('prClose').addEventListener('click', prClose);
+    $('prPlay').addEventListener('click', function () { prSetPlaying(!prS.playing); });
+    $('prReset').addEventListener('click', function () { var st = $('prStage'); if (st) st.scrollTop = 0; prPaint(); });
+    $('prMirror').addEventListener('click', function () {
+      prS.mirror = !prS.mirror;
+      this.setAttribute('aria-pressed', prS.mirror ? 'true' : 'false');
+      $('prompter').classList.toggle('mirror', prS.mirror);
+    });
+    $('prSpeed').addEventListener('input', function () {
+      var v = parseFloat(this.value);
+      if (isNaN(v)) v = 1;
+      prS.speed = Math.max(0.5, Math.min(3, v));
+      prSyncLabels();
+    });
+    $('prSize').addEventListener('input', function () {
+      var v = parseInt(this.value, 10);
+      if (isNaN(v)) v = 34;
+      prS.size = Math.max(22, Math.min(52, v));
+      var tk = $('prTrack'); if (tk) tk.style.fontSize = prS.size + 'px';
+      var pp = $('prompter'); if (pp) pp.style.setProperty('--pr-fs', prS.size + 'px');
+      prSyncLabels();
+      prPaint();
+    });
+    $('prHintClose').addEventListener('click', function () { $('prHint').hidden = true; this.hidden = true; });
+    var prStage = $('prStage');
+    if (prStage) {
+      prStage.addEventListener('scroll', prPaint, { passive: true });
+      var prDownY = 0, prMoved = false;
+      prStage.addEventListener('pointerdown', function (e) { prDownY = e.clientY; prMoved = false; });
+      prStage.addEventListener('pointermove', function (e) { if (Math.abs(e.clientY - prDownY) > 8) prMoved = true; });
+      prStage.addEventListener('click', function () { if (prMoved) { prMoved = false; return; } prSetPlaying(!prS.playing); });
+    }
+    document.addEventListener('keydown', function (e) {
+      if (!prS.open) return;
+      if (e.key === 'Escape' || e.key === 'Esc') { e.preventDefault(); prClose(); }
+      else if (e.key === ' ' || e.code === 'Space' || e.key === 'Spacebar') { e.preventDefault(); prSetPlaying(!prS.playing); }
+    });
     $('printBtn').addEventListener('click', function () {
       document.body.setAttribute('data-print', state.tab || 'edit');
       try { window.print(); } catch (e) {}
@@ -3578,7 +3867,11 @@ button,textarea,input{font:inherit; color:inherit;}
     hwpSectionToText: hwpSectionToText,
     hwpxSectionXmlToText: hwpxSectionXmlToText,
     cfbRead: cfbRead,
-    decodeTextBytes: decodeTextBytes
+    decodeTextBytes: decodeTextBytes,
+    openPrompter: prOpen,
+    closePrompter: prClose,
+    downloadText: downloadText,
+    PR_BASE_PX: PR_BASE_PX
   };
 })(window);
 </script>
