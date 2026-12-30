@@ -1335,7 +1335,7 @@ $("runBtn").addEventListener("click", async () => {
   const tier = $("tier").value;
   let text = full, clipped = false;
   if (!store.code && text.length > FREE_CHAR_LIMIT) {
-    /* 문장 경계에 가깝게 800자 자름 */
+    /* 문장 경계에 가깝게 400자 자름 */
     let cut = text.slice(0, FREE_CHAR_LIMIT);
     const lastStop = Math.max(cut.lastIndexOf("."), cut.lastIndexOf("?"), cut.lastIndexOf("!"), cut.lastIndexOf("다 "), cut.lastIndexOf("요 "));
     if (lastStop > FREE_CHAR_LIMIT * 0.6) cut = cut.slice(0, lastStop + 1);
