@@ -1,0 +1,1586 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta name="theme-color" content="#EFE8DA" />
+<title>아나운서 대본 첨삭 — AI가 쓴 원고를 아나운서 대본으로 | eeunspeechLab</title>
+<meta name="description" content="AI가 쓴 원고를 25년차 아나운서가 읽는 대본으로 — 끊어 읽기·호흡·강조·구어체 대체어·숫자 읽기·긴 문장 나누기. 파일은 기기 밖으로 나가지 않습니다." />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Noto+Serif+KR:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
+<style>
+/* ==========================================================================
+   eeunspeechLab · 19 아나운서 대본 첨삭 — IVORY MANUSCRIPT
+   아이보리 종이 질감 · 잉크 검정 대비 · 절제된 골드/틸 포인트
+   ========================================================================== */
+:root{
+  --paper:#F4EEE1; --paper-2:#FBF7EE; --paper-3:#EFE7D6; --edge:#D6CAB3; --edge-2:#C4B69B;
+  --ink:#1A1712; --ink-2:#443E34; --ink-3:#776D5C; --ink-4:#A1947D;
+  --gold:#9A7420; --gold-2:#B78D2F; --gold-soft:#F0E2BE; --gold-wash:rgba(183,141,47,.30);
+  --teal:#1B5A52; --teal-2:#2A7A6E; --teal-soft:#DEEBE6;
+  --rule:#D9CDB6; --hair:rgba(26,23,18,.10);
+  --font:"Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  --serif:"Noto Serif KR", "Nanum Myeongjo", Georgia, serif;
+  --mono:"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --maxw:860px;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --shadow:0 22px 48px -30px rgba(70,52,20,.45), 0 4px 14px -8px rgba(70,52,20,.16);
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+[hidden]{display:none !important;}
+html{-webkit-text-size-adjust:100%; overflow-x:hidden; scroll-behavior:smooth;}
+body{
+  margin:0; min-height:100dvh; color:var(--ink); font-size:16px; line-height:1.55; font-family:var(--font);
+  background-color:var(--paper);
+  background-image:
+    radial-gradient(ellipse 85% 42% at 50% -8%, rgba(255,253,247,.95), rgba(255,253,247,0) 62%),
+    radial-gradient(ellipse 55% 45% at 102% 104%, rgba(27,90,82,.07), rgba(27,90,82,0) 70%),
+    radial-gradient(ellipse 50% 40% at -6% 86%, rgba(154,116,32,.07), rgba(154,116,32,0) 70%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.42 0 0 0 0 0.35 0 0 0 0 0.24 0 0 0 .055 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  background-attachment:fixed;
+  padding-bottom:max(36px, env(safe-area-inset-bottom));
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  font-feature-settings:"ss01","tnum";
+}
+button,textarea,input{font:inherit; color:inherit;}
+:focus-visible{outline:2px solid var(--teal-2); outline-offset:2px;}
+::selection{background:var(--gold-wash); color:var(--ink);}
+.sr-only{position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0;}
+
+/* ---------- topbar ---------- */
+.topbar{
+  position:relative; z-index:5; width:100%; max-width:calc(var(--maxw) + 32px); margin:0 auto;
+  padding:max(10px, env(safe-area-inset-top)) 16px 4px;
+  display:flex; align-items:center; justify-content:space-between; gap:8px;
+}
+.brand{display:inline-flex; align-items:center; gap:9px; text-decoration:none; color:var(--ink); min-width:0; min-height:44px;}
+.brand-logo{width:32px; height:32px; flex:0 0 auto; border-radius:9px; box-shadow:0 8px 16px -8px rgba(6,95,70,.7);}
+.brand-word{display:flex; flex-direction:column; justify-content:center; line-height:1.05; min-width:0;}
+.brand-word b{font-size:15px; font-weight:800; letter-spacing:-.3px; color:var(--ink); white-space:nowrap;}
+.brand-word small{display:block; margin-top:3px; font-family:var(--mono); font-size:7.5px; font-weight:700; letter-spacing:.13em; color:var(--gold); white-space:nowrap;}
+.nav-btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:5px; min-height:38px; padding:0 12px; border-radius:11px;
+  border:1px solid var(--edge); background:rgba(255,253,247,.55); color:var(--ink-2);
+  font-size:12.5px; font-weight:800; letter-spacing:-.1px; text-decoration:none; white-space:nowrap; cursor:pointer;
+  transition:border-color .2s, background .2s, transform .15s;
+}
+.nav-btn:hover{border-color:var(--gold-2); background:var(--paper-2);}
+.nav-btn:active{transform:scale(.96);}
+.nav-btn svg{width:14px; height:14px;}
+
+/* ---------- layout ---------- */
+.wrap{position:relative; z-index:2; width:100%; max-width:var(--maxw); margin:0 auto; padding:0 16px;}
+.screen{animation:screenIn .32s var(--ease);}
+@keyframes screenIn{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:none;}}
+@media (prefers-reduced-motion: reduce){ .screen{animation:none;} }
+
+/* ---------- input screen ---------- */
+.hero{padding:10px 2px 14px;}
+.eyebrow{display:inline-flex; align-items:center; gap:8px; font-family:var(--mono); font-size:9.5px; font-weight:700; letter-spacing:.22em; color:var(--gold); text-transform:uppercase;}
+.eyebrow::before{content:""; width:18px; height:1px; background:var(--gold-2);}
+.hero h1{margin:8px 0 0; font-family:var(--serif); font-weight:900; font-size:clamp(30px, 8.2vw, 42px); line-height:1.16; letter-spacing:-.03em; color:var(--ink); word-break:keep-all;}
+.hero-sub{margin:8px 0 0; font-size:14px; font-weight:600; line-height:1.5; color:var(--ink-2); letter-spacing:-.01em; word-break:keep-all;}
+.hero-sub b{color:var(--teal); font-weight:800;}
+
+.card{
+  position:relative; border-radius:18px; border:1px solid var(--edge);
+  background:linear-gradient(180deg, var(--paper-2), #F7F1E4);
+  box-shadow:var(--shadow), inset 0 1px 0 rgba(255,255,255,.85);
+}
+.input-card{padding:12px 12px 10px;}
+#srcText{
+  display:block; width:100%; height:clamp(170px, 27vh, 300px); resize:vertical;
+  padding:6px 6px 4px; border:0; background:transparent; color:var(--ink);
+  font-family:var(--serif); font-size:16.5px; font-weight:500; line-height:1.8; letter-spacing:-.005em;
+  outline:none; word-break:keep-all;
+}
+#srcText::placeholder{color:var(--ink-4); font-family:var(--font); font-size:14.5px; font-weight:500; letter-spacing:-.01em;}
+.input-foot{display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-top:8px; padding-top:10px; border-top:1px solid var(--hair);}
+.char-count{font-family:var(--mono); font-size:11px; font-weight:600; color:var(--ink-3); letter-spacing:.02em;}
+.char-count b{color:var(--ink); font-weight:800;}
+.char-count.over b{color:#B4232A;}
+.input-actions{display:flex; gap:6px;}
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:44px; padding:0 16px; border-radius:12px;
+  font-size:14.5px; font-weight:800; letter-spacing:-.01em; cursor:pointer; text-decoration:none; white-space:nowrap;
+  transition:transform .15s var(--ease), border-color .2s, background .2s, box-shadow .2s, filter .2s;
+  -webkit-user-select:none; user-select:none;
+}
+.btn:active{transform:scale(.975);}
+.btn.ghost{border:1px solid var(--edge-2); background:rgba(255,253,247,.5); color:var(--ink-2);}
+.btn.ghost:hover{border-color:var(--gold-2); background:var(--paper-2); color:var(--ink);}
+.btn.ghost svg{width:15px; height:15px;}
+.btn.small{min-height:44px; padding:0 12px; font-size:13px; border-radius:11px;}
+.btn.primary{
+  width:100%; min-height:54px; margin-top:12px; border:1px solid #12100C;
+  background:linear-gradient(180deg, #2C261D 0%, #1A1712 100%); color:#F7EED6; font-size:16.5px; letter-spacing:-.01em;
+  box-shadow:0 18px 34px -18px rgba(26,23,18,.75), inset 0 1px 0 rgba(255,255,255,.16);
+}
+.btn.primary:hover{filter:brightness(1.12);}
+.btn.primary .go-arrow{width:16px; height:16px; color:var(--gold-2);}
+.btn.primary[disabled]{opacity:.55; cursor:default;}
+.notice{margin-top:9px; padding:8px 11px; border-radius:10px; font-size:12.5px; font-weight:600; line-height:1.5; color:var(--ink-2);
+  background:var(--gold-soft); border:1px solid rgba(154,116,32,.32); word-break:keep-all;}
+.notice.err{background:#F6E4E1; border-color:rgba(180,35,42,.3); color:#7C1E22;}
+.privacy-line{margin:12px 0 0; display:flex; align-items:center; justify-content:center; gap:6px; font-size:12px; font-weight:600; color:var(--ink-3); letter-spacing:-.01em; text-align:center; word-break:keep-all;}
+.privacy-line svg{width:13px; height:13px; flex:0 0 auto; color:var(--teal);}
+.rules-note{margin:14px 0 0; border-top:1px solid var(--hair); padding-top:10px;}
+.rules-note summary{list-style:none; cursor:pointer; display:flex; align-items:center; gap:6px; font-size:12.5px; font-weight:700; color:var(--ink-3); padding:4px 0; user-select:none;}
+.rules-note summary::-webkit-details-marker{display:none;}
+.rules-note summary::after{content:""; width:6px; height:6px; margin-left:auto; border-right:1.6px solid var(--ink-3); border-bottom:1.6px solid var(--ink-3); transform:rotate(45deg); transition:transform .2s;}
+.rules-note[open] summary::after{transform:rotate(-135deg);}
+.rules-list{margin:6px 0 0; padding:0; list-style:none; display:grid; gap:5px;}
+.rules-list li{display:flex; gap:8px; font-size:12.5px; line-height:1.55; color:var(--ink-2); font-weight:500;}
+.rules-list li b{flex:0 0 62px; color:var(--ink); font-weight:800;}
+
+/* ---------- result head ---------- */
+.res-head{padding:4px 2px 0;}
+.res-top{display:flex; align-items:flex-end; justify-content:space-between; gap:10px;}
+.res-head h1{margin:0; font-family:var(--serif); font-weight:900; font-size:clamp(22px, 5.8vw, 29px); letter-spacing:-.03em; line-height:1.2; color:var(--ink);}
+.res-meta{margin:5px 0 0; font-size:12px; font-weight:600; color:var(--ink-3); letter-spacing:-.005em; line-height:1.5; word-break:keep-all;}
+.res-meta b{color:var(--ink-2); font-weight:800;}
+.tabs{display:flex; gap:4px; margin:10px 0 0; padding:4px; border-radius:13px; border:1px solid var(--edge); background:rgba(239,231,214,.7);}
+.tab{
+  flex:1; min-height:40px; padding:0 8px; border:0; border-radius:9px; background:transparent; color:var(--ink-2); cursor:pointer;
+  font-size:13.5px; font-weight:800; letter-spacing:-.01em; white-space:nowrap; display:inline-flex; align-items:center; justify-content:center; gap:5px;
+  transition:background .2s, color .2s, box-shadow .2s;
+}
+.tab[aria-selected="true"]{background:#1A1712; color:#F7EED6; box-shadow:0 8px 18px -10px rgba(26,23,18,.6);}
+.tab .cnt{display:inline-flex; align-items:center; justify-content:center; min-width:18px; height:18px; padding:0 5px; border-radius:9px;
+  font-family:var(--mono); font-size:10px; font-weight:700; background:rgba(26,23,18,.09); color:var(--ink-2);}
+.tab[aria-selected="true"] .cnt{background:rgba(247,238,214,.18); color:#F7EED6;}
+
+/* ---------- sheet (paper) ---------- */
+.sheet{
+  position:relative; margin-top:10px; padding:18px 16px 22px; border-radius:16px; border:1px solid var(--edge);
+  background:linear-gradient(180deg, #FDFAF2 0%, #FAF5E9 100%);
+  box-shadow:var(--shadow), inset 0 1px 0 rgba(255,255,255,.9);
+}
+.sheet::before{content:""; position:absolute; left:0; right:0; top:0; height:2.5px; border-radius:16px 16px 0 0;
+  background:linear-gradient(90deg, var(--gold-2) 0%, rgba(183,141,47,.25) 38%, var(--teal-2) 100%); opacity:.85;}
+.sheet-head{display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin:2px 0 12px;}
+.sheet-title{font-family:var(--mono); font-size:10px; font-weight:700; letter-spacing:.2em; color:var(--ink-3); text-transform:uppercase;}
+.legend{display:flex; flex-wrap:wrap; gap:4px 10px; margin:0 0 12px; padding:0 0 10px; border-bottom:1px solid var(--hair); font-size:11.5px; font-weight:600; color:var(--ink-3); line-height:1.5;}
+.legend span{display:inline-flex; align-items:center; gap:4px; white-space:nowrap;}
+.legend .k{font-family:var(--mono); font-weight:800; color:var(--teal-2); font-size:11px;}
+.legend .k.gold{color:var(--gold);}
+.legend .sw-em{font-family:var(--serif); font-weight:900; background:linear-gradient(transparent 62%, var(--gold-wash) 62%); padding:0 2px; color:var(--ink);}
+.legend .sw-rep{color:var(--gold); font-weight:800; text-decoration:underline; text-decoration-style:dotted; text-underline-offset:3px;}
+
+.manuscript{margin:0; font-family:var(--serif); font-weight:500; font-size:18.5px; line-height:2.08; letter-spacing:-.006em; color:var(--ink); word-break:keep-all;}
+.manuscript p{margin:0 0 1.05em; padding:0;}
+.manuscript p:last-child{margin-bottom:0;}
+.ms-em{font-weight:900; color:var(--ink); background:linear-gradient(transparent 60%, var(--gold-wash) 60%); padding:0 1px; border-radius:2px; box-decoration-break:clone; -webkit-box-decoration-break:clone;}
+.ms-rep{color:var(--gold); font-weight:700; text-decoration:underline; text-decoration-style:dotted; text-decoration-thickness:1.2px; text-underline-offset:4px;}
+.ms-cut{font-family:var(--mono); font-size:.74em; font-weight:700; color:var(--teal-2); letter-spacing:-.04em; margin:0 .05em; white-space:nowrap;}
+.ms-cut.long{color:var(--gold); letter-spacing:-.12em;}
+.ms-cut.end{opacity:.62;}
+.ms-breath{font-family:var(--mono); font-size:.62em; font-weight:800; color:var(--teal); letter-spacing:.02em; white-space:nowrap;}
+.ms-nh{font-family:var(--font); font-size:.62em; font-weight:600; color:var(--ink-3); letter-spacing:-.02em; white-space:nowrap; margin-left:1px;}
+.ms-nh.guess{color:var(--gold);}
+
+/* read (teleprompter) panel */
+.read-tools{display:flex; align-items:center; gap:8px;}
+.toggle-big{
+  display:inline-flex; align-items:center; gap:6px; min-height:36px; padding:0 11px; border-radius:10px; cursor:pointer;
+  border:1px solid var(--edge-2); background:rgba(255,253,247,.6); color:var(--ink-2); font-size:12.5px; font-weight:800;
+  transition:background .2s, border-color .2s, color .2s;
+}
+.toggle-big[aria-pressed="true"]{background:var(--teal); border-color:var(--teal); color:#F2F7F4;}
+.toggle-big .aa{font-family:var(--serif); font-weight:900; font-size:13px;}
+.readtext{margin:0; font-family:var(--serif); font-weight:600; font-size:19px; line-height:2.02; letter-spacing:-.006em; color:var(--ink); word-break:keep-all;}
+.readtext p{margin:0 0 1em;}
+.readtext p:last-child{margin-bottom:0;}
+.readtext .ms-cut{font-size:.68em;}
+.readtext .ms-breath{font-size:.56em;}
+.readtext .ms-nh{font-size:.58em; font-weight:600;}
+.readtext.big{font-size:29px; line-height:1.92; letter-spacing:-.015em;}
+.readtext.big p{margin:0 0 .95em;}
+.readtext.big .ms-cut{font-size:.62em;}
+.readtext.big .ms-breath{font-size:.5em;}
+.readtext.big .ms-nh{font-size:.46em; display:inline;}
+
+/* diff panel */
+.diff-empty{padding:26px 8px; text-align:center; font-size:14px; font-weight:600; color:var(--ink-3); line-height:1.6; word-break:keep-all;}
+.diff-sec-t{display:flex; align-items:center; gap:8px; margin:14px 0 6px; font-family:var(--mono); font-size:10px; font-weight:700; letter-spacing:.18em; color:var(--ink-3); text-transform:uppercase;}
+.diff-sec-t:first-child{margin-top:0;}
+.diff-sec-t::after{content:""; flex:1; height:1px; background:var(--hair);}
+.diff-list{list-style:none; margin:0; padding:0; display:grid; gap:7px;}
+.diff-row{display:grid; grid-template-columns:auto 1fr; gap:2px 9px; padding:9px 11px; border-radius:11px; border:1px solid var(--hair); background:rgba(255,253,247,.55);}
+.diff-kind{grid-row:span 2; align-self:start; padding:3px 7px; border-radius:7px; font-size:10.5px; font-weight:800; letter-spacing:.02em; white-space:nowrap;
+  background:var(--gold-soft); color:var(--gold); border:1px solid rgba(154,116,32,.28);}
+.diff-kind.split{background:var(--teal-soft); color:var(--teal); border-color:rgba(27,90,82,.26);}
+.diff-kind.num{background:rgba(26,23,18,.06); color:var(--ink-2); border-color:var(--hair);}
+.diff-main{font-size:14.5px; font-weight:700; line-height:1.5; color:var(--ink); word-break:keep-all;}
+.diff-from{color:var(--ink-3); font-weight:600; text-decoration:line-through; text-decoration-color:rgba(119,109,92,.55); text-decoration-thickness:1px;}
+.diff-arrow{color:var(--ink-4); margin:0 4px; font-family:var(--mono); font-weight:600;}
+.diff-to{color:var(--gold); font-weight:800;}
+.diff-why{font-size:12px; font-weight:600; color:var(--ink-3); line-height:1.45; word-break:keep-all;}
+.diff-why .guess{color:var(--gold); font-weight:700;}
+
+/* actions + upsell */
+.res-actions{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px;}
+.res-actions .btn{min-height:48px; font-size:14px; padding:0 10px;}
+.res-actions #copyBtn{grid-column:1 / -1; }
+.res-actions .btn.primary{width:auto; margin-top:0; min-height:48px; font-size:15px; flex-direction:row;}
+.res-actions #copyBtn.done{background:linear-gradient(180deg, #23685E, #1B5A52); border-color:#1B5A52;}
+.upsell{margin:14px 0 2px; text-align:center; font-size:12px; font-weight:600; color:var(--ink-3); letter-spacing:-.005em; word-break:keep-all;}
+.upsell b{color:var(--teal); font-weight:800;}
+.foot{margin:16px 0 0; text-align:center; font-family:var(--mono); font-size:9.5px; font-weight:600; letter-spacing:.14em; color:var(--ink-4); text-transform:uppercase;}
+.toast{position:fixed; left:50%; bottom:calc(22px + env(safe-area-inset-bottom)); transform:translateX(-50%) translateY(12px); z-index:999;
+  padding:10px 16px; border-radius:12px; background:#1A1712; color:#F7EED6; font-size:13px; font-weight:700; opacity:0; pointer-events:none;
+  transition:opacity .2s, transform .2s; box-shadow:0 16px 34px -14px rgba(0,0,0,.55); white-space:nowrap;}
+.toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+.print-head{display:none;}
+
+@media (min-width:760px){
+  .wrap{padding:0 24px;}
+  .hero{padding:20px 2px 20px;}
+  .input-card{padding:16px 16px 12px;}
+  #srcText{font-size:17.5px;}
+  .sheet{padding:30px 34px 34px; margin-top:12px;}
+  .manuscript{font-size:20.5px; line-height:2.14;}
+  .readtext{font-size:20px;}
+  .res-actions{grid-template-columns:auto auto 1fr; justify-content:start;}
+  .res-actions #copyBtn{grid-column:auto; min-width:190px;}
+  .res-actions .spacer{display:block;}
+  .diff-row{grid-template-columns:auto 1fr;}
+}
+@media (max-width:380px){
+  .brand-word small{display:none;}
+  .tab{font-size:12.5px; padding:0 4px;}
+}
+
+/* ==========================================================================
+   PRINT · 지금 보고 있는 결과 탭만 A4로 출력 (브라우저 인쇄 → PDF로 저장)
+   ========================================================================== */
+@media print{
+  @page{size:A4; margin:14mm 14mm 15mm;}
+  html, body{background:#fff !important; min-height:0 !important; padding:0 !important;}
+  body{-webkit-print-color-adjust:exact !important; print-color-adjust:exact !important;}
+  body > *:not(.wrap){display:none !important;}
+  .wrap{max-width:none !important; width:auto !important; padding:0 !important; margin:0 !important;}
+  #screenInput, .tabs, .res-actions, .upsell, .foot, .toast, .topbar, .hero, .toast{display:none !important;}
+  .res-head{padding:0 0 4mm !important;}
+  .res-head h1{font-size:17pt !important;}
+  .sheet{display:none !important; margin:0 !important; padding:0 !important; border:0 !important; border-radius:0 !important; box-shadow:none !important; background:#fff !important;}
+  .sheet::before{display:none !important;}
+  body[data-print="edit"] #panelEdit{display:block !important;}
+  body[data-print="read"] #panelRead{display:block !important;}
+  body[data-print="diff"] #panelDiff{display:block !important;}
+  .legend, .read-tools, .sheet-head{display:none !important;}
+  .print-head{display:block !important; margin:0 0 4mm; padding-bottom:3mm; border-bottom:1px solid #C9BFA8; font-size:9pt; font-weight:700; color:#555; letter-spacing:.04em;}
+  .manuscript, .readtext{font-size:12pt !important; line-height:1.92 !important;}
+  .readtext.big{font-size:13pt !important;}
+  .manuscript p, .readtext p{orphans:2; widows:2;}
+  .ms-nh{font-size:.75em !important;}
+  .ms-breath{font-size:.72em !important;}
+  .ms-cut{font-size:.82em !important;}
+  .diff-row{break-inside:avoid; background:#fff !important;}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../hub/" aria-label="eeunspeechLab 이은스피치랩 도구 모음">
+    <svg class="brand-logo" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="seLogoBg" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#065F46"/><stop offset="100%" stop-color="#1B5A52"/>
+        </linearGradient>
+        <clipPath id="seLogoClip"><rect width="120" height="120" rx="26"/></clipPath>
+      </defs>
+      <g clip-path="url(#seLogoClip)">
+        <rect width="120" height="120" fill="url(#seLogoBg)"/>
+        <polygon points="56,-10 92,-10 135,120 98,120" fill="rgba(255,255,255,0.08)"/>
+        <polygon points="-15,38 14,38 48,130 18,130" fill="rgba(255,255,255,0.05)"/>
+      </g>
+      <rect x="1" y="1" width="118" height="118" rx="25" stroke="rgba(255,255,255,0.22)" stroke-width="2"/>
+      <path d="M36 33 H84 C90.627 33 96 38.373 96 45 V69 C96 75.627 90.627 81 84 81 H78.5 L72.5 91.5 L64.5 81 H36 C29.373 81 24 75.627 24 69 V45 C24 38.373 29.373 33 36 33 Z" stroke="#F3EAD3" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+      <line x1="25" y1="57" x2="66" y2="57" stroke="#F3EAD3" stroke-width="9" stroke-linecap="square"/>
+    </svg>
+    <span class="brand-word"><b>eeunspeechLab</b><small>이은스피치랩 · 박진우 · SCRIPT EDIT</small></span>
+  </a>
+  <div class="topbar-right">
+    <a class="nav-btn" href="../hub/" aria-label="도구 모음으로 돌아가기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg>도구 모음</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ============ SCREEN 1 · INPUT ============ -->
+  <section class="screen" id="screenInput" aria-labelledby="pageTitle">
+    <div class="hero">
+      <div class="eyebrow">19 · Script Edit · 아나운서 대본 첨삭</div>
+      <h1 id="pageTitle">아나운서 대본 첨삭</h1>
+      <p class="hero-sub">AI가 쓴 원고를, <b>25년차 아나운서</b>가 읽는 대본으로.</p>
+    </div>
+
+    <div class="card input-card">
+      <label class="sr-only" for="srcText">원고 입력</label>
+      <textarea id="srcText" maxlength="20000" spellcheck="false" autocomplete="off"
+        placeholder="원고를 붙여넣거나 파일을 올려 주세요. (.txt · .md · .docx)"></textarea>
+      <div class="input-foot">
+        <span class="char-count" id="charCountWrap"><b id="charCount">0</b> / 20,000자</span>
+        <div class="input-actions">
+          <label class="btn ghost small" for="fileInput">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4.5M7.5 9 12 4.5 16.5 9"/><path d="M4.5 15.5v2.6a1.9 1.9 0 0 0 1.9 1.9h11.2a1.9 1.9 0 0 0 1.9-1.9v-2.6"/></svg>
+            파일 올리기
+          </label>
+          <input id="fileInput" class="sr-only" type="file"
+            accept=".txt,.md,.markdown,.docx,text/plain,text/markdown,application/vnd.openxmlformats-officedocument.wordprocessingml.document" />
+          <button type="button" class="btn ghost small" id="sampleBtn">예시 원고</button>
+        </div>
+      </div>
+      <div class="notice" id="fileNotice" role="status" hidden></div>
+    </div>
+
+    <button type="button" class="btn primary" id="analyzeBtn">
+      첨삭하기
+      <svg class="go-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6.5 18.5 12 13 17.5"/></svg>
+    </button>
+
+    <p class="privacy-line">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2.4"/><path d="M8.2 10.5V7.8a3.8 3.8 0 0 1 7.6 0v2.7"/></svg>
+      원고는 이 기기 밖으로 나가지 않습니다 · 서버 전송·저장 없음
+    </p>
+
+    <details class="rules-note">
+      <summary>이 도구가 하는 첨삭 — 6가지 규칙</summary>
+      <ul class="rules-list">
+        <li><b>끊어 읽기</b>짧게 쉬는 자리에 <i>/</i>, 문장 끝·긴 호흡에 <i>//</i> — 한 덩어리 7어절을 넘지 않게</li>
+        <li><b>호흡</b>18어절을 넘는 긴 문장과 문장부호 없이 이어진 접속사 앞에 <i>(숨)</i></li>
+        <li><b>강조</b>숫자·핵심어·반전어(그런데·하지만) 뒤 주장부에 밑줄 — 문장당 최대 2곳</li>
+        <li><b>대체어</b>문어체·한자어·번역투 37가지를 말하기 편한 말로 (따라서→그래서, 금일→오늘 …)</li>
+        <li><b>숫자 읽기</b>2.3%→이 점 삼 퍼센트, 1,400명→천사백 명처럼 괄호로 낭독 힌트 병기</li>
+        <li><b>긴 문장</b>20어절을 넘고 접속사로 이어진 문장은 아나운서 대본처럼 둘로 나누기</li>
+      </ul>
+    </details>
+  </section>
+
+  <!-- ============ SCREEN 2 · RESULT ============ -->
+  <section class="screen" id="screenResult" hidden aria-labelledby="resultTitle">
+    <div class="res-head">
+      <div class="res-top">
+        <div>
+          <h1 id="resultTitle">아나운서 첨삭 결과</h1>
+          <p class="res-meta" id="resMeta"></p>
+        </div>
+      </div>
+      <div class="tabs" role="tablist" aria-label="첨삭 결과 보기">
+        <button type="button" class="tab" id="tabEdit" role="tab" aria-selected="true" aria-controls="panelEdit" data-tab="edit">아나운서 첨삭본</button>
+        <button type="button" class="tab" id="tabRead" role="tab" aria-selected="false" aria-controls="panelRead" data-tab="read" tabindex="-1">낭독 대본</button>
+        <button type="button" class="tab" id="tabDiff" role="tab" aria-selected="false" aria-controls="panelDiff" data-tab="diff" tabindex="-1">바뀐 것 <span class="cnt" id="diffCount">0</span></button>
+      </div>
+    </div>
+
+    <article class="sheet" id="panelEdit" role="tabpanel" aria-labelledby="tabEdit">
+      <div class="print-head">아나운서 대본 첨삭 · 첨삭본 — 이은스피치랩 · 박진우</div>
+      <div class="legend" aria-hidden="true">
+        <span><b class="k">/</b> 짧게 끊기</span>
+        <span><b class="k gold">//</b> 문장 끝·긴 호흡</span>
+        <span><b class="k">(숨)</b> 길게 쉬기</span>
+        <span><span class="sw-em">강조</span></span>
+        <span><span class="sw-rep">대체어</span></span>
+        <span>〈괄호〉 숫자 읽기 힌트 · ‘추정’은 문맥에 따라 다르게 읽음</span>
+      </div>
+      <div class="manuscript" id="editText"></div>
+    </article>
+
+    <article class="sheet" id="panelRead" role="tabpanel" aria-labelledby="tabRead" hidden>
+      <div class="print-head">아나운서 대본 첨삭 · 낭독 대본 — 이은스피치랩 · 박진우</div>
+      <div class="sheet-head">
+        <span class="sheet-title">Teleprompter · 낭독 대본</span>
+        <div class="read-tools">
+          <button type="button" class="toggle-big" id="bigToggle" aria-pressed="false"><span class="aa">가</span> 큰 글씨</button>
+        </div>
+      </div>
+      <div class="readtext" id="readText"></div>
+    </article>
+
+    <article class="sheet" id="panelDiff" role="tabpanel" aria-labelledby="tabDiff" hidden>
+      <div class="print-head">아나운서 대본 첨삭 · 바뀐 것 목록 — 이은스피치랩 · 박진우</div>
+      <div class="sheet-head"><span class="sheet-title">What Changed · 바뀐 것</span></div>
+      <div id="diffBody"></div>
+    </article>
+
+    <div class="res-actions">
+      <button type="button" class="btn primary" id="copyBtn">첨삭본 복사</button>
+      <button type="button" class="btn ghost" id="printBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8.5V4h10v4.5"/><rect x="4" y="8.5" width="16" height="8" rx="2"/><path d="M7 14.5h10V20H7z"/></svg>
+        인쇄 · PDF
+      </button>
+      <button type="button" class="btn ghost" id="backBtn">다시 분석하기</button>
+    </div>
+    <p class="upsell">AI 첨삭 · 아나운서 직접 첨삭은 <b>강의에서 이어집니다</b>.</p>
+    <p class="foot">eeunspeechLab · 이은스피치랩 · 박진우 · No server · No upload</p>
+  </section>
+
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ==========================================================================
+   eeunspeechLab · 19 아나운서 대본 첨삭 — 100% 브라우저 로컬 규칙 엔진 (v1.0)
+   · 서버 호출 없음 · 원고를 저장하거나 전송하지 않음
+   · 파일(.txt/.md/.docx)은 브라우저 안에서만 읽습니다
+   ========================================================================== */
+(function (global) {
+  'use strict';
+
+  var MAX_CHARS = 20000;
+  var MAX_CHUNK = 7;        // 한 덩어리 최대 어절
+  var LONG_SENT = 18;       // 이 어절 수를 넘으면 (숨)
+  var SPLIT_SENT = 20;      // 이 어절 수를 넘으면 긴 문장 나누기 시도
+  var MAX_EM = 2;           // 문장당 강조 최대
+
+  /* ---------- 한글 도우미 ---------- */
+  function roFor(stem) {
+    if (!stem) return '로';
+    var c = stem.charCodeAt(stem.length - 1);
+    if (c >= 0xAC00 && c <= 0xD7A3) {
+      var j = (c - 0xAC00) % 28;
+      return (j === 0 || j === 8) ? '로' : '으로';
+    }
+    return '로';
+  }
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+
+  /* ==========================================================================
+     1) 대체어(구어체) 사전 — 문어체·한자어·번역투 → 말하기 편한 말
+     ========================================================================== */
+  function rep(from, to, out, prefixLen) {
+    if (out == null) out = to;
+    var p = prefixLen || 0;
+    return { out: out, start: p, end: p + to.length, from: from, to: to };
+  }
+
+  var DICT_RULES = [
+    /* 문어체 접속어 */
+    { re: /그럼에도\s*불구하고/g, why: '문어체 접속어 → 구어체', fn: function (m) { return rep(m, '그래도', '그래도', 0); } },
+    { re: /그러므로/g, why: '문어체 접속어 → 구어체', fn: function (m) { return rep(m, '그래서', '그래서', 0); } },
+    { re: /(^|[,;:!?。？！]\s*)따라서(?=\s|,|$)/g, why: '문어체 접속어 → 구어체', fn: function (m, p) { return rep('따라서', '그래서', p + '그래서', p.length); } },
+    { re: /(^|[,;:!?。？！]\s*)또한(?=\s|,|$)/g, why: '문어체 접속어 → 구어체', fn: function (m, p) { return rep('또한', '또', p + '또', p.length); } },
+    { re: /([가-힣A-Za-z0-9])\s+및\s+(?=[가-힣A-Za-z0-9])/g, why: '문어체 나열 → 구어체', fn: function (m, a) { return rep('및', '하고', a + ' 하고 ', a.length + 1); } },
+    { re: /즉,\s*/g, why: '문어체 접속어 → 구어체', fn: function (m) { return rep(m, '그러니까,', '그러니까, ', 0); } },
+    { re: /아울러/g, why: '문어체 접속어 → 구어체', fn: function (m) { return rep(m, '그리고', '그리고', 0); } },
+    { re: /더불어/g, why: '문어체 부사 → 구어체', fn: function (m) { return rep(m, '함께', '함께', 0); } },
+    /* 한자어·관청어 */
+    { re: /금일/g, why: '한자어 → 쉬운 말', fn: function (m) { return rep(m, '오늘', '오늘', 0); } },
+    { re: /명일/g, why: '한자어 → 쉬운 말', fn: function (m) { return rep(m, '내일', '내일', 0); } },
+    { re: /향후/g, why: '한자어 → 쉬운 말', fn: function (m) { return rep(m, '앞으로', '앞으로', 0); } },
+    { re: /현재는/g, why: '한자어 → 쉬운 말', fn: function (m) { return rep(m, '지금은', '지금은', 0); } },
+    { re: /현재/g, why: '한자어 → 쉬운 말', fn: function (m) { return rep(m, '지금', '지금', 0); } },
+    { re: /당사(?!자|국)/g, why: '관청어·기업어 → 구어체', fn: function (m) { return rep(m, '우리', '우리', 0); } },
+    { re: /지속적으로/g, why: '한자어 → 쉬운 말', fn: function (m) { return rep(m, '계속', '계속', 0); } },
+    { re: /불가피하게/g, why: '한자어 → 쉬운 말', fn: function (m) { return rep(m, '어쩔 수 없이', '어쩔 수 없이', 0); } },
+    { re: /불가피한/g, why: '한자어 → 쉬운 말', fn: function (m) { return rep(m, '어쩔 수 없는', '어쩔 수 없는', 0); } },
+    { re: /우선적으로/g, why: '문어체 부사 → 구어체', fn: function (m) { return rep(m, '먼저', '먼저', 0); } },
+    /* 문어체 부사 */
+    { re: /매우/g, why: '문어체 부사 → 구어체', fn: function (m) { return rep(m, '아주', '아주', 0); } },
+    { re: /상당히/g, why: '문어체 부사 → 구어체', fn: function (m) { return rep(m, '꽤', '꽤', 0); } },
+    { re: /대단히/g, why: '문어체 부사 → 구어체', fn: function (m) { return rep(m, '아주', '아주', 0); } },
+    { re: /다소/g, why: '문어체 부사 → 구어체', fn: function (m) { return rep(m, '좀', '좀', 0); } },
+    { re: /반드시/g, why: '문어체 부사 → 구어체', fn: function (m) { return rep(m, '꼭', '꼭', 0); } },
+    /* 번역투 */
+    { re: /이와\s+같이/g, why: '번역투 → 구어체', fn: function (m) { return rep(m, '이렇게', '이렇게', 0); } },
+    { re: /이와\s+같은/g, why: '번역투 → 구어체', fn: function (m) { return rep(m, '이런', '이런', 0); } },
+    { re: /([가-힣]+?)에\s+있어서/g, why: '번역투 → 구어체', fn: function (m, stem) { var to = stem + '에서'; return rep(m, to, to, 0); } },
+    { re: /([가-힣A-Za-z0-9]+?)(을|를)\s+통(?:해|하여)/g, why: '번역투 → 구어체', fn: function (m, stem) { var to = stem + roFor(stem); return rep(m, to, to, 0); } },
+    { re: /통하여/g, why: '문어체 → 구어체', fn: function (m) { return rep(m, '통해', '통해', 0); } },
+    { re: /([가-힣]{2,}?)함으로써/g, why: '문어체 어미 → 구어체', fn: function (m, stem) { var to = stem + '해서'; return rep(m, to, to, 0); } },
+    { re: /하므로/g, why: '문어체 어미 → 구어체', fn: function (m) { return rep(m, '하니까', '하니까', 0); } },
+    { re: /으므로/g, why: '문어체 어미 → 구어체', fn: function (m) { return rep(m, '으니까', '으니까', 0); } },
+    { re: /이므로/g, why: '문어체 어미 → 구어체', fn: function (m) { return rep(m, '이니까', '이니까', 0); } },
+    { re: /([가-힣]+)으나/g, why: '문어체 어미 → 구어체', fn: function (m, stem) { if (m === '그러나' || m === '하나') return null; var to = stem + '지만'; return rep(m, to, to, 0); } },
+    { re: /(할|될|인|일|있는|없는|했는|됐는)\s*여부/g, why: '한자어 → 구어체 어미', fn: function (m, p) { var to = p + '지'; return rep(m, to, to, 0); } },
+    { re: /관련하여/g, why: '문어체 → 구어체', fn: function (m) { return rep(m, '관련해서', '관련해서', 0); } },
+    { re: /관하여/g, why: '문어체 → 구어체', fn: function (m) { return rep(m, '관해', '관해', 0); } },
+    { re: /대하여/g, why: '문어체 → 구어체', fn: function (m) { return rep(m, '대해', '대해', 0); } },
+    { re: /다름\s+아닌/g, why: '문어체 → 구어체', fn: function (m) { return rep(m, '바로', '바로', 0); } },
+    /* 준말·이중 피동 */
+    { re: /이루어(지|져)/g, why: '문어체 → 구어체 준말', fn: function (m, a) { var to = '이뤄' + a; return rep(m, to, to, 0); } },
+    { re: /되어지/g, why: '이중 피동 정리', fn: function (m) { return rep(m, '되', '되', 0); } }
+  ];
+
+  /* 문자열에 사전을 차례로 적용하고, 바뀐 자리(spans)를 함께 돌려준다 */
+  function applyDict(sentence) {
+    var s = sentence;
+    var spans = [];
+    var changes = [];
+    for (var r = 0; r < DICT_RULES.length; r++) {
+      var rule = DICT_RULES[r];
+      var flags = rule.re.flags.indexOf('g') >= 0 ? rule.re.flags : rule.re.flags + 'g';
+      var re = new RegExp(rule.re.source, flags);
+      var matches = [], m;
+      re.lastIndex = 0;
+      while ((m = re.exec(s)) !== null) {
+        if (m[0].length === 0) { re.lastIndex++; continue; }
+        matches.push({ idx: m.index, len: m[0].length, m: m });
+      }
+      if (!matches.length) continue;
+      var out = '', last = 0, repls = [];
+      for (var k = 0; k < matches.length; k++) {
+        var mm = matches[k], res = null;
+        try { res = rule.fn.apply(null, mm.m); } catch (e) { res = null; }
+        if (!res) continue;
+        out += s.slice(last, mm.idx) + res.out;
+        var outStart = out.length - res.out.length;
+        repls.push({
+          idx: mm.idx, len: mm.len, newLen: res.out.length,
+          span: {
+            start: outStart + res.start, end: outStart + res.end,
+            from: res.from || mm.m[0], to: res.to || res.out, why: rule.why
+          }
+        });
+        last = mm.idx + mm.len;
+      }
+      if (!repls.length) continue;
+      out += s.slice(last);
+      for (var q = 0; q < spans.length; q++) {
+        var d = 0;
+        for (var z = 0; z < repls.length; z++) { if (repls[z].idx <= spans[q].start) d += repls[z].newLen - repls[z].len; }
+        spans[q].start += d; spans[q].end += d;
+      }
+      for (var w = 0; w < repls.length; w++) { spans.push(repls[w].span); changes.push(repls[w].span); }
+      s = out;
+    }
+    spans.sort(function (a, b) { return a.start - b.start; });
+    return { text: s, spans: spans, changes: changes };
+  }
+
+  /* ==========================================================================
+     2) 문장 나누기 (문장부호 기준) + 긴 문장 쪼개기 (접속사 기준)
+     ========================================================================== */
+  var CLOSE_Q = '”’"\'）)」』';
+  function splitSentences(paragraph) {
+    var out = [];
+    var buf = '';
+    var quote = false;
+    var n = paragraph.length;
+    for (var i = 0; i < n; i++) {
+      var ch = paragraph[i];
+      buf += ch;
+      if (ch === '“' || ch === '‘' || ch === '"' || ch === '「' || ch === '『') quote = true;
+      if (ch === '”' || ch === '’' || ch === '"' || ch === '」' || ch === '』') quote = false;
+      if ('.!?。？！'.indexOf(ch) >= 0) {
+        var prev = paragraph[i - 1] || '', next = paragraph[i + 1] || '';
+        if (ch === '.' && /\d/.test(prev) && /\d/.test(next)) continue;   // 2.3
+        if (ch === '.' && (next === '.' || prev === '.')) continue;        // …
+        var isEnd = false, endAt = i;
+        if (!quote) {
+          // consume closing quotes right after the mark
+          while (endAt + 1 < n && CLOSE_Q.indexOf(paragraph[endAt + 1]) >= 0) endAt++;
+          var after = paragraph[endAt + 1];
+          if (after === undefined || /\s/.test(after) || '。？！!?'.indexOf(after) >= 0) isEnd = true;
+          else if ('”’"\')」』'.indexOf(after) >= 0) isEnd = true;
+          // 라고/라며 등 인용 뒤 연결어가 바로 오면 자르지 않음
+          if (isEnd) {
+            var tail = paragraph.slice(endAt + 1, endAt + 8);
+            if (/^\s*(라고|라며|라는|하고|하며|이며|여\s|고\s|며\s)/.test(tail)) isEnd = false;
+          }
+        } else {
+          // 닫는 따옴표가 바로 따라오고 그 뒤가 공백/끝이면 자른다 (인용문 종결)
+          var q = i;
+          while (q + 1 < n && CLOSE_Q.indexOf(paragraph[q + 1]) >= 0) q++;
+          if (q > i) {
+            var afterQ = paragraph[q + 1];
+            var tail2 = paragraph.slice(q + 1, q + 8);
+            if ((afterQ === undefined || /\s/.test(afterQ) || '。？！!?'.indexOf(afterQ) >= 0) &&
+                !/^\s*(라고|라며|라는|하고|하며|이며)/.test(tail2)) {
+              isEnd = true; endAt = q; quote = false;
+            }
+          }
+        }
+        if (isEnd) {
+          if (endAt > i) { buf += paragraph.slice(i + 1, endAt + 1); i = endAt; }
+          var t = buf.trim();
+          if (t) out.push(t);
+          buf = '';
+        }
+      }
+    }
+    var last = buf.trim();
+    if (last) out.push(last);
+    return out.length ? out : [];
+  }
+
+  var SPLIT_CONN = '(?:그런데|그러나|하지만|그렇지만|그럼에도|그래서|또한|또|따라서|한편|다만|즉|아울러|예를 들어|이에 따라|그 결과|반면|오히려|그러면서|결국|특히|무엇보다도|이와 함께|이어서)';
+
+  function maybeSplitLong(text, spans) {
+    var toks = text.trim().split(/\s+/);
+    if (toks.length <= SPLIT_SENT) return { parts: [{ text: text, spans: spans }], split: null };
+    var rx = new RegExp('[,;]\\s*(' + SPLIT_CONN + ')(?=\\s)', 'g');
+    var m, best = null;
+    rx.lastIndex = 0;
+    while ((m = rx.exec(text)) !== null) {
+      var connStart = m.index + m[0].length - m[1].length;
+      var leftRaw = text.slice(0, m.index).trim();
+      var rightRaw = text.slice(connStart).trim();
+      if (!leftRaw || !rightRaw) continue;
+      var lc = leftRaw.split(/\s+/).length, rc = rightRaw.split(/\s+/).length;
+      if (lc < 6 || rc < 6) continue;
+      // 왼쪽이 문장으로 끝나는 자리(…습니다·…한다·…요 등)에서만 나눈다 — 연결어미(…으며·…하고) 뒤는 나누지 않음
+      var leftTail = leftRaw.replace(/[\s"'”’)\]]+$/, '');
+      if (!/(다|요|까|죠|네|군|음|함|[.!?。？！])$/.test(leftTail)) continue;
+      var balance = Math.abs(lc - rc);
+      if (!best || balance < best.balance) best = { cut: m.index, connStart: connStart, leftRaw: leftRaw, rightRaw: rightRaw, lc: lc, rc: rc, balance: balance };
+    }
+    if (!best) return { parts: [{ text: text, spans: spans }], split: null };
+    var leftText = /[.!?。？！]$/.test(best.leftRaw) ? best.leftRaw : best.leftRaw + '.';
+    var rightText = best.rightRaw;
+    var lSpans = [], rSpans = [];
+    for (var i = 0; i < spans.length; i++) {
+      var sp = spans[i];
+      if (sp.start < best.connStart) lSpans.push({ start: sp.start, end: Math.min(sp.end, best.cut), from: sp.from, to: sp.to, why: sp.why });
+      else rSpans.push({ start: sp.start - best.connStart, end: sp.end - best.connStart, from: sp.from, to: sp.to, why: sp.why });
+    }
+    var r0 = rightText.slice(0, 1);
+    rightText = r0.toUpperCase() + rightText.slice(1);
+    return {
+      parts: [{ text: leftText, spans: lSpans }, { text: rightText, spans: rSpans }],
+      split: { left: leftText, right: rightText, orig: text }
+    };
+  }
+
+  /* ==========================================================================
+     3) 숫자·단위 낭독 표기 힌트
+     ========================================================================== */
+  var DIG = ['영', '일', '이', '삼', '사', '오', '육', '칠', '팔', '구'];
+  function sino4(n) {
+    var out = '';
+    var th = Math.floor(n / 1000), hu = Math.floor(n / 100) % 10, te = Math.floor(n / 10) % 10, on = n % 10;
+    if (th) out += (th > 1 ? DIG[th] : '') + '천';
+    if (hu) out += (hu > 1 ? DIG[hu] : '') + '백';
+    if (te) out += (te > 1 ? DIG[te] : '') + '십';
+    if (on) out += DIG[on];
+    return out;
+  }
+  function sinoInt(digits) {
+    digits = String(digits).replace(/,/g, '').replace(/^0+(?=\d)/, '');
+    if (digits === '0') return '영';
+    if (digits.length > 16) return null;
+    var units = ['', '만', '억', '조', '경'];
+    var groups = [];
+    for (var i = digits.length; i > 0; i -= 4) groups.push(digits.slice(Math.max(0, i - 4), i));
+    var out = [];
+    for (var g = groups.length - 1; g >= 0; g--) {
+      var v = parseInt(groups[g], 10);
+      if (!v) continue;
+      if (g === 1 && v === 1) out.push('만');
+      else out.push(sino4(v) + units[g]);
+    }
+    return out.join(' ');
+  }
+  function digits1by1(str, zeroChar) {
+    var o = '';
+    var z = zeroChar || '영';
+    for (var i = 0; i < str.length; i++) {
+      var c = str[i];
+      if (c === '0') o += z;
+      else if (c >= '1' && c <= '9') o += DIG[+c];
+    }
+    return o;
+  }
+  function readNumStr(raw) {
+    var s = String(raw).replace(/,/g, '');
+    if (s.indexOf('.') >= 0) {
+      var a = s.split('.');
+      var ip = sinoInt(a[0] || '0');
+      var fp = digits1by1(a[1] || '');
+      return (ip || '영') + ' 점 ' + fp;
+    }
+    // leading zero (e.g. 007) → 공공칠
+    if (s.length > 1 && s[0] === '0') return digits1by1(s, '공');
+    var r = sinoInt(s);
+    return r || s;
+  }
+  var NATIVE = { 1: '한', 2: '두', 3: '세', 4: '네', 5: '다섯', 6: '여섯', 7: '일곱', 8: '여덟', 9: '아홉' };
+  var NATIVE_ATT = { 1: '한', 2: '두', 3: '세', 4: '네', 5: '다섯', 6: '여섯', 7: '일곱', 8: '여덟', 9: '아홉' };
+  var MONTHS = ['', '일월', '이월', '삼월', '사월', '오월', '유월', '칠월', '팔월', '구월', '시월', '십일월', '십이월'];
+  var HOURS = ['', '한', '두', '세', '네', '다섯', '여섯', '일곱', '여덟', '아홉', '열', '열한', '열두'];
+
+  /* 단위 사전 (긴 표기부터) */
+  var UNITS = [
+    { u: '퍼센트포인트', k: 'pctp' }, { u: '퍼센트', k: 'pct' },
+    { u: '개월', k: 'sino' }, { u: '시간', k: 'native' }, { u: '년도', k: 'year' }, { u: '년간', k: 'year' },
+    { u: '분기', k: 'sino' }, { u: '마리', k: 'native' }, { u: '달러', k: 'sino' }, { u: '유로', k: 'sino' },
+    { u: '㎞', k: 'unit', r: '킬로미터' }, { u: 'km', k: 'unit', r: '킬로미터' }, { u: 'kg', k: 'unit', r: '킬로그램' }, { u: '㎏', k: 'unit', r: '킬로그램' },
+    { u: 'cm', k: 'unit', r: '센티미터' }, { u: 'mm', k: 'unit', r: '밀리미터' }, { u: '℃', k: 'unit', r: '도' },
+    { u: '%p', k: 'pctp' }, { u: '%', k: 'pct' },
+    { u: '년', k: 'year' }, { u: '월', k: 'month' }, { u: '일', k: 'day' }, { u: '시', k: 'hour' }, { u: '분', k: 'sino' }, { u: '초', k: 'sino' }, { u: '박', k: 'nsino' },
+    { u: '명', k: 'native' }, { u: '원', k: 'won' }, { u: '개', k: 'native' }, { u: '곳', k: 'native' }, { u: '건', k: 'native' },
+    { u: '번', k: 'native' }, { u: '회', k: 'sino' }, { u: '배', k: 'sino' }, { u: '위', k: 'sino' }, { u: '층', k: 'sino' },
+    { u: '호', k: 'sino' }, { u: '동', k: 'sino' }, { u: '대', k: 'native' }, { u: '살', k: 'native' }, { u: '쪽', k: 'native' },
+    { u: '인', k: 'sino' }, { u: '등', k: 'sino' }, { u: '쪽', k: 'native' }
+  ];
+  var SCALES = ['조', '억', '만'];
+
+  function readUnitValue(raw, unit) {
+    var s = String(raw).replace(/,/g, '');
+    var isDec = s.indexOf('.') >= 0;
+    var v = isDec ? 0 : parseInt(s, 10);
+    switch (unit.k) {
+      case 'pct': return readNumStr(s) + ' 퍼센트';
+      case 'pctp': return readNumStr(s) + ' 퍼센트포인트';
+      case 'month':
+        if (!isDec && v >= 1 && v <= 12) return MONTHS[v];
+        return readNumStr(s) + ' 월';
+      case 'hour':
+        if (!isDec && v >= 1 && v <= 12) return HOURS[v] + ' 시';
+        return readNumStr(s) + ' 시';
+      case 'day': return readNumStr(s) + ' 일';
+      case 'year': return readNumStr(s) + ' 년';
+      case 'won': return readNumStr(s) + ' 원';
+      case 'nsino': return readNumStr(s) + unit.u;
+      case 'unit': return readNumStr(s) + ' ' + unit.r;
+      case 'native':
+        if (!isDec && v >= 1 && v <= 9) return NATIVE_ATT[v] + ' ' + unit.u;
+        return readNumStr(s) + ' ' + unit.u;
+      default: /* sino */
+        return readNumStr(s) + ' ' + unit.u;
+    }
+  }
+
+  /* 토큰 하나에서 숫자 표현을 찾아 {pos, read, guess, scale} 또는 null */
+  function hintForToken(text) {
+    var s = text;
+    if (!/\d/.test(s)) return null;
+
+    /* 1) 날짜 YYYY-MM-DD / YYYY.MM.DD */
+    var dm = /(\d{4})[.\-\/](\d{1,2})[.\-\/](\d{1,2})/.exec(s);
+    if (dm) {
+      var y = parseInt(dm[1], 10), mo = parseInt(dm[2], 10), d = parseInt(dm[3], 10);
+      if (mo >= 1 && mo <= 12 && d >= 1 && d <= 31) {
+        var read = sinoInt(dm[1]) + ' 년 ' + (MONTHS[mo] || (mo + ' 월')) + ' ' + sinoInt(String(d)) + ' 일';
+        return { pos: dm.index + dm[0].length, read: read, guess: false };
+      }
+    }
+    /* 2) 시각 HH:MM */
+    var tm = /(\d{1,2}):(\d{2})/.exec(s);
+    if (tm) {
+      var hh = parseInt(tm[1], 10), mi = parseInt(tm[2], 10);
+      if (hh >= 0 && hh <= 24 && mi >= 0 && mi <= 59) {
+        var hRead = (hh >= 1 && hh <= 12) ? HOURS[hh] : sinoInt(String(hh));
+        return { pos: tm.index + tm[0].length, read: hRead + ' 시 ' + sinoInt(tm[2]) + ' 분', guess: true };
+      }
+    }
+    /* 3) 범위 3~4% / 3∼4명 / 2020~2025년 */
+    var rm = /(\d[\d,]*(?:\.\d+)?)\s*[~∼]\s*(\d[\d,]*(?:\.\d+)?)([가-힣A-Za-z%℃]*)/.exec(s);
+    if (rm) {
+      var right = rm[2], unitStr = rm[3] || '', unit = null;
+      for (var ui = 0; ui < UNITS.length; ui++) { if (unitStr.indexOf(UNITS[ui].u) === 0) { unit = UNITS[ui]; break; } }
+      var leftRead = readNumStr(rm[1]);
+      var rightBase = readNumStr(right);
+      var rightRead;
+      if (unit) {
+        var full = readUnitValue(right, unit);
+        // replace leading readNumStr(right) with base to add 에서
+        rightRead = baseUnitRead(right, unit);
+      } else rightRead = rightBase;
+      return { pos: rm.index + rm[0].length, read: leftRead + '에서 ' + rightRead, guess: true };
+    }
+    /* 4) 일반 숫자 + 단위 */
+    var gm = /(\d[\d,]*(?:\.\d+)?)/.exec(s);
+    if (!gm) return null;
+    var num = gm[1];
+    var numEnd = gm.index + num.length;
+    var rest = s.slice(numEnd);
+    // leading zero → digit by digit, bare
+    if (/^0\d/.test(num.replace(/,/g, ''))) {
+      return { pos: numEnd, read: digits1by1(num, '공'), guess: true };
+    }
+    // scale suffix? (조/억/만)
+    var sc = null;
+    for (var si = 0; si < SCALES.length; si++) {
+      if (rest.indexOf(SCALES[si]) === 0) { sc = SCALES[si]; break; }
+    }
+    if (sc) {
+      var afterScale = rest.slice(sc.length);
+      var scaleRead = (String(num).replace(/,/g, '') === '1' && sc === '만') ? '만' : (readNumStr(num) + sc);
+      // 같은 토큰 안에 단위가 바로 붙어 있으면(예: 1,400억원) 여기서 끝
+      for (var uj = 0; uj < UNITS.length; uj++) {
+        if (afterScale.indexOf(UNITS[uj].u) === 0) {
+          var unitW = UNITS[uj];
+          var unitRead = unitW.u === '원' ? '원' : readUnitOnly(unitW);
+          return { pos: numEnd + sc.length + unitW.u.length, read: scaleRead + ' ' + unitRead, guess: false };
+        }
+      }
+      if (afterScale === '' || /^[,.;:!?。？！）)\]"'”’]+$/.test(afterScale)) {
+        return { pos: numEnd + sc.length, read: scaleRead, guess: false, scale: { read: scaleRead } };
+      }
+      return { pos: numEnd + sc.length, read: scaleRead, guess: false, scale: { read: scaleRead } };
+    }
+    // unit attached right after the number
+    for (var u = 0; u < UNITS.length; u++) {
+      var un = UNITS[u];
+      if (rest.indexOf(un.u) === 0) {
+        var readU = readUnitValue(num, un);
+        var guess = false;
+        if (un.u === '회' && parseInt(num, 10) <= 9) guess = true;
+        if ((un.u === '동' || un.u === '호') && num.replace(/,/g, '').length >= 3) guess = true;
+        if (un.u === '일' && num.length === 1 && parseInt(num, 10) <= 3) guess = true;
+        if (un.u === '%' && /^0\d/.test(num)) guess = true;
+        return { pos: numEnd + un.u.length, read: readU, guess: guess };
+      }
+    }
+    // bare number
+    var bare = readNumStr(num);
+    var bareGuess = /^\d$/.test(num) || /\d{4,}/.test(num.replace(/,/g, '') ) && false;
+    return { pos: numEnd, read: bare, guess: bareGuess };
+  }
+  function baseUnitRead(raw, unit) {
+    // 범위 오른쪽: "4%" → "사 퍼센트", "4명" → "네 명"
+    return readUnitValue(raw, unit) + (unit.k === 'month' ? '' : '');
+  }
+  function readUnitOnly(unit) {
+    return unit.u === '원' ? '원' : unit.u;
+  }
+
+  /* 토큰 배열에 숫자 힌트 붙이기 (조/억/만 + 다음 토큰의 단위 연결 포함) */
+  function applyNumberHints(tokens) {
+    var mainIdx = [];   // 강조 후보가 되는 숫자 토큰 인덱스
+    var n = tokens.length;
+    for (var i = 0; i < n; i++) {
+      if (tokens[i].skipHint) continue;
+      var h = hintForToken(tokens[i].t);
+      if (!h) continue;
+      tokens[i].hint = h;
+      if (h.scale) {
+        // 다음 토큰부터 스케일 사슬/단위 연결 시도
+        var chainRead = h.scale.read;
+        var chainSrc = tokens[i].t;
+        var j = i + 1;
+        var consumed = [i];
+        var ok = false;
+        while (j < n) {
+          var tj = tokens[j].t;
+          // 다음 토큰이 숫자+스케일인가? (예: "5,000억 원")
+          var m2 = /^(\d[\d,]*(?:\.\d+)?)(조|억|만)([.,;:!?。？！]*)$/.exec(tj);
+          if (m2) {
+            var partRead = (String(m2[1]).replace(/,/g, '') === '1' && m2[2] === '만') ? '만' : (readNumStr(m2[1]) + m2[2]);
+            chainRead += ' ' + partRead;
+            chainSrc += ' ' + tj;
+            tokens[j].hint = null;      // 사슬 중간은 따로 표시하지 않음
+            tokens[j].skipHint = true;
+            consumed.push(j);
+            j++;
+            continue;
+          }
+          // 다음 토큰이 단위로 시작하는가? (예: "원의", "명")
+          var unit = null;
+          for (var u = 0; u < UNITS.length; u++) { if (tj.indexOf(UNITS[u].u) === 0) { unit = UNITS[u]; break; } }
+          if (unit) {
+            var uRead = readUnitOnly(unit);
+            var pos = unit.u.length;
+            // 다음 토큰 자체가 숫자로 시작하지 않을 때만
+            tokens[j].hint = { pos: pos, read: chainRead + ' ' + uRead, guess: false, src: chainSrc + ' ' + unit.u };
+            tokens[j].scaleUnit = true;
+            tokens[i].hint = null;   // 숫자 토큰에는 따로 표시하지 않고 단위 토큰에 합쳐 표시
+            mainIdx.push(i);
+            ok = true;
+          }
+          break;
+        }
+        if (!ok) {
+          // 연결될 단위가 없으면 숫자 토큰에 스케일 읽기만 표시
+          mainIdx.push(i);
+        } else {
+          continue;
+        }
+      } else if (h) {
+        mainIdx.push(i);
+      }
+    }
+    // 사슬 중간에 hint가 null로 비워진 숫자 토큰 중 mainIdx에 없는 것은 후보 제외
+    return mainIdx;
+  }
+
+  /* ==========================================================================
+     4) 강조 (문장당 최대 2곳) — 숫자·핵심어·반전어 뒤 주장부
+     ========================================================================== */
+  var TWIST = { '그런데': 1, '그러나': 1, '하지만': 1, '그렇지만': 1, '그럼에도': 1, '그래도': 1, '반면': 1, '오히려': 1, '다만': 1 };
+  var KEYWORDS = { '최초': 1, '최대': 1, '최소': 1, '최고': 1, '최악': 1, '유일': 1, '핵심': 1, '반드시': 1, '결국': 1, '마침내': 1, '역대': 1, '전혀': 1, '결코': 1, '가장': 1, '처음으로': 1, '사상': 1, '최우선': 1, '역대급': 1 };
+  var LIGHT_VERB = { '있습니다': 1, '없습니다': 1, '합니다': 1, '됩니다': 1, '입니다': 1, '아닙니다': 1, '있다': 1, '없다': 1, '한다': 1, '된다': 1, '이다': 1, '아니다': 1, '했다': 1, '됐다': 1, '였다': 1, '이었다': 1, '했습니다': 1, '됐습니다': 1, '였습니다': 1, '이었습니다': 1, '보입니다': 1, '있었습니다': 1, '없었습니다': 1, '하겠습니다': 1, '하겠다': 1 };
+  function stripTailPunct(w) { return w.replace(/[.,;:!?。？！…"'”’)\]}]+$/, ''); }
+  function endsComma(w) { return /[,;][”’"')\]]*$/.test(w); }
+
+  function applyEmphasis(tokens, numIdx) {
+    var n = tokens.length;
+    if (!n) return [];
+    var cands = [];
+    var hasTwist = false;
+    for (var i = 0; i < n; i++) { var c = stripTailPunct(tokens[i].t); if (TWIST[c]) hasTwist = true; }
+    // 숫자(표시가 붙은 토큰 기준, 사슬이면 시작 숫자 토큰)
+    for (var q = 0; q < numIdx.length; q++) {
+      var idx = numIdx[q];
+      var tok = tokens[idx];
+      var readTxt = tok.hint ? tok.hint.read : '';
+      var pri = 2.0;
+      if (/%|퍼센트|원|조|억|만|년/.test(readTxt) || /[%]/.test(tok.t) || tok.scale) pri = 3.0;
+      if (readTxt.length >= 5) pri += 0.4;
+      cands.push({ i: idx, pri: pri, type: 'num' });
+    }
+    for (var k = 0; k < n; k++) {
+      var cw = stripTailPunct(tokens[k].t);
+      if (KEYWORDS[cw]) cands.push({ i: k, pri: 2.2, type: 'key' });
+    }
+    if (hasTwist) {
+      var li = n - 1;
+      var lw = stripTailPunct(tokens[li].t);
+      if (LIGHT_VERB[lw] && li >= 1) li = li - 1;
+      if (stripTailPunct(tokens[li].t).length >= 2) cands.push({ i: li, pri: 3.2, type: 'twist' });
+    }
+    var byIdx = {};
+    for (var c2 = 0; c2 < cands.length; c2++) {
+      var cd = cands[c2];
+      if (!byIdx[cd.i] || byIdx[cd.i].pri < cd.pri) byIdx[cd.i] = cd;
+    }
+    var list = [];
+    for (var key in byIdx) { if (Object.prototype.hasOwnProperty.call(byIdx, key)) list.push(byIdx[key]); }
+    list.sort(function (a, b) { return b.pri - a.pri || a.i - b.i; });
+    var picked = list.slice(0, MAX_EM);
+    picked.sort(function (a, b) { return a.i - b.i; });
+    var out = [];
+    for (var p = 0; p < picked.length; p++) { tokens[picked[p].i].em = true; out.push(picked[p].i); }
+    return out;
+  }
+
+  /* ==========================================================================
+     5) 끊어 읽기 · 호흡 — 어절 경계 점수로 덩어리 나누기 (최대 7어절)
+     ========================================================================== */
+  var ADNOM_WORDS = {
+    '많은': 1, '높은': 1, '낮은': 1, '좋은': 1, '작은': 1, '큰': 1, '어려운': 1, '가까운': 1, '새로운': 1, '늦은': 1, '오랜': 1,
+    '다른': 1, '같은': 1, '모든': 1, '어떤': 1, '이런': 1, '그런': 1, '저런': 1, '이러한': 1, '그러한': 1, '있는': 1, '없는': 1,
+    '우리': 1, '총': 1, '각': 1, '매': 1, '몇': 1, '새': 1, '한': 1, '두': 1, '세': 1, '네': 1, '다섯': 1, '이': 1, '그': 1, '저': 1,
+    '위한': 1, '대한': 1, '통한': 1, '관한': 1, '인한': 1, '따른': 1, '의한': 1
+  };
+  var NO_END = {
+    '특히': 1, '또한': 1, '아울러': 1, '그리고': 1, '그런데': 1, '그러나': 1, '하지만': 1, '그래서': 1, '다만': 1, '즉': 1, '한편': 1,
+    '결국': 1, '반면': 1, '오히려': 1, '그러면서': 1, '물론': 1, '앞으로': 1, '현재': 1, '지금': 1, '먼저': 1, '우선': 1, '함께': 1,
+    '다시': 1, '이미': 1, '아직': 1, '여전히': 1, '모두': 1, '각각': 1, '직접': 1, '실제로': 1, '약': 1, '대략': 1, '매년': 1, '매달': 1,
+    '최근': 1, '심지어': 1, '게다가': 1, '더욱': 1, '매우': 1, '아주': 1, '꽤': 1, '좀': 1, '가장': 1, '너무': 1, '거의': 1, '비교적': 1,
+    '상당히': 1, '다소': 1, '주로': 1, '흔히': 1, '자주': 1, '항상': 1, '늘': 1, '곧': 1, '이후': 1, '이전': 1, '당시': 1, '올해': 1,
+    '내년': 1, '지난': 1, '이번': 1, '다음': 1, '또': 1, '예를': 1, '무엇보다도': 1
+  };
+  var BREATH_CONJ = { '그런데': 1, '그러나': 1, '하지만': 1, '그렇지만': 1, '그럼에도': 1, '그래서': 1, '그러면서': 1, '한편': 1, '다만': 1, '오히려': 1, '반면': 1, '그리고': 1, '아울러': 1 };
+  var CONJ_START = { '그런데': 1, '그러나': 1, '하지만': 1, '그렇지만': 1, '그럼에도': 1, '그래서': 1, '그러니까': 1, '그리고': 1, '또한': 1, '또': 1, '한편': 1, '다만': 1, '즉': 1, '아울러': 1, '오히려': 1, '반면': 1, '결국': 1, '물론': 1, '특히': 1, '무엇보다도': 1 };
+  var DEP_ADNOM = { '위한': 1, '대한': 1, '통한': 1, '관한': 1, '인한': 1, '따른': 1, '의한': 1 };
+  var UNIT_START = ['원', '명', '년', '월', '일', '시', '분', '초', '개', '곳', '건', '회', '번', '배', '위', '층', '호', '동', '대', '마리', '살', '쪽', '인', '달러', '엔', '유로', '조', '억', '만', '%'];
+
+  function isAdnominal(w) {
+    if (!w) return false;
+    if (ADNOM_WORDS[w]) return true;
+    if (/(한|할|된|될|하는|되는)$/.test(w)) return true;
+    if (w.length >= 3 && /인$/.test(w)) return true;
+    return false;
+  }
+  function isUnitStart(w) {
+    for (var i = 0; i < UNIT_START.length; i++) { if (w.indexOf(UNIT_START[i]) === 0) return true; }
+    return false;
+  }
+
+  function scoreBoundary(tokens, start, i, forced) {
+    var prev = tokens[i - 1].t, next = tokens[i].t;
+    var pw = stripTailPunct(prev), nw = stripTailPunct(next);
+    var len = i - start;
+    var sc = 0;
+    if (forced) return 100;
+    if (endsComma(prev)) sc += 6;
+    if (CONJ_START[nw]) sc += 2.4;
+    if (isAdnominal(pw)) sc -= 4;
+    if (DEP_ADNOM[nw]) sc -= 4;
+    if (NO_END[pw]) sc -= 3;
+    if (/\d/.test(pw) && isUnitStart(nw)) sc -= 5;
+    if (/[가-힣](며|면서|지만|는데|으나|거나|도록|려고|어서|아서|여서|으면|느라|더니|고서)$/.test(pw) && pw.length >= 2) sc += 1.6;
+    else if (/[가-힣]고$/.test(pw) && endsComma(prev)) sc += 1.6;
+    else if (/[가-힣](은|는)$/.test(pw) && pw.length >= 2) sc += 1.5;
+    else if (/[가-힣](을|를)$/.test(pw) && pw.length >= 2) sc += 1.5;
+    else if (/[가-힣](이|가)$/.test(pw) && pw.length >= 3) sc += 1.0;
+    else if (/(에서|으로|로|에|에게|께|부터|까지|보다|처럼|만큼|대로|위해|통해|대해|관해|따라|의해|와|과|의|도|만)$/.test(pw) && pw.length >= 2) sc += 1.1;
+    if (len >= 4 && len <= 6) sc += 0.4;
+    if (len === 7) sc += 0.1;
+    if (len < 3 && !endsComma(prev)) sc -= 2;
+    return sc;
+  }
+
+  function computeCuts(tokens) {
+    var n = tokens.length;
+    var cuts = [];
+    if (n < 2) return cuts;
+    var forced = {};
+    for (var f = 1; f < n; f++) {
+      if (BREATH_CONJ[stripTailPunct(tokens[f].t)] && !endsComma(tokens[f - 1].t)) forced[f] = true;
+    }
+    var start = 0;
+    while (n - start > MAX_CHUNK) {
+      var lo = start + 2, hi = Math.min(start + MAX_CHUNK, n - 2);
+      if (lo > hi) break;
+      var best = -1, bestScore = -1e9;
+      for (var i = lo; i <= hi; i++) {
+        var sc = scoreBoundary(tokens, start, i, forced[i]);
+        if (sc > bestScore + 1e-9) { bestScore = sc; best = i; }
+      }
+      if (best < 0) break;
+      cuts.push({ before: best, kind: forced[best] ? 'long' : 'short' });
+      start = best;
+    }
+    // 마지막 덩어리(≤7) 안의 쉼표·강제 호흡 자리
+    for (var j = start + 2; j <= n - 2; j++) {
+      if (forced[j]) { cuts.push({ before: j, kind: 'long' }); continue; }
+      if (endsComma(tokens[j - 1].t) && (n - start) >= 5 && !forced[j]) {
+        // 이미 같은 자리가 있으면 건너뜀
+        var dup = false; for (var c = 0; c < cuts.length; c++) if (cuts[c].before === j) dup = true;
+        if (!dup) cuts.push({ before: j, kind: 'short' });
+      }
+    }
+    cuts.sort(function (a, b) { return a.before - b.before; });
+    // 덩어리가 2어절 미만으로 너무 잘게 쪼개진 경우 정리(쉼표 자리는 유지)
+    // 긴 문장 호흡: 18어절 초과 → (숨) 표시
+    function cumOf(cutBefore) { return cutBefore; }
+    function longs() { var a = []; for (var k = 0; k < cuts.length; k++) if (cuts[k].kind === 'long') a.push(k); return a; }
+    if (n > LONG_SENT) {
+      var want = n > 26 ? 2 : 1;
+      var L = longs();
+      if (L.length < want) {
+        // 중앙에 가까운 경계 고르기 (양쪽 4어절 이상)
+        var cands = [];
+        for (var k2 = 0; k2 < cuts.length; k2++) {
+          var cb = cuts[k2].before;
+          if (cb >= 4 && n - cb >= 4) cands.push(k2);
+        }
+        cands.sort(function (a, b) { return Math.abs(cuts[a].before - n / 2) - Math.abs(cuts[b].before - n / 2); });
+        for (var ci = 0; ci < cands.length && longs().length < want; ci++) {
+          if (cuts[cands[ci]].kind !== 'long') cuts[cands[ci]].kind = 'long';
+        }
+      }
+      // 호흡은 문장당 최대 2곳
+      var L2 = longs();
+      if (L2.length > 2) {
+        L2.sort(function (a, b) { return Math.abs(cuts[a].before - n / 2) - Math.abs(cuts[b].before - n / 2); });
+        for (var d2 = 2; d2 < L2.length; d2++) cuts[L2[d2]].kind = 'short';
+      }
+    } else {
+      // 짧은 문장: 강제 호흡은 최대 1곳
+      var L3 = longs();
+      if (L3.length > 1) { for (var d3 = 1; d3 < L3.length; d3++) cuts[L3[d3]].kind = 'short'; }
+    }
+    for (var q = 0; q < cuts.length; q++) cuts[q].breath = cuts[q].kind === 'long';
+    return cuts;
+  }
+
+  /* ==========================================================================
+     6) 문장 처리 · 전체 분석
+     ========================================================================== */
+  function annotateTokens(text, spans) {
+    var tokens = [];
+    var rx = /\S+/g, m;
+    while ((m = rx.exec(text)) !== null) {
+      tokens.push({ t: m[0], s: m.index, e: m.index + m[0].length, rep: false, from: '', why: '', em: false, hint: null, scale: null });
+    }
+    for (var i = 0; i < spans.length; i++) {
+      var sp = spans[i];
+      for (var j = 0; j < tokens.length; j++) {
+        if (tokens[j].s < sp.end && tokens[j].e > sp.start) { tokens[j].rep = true; tokens[j].from = sp.from; tokens[j].why = sp.why; }
+      }
+    }
+    return tokens;
+  }
+
+  function analyze(text) {
+    var src = String(text == null ? '' : text).replace(/\r\n?/g, '\n').replace(/\uFEFF/g, '');
+    var truncated = false;
+    if (src.length > MAX_CHARS) { src = src.slice(0, MAX_CHARS); truncated = true; }
+    var lines = src.split('\n').map(function (s) { return s.trim(); }).filter(function (s) { return s.length > 0; });
+
+    var result = {
+      truncated: truncated, chars: src.trim().length,
+      paragraphs: [], changes: [], hints: [],
+      stats: { sentences: 0, eojeol: 0, cuts: 0, breaths: 0, emphasis: 0, replacements: 0, splits: 0, hints: 0, guesses: 0 }
+    };
+    for (var li = 0; li < lines.length; li++) {
+      var sents = splitSentences(lines[li]);
+      var paraSents = [];
+      for (var si = 0; si < sents.length; si++) {
+        var raw = sents[si];
+        var d = applyDict(raw);
+        var sr = maybeSplitLong(d.text, d.spans);
+        if (sr.split) {
+          result.changes.push({ type: '문장 나누기', from: raw, to: sr.split.left + ' // ' + sr.split.right, why: SPLIT_SENT + '어절 초과 — 아나운서식 짧은 문장으로' });
+          result.stats.splits++;
+        }
+        for (var pi = 0; pi < sr.parts.length; pi++) {
+          var part = sr.parts[pi];
+          var tokens = annotateTokens(part.text, part.spans);
+          var numIdx = applyNumberHints(tokens);
+          var emIdx = applyEmphasis(tokens, numIdx);
+          var cuts = computeCuts(tokens);
+          // 바뀐 것 목록(대체어)
+          for (var sp2 = 0; sp2 < part.spans.length; sp2++) {
+            var s2 = part.spans[sp2];
+            result.changes.push({ type: '대체어', from: s2.from, to: s2.to, why: s2.why });
+            result.stats.replacements++;
+          }
+          // 숫자 힌트 목록 + 통계
+          for (var ti = 0; ti < tokens.length; ti++) {
+            var tk = tokens[ti];
+            if (tk.hint) {
+              result.stats.hints++;
+              if (tk.hint.guess) result.stats.guesses++;
+              result.hints.push({ text: tk.hint.src || tk.t, read: tk.hint.read, guess: tk.hint.guess });
+            }
+          }
+          result.stats.cuts += cuts.filter(function (c) { return c.kind === 'short'; }).length;
+          result.stats.breaths += cuts.filter(function (c) { return c.kind === 'long'; }).length;
+          result.stats.emphasis += emIdx.length;
+          result.stats.eojeol += tokens.length;
+          result.stats.sentences += 1;
+          paraSents.push({ orig: raw, spoken: tokens.map(function (t) { return t.t; }).join(' '), tokens: tokens, cuts: cuts, em: emIdx });
+        }
+      }
+      if (paraSents.length) result.paragraphs.push(paraSents);
+    }
+    return result;
+  }
+
+  /* ==========================================================================
+     7) 렌더링 (HTML · 평문)
+     ========================================================================== */
+  function tokenHtml(tok, mode) {
+    var html;
+    if (tok.hint) {
+      var before = esc(tok.t.slice(0, tok.hint.pos)), after = esc(tok.t.slice(tok.hint.pos));
+      var label = (tok.hint.guess ? '추정: ' : '') + tok.hint.read;
+      html = before + '<span class="ms-nh' + (tok.hint.guess ? ' guess' : '') + '" title="숫자 읽기 힌트' + (tok.hint.guess ? ' (추정)' : '') + '">(' + esc(label) + ')</span>' + after;
+    } else if (tok.em && mode === 'edit') {
+      /* 꼬리 문장부호는 강조 밖으로 */
+      var tm = /[.,;:!?。？！…"'”’)\]]+$/.exec(tok.t);
+      if (tm && tm.index > 0) html = '<strong class="ms-em">' + esc(tok.t.slice(0, tm.index)) + '</strong>' + esc(tok.t.slice(tm.index));
+      else html = '<strong class="ms-em">' + esc(tok.t) + '</strong>';
+    } else {
+      html = esc(tok.t);
+    }
+    if (mode === 'edit') {
+      if (tok.em && tok.hint) html = '<strong class="ms-em">' + html + '</strong>';
+      if (tok.rep) html = '<span class="ms-rep" title="원문: ' + esc(tok.from) + '">' + html + '</span>';
+    }
+    return html;
+  }
+  function sentenceHtml(sent, mode) {
+    var parts = [], n = sent.tokens.length;
+    var by = {};
+    for (var c = 0; c < sent.cuts.length; c++) by[sent.cuts[c].before] = sent.cuts[c];
+    for (var i = 0; i < n; i++) {
+      if (i > 0 && by[i]) {
+        if (by[i].kind === 'long') {
+          parts.push('<span class="ms-breath">(숨)</span>');
+          parts.push('<span class="ms-cut long">//</span>');
+        } else {
+          parts.push('<span class="ms-cut">/</span>');
+        }
+      }
+      parts.push(tokenHtml(sent.tokens[i], mode));
+    }
+    parts.push('<span class="ms-cut' + (mode === 'read' ? ' long' : '') + ' end">//</span>');
+    return parts.join(' ');
+  }
+  function toHtml(result, mode) {
+    var out = [];
+    for (var p = 0; p < result.paragraphs.length; p++) {
+      var sents = result.paragraphs[p], arr = [];
+      for (var s = 0; s < sents.length; s++) arr.push(sentenceHtml(sents[s], mode));
+      out.push('<p>' + arr.join(' ') + '</p>');
+    }
+    return out.join('');
+  }
+  function tokenPlain(tok, mode) {
+    var text = tok.t;
+    if (tok.hint) {
+      text = tok.t.slice(0, tok.hint.pos) + '(' + (tok.hint.guess ? '추정: ' : '') + tok.hint.read + ')' + tok.t.slice(tok.hint.pos);
+      if (mode === 'edit' && tok.em) text = '**' + text + '**';
+    } else if (mode === 'edit' && tok.em) {
+      var tm = /[.,;:!?。？！…"'”’)\]]+$/.exec(tok.t);
+      if (tm && tm.index > 0) text = '**' + tok.t.slice(0, tm.index) + '**' + tok.t.slice(tm.index);
+      else text = '**' + tok.t + '**';
+    }
+    return text;
+  }
+  function sentencePlain(sent, mode) {
+    var out = '', n = sent.tokens.length, by = {};
+    for (var c = 0; c < sent.cuts.length; c++) by[sent.cuts[c].before] = sent.cuts[c];
+    for (var i = 0; i < n; i++) {
+      if (i > 0) out += by[i] ? (by[i].kind === 'long' ? ' (숨) // ' : ' / ') : ' ';
+      out += tokenPlain(sent.tokens[i], mode);
+    }
+    return out + ' //';
+  }
+  function toPlain(result, mode) {
+    var paras = [];
+    for (var p = 0; p < result.paragraphs.length; p++) {
+      var sents = result.paragraphs[p], arr = [];
+      for (var s = 0; s < sents.length; s++) arr.push(sentencePlain(sents[s], mode));
+      paras.push(arr.join(' '));
+    }
+    return paras.join('\n\n');
+  }
+  function toDiffPlain(result) {
+    var lines = [];
+    for (var i = 0; i < result.changes.length; i++) {
+      var c = result.changes[i];
+      lines.push('[' + c.type + '] ' + c.from + ' → ' + c.to + ' (' + c.why + ')');
+    }
+    if (!lines.length) lines.push('바뀐 곳이 없습니다.');
+    return lines.join('\n');
+  }
+
+  /* ==========================================================================
+     8) 파일 읽기 — .txt/.md (UTF-8·EUC-KR) · .docx (ZIP + DecompressionStream)
+     ========================================================================== */
+  function decodeTextBytes(buf) {
+    var bytes = new Uint8Array(buf);
+    if (bytes.length >= 3 && bytes[0] === 0xEF && bytes[1] === 0xBB && bytes[2] === 0xBF) return new TextDecoder('utf-8').decode(buf.slice(3));
+    if (bytes.length >= 2 && bytes[0] === 0xFF && bytes[1] === 0xFE) return new TextDecoder('utf-16le').decode(buf.slice(2));
+    try { return new TextDecoder('utf-8', { fatal: true }).decode(buf); }
+    catch (e) {
+      try { return new TextDecoder('euc-kr').decode(buf); }
+      catch (e2) { return new TextDecoder('utf-8').decode(buf); }
+    }
+  }
+
+  function docxXmlToText(xml) {
+    var s = String(xml);
+    s = s.replace(/<w:tab\b[^>]*\/>/g, '\t').replace(/<w:br\b[^>]*\/>/g, '\n').replace(/<\/w:p>/g, '\n');
+    s = s.replace(/<[^>]+>/g, '');
+    s = s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&')
+         .replace(/&#x([0-9a-fA-F]+);/g, function (m, h) { try { return String.fromCodePoint(parseInt(h, 16)); } catch (e) { return ''; } })
+         .replace(/&#(\d+);/g, function (m, d) { try { return String.fromCodePoint(parseInt(d, 10)); } catch (e) { return ''; } });
+    return s.replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+  }
+
+  function docxToText(arrayBuffer) {
+    return new Promise(function (resolve, reject) {
+      try {
+        if (typeof DecompressionStream === 'undefined') { reject(new Error('no-decompression')); return; }
+        var u8 = new Uint8Array(arrayBuffer), dv = new DataView(arrayBuffer);
+        var eocd = -1;
+        for (var i = u8.length - 22; i >= Math.max(0, u8.length - 65558); i--) {
+          if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+        }
+        if (eocd < 0) { reject(new Error('not-zip')); return; }
+        var count = dv.getUint16(eocd + 10, true);
+        var p = dv.getUint32(eocd + 16, true);
+        var target = null;
+        for (var n = 0; n < count; n++) {
+          if (p + 46 > u8.length || dv.getUint32(p, true) !== 0x02014b50) break;
+          var method = dv.getUint16(p + 10, true);
+          var csize = dv.getUint32(p + 20, true);
+          var fnLen = dv.getUint16(p + 28, true), exLen = dv.getUint16(p + 30, true), cmLen = dv.getUint16(p + 32, true);
+          var lho = dv.getUint32(p + 42, true);
+          var fn = new TextDecoder('utf-8').decode(u8.subarray(p + 46, p + 46 + fnLen));
+          if (fn === 'word/document.xml') { target = { method: method, csize: csize, lho: lho }; break; }
+          p += 46 + fnLen + exLen + cmLen;
+        }
+        if (!target) { reject(new Error('no-document')); return; }
+        if (dv.getUint32(target.lho, true) !== 0x04034b50) { reject(new Error('bad-local')); return; }
+        var lfn = dv.getUint16(target.lho + 26, true), lex = dv.getUint16(target.lho + 28, true);
+        var dataStart = target.lho + 30 + lfn + lex;
+        var comp = u8.subarray(dataStart, dataStart + target.csize);
+        var finish = function (bytes) {
+          try { resolve(docxXmlToText(new TextDecoder('utf-8').decode(bytes))); } catch (e) { reject(e); }
+        };
+        if (target.method === 0) { finish(comp); return; }
+        if (target.method !== 8) { reject(new Error('zip-method')); return; }
+        var ds = new DecompressionStream('deflate-raw');
+        var stream = new Blob([comp]).stream().pipeThrough(ds);
+        new Response(stream).arrayBuffer().then(function (ab) { finish(new Uint8Array(ab)); }, reject);
+      } catch (e) { reject(e); }
+    });
+  }
+
+  /* ==========================================================================
+     9) 예시 원고 — AI가 써 준 듯한 문어체 발표 원고 (가공 예시)
+     ========================================================================== */
+  var SAMPLE = [
+    '최근 인공지능 기술의 급격한 발전은 우리 사회 전반에 걸쳐 큰 변화를 불러일으키고 있으며, 특히 공공 기관의 행정 서비스 분야에서 그 영향력이 더욱 두드러지게 나타나고 있습니다.',
+    '정부는 금일 발표한 정책 자료를 통해 향후 3년간 총 1,400억 원의 예산을 투입하여 디지털 행정 혁신을 추진하겠다고 밝혔습니다.',
+    '따라서 각 부처는 이와 같은 변화에 대응하기 위한 구체적인 실행 계획을 마련해야 하며, 무엇보다도 국민의 눈높이에서 실질적인 체감도를 높이는 것이 중요합니다.'
+  ].join(' ') + '\n\n' + [
+    '아울러 데이터를 투명하게 공개함으로써 국민의 신뢰를 높이고, 의사 결정 과정에 있어서도 실질적인 참여를 확대해야 합니다.',
+    '그럼에도 불구하고 일부에서는 여전히 개인정보 보호와 일자리 감소에 대한 우려가 제기되고 있습니다, 그러나 정부는 다음 달부터 구체적인 보완 대책을 마련해 시행하겠다고 밝혔습니다.',
+    '하지만 일부 전문가들은 이러한 변화가 매우 빠르게 진행되고 있다고 지적했습니다.',
+    '현재 시범 운영 중인 이 서비스는 2027년 정식 출시를 앞두고 있으며, 이용자의 87.4%가 만족한다고 응답해 연간 2.3%의 비용 절감과 1,400명의 일자리 창출 효과가 기대됩니다.'
+  ].join(' ');
+
+  /* ==========================================================================
+     10) UI
+     ========================================================================== */
+  var state = { result: null, tab: 'edit', big: false };
+  var $ = function (id) { return document.getElementById(id); };
+
+  function toast(msg) {
+    var t = $('toast');
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(t.__tm);
+    t.__tm = setTimeout(function () { t.classList.remove('show'); }, 1700);
+  }
+  function setNotice(msg, isErr) {
+    var el = $('fileNotice');
+    if (!el) return;
+    if (!msg) { el.hidden = true; el.textContent = ''; return; }
+    el.hidden = false;
+    el.textContent = msg;
+    el.className = 'notice' + (isErr ? ' err' : '');
+  }
+  function updateCount() {
+    var ta = $('srcText'), wrap = $('charCountWrap'), num = $('charCount');
+    if (!ta || !num) return;
+    var len = ta.value.length;
+    num.textContent = len.toLocaleString('ko-KR');
+    if (wrap) wrap.classList.toggle('over', len >= MAX_CHARS);
+  }
+  function loadTextIntoInput(text, note) {
+    var ta = $('srcText');
+    var t = String(text || '');
+    var cut = false;
+    if (t.length > MAX_CHARS) { t = t.slice(0, MAX_CHARS); cut = true; }
+    ta.value = t;
+    updateCount();
+    if (cut) setNotice('원고가 20,000자를 넘어 앞부분 20,000자만 불러왔습니다.');
+    else if (note) setNotice(note);
+    else setNotice('');
+  }
+
+  function handleFile(file) {
+    if (!file) return;
+    var name = (file.name || '').toLowerCase();
+    setNotice('');
+    if (/\.docx$/.test(name)) {
+      if (typeof DecompressionStream === 'undefined') {
+        setNotice('이 브라우저에서는 .docx를 열 수 없어요. 워드에서 .txt로 저장해 올려 주세요.', true);
+        return;
+      }
+      file.arrayBuffer().then(function (buf) { return docxToText(buf); }).then(function (txt) {
+        if (!txt || !txt.trim()) { setNotice('문서에서 글을 찾지 못했습니다.', true); return; }
+        loadTextIntoInput(txt, '.docx 문서에서 글을 불러왔습니다.');
+      }).catch(function () {
+        setNotice('.docx를 읽지 못했습니다. 워드에서 .txt로 저장해 올려 주세요.', true);
+      });
+      return;
+    }
+    if (/\.(txt|md|markdown|text)$/.test(name) || (file.type || '').indexOf('text/') === 0) {
+      file.arrayBuffer().then(function (buf) {
+        loadTextIntoInput(decodeTextBytes(buf), null);
+      }).catch(function () { setNotice('파일을 읽지 못했습니다.', true); });
+      return;
+    }
+    if (/\.(doc|hwp|hwpx|pdf)$/.test(name)) {
+      setNotice('.doc · .hwp · .pdf는 지원하지 않습니다. 텍스트를 복사해 붙여넣거나 .txt · .docx로 저장해 올려 주세요.', true);
+      return;
+    }
+    setNotice('지원하지 않는 형식입니다 — .txt · .md · .docx만 올릴 수 있어요.', true);
+  }
+
+  function switchTab(tab) {
+    state.tab = tab;
+    var tabs = document.querySelectorAll('.tab');
+    for (var i = 0; i < tabs.length; i++) {
+      var on = tabs[i].getAttribute('data-tab') === tab;
+      tabs[i].setAttribute('aria-selected', on ? 'true' : 'false');
+      tabs[i].tabIndex = on ? 0 : -1;
+    }
+    $('panelEdit').hidden = tab !== 'edit';
+    $('panelRead').hidden = tab !== 'read';
+    $('panelDiff').hidden = tab !== 'diff';
+    var cb = $('copyBtn');
+    if (cb) {
+      cb.classList.remove('done');
+      cb.textContent = tab === 'edit' ? '첨삭본 복사' : (tab === 'read' ? '낭독 대본 복사' : '바뀐 것 복사');
+    }
+  }
+
+  function renderDiff(result) {
+    var body = $('diffBody');
+    var rep = [], split = [];
+    for (var i = 0; i < result.changes.length; i++) {
+      var c = result.changes[i];
+      if (c.type === '대체어') rep.push(c); else split.push(c);
+    }
+    var html = '';
+    if (!rep.length && !split.length && !result.hints.length) {
+      body.innerHTML = '<div class="diff-empty">바꾼 곳이 없습니다.<br>원문이 이미 말하기 좋은 문장입니다.</div>';
+      return;
+    }
+    if (rep.length) {
+      html += '<div class="diff-sec-t">대체어 · ' + rep.length + '곳</div><ul class="diff-list">';
+      for (var r = 0; r < rep.length; r++) {
+        html += '<li class="diff-row"><span class="diff-kind">대체어</span>' +
+          '<span class="diff-main"><span class="diff-from">' + esc(rep[r].from) + '</span><span class="diff-arrow">→</span><span class="diff-to">' + esc(rep[r].to) + '</span></span>' +
+          '<span class="diff-why">' + esc(rep[r].why) + '</span></li>';
+      }
+      html += '</ul>';
+    }
+    if (split.length) {
+      html += '<div class="diff-sec-t">문장 나누기 · ' + split.length + '곳</div><ul class="diff-list">';
+      for (var s = 0; s < split.length; s++) {
+        html += '<li class="diff-row"><span class="diff-kind split">문장 나누기</span>' +
+          '<span class="diff-main"><span class="diff-from">' + esc(split[s].from) + '</span><span class="diff-arrow">→</span><span class="diff-to">' + esc(split[s].to) + '</span></span>' +
+          '<span class="diff-why">' + esc(split[s].why) + '</span></li>';
+      }
+      html += '</ul>';
+    }
+    if (result.hints.length) {
+      html += '<div class="diff-sec-t">숫자 읽기 힌트 · ' + result.hints.length + '곳</div><ul class="diff-list">';
+      for (var h = 0; h < result.hints.length; h++) {
+        var hh = result.hints[h];
+        html += '<li class="diff-row"><span class="diff-kind num">숫자</span>' +
+          '<span class="diff-main"><span class="diff-from" style="text-decoration:none;color:var(--ink)">' + esc(hh.text) + '</span><span class="diff-arrow">→</span><span class="diff-to" style="color:var(--teal)">' + esc(hh.read) + '</span></span>' +
+          '<span class="diff-why">' + (hh.guess ? '<span class="guess">추정</span> — 문맥에 따라 다르게 읽을 수 있음' : '괄호로 병기한 숫자 읽기 힌트') + '</span></li>';
+      }
+      html += '</ul>';
+    }
+    body.innerHTML = html;
+  }
+
+  function renderResult(result) {
+    state.result = result;
+    var st = result.stats;
+    var meta = $('resMeta');
+    if (meta) {
+      meta.innerHTML = '문장 <b>' + st.sentences + '</b> · 어절 <b>' + st.eojeol + '</b> · 끊기 <b>' + st.cuts + '</b> · 호흡 <b>' + st.breaths + '</b> · 강조 <b>' + st.emphasis + '</b> · 대체어 <b>' + st.replacements + '</b> · 숫자 <b>' + st.hints + '</b>' + (st.splits ? ' · 문장 나누기 <b>' + st.splits + '</b>' : '');
+    }
+    $('editText').innerHTML = toHtml(result, 'edit');
+    $('readText').innerHTML = toHtml(result, 'read');
+    renderDiff(result);
+    $('diffCount').textContent = String(result.changes.length);
+    switchTab('edit');
+    $('screenInput').hidden = true;
+    $('screenResult').hidden = false;
+    try { window.scrollTo({ top: 0, behavior: 'auto' }); } catch (e) { window.scrollTo(0, 0); }
+  }
+
+  function doAnalyze() {
+    var ta = $('srcText');
+    var text = ta ? ta.value : '';
+    if (text.trim().length < 10) {
+      setNotice('원고를 먼저 붙여넣거나 파일을 올려 주세요. (10자 이상)', true);
+      try { ta.focus(); } catch (e) {}
+      return;
+    }
+    setNotice('');
+    var res;
+    try { res = analyze(text); } catch (e) { setNotice('첨삭 중 문제가 생겼습니다. 원고를 조금 다듬어 다시 시도해 주세요.', true); return; }
+    renderResult(res);
+  }
+
+  function copyText(text, okMsg) {
+    var done = function () { toast(okMsg); var cb = $('copyBtn'); if (cb) { cb.classList.add('done'); cb.textContent = '복사됨'; setTimeout(function () { switchTab(state.tab); }, 1400); } };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text, done); });
+    } else fallbackCopy(text, done);
+  }
+  function fallbackCopy(text, done) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', 'readonly');
+      ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      done();
+    } catch (e) { toast('복사하지 못했습니다 — 길게 눌러 직접 복사해 주세요'); }
+  }
+
+  function init() {
+    var ta = $('srcText');
+    if (ta) {
+      ta.addEventListener('input', updateCount);
+      ta.addEventListener('keydown', function (e) {
+        if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); doAnalyze(); }
+      });
+    }
+    $('analyzeBtn').addEventListener('click', doAnalyze);
+    $('sampleBtn').addEventListener('click', function () {
+      loadTextIntoInput(SAMPLE, '가공 예시 원고입니다. 원고를 바꿔 넣고 다시 첨삭해 보세요.');
+      updateCount();
+    });
+    $('fileInput').addEventListener('change', function (e) {
+      var f = e.target.files && e.target.files[0];
+      handleFile(f);
+      e.target.value = '';
+    });
+    var tabs = document.querySelectorAll('.tab');
+    for (var i = 0; i < tabs.length; i++) {
+      tabs[i].addEventListener('click', function () { switchTab(this.getAttribute('data-tab')); });
+      tabs[i].addEventListener('keydown', function (e) {
+        var order = ['edit', 'read', 'diff'], idx = order.indexOf(this.getAttribute('data-tab'));
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          e.preventDefault();
+          var next = order[(idx + (e.key === 'ArrowRight' ? 1 : order.length - 1)) % order.length];
+          switchTab(next);
+          var el = document.querySelector('.tab[data-tab="' + next + '"]');
+          if (el) el.focus();
+        }
+      });
+    }
+    $('bigToggle').addEventListener('click', function () {
+      state.big = !state.big;
+      this.setAttribute('aria-pressed', state.big ? 'true' : 'false');
+      $('readText').classList.toggle('big', state.big);
+    });
+    $('copyBtn').addEventListener('click', function () {
+      if (!state.result) return;
+      if (state.tab === 'edit') copyText(toPlain(state.result, 'edit'), '첨삭본을 복사했습니다');
+      else if (state.tab === 'read') copyText(toPlain(state.result, 'read'), '낭독 대본을 복사했습니다');
+      else copyText(toDiffPlain(state.result), '바뀐 것 목록을 복사했습니다');
+    });
+    $('printBtn').addEventListener('click', function () {
+      document.body.setAttribute('data-print', state.tab || 'edit');
+      try { window.print(); } catch (e) {}
+    });
+    $('backBtn').addEventListener('click', function () {
+      $('screenResult').hidden = true;
+      $('screenInput').hidden = false;
+      try { window.scrollTo(0, 0); $('srcText').focus(); } catch (e) {}
+    });
+    updateCount();
+    switchTab('edit');
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+
+  /* 검증·디버그용 공개 API */
+  global.ScriptEdit = {
+    version: '1.0',
+    MAX_CHARS: MAX_CHARS,
+    MAX_CHUNK: MAX_CHUNK,
+    LONG_SENT: LONG_SENT,
+    MAX_EM: MAX_EM,
+    DICT_RULES: DICT_RULES,
+    SAMPLE: SAMPLE,
+    analyze: analyze,
+    toHtml: toHtml,
+    toPlain: toPlain,
+    toDiffPlain: toDiffPlain,
+    applyDict: applyDict,
+    splitSentences: splitSentences,
+    maybeSplitLong: maybeSplitLong,
+    hintForToken: hintForToken,
+    readNumStr: readNumStr,
+    sinoInt: sinoInt,
+    docxToText: docxToText,
+    decodeTextBytes: decodeTextBytes
+  };
+})(window);
+</script>
+<script src="../shared/trial-gate.js"></script>
+</body>
+</html>
