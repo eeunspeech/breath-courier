@@ -327,17 +327,35 @@ button,textarea,input{font:inherit; color:inherit;}
 .res-actions #copyBtn.done{background:linear-gradient(180deg, #2F6B4F, #265A42);}
 .upsell{margin:14px 0 2px; text-align:center; font-size:12px; font-weight:600; color:var(--muted); letter-spacing:-.005em; word-break:keep-all;}
 .upsell b{color:var(--brand-2); font-weight:800;}
-.plans{margin-top:14px; padding-top:12px; border-top:1px solid var(--line);}
-.plans-t{margin:0 0 8px; font-size:11px; font-weight:800; letter-spacing:.12em; color:var(--muted); text-transform:uppercase; font-family:var(--mono);}
-.plan-grid{margin:0; padding:0; list-style:none; display:grid; gap:8px;}
-.plan{position:relative; padding:13px 14px 13px; border-radius:14px; border:1px solid var(--line); background:var(--paper); box-shadow:0 10px 24px -24px rgba(29,26,24,.4);}
-.plan-prem{border-color:var(--brand); background:linear-gradient(180deg, var(--wash), #fff 70%);}
-.plan-k{display:inline-block; padding:2px 7px; border-radius:6px; font-family:var(--mono); font-size:9.5px; font-weight:700; letter-spacing:.12em; background:var(--dark); color:#fff;}
-.plan-prem .plan-k{background:var(--brand);}
-.plan h3{margin:6px 0 0; font-size:15.5px; font-weight:800; letter-spacing:-.02em; color:var(--ink);}
-.plan p{margin:4px 0 0; font-size:12.5px; font-weight:500; line-height:1.55; color:var(--body); word-break:keep-all; overflow-wrap:anywhere;}
-.plan p b{color:var(--ink); font-weight:800;}
-.plan p a{color:var(--brand-2); font-weight:700; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:2px;}
+/* pricing — 라디오 리스트형 이용 안내 (추가 이용 요금 카드) */
+.pricing{margin-top:16px; padding:16px 14px 13px; border-radius:var(--radius); border:1px solid var(--line); background:var(--paper); box-shadow:var(--shadow);}
+.pricing-head{padding:0 2px 10px;}
+.pricing-kicker{margin:0; font-family:var(--mono); font-size:9.5px; font-weight:700; letter-spacing:.18em; color:var(--brand); text-transform:uppercase;}
+.pricing-head h2{margin:4px 0 0; font-size:19px; font-weight:800; letter-spacing:-.03em; color:var(--ink); word-break:keep-all;}
+.pricing-sub{margin:3px 0 0; font-size:11.5px; font-weight:600; color:var(--muted); letter-spacing:-.01em;}
+.price-list{display:grid; gap:7px;}
+.price-row{position:relative; display:grid; grid-template-columns:20px minmax(0,1fr) auto; gap:2px 9px; align-items:center; padding:11px 11px; border-radius:12px; border:1px solid var(--line); background:var(--canvas); cursor:pointer; transition:border-color .2s, background .2s, box-shadow .2s;}
+.price-row.on{border-color:var(--brand); background:var(--wash); box-shadow:inset 0 0 0 1px var(--brand);}
+.pr-dot{width:18px; height:18px; border-radius:50%; border:2px solid var(--line-2); background:var(--paper); position:relative; flex:0 0 auto;}
+.price-row.on .pr-dot{border-color:var(--brand);}
+.price-row.on .pr-dot::after{content:""; position:absolute; left:3px; top:3px; right:3px; bottom:3px; border-radius:50%; background:var(--brand);}
+.price-row input:focus-visible + .pr-dot{outline:2px solid var(--brand); outline-offset:2px;}
+.pr-body{min-width:0; display:flex; flex-direction:column; gap:1px;}
+.pr-body b{font-size:14px; font-weight:800; letter-spacing:-.02em; color:var(--ink); line-height:1.3;}
+.pr-body span{font-size:11.5px; font-weight:500; line-height:1.45; color:var(--muted); word-break:keep-all;}
+.pr-price{display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:2px 5px; max-width:118px; text-align:right;}
+.pr-was{font-size:11px; font-weight:600; color:var(--faint); text-decoration:line-through; text-decoration-thickness:1px; white-space:nowrap;}
+.pr-now{font-size:12.5px; font-weight:800; color:var(--ink); white-space:nowrap; letter-spacing:-.02em; line-height:1.35;}
+.pr-free{font-size:13.5px; font-weight:800; color:var(--brand-2); white-space:nowrap;}
+.pr-off{font-style:normal; font-size:9.5px; font-weight:800; color:#fff; background:var(--brand); border-radius:5px; padding:2px 5px; white-space:nowrap; line-height:1.3;}
+.pr-summary{margin-top:9px; padding:10px 11px; border-radius:10px; border:1px solid var(--hi-line); background:var(--wash); font-size:12.5px; font-weight:500; line-height:1.6; color:var(--body); word-break:keep-all;}
+.pr-summary b{color:var(--hi); font-weight:800;}
+.pr-summary a{color:var(--brand-2); font-weight:700; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:2px;}
+.pr-link{margin-left:4px; padding:2px 8px; border-radius:8px; border:1px solid var(--brand); background:var(--paper); color:var(--hi); font-size:11.5px; font-weight:800; cursor:pointer; white-space:nowrap;}
+.pr-note{margin:8px 0 0; font-size:11px; font-weight:500; line-height:1.5; color:var(--muted); word-break:keep-all;}
+.pr-actions{display:flex; gap:8px; justify-content:flex-end; margin-top:10px; flex-wrap:wrap;}
+.pr-actions .btn{min-height:42px;}
+.pr-actions .btn.primary{width:auto; margin-top:0; min-height:42px; font-size:13.5px; padding:0 16px; background:var(--dark); box-shadow:none;}
 .foot{margin:16px 0 0; text-align:center; font-family:var(--mono); font-size:9.5px; font-weight:600; letter-spacing:.14em; color:var(--faint); text-transform:uppercase;}
 .toast{position:fixed; left:50%; bottom:calc(22px + env(safe-area-inset-bottom)); transform:translateX(-50%) translateY(12px); z-index:999;
   padding:10px 16px; border-radius:12px; background:var(--dark); color:#fff; font-size:13px; font-weight:700; opacity:0; pointer-events:none;
@@ -356,7 +374,6 @@ button,textarea,input{font:inherit; color:inherit;}
   .res-actions{grid-template-columns:auto auto 1fr; justify-content:start;}
   .res-actions #copyBtn{grid-column:auto; min-width:190px;}
   .res-actions .spacer{display:block;}
-  .plan-grid{grid-template-columns:repeat(3, 1fr);}
   .rep-score{grid-template-columns:130px 1fr;}
 }
 @media (max-width:380px){
@@ -374,7 +391,7 @@ button,textarea,input{font:inherit; color:inherit;}
   body{-webkit-print-color-adjust:exact !important; print-color-adjust:exact !important;}
   body > *:not(.wrap){display:none !important;}
   .wrap{max-width:none !important; width:auto !important; padding:0 !important; margin:0 !important;}
-  #screenInput, .tabs, .res-tools, .res-actions, .upsell, .plans, .foot, .toast, .topbar, .hero, .toast{display:none !important;}
+  #screenInput, .tabs, .res-tools, .res-actions, .upsell, .pricing, .foot, .toast, .topbar, .hero, .toast{display:none !important;}
   .res-head{padding:0 0 4mm !important;}
   .res-head h1{font-size:17pt !important;}
   .sheet{display:none !important; margin:0 !important; padding:0 !important; border:0 !important; border-radius:0 !important; box-shadow:none !important; background:#fff !important;}
@@ -567,25 +584,53 @@ button,textarea,input{font:inherit; color:inherit;}
     </div>
     <p class="upsell">AI 첨삭 · 아나운서 직접 첨삭은 <b>강의에서 이어집니다</b>.</p>
 
-    <section class="plans" id="plans" aria-label="이은스피치랩 첨삭 서비스">
-      <h2 class="plans-t">이은스피치랩 · 첨삭 서비스</h2>
-      <ol class="plan-grid">
-        <li class="plan">
-          <span class="plan-k">BASIC</span>
-          <h3>무료 체험</h3>
-          <p><b>핵심 6규칙</b> — 끊어 읽기 · 호흡 · 강조 · 구어체 대체어 · 숫자 읽기 · 긴 문장 나누기. 3회 체험 뒤에는 강사 코드나 라이선스 키로 이어집니다.</p>
-        </li>
-        <li class="plan plan-prem">
-          <span class="plan-k">PREMIUM</span>
-          <h3>프리미엄 첨삭</h3>
-          <p><b>미디어 스피치 8대 심화 기준</b> — 큐시트 분리 · 구어체 축약 · 표준발음 · 장단음 · 어휘 순화 · 경어법 · OBC·여음 리포트 · 공적 말하기 리스크. 이은스피치랩 강의 수강 · 강사 라이선스와 함께 씁니다.</p>
-        </li>
-        <li class="plan">
-          <span class="plan-k">1:1</span>
-          <h3>1:1 직접 첨삭</h3>
-          <p>이은스피치랩 현직 방송인 코칭 — <a href="https://www.eeunspeechlab.com/inc_html/index.html" target="_blank" rel="noopener">홈페이지</a> · <a href="mailto:contact@eeunspeechlab.com">contact@eeunspeechlab.com</a> · <a href="tel:027205805">02-720-5805</a></p>
-        </li>
-      </ol>
+    <section class="pricing" id="plans" aria-labelledby="pricingTitle">
+      <div class="pricing-head">
+        <p class="pricing-kicker">대본 첨삭 이용 안내</p>
+        <h2 id="pricingTitle">필요한 만큼만 골라 쓰세요</h2>
+        <p class="pricing-sub">부가세 별도 · 아래 금액은 안내용 예시</p>
+      </div>
+      <div class="pricing-body" id="pricingBody">
+        <div class="price-list" role="radiogroup" aria-label="대본 첨삭 이용 옵션">
+          <label class="price-row on" data-plan="free">
+            <input type="radio" name="planSel" class="sr-only" value="free" checked />
+            <span class="pr-dot" aria-hidden="true"></span>
+            <span class="pr-body"><b>무료 체험</b><span>기본 6규칙 · 3회 체험</span></span>
+            <span class="pr-price"><b class="pr-free">무료</b></span>
+          </label>
+          <label class="price-row" data-plan="preview">
+            <input type="radio" name="planSel" class="sr-only" value="preview" />
+            <span class="pr-dot" aria-hidden="true"></span>
+            <span class="pr-body"><b>미리 해보기</b><span>프리미엄 기능 맛보기 · 예시 원고</span></span>
+            <span class="pr-price"><b class="pr-free">무료</b></span>
+          </label>
+          <label class="price-row" data-plan="basic">
+            <input type="radio" name="planSel" class="sr-only" value="basic" />
+            <span class="pr-dot" aria-hidden="true"></span>
+            <span class="pr-body"><b>베이직</b><span>기본 6규칙 · 전체 대본</span></span>
+            <span class="pr-price"><s class="pr-was">정가 40,000원</s><b class="pr-now">런칭가 협의</b><em class="pr-off">런칭 특가(예시)</em></span>
+          </label>
+          <label class="price-row" data-plan="premium">
+            <input type="radio" name="planSel" class="sr-only" value="premium" />
+            <span class="pr-dot" aria-hidden="true"></span>
+            <span class="pr-body"><b>프리미엄</b><span>기본 6 + 미디어 스피치 8대 기준 + 리포트 · 강사/기관 1년 라이선스</span></span>
+            <span class="pr-price"><b class="pr-now">가격 확정 전 · 협의</b></span>
+          </label>
+          <label class="price-row" data-plan="direct">
+            <input type="radio" name="planSel" class="sr-only" value="direct" />
+            <span class="pr-dot" aria-hidden="true"></span>
+            <span class="pr-body"><b>1:1 직접 첨삭</b><span>김진숙·박진우 원장 직접 코칭 · 이은스피치랩 연결</span></span>
+            <span class="pr-price"><b class="pr-now">문의</b></span>
+          </label>
+        </div>
+        <div class="pr-summary" id="planSummary" role="status" aria-live="polite"></div>
+        <p class="pr-note">※ 위 금액은 런칭 안내용 예시이며, 실제 판매가는 확정 후 반영됩니다.</p>
+        <p class="pr-note">부가세 별도 · 실제 결제 기능은 준비 중이며, 현재는 문의로 발급해 드립니다.</p>
+      </div>
+      <div class="pr-actions">
+        <button type="button" class="btn ghost small" id="pricingToggle" aria-expanded="true" aria-controls="pricingBody">접기</button>
+        <a class="btn primary pr-ask" href="https://www.eeunspeechlab.com/inc_html/index.html" target="_blank" rel="noopener">이은스피치랩 문의하기</a>
+      </div>
     </section>
 
     <p class="foot">eeunspeechLab · 이은스피치랩 · Speak for Tomorrow · No server · No upload</p>
@@ -2815,6 +2860,26 @@ button,textarea,input{font:inherit; color:inherit;}
     renderResult(res);
   }
 
+  /* ---------- 이용 안내(라디오 리스트) — 선택 시 하단 요약만 바뀐다. 결제 없음 ---------- */
+  function planSummaryHtml(v) {
+    if (v === 'preview') return '<b>미리 해보기</b> — 프리미엄 기능 맛보기(무료). 위에서 「프리미엄 첨삭」을 고르고 「예시 원고」로 첨삭해 보세요. <button type="button" class="pr-link" id="previewRun">예시 원고로 미리 보기</button>';
+    if (v === 'basic') return '<b>베이직</b> — 기본 6규칙으로 전체 대본을 첨삭합니다. 정가 40,000원(예시) → <b>런칭가 협의</b> · 런칭 특가(예시). 가격 확정 전이며, 문의로 발급해 드립니다.';
+    if (v === 'premium') return '<b>프리미엄</b> — 기본 6규칙 + 미디어 스피치 8대 심화 기준 + 리포트, 강사/기관 1년 라이선스. 가격 확정 전 · 협의(문의로 발급).';
+    if (v === 'direct') return '<b>1:1 직접 첨삭</b> — 김진숙·박진우 원장이 직접 코칭합니다. 이은스피치랩 <a href="https://www.eeunspeechlab.com/inc_html/index.html" target="_blank" rel="noopener">홈페이지</a> · <a href="mailto:contact@eeunspeechlab.com">contact@eeunspeechlab.com</a> · <a href="tel:027205805">02-720-5805</a>';
+    return '<b>무료 체험</b> — 기본 6규칙으로 끊어 읽기·호흡·강조·대체어·숫자·긴 문장까지, 3회까지 무료. 위의 「기본 첨삭」이 이 옵션입니다.';
+  }
+  function selectPlan(value) {
+    var rows = document.querySelectorAll('.price-row');
+    for (var i = 0; i < rows.length; i++) {
+      var on = rows[i].getAttribute('data-plan') === value;
+      rows[i].classList.toggle('on', on);
+      var inp = rows[i].querySelector('input');
+      if (inp) inp.checked = on;
+    }
+    var sm = $('planSummary');
+    if (sm) sm.innerHTML = planSummaryHtml(value);
+  }
+
   function copyText(text, okMsg) {
     var done = function () { toast(okMsg); var cb = $('copyBtn'); if (cb) { cb.classList.add('done'); cb.textContent = '복사됨'; setTimeout(function () { switchTab(state.tab); }, 1400); } };
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -2898,9 +2963,33 @@ button,textarea,input{font:inherit; color:inherit;}
       $('screenInput').hidden = false;
       try { window.scrollTo(0, 0); $('srcText').focus(); } catch (e) {}
     });
+    var pRadios = document.querySelectorAll('input[name="planSel"]');
+    for (var pr = 0; pr < pRadios.length; pr++) {
+      pRadios[pr].addEventListener('change', function () { if (this.checked) selectPlan(this.value); });
+    }
+    var pt = $('pricingToggle');
+    if (pt) pt.addEventListener('click', function () {
+      var body = $('pricingBody');
+      if (!body) return;
+      var open = body.hidden;
+      body.hidden = !open;
+      this.textContent = open ? '접기' : '펼치기';
+      this.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    var ps = $('planSummary');
+    if (ps) ps.addEventListener('click', function (e) {
+      var t = e.target;
+      if (t && t.id === 'previewRun') {
+        setOption(true);
+        loadTextIntoInput(SAMPLE, '가공 예시 원고입니다. 프리미엄 첨삭을 먼저 맛보고 있어요.');
+        updateCount();
+        doAnalyze();
+      }
+    });
     updateCount();
     setOption(false);
     setMode('news');
+    selectPlan('free');
     switchTab('edit');
   }
 
