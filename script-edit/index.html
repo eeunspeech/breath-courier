@@ -82,6 +82,34 @@ button,textarea,input{font:inherit; color:inherit;}
 .slogan{margin:4px 0 0; font-size:12px; font-weight:600; color:var(--muted); letter-spacing:-.005em; word-break:keep-all;}
 .slogan::before{content:"— "; color:var(--rust);}
 
+/* ---------- Muse 포맷 · 다크 히어로 (이은스피치랩 팔레트) ---------- */
+.hero-dark{position:relative; width:100vw; margin-left:calc(50% - 50vw); margin-right:calc(50% - 50vw); background:var(--dark); color:#fff; border-bottom:2px solid var(--brand); padding:16px 0 20px;}
+.hero-in{max-width:var(--maxw); margin:0 auto; padding:0 16px;}
+.hero-brand{display:inline-flex; align-items:center; gap:8px; font-size:12px; font-weight:800; letter-spacing:.02em; color:#E9A18C;}
+.hero-logo{width:22px; height:22px; color:#fff; flex:0 0 auto;}
+.hero-h1{margin:10px 0 0; font-size:clamp(30px, 8.6vw, 44px); font-weight:800; line-height:1.16; letter-spacing:-.04em; color:#fff; word-break:keep-all;}
+.hero-h1 em{font-style:normal; color:#F2A78F;}
+.hero-dark .hero-sub{margin:10px 0 0; font-size:13.5px; font-weight:500; line-height:1.62; color:#D8CFC9; letter-spacing:-.01em; word-break:keep-all;}
+.hero-dark .hero-sub b{color:#F2A78F;}
+.hero-slogan{margin:6px 0 0; font-size:11.5px; font-weight:600; color:#A79C95; letter-spacing:-.005em; word-break:keep-all;}
+.hero-slogan::before{content:"— "; color:var(--brand);}
+.hero-cards{display:grid; grid-template-columns:1fr; gap:8px; margin-top:14px;}
+.hero-card{border-radius:12px; padding:11px 13px;}
+.hero-card.raw{background:#2A2522; border:1px solid rgba(255,255,255,.10); color:#CFC6BF;}
+.hero-card.edit{background:#FBF3F0; border:1px solid var(--hi-line); color:var(--ink);}
+.hc-k{display:block; font-family:var(--mono); font-size:9px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:#A79C95; margin-bottom:4px;}
+.hero-card.edit .hc-k{color:var(--brand);}
+.hero-card p{margin:0; font-size:12.5px; line-height:1.68; font-weight:500; word-break:keep-all;}
+.hero-card.edit p{font-weight:600;}
+.hero-card.edit strong{font-weight:800; color:var(--hi); background:linear-gradient(transparent 58%, var(--hi-bg) 58%); border-bottom:1.5px solid var(--brand); padding:0 1px;}
+.hero-card .hcut{font-family:var(--mono); font-weight:800; color:var(--brand); margin:0 .06em; white-space:nowrap;}
+.hero-steps{display:flex; flex-wrap:wrap; gap:6px 14px; list-style:none; margin:14px 0 0; padding:0;}
+.hero-steps li{display:inline-flex; align-items:center; gap:6px; font-size:11.5px; font-weight:700; color:#E6DCD5; letter-spacing:-.01em; white-space:nowrap;}
+.hero-steps b{display:inline-flex; align-items:center; justify-content:center; width:18px; height:18px; border-radius:50%; background:var(--brand); color:#fff; font-family:var(--mono); font-size:10px; font-weight:800;}
+.sec-head{margin:16px 2px 10px;}
+.sec-title{margin:0; font-size:20px; font-weight:800; letter-spacing:-.03em; color:var(--ink); word-break:keep-all;}
+.sec-sub{margin:4px 0 0; font-size:12px; font-weight:600; color:var(--muted); letter-spacing:-.01em; word-break:keep-all;}
+
 /* option segment */
 .opt-seg{display:grid; grid-template-columns:1fr 1fr; gap:4px; padding:4px; border-radius:14px; border:1px solid var(--line); background:var(--paper); box-shadow:0 6px 18px -16px rgba(29,26,24,.35);}
 .seg-btn{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; min-height:48px; padding:4px 6px; border:0; border-radius:10px; background:transparent; cursor:pointer; color:var(--muted); transition:background .2s, color .2s, box-shadow .2s;}
@@ -94,8 +122,11 @@ button,textarea,input{font:inherit; color:inherit;}
 
 /* mode chips */
 .mode-row{display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 0;}
-.mode-chip{display:inline-flex; align-items:center; min-height:34px; padding:0 12px; border-radius:999px; border:1px solid var(--line-2); background:var(--paper); color:var(--body); font-size:12.5px; font-weight:700; letter-spacing:-.01em; cursor:pointer; white-space:nowrap; transition:border-color .2s, background .2s, color .2s;}
+.mode-chip{display:inline-flex; align-items:baseline; gap:5px; min-height:36px; padding:0 12px; border-radius:999px; border:1px solid var(--line-2); background:var(--paper); color:var(--body); font-size:12.5px; font-weight:700; letter-spacing:-.01em; cursor:pointer; white-space:nowrap; transition:border-color .2s, background .2s, color .2s;}
+.mode-chip b{font-weight:800; font-size:12.5px; color:inherit;}
+.mode-chip span{font-size:10.5px; font-weight:600; color:var(--muted); letter-spacing:-.01em;}
 .mode-chip[aria-checked="true"]{border-color:var(--brand); background:var(--wash); color:var(--hi); box-shadow:inset 0 0 0 1px var(--brand);}
+.mode-chip[aria-checked="true"] span{color:var(--brand-2);}
 .mode-tip{margin:6px 0 0; font-size:11.5px; font-weight:600; line-height:1.45; color:var(--muted); letter-spacing:-.01em; word-break:keep-all;}
 .mode-tip b{color:var(--brand-2); font-weight:800;}
 
@@ -401,7 +432,7 @@ button,textarea,input{font:inherit; color:inherit;}
 .plan-contact a{color:var(--brand-2); font-weight:700; text-decoration:none; white-space:nowrap;}
 .plans-foot{margin:12px 0 0; font-size:11.5px; font-weight:500; line-height:1.55; color:var(--muted); word-break:keep-all;}
 .plans-act{margin-top:10px;}
-.foot{margin:16px 0 0; text-align:center; font-family:var(--mono); font-size:9.5px; font-weight:600; letter-spacing:.14em; color:var(--faint); text-transform:uppercase;}
+.foot{margin:18px 0 0; padding:14px 4px 0; border-top:1px solid var(--line); text-align:center; font-family:var(--font); font-size:11px; font-weight:600; letter-spacing:-.01em; line-height:1.65; color:var(--muted); word-break:keep-all;}
 .toast{position:fixed; left:50%; bottom:calc(22px + env(safe-area-inset-bottom)); transform:translateX(-50%) translateY(12px); z-index:999;
   padding:10px 16px; border-radius:12px; background:var(--dark); color:#fff; font-size:13px; font-weight:700; opacity:0; pointer-events:none;
   transition:opacity .2s, transform .2s; box-shadow:0 16px 34px -14px rgba(0,0,0,.55); white-space:nowrap;}
@@ -411,6 +442,9 @@ button,textarea,input{font:inherit; color:inherit;}
 @media (min-width:760px){
   .wrap{padding:0 24px;}
   .hero{padding:22px 2px 14px;}
+  .hero-dark{padding:30px 0 28px;}
+  .hero-cards{grid-template-columns:1fr 1fr; gap:12px;}
+  .hero-card p{font-size:13.5px;}
   .input-card{padding:12px 16px 8px;}
   #srcText{font-size:17px;}
   .sheet{padding:26px 30px 30px; margin-top:10px;}
@@ -482,11 +516,39 @@ button,textarea,input{font:inherit; color:inherit;}
 
   <!-- ============ SCREEN 1 · INPUT ============ -->
   <section class="screen" id="screenInput" aria-labelledby="pageTitle">
-    <div class="hero">
-      <div class="eyebrow">19 · Script Edit · 아나운서 대본 첨삭</div>
-      <h1 id="pageTitle">아나운서 대본 첨삭</h1>
-      <p class="hero-sub">AI가 쓴 원고를, <b>25년차 아나운서</b>가 읽는 대본으로.</p>
-      <p class="slogan">성과로 이어지는 말, 25년차 아나운서의 기준</p>
+    <section class="hero-dark" id="heroDark" aria-labelledby="pageTitle">
+      <div class="hero-in">
+        <div class="hero-brand">
+          <svg class="hero-logo" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <path d="M9 6.5h22c2.8 0 5 2.2 5 5v12.5c0 2.8-2.2 5-5 5H22.6L15.5 35v-6H9c-2.8 0-5-2.2-5-5V11.5c0-2.8 2.2-5 5-5Z" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"/>
+            <path d="M12 14h16M12 19.5h11" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>
+          </svg>
+          <span>이은스피치랩</span>
+        </div>
+        <h1 id="pageTitle" class="hero-h1">AI는 <em>기본기</em> 있는 사람이<br>잘 쓴다.</h1>
+        <p class="hero-sub">아나운서 25년·스피치 코치 박진우의 기준으로,<br>AI 원고를 말하기 좋은 대본으로 바꿔 드립니다.</p>
+        <p class="hero-slogan">성과로 이어지는 말, 25년차 아나운서의 기준</p>
+        <div class="hero-cards">
+          <div class="hero-card raw">
+            <span class="hc-k">원문</span>
+            <p>본 행사는 지역 경제 활성화를 도모하기 위하여 마련되었으며, 총 300여 명의 시민이 참석할 것으로 예상됩니다.</p>
+          </div>
+          <div class="hero-card edit">
+            <span class="hc-k">첨삭 대본 예시</span>
+            <p>이번 행사는 <span class="hcut">/</span> <strong>지역 경제</strong>를 살리기 위해 <span class="hcut">/</span> 마련했습니다. <span class="hcut">//</span> 모두 <strong>300명</strong>의 시민이 <span class="hcut">/</span> 참석할 것으로 보입니다.</p>
+          </div>
+        </div>
+        <ol class="hero-steps">
+          <li><b>1</b> 원고 올리기</li>
+          <li><b>2</b> 끊어읽기·강조·어조 첨삭 받기</li>
+          <li><b>3</b> 낭독 대본으로 바로 읽기</li>
+        </ol>
+      </div>
+    </section>
+
+    <div class="sec-head">
+      <h2 class="sec-title">원고를 올려 주세요</h2>
+      <p class="sec-sub">.txt · .md · .docx · .hwp · .hwpx를 브라우저 안에서 바로 읽습니다</p>
     </div>
 
     <div class="opt-seg" role="radiogroup" aria-label="첨삭 옵션">
@@ -501,10 +563,10 @@ button,textarea,input{font:inherit; color:inherit;}
     <p class="opt-note" id="optNote"><b>Essential</b> 원고의 호흡·끊어 읽기·구어체 정리 · <span class="exec">Executive</span> 문맥과 전달 목적을 살리는 실전 아나운서 첨삭지 — 전달 코칭 메모 · 악보형 어조 그래프 · 감정어·내레이션 연출 · 8대 심화 기준</p>
 
     <div class="mode-row" role="radiogroup" aria-label="상황 모드">
-      <button type="button" class="mode-chip" data-mode="news" role="radio" aria-checked="true">뉴스·발표</button>
-      <button type="button" class="mode-chip" data-mode="lecture" role="radio" aria-checked="false">강의·설명</button>
-      <button type="button" class="mode-chip" data-mode="mc" role="radio" aria-checked="false">행사 사회</button>
-      <button type="button" class="mode-chip" data-mode="youtube" role="radio" aria-checked="false">유튜브·쇼츠</button>
+      <button type="button" class="mode-chip" data-mode="news" role="radio" aria-checked="true"><b>뉴스·발표</b><span>단정하고 신뢰감 있게</span></button>
+      <button type="button" class="mode-chip" data-mode="lecture" role="radio" aria-checked="false"><b>강의·설명</b><span>청중에게 말 걸듯이</span></button>
+      <button type="button" class="mode-chip" data-mode="youtube" role="radio" aria-checked="false"><b>유튜브·쇼츠</b><span>짧고 강한 내레이션</span></button>
+      <button type="button" class="mode-chip" data-mode="mc" role="radio" aria-checked="false"><b>행사 사회</b><span>정중하고 또박또박</span></button>
     </div>
     <p class="mode-tip" id="modeTip"><b>뉴스·발표</b> — 7어절 안에서 끊고, 18어절이 넘으면 (숨). 분당 300자 안팎으로 또박또박.</p>
 
@@ -569,6 +631,7 @@ button,textarea,input{font:inherit; color:inherit;}
       </ul>
       <p class="rules-files">파일은 .txt · .md · .docx · .hwp · .hwpx를 브라우저 안에서만 읽습니다 — 한글(hwp · hwpx) 원고도 이 기기 밖으로 나가지 않아요.</p>
     </details>
+    <p class="foot">이은스피치랩 · 아나운서 25년 · 스피치/보이스 코치 박진우. AI는 기본기 있는 사람이 잘 쓴다 — 그 기본기를 대본에서부터 잡아드립니다.</p>
   </section>
 
   <!-- ============ SCREEN 2 · RESULT ============ -->
@@ -698,7 +761,7 @@ button,textarea,input{font:inherit; color:inherit;}
       <div class="plans-act"><a class="btn ghost small" href="https://www.eeunspeechlab.com/inc_html/index.html" target="_blank" rel="noopener">이은스피치랩 상담 · 문의</a></div>
     </section>
 
-    <p class="foot">eeunspeechLab · 이은스피치랩 · Speak for Tomorrow · No server · No upload</p>
+    <p class="foot">이은스피치랩 · 아나운서 25년 · 스피치/보이스 코치 박진우. AI는 기본기 있는 사람이 잘 쓴다 — 그 기본기를 대본에서부터 잡아드립니다.</p>
   </section>
 
 </main>
