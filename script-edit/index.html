@@ -202,6 +202,7 @@ button,textarea,input{font:inherit; color:inherit;}
 .legend .k.rust{color:var(--rust);}
 .legend .sw-em{font-weight:800; color:var(--hi); background:linear-gradient(transparent 58%, var(--hi-bg) 58%); border-bottom:1.5px solid var(--brand); padding:0 2px;}
 .legend .sw-rep{color:var(--hi); font-weight:700; text-decoration:underline; text-decoration-style:dotted; text-underline-offset:3px;}
+.legend .sw-nar{font-size:10px; font-weight:800; color:#5C534E; background:#F1EBE7; border:1px solid #DDD3CC; border-radius:5px; padding:0 4px;}
 .legend .sw-ph{font-size:10.5px; font-weight:700; color:var(--brand-2); background:var(--wash); border:1px solid var(--hi-line); border-radius:5px; padding:0 4px;}
 
 .manuscript{margin:0; font-family:var(--font); font-weight:500; font-size:18px; line-height:2.02; letter-spacing:-.01em; color:var(--ink); word-break:keep-all; overflow-wrap:anywhere;}
@@ -222,6 +223,46 @@ button,textarea,input{font:inherit; color:inherit;}
 .ms-ph.surname{color:var(--warn); background:var(--warn-bg); border-color:var(--warn-line);}
 .ms-warn{text-decoration:underline wavy rgba(194,74,48,.55); text-decoration-thickness:1px; text-underline-offset:4px;}
 .ms-warnb{display:inline-block; font-size:.48em; font-weight:800; color:#fff; background:var(--brand); border-radius:4px; padding:1px 4px; margin-left:2px; vertical-align:middle; letter-spacing:0; line-height:1.3;}
+.nar-badge{display:inline-block; font-family:var(--font); font-size:.5em; font-weight:800; color:#5C534E; background:#F1EBE7; border:1px solid #DDD3CC; border-radius:5px; padding:0 4px; margin-left:2px; vertical-align:middle; white-space:nowrap; letter-spacing:-.01em; line-height:1.4;}
+.ms-gloss{font-family:var(--font); font-size:.58em; font-weight:600; color:var(--muted); margin-left:2px; letter-spacing:-.02em; white-space:nowrap; vertical-align:middle;}
+.readtext .ms-gloss{display:none;}
+
+/* 강조 3종 — 강하게(강) · 천천히(느림) · 약하게(약) */
+.ms-emv{font-weight:800; padding:0 1px; border-radius:2px; box-decoration-break:clone; -webkit-box-decoration-break:clone;}
+.ms-emv.slow{color:var(--dark); border-bottom:3px double var(--dark);}
+.ms-emv.weak{color:#5C534E; font-weight:700; border-bottom:1.5px solid #B9ACA5; background:linear-gradient(transparent 72%, rgba(122,111,105,.12) 72%);}
+.emb{display:inline-block; font-family:var(--font); font-size:.42em; font-weight:800; line-height:1.25; letter-spacing:0; vertical-align:middle; margin-left:2px; padding:1px 4px; border-radius:4px; white-space:nowrap; transform:translateY(-.32em);}
+.emb-strong{background:var(--brand); color:#fff;}
+.emb-slow{background:var(--dark); color:#fff;}
+.emb-weak{background:#EDE5E1; color:#5C534E;}
+.legend .lg{font-size:10px; font-weight:800; padding:0 5px; border-radius:5px; line-height:1.5;}
+.legend .lg-strong{background:var(--brand); color:#fff;}
+.legend .lg-slow{background:var(--dark); color:#fff;}
+.legend .lg-weak{background:#EDE5E1; color:#5C534E;}
+
+/* 기본 세팅 · 마무리 호흡 배너 */
+.setup-banner{margin:2px 0 12px; padding:9px 12px; border-left:3px solid var(--brand); border-radius:0 11px 11px 0; background:#FBF3F0;}
+.setup-banner p{margin:0; display:block; font-size:12.5px; font-weight:600; line-height:1.55; color:var(--body); word-break:keep-all;}
+.setup-banner p + p{margin-top:4px;}
+.setup-banner b{display:inline; margin-right:6px; font-size:11.5px; font-weight:800; letter-spacing:.03em; color:var(--brand-2); white-space:nowrap;}
+
+/* 어조 그래프 (Intonation Curve) */
+.tone-card{margin:0 0 1.05em; padding:8px 10px 8px; border:1px solid var(--line); border-radius:12px; background:#FDFAF8;}
+.manuscript p.ms-sent{margin-bottom:.35em;}
+#panelEdit:not(.show-tone) .tone-card{display:none;}
+#panelEdit:not(.show-tone) p.ms-sent{margin-bottom:1.05em;}
+.tone-head{display:flex; align-items:center; gap:6px; margin:0 0 2px;}
+.tone-t{font-family:var(--mono); font-size:8.5px; font-weight:700; letter-spacing:.14em; color:var(--brand); text-transform:uppercase;}
+.tone-n{font-family:var(--mono); font-size:9px; font-weight:700; color:var(--faint);}
+.tone-first{margin-left:auto; font-size:9.5px; font-weight:800; color:var(--hi); background:var(--hi-bg); border:1px solid var(--hi-line); border-radius:999px; padding:1px 7px; white-space:nowrap;}
+.tone-curve{display:block; width:100%; height:auto; max-height:112px;}
+.tone-labels{display:flex; justify-content:space-between; gap:6px; margin-top:1px;}
+.tl{min-width:0; flex:0 1 auto; font-size:10.5px; font-weight:700; color:var(--body); line-height:1.3; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.tl i{display:block; font-style:normal; font-size:8.5px; font-weight:700; color:var(--faint); letter-spacing:.02em;}
+.tl.mid{text-align:center; color:var(--hi);}
+.tl.end{text-align:right;}
+.res-tools{flex-wrap:wrap;}
+.res-tools .why-toggle{white-space:nowrap;}
 
 /* why block */
 .why-block{margin:-.35em 0 1.1em; padding:8px 11px 8px 12px; border-left:2px solid var(--brand); border-radius:0 10px 10px 0; background:var(--wash);}
@@ -230,6 +271,12 @@ button,textarea,input{font:inherit; color:inherit;}
 .why-block ul{margin:4px 0 0; padding:0; list-style:none; display:grid; gap:2px;}
 .why-block li{position:relative; padding-left:9px; font-size:12.5px; font-weight:500; line-height:1.55; color:var(--body); word-break:keep-all;}
 .why-block li::before{content:"·"; position:absolute; left:0; top:0; color:var(--brand); font-weight:800;}
+.why-block .coach{margin-top:8px; padding-top:7px; border-top:1px dashed var(--hi-line);}
+.why-block .coach-t{display:block; font-family:var(--mono); font-size:9px; font-weight:700; letter-spacing:.14em; color:var(--brand-2); text-transform:uppercase;}
+.why-block .coach li{font-weight:700; color:var(--ink);}
+.opt-note{margin:6px 2px 0; font-size:11px; font-weight:600; line-height:1.5; color:var(--muted); letter-spacing:-.01em; word-break:keep-all;}
+.opt-note b{color:var(--ink); font-weight:800;}
+.opt-note .exec{color:var(--brand-2); font-weight:800;}
 
 /* read (teleprompter) panel */
 .read-tools{display:flex; align-items:center; gap:8px;}
@@ -411,6 +458,9 @@ button,textarea,input{font:inherit; color:inherit;}
   .ms-cut{font-size:.82em !important;}
   .diff-row{break-inside:avoid; background:#fff !important;}
   .rep-card{break-inside:avoid;}
+  .setup-banner{break-inside:avoid; background:#FBF3F0 !important;}
+  .tone-card{break-inside:avoid; background:#fff !important; border-color:#C9BFA8 !important; padding:2mm 3mm;}
+  .tone-curve{max-height:26mm;}
 }
 </style>
 </head>
@@ -448,6 +498,8 @@ button,textarea,input{font:inherit; color:inherit;}
       </button>
     </div>
 
+    <p class="opt-note" id="optNote"><b>Essential</b> 원고의 호흡·끊어 읽기·구어체 정리 · <span class="exec">Executive</span> 문맥과 전달 목적을 살리는 실전 아나운서 첨삭지 — 전달 코칭 메모 · 악보형 어조 그래프 · 감정어·내레이션 연출 · 8대 심화 기준</p>
+
     <div class="mode-row" role="radiogroup" aria-label="상황 모드">
       <button type="button" class="mode-chip" data-mode="news" role="radio" aria-checked="true">뉴스·발표</button>
       <button type="button" class="mode-chip" data-mode="lecture" role="radio" aria-checked="false">강의·설명</button>
@@ -473,7 +525,7 @@ button,textarea,input{font:inherit; color:inherit;}
         </div>
       </div>
       <label class="dict-switch" for="dictToggle">
-        <span class="dict-text"><b>대체어 자동 치환</b><span class="dict-hint">따라서→그래서, 금일→오늘처럼 말하기 좋은 말로</span></span>
+        <span class="dict-text"><b>대체어 자동 치환</b><span class="dict-hint">따라서→그래서, 금일→오늘처럼 내레이션하기 좋은 말로</span></span>
         <input type="checkbox" id="dictToggle" class="sr-only" checked />
         <span class="dict-track" aria-hidden="true"><span class="dict-knob"></span></span>
       </label>
@@ -496,8 +548,11 @@ button,textarea,input{font:inherit; color:inherit;}
       <ul class="rules-list">
         <li><b>끊어 읽기</b><span>짧게 쉬는 자리에 <i>/</i>, 문장 끝·긴 호흡에 <i>//</i> — 한 덩어리 7어절을 넘지 않게</span></li>
         <li><b>호흡</b><span>18어절을 넘는 긴 문장과 문장부호 없이 이어진 접속사 앞에 <i>(숨)</i></span></li>
-        <li><b>강조</b><span>숫자·핵심어·반전어(그런데·하지만) 뒤 주장부에 밑줄 — 문장당 최대 2곳</span></li>
-        <li><b>대체어</b><span>문어체·한자어·번역투 38가지를 말하기 편한 말로 (따라서→그래서, 금일→오늘 …) — 위의 「대체어 자동 치환」을 끄면 빼고 첨삭</span></li>
+        <li><b>강조</b><span>세 가지 기법 — <i>강</i>(강하게: 숫자·핵심어·반전어 뒤 주장부) · <i>느림</i>(천천히: 고유명사·기관명·인명+직함) · <i>약</i>(약하게: 당부·감사로 닫는 여운). 중요한 맥락(하지만·그런데·결론은·중요한 것은·핵심은·무엇보다·특히·정리하면·다시 말해·사실은·바로) 앞에는 짧은 쉼 <i>/</i>를 넣고 뒤 핵심 어절을 강조 — 문장당 최대 3곳</span></li>
+        <li><b>대체어</b><span>문어체·한자어·번역투 44가지를 내레이션에 편한 말로 (따라서→그래서, 금일→오늘, ~하도록 하겠습니다→~하겠습니다, 및→과·와, 취식하다→먹다, 인지하다→알다, 상이하다→다르다, 명기하다→적어 두다, 하는 바입니다→합니다 …) — 위의 「대체어 자동 치환」을 끄면 빼고 첨삭</span></li>
+        <li><b>어조 그래프</b><span>악보처럼 오선 위에 — 첫 어절 강세 → 크레센도로 서서히 상승 → 정점(강·느림·약) → 데크레센도로 하강 → 마지막 음절 호흡 유지(입모양 고정) 곡선으로 내레이션 리듬을 잡아 줍니다</span></li>
+        <li><b>내레이션</b><span>‘말하기’가 아니라 ‘내레이션’입니다 — 감정어는 지우지 않고 그대로 살린 채 [감정 실어]·[톤 낮춰]·[미소 띠며]·[힘 빼고] 배지로 호흡과 감정 전달을 얹습니다</span></li>
+        <li><b>기본 세팅</b><span>입꼬리를 올리고 윗니가 6개 이상 보이게 한 뒤 시작 · 매 마지막 음절의 호흡이 다 나갈 때까지 입모양 유지</span></li>
         <li><b>숫자 읽기</b><span>2.3%→이 점 삼 퍼센트, 1,400명→천사백 명처럼 괄호로 낭독 힌트 병기</span></li>
         <li><b>긴 문장</b><span>20어절을 넘고 접속사로 이어진 문장은 아나운서 대본처럼 둘로 나누기</span></li>
       </ul>
@@ -533,17 +588,25 @@ button,textarea,input{font:inherit; color:inherit;}
         <button type="button" class="tab" id="tabReport" role="tab" aria-selected="false" aria-controls="panelReport" data-tab="report" tabindex="-1">리포트</button>
       </div>
       <div class="res-tools">
+        <button type="button" class="why-toggle tone-toggle" id="toneToggle" aria-pressed="true"><span class="wt-dot tone-dot" aria-hidden="true"></span>어조 그래프 보기</button>
         <button type="button" class="why-toggle" id="whyToggle" aria-pressed="false"><span class="wt-dot" aria-hidden="true"></span>첨삭 이유 보기</button>
       </div>
     </div>
 
     <article class="sheet" id="panelEdit" role="tabpanel" aria-labelledby="tabEdit">
       <div class="print-head">아나운서 대본 첨삭 · 첨삭본 — 이은스피치랩</div>
+      <div class="setup-banner" id="setupEdit">
+        <p><b>기본 세팅</b><span>입꼬리를 올리고 윗니가 6개 이상 보이게 한 뒤 시작하세요.</span></p>
+        <p><b>마무리 호흡</b><span>매 마지막 음절의 호흡이 다 나갈 때까지 입모양을 유지하세요.</span></p>
+      </div>
       <div class="legend" aria-hidden="true">
         <span><b class="k">/</b> 짧게 끊기</span>
         <span><b class="k rust">//</b> 문장 끝·긴 호흡</span>
         <span><b class="k">(숨)</b> 길게 쉬기</span>
-        <span><span class="sw-em">강조</span></span>
+        <span><b class="lg lg-strong">강</b> 강하게</span>
+        <span><b class="lg lg-slow">느림</b> 천천히</span>
+        <span><b class="lg lg-weak">약</b> 약하게</span>
+        <span><span class="sw-nar">[감정 실어]</span> 내레이션 연출</span>
         <span><span class="sw-rep">고친 말</span></span>
         <span>〈괄호〉 숫자 읽기 힌트</span>
         <span><span class="sw-ph">[ ]</span> 발음·장단음 힌트</span>
@@ -553,6 +616,10 @@ button,textarea,input{font:inherit; color:inherit;}
 
     <article class="sheet" id="panelRead" role="tabpanel" aria-labelledby="tabRead" hidden>
       <div class="print-head">아나운서 대본 첨삭 · 낭독 대본 — 이은스피치랩</div>
+      <div class="setup-banner" id="setupRead">
+        <p><b>기본 세팅</b><span>입꼬리를 올리고 윗니가 6개 이상 보이게 한 뒤 시작하세요.</span></p>
+        <p><b>마무리 호흡</b><span>매 마지막 음절의 호흡이 다 나갈 때까지 입모양을 유지하세요.</span></p>
+      </div>
       <div class="sheet-head">
         <span class="sheet-title">Teleprompter · 낭독 대본</span>
         <div class="read-tools">
@@ -594,7 +661,7 @@ button,textarea,input{font:inherit; color:inherit;}
         <article class="plan-col">
           <span class="plan-tag">ESSENTIAL</span>
           <h3>Essential <span>핵심 6규칙 첨삭</span></h3>
-          <p class="plan-line">끊어 읽기 · 호흡 · 강조 · 구어체 대체어 · 숫자 읽기 · 긴 문장 나누기 — 핵심 6규칙으로 원고를 말하기 좋은 대본으로.</p>
+          <p class="plan-line">끊어 읽기 · 호흡 · 강조 · 구어체 대체어 · 숫자 읽기 · 긴 문장 나누기 — 핵심 6규칙으로 원고를 내레이션 호흡과 감정이 살아 있는 대본으로.</p>
           <dl class="plan-meta">
             <div><dt>이용</dt><dd>체험 3회</dd></div>
             <div><dt>구성</dt><dd>핵심 6규칙 · 4탭 · 첨삭 이유 보기</dd></div>
@@ -604,7 +671,7 @@ button,textarea,input{font:inherit; color:inherit;}
         <article class="plan-col plan-main">
           <span class="plan-tag">EXECUTIVE</span>
           <h3>Executive <span>미디어 스피치 8대 심화 기준 + 리포트</span></h3>
-          <p class="plan-line">Essential 6규칙에 이은스피치랩 미디어 스피치 8대 심화 기준과 리포트를 더합니다.</p>
+          <p class="plan-line">Essential의 호흡·끊어 읽기·구어체 정리 위에, 문맥과 전달 목적을 살리는 실전 아나운서 첨삭지 — 전달 코칭 메모·악보형 어조 그래프·감정어 내레이션 연출·8대 심화 기준과 리포트.</p>
           <ul class="plan-feats">
             <li>지시문(큐시트) 분리 · 예상 낭독 시간</li>
             <li>구어체 축약 · 표준발음 · 장단음 · 어휘 순화 · 경어법</li>
@@ -684,7 +751,14 @@ button,textarea,input{font:inherit; color:inherit;}
     { re: /그러므로(?!써)/g, why: '문어체 접속어 → 구어체', fn: function (m) { return rep(m, '그래서', '그래서', 0); } },
     { re: /(^|[,;:!?。？！]\s*)따라서(?=\s|,|$)/g, why: '문어체 접속어 → 구어체', fn: function (m, p) { return rep('따라서', '그래서', p + '그래서', p.length); } },
     { re: /(^|[,;:!?。？！]\s*)또한(?=\s|,|$)/g, why: '문어체 접속어 → 구어체', fn: function (m, p) { return rep('또한', '또', p + '또', p.length); } },
-    { re: /([가-힣A-Za-z0-9])\s+및\s+(?=[가-힣A-Za-z0-9])/g, why: '문어체 나열 → 구어체', fn: function (m, a) { return rep('및', '하고', a + '하고 ', a.length); } },
+    { re: /([가-힣])\s+및\s+(?=[가-힣A-Za-z0-9])/g, why: '문어체 나열 → 구어체 (받침에 따라 과/와)', fn: function (m, a) { var c = a.charCodeAt(0); if (c < 0xAC00 || c > 0xD7A3) return null; var to = ((c - 0xAC00) % 28) > 0 ? '과' : '와'; return rep('및', to, a + to + ' ', a.length); } },
+    { re: /([가-힣]+)도록\s*하겠습니다/g, why: "군더더기 '하도록'을 덜어 단정하고 리드미컬하게 마무리", fn: function (m, stem) { var to = stem + '겠습니다'; return rep(m, to, to, 0); } },
+    { re: /하는\s*바입니다/g, why: '군더더기 표현을 덜어 단정하게', fn: function (m) { return rep(m, '합니다', '합니다', 0); } },
+    conjRule('취식하', { '취식하다': '먹다', '취식합니다': '먹습니다', '취식하고': '먹고', '취식하는': '먹는', '취식하며': '먹으며', '취식하면': '먹으면', '취식하여': '먹어', '취식해': '먹어', '취식했습니다': '먹었습니다', '취식했': '먹었', '취식하겠': '먹겠', '취식할': '먹을' }, '한자어 → 쉬운 말'),
+    conjRule('인지하', { '인지하다': '알다', '인지합니다': '압니다', '인지하고': '알고', '인지하는': '아는', '인지하면': '알면', '인지하여': '알아', '인지해': '알아', '인지했습니다': '알았습니다', '인지했': '알았', '인지하겠': '알겠', '인지할': '알', '인지하며': '알며' }, '한자어 → 쉬운 말'),
+    conjRule('상이', { '상이하다': '다르다', '상이합니다': '다릅니다', '상이하고': '다르고', '상이한': '다른', '상이하며': '다르며', '상이하여': '달라', '상이해': '달라', '상이했습니다': '달랐습니다', '상이했': '달랐', '상이하면': '다르면', '상이할': '다를' }, '한자어 → 쉬운 말'),
+    conjRule('명기', { '명기하다': '적어 두다', '명기합니다': '적어 둡니다', '명기하고': '적어 두고', '명기한': '적어 둔', '명기하여': '적어 두어', '명기해': '적어 둬', '명기했습니다': '적어 두었습니다', '명기했': '적어 두었', '명기하면': '적어 두면', '명기할': '적어 둘', '명기하며': '적어 두며' }, '한자어 → 쉬운 말'),
+
     { re: /즉,\s*/g, why: '문어체 접속어 → 구어체', fn: function (m) { return rep(m, '그러니까,', '그러니까, ', 0); } },
     { re: /아울러/g, why: '문어체 접속어 → 구어체', fn: function (m) { return rep(m, '그리고', '그리고', 0); } },
     { re: /더불어(?!민주)/g, why: '문어체 부사 → 구어체', fn: function (m) { return rep(m, '함께', '함께', 0); } },
@@ -723,6 +797,18 @@ button,textarea,input{font:inherit; color:inherit;}
     { re: /이루어(지|져)/g, why: '문어체 → 구어체 준말', fn: function (m, a) { var to = '이뤄' + a; return rep(m, to, to, 0); } },
     { re: /되어지/g, why: '이중 피동 정리', fn: function (m) { return rep(m, '되', '되', 0); } }
   ];
+
+  function conjRule(stem, map, why) {
+    return {
+      re: new RegExp('(^|[^가-힣])(' + escRe(stem) + '[가-힣]*)', 'g'),
+      why: why,
+      fn: function (m, pre, w) {
+        var to = map[w];
+        if (!to) return null;
+        return rep(w, to, pre + to, pre.length);
+      }
+    };
+  }
 
   /* 문자열에 사전을 차례로 적용하고, 바뀐 자리(spans)를 함께 돌려준다 */
   function applyRules(sentence, rules) {
@@ -1009,7 +1095,14 @@ button,textarea,input{font:inherit; color:inherit;}
     { w: '폭발', r: '폭빨' }, { w: '육월', r: '유월' }, { w: '십월', r: '시월' }, { w: '오지랖', r: '오지라피' },
     { w: '넓다', r: '널따' }, { w: '넓은', r: '널븐' }, { w: '맛있다', r: '마싣따' },
     { w: '읽다', r: '익따' }, { w: '밟다', r: '밥따' }, { w: '문고리', r: '문꼬리' }, { w: '눈동자', r: '눈똥자' },
-    { w: '신바람', r: '신빠람' }, { w: '협력', r: '혐녁' }, { w: '여덟', r: '여덜' }
+    { w: '신바람', r: '신빠람' }, { w: '협력', r: '혐녁' }, { w: '여덟', r: '여덜' }, { w: '온라인', r: '온나인' }
+  ];
+
+  /* ---------- 어려운 시사·한자어 풀이 힌트 (보수적으로 확실한 것만) ---------- */
+  var P_GLOSS = [
+    { w: '수복', r: '잃었던 것 되찾음' },
+    { w: '점령지', r: '빼앗긴 땅·점령한 지역' },
+    { w: '요충지', r: '중요한 자리' }
   ];
 
   /* ---------- 4) 장단음(ː) — 뜻이 갈리는 낱말, «확인»으로 보수적 표기 (Ch.1) ---------- */
@@ -1169,6 +1262,15 @@ button,textarea,input{font:inherit; color:inherit;}
         }
       }
     }
+    /* 어려운 시사·한자어 — 괄호로 짧은 풀이 */
+    for (var gi = 0; gi < tokens.length; gi++) {
+      var gt = tokens[gi];
+      if (gt.gl) continue;
+      var gw = stripTailPunct(gt.t);
+      for (var gk = 0; gk < P_GLOSS.length; gk++) {
+        if (gw.indexOf(P_GLOSS[gk].w) >= 0) { gt.gl = { r: P_GLOSS[gk].r }; reasons.push('‘' + P_GLOSS[gk].w + '’ — ' + P_GLOSS[gk].r + ' (쉽게 풀어 읽기)'); break; }
+      }
+    }
   }
 
   /* ---------- 8) 공적 말하기 리스크 체크 (Ch.5) ---------- */
@@ -1293,6 +1395,30 @@ button,textarea,input{font:inherit; color:inherit;}
     var habit = 100 - fillerTotal * 10; if (habit < 0) habit = 0;
     var risk = 100 - result.warnings.length * 12; if (risk < 0) risk = 0;
     var totalScore = Math.round((structure + rhythm + habit + risk) / 4);
+    /* 종결 어미 — 3문장 연속 같은 어미(단조로움) · 합니다체/해요체 혼용 */
+    var endFormal = 0, endHaeyo = 0, endPlain = 0, forms = [], se;
+    for (se = 0; se < sents.length; se++) {
+      var lt = sents[se].tokens.length ? stripTailPunct(sents[se].tokens[sents[se].tokens.length - 1].t) : '';
+      var fm = 'plain';
+      if (/니다$/.test(lt) || /깝니까$/.test(lt) || /습니까$/.test(lt)) fm = 'formal';
+      else if (/요$/.test(lt)) fm = 'haeyo';
+      forms.push(fm);
+      if (fm === 'formal') endFormal++; else if (fm === 'haeyo') endHaeyo++; else endPlain++;
+    }
+    var maxRun = 0, runKind = '', runAt = 0, cur = 1;
+    for (se = 1; se <= forms.length; se++) {
+      if (se < forms.length && forms[se] === forms[se - 1] && forms[se] !== 'plain') cur++;
+      else {
+        if (cur > maxRun) { maxRun = cur; runKind = forms[se - 1]; runAt = se - cur; }
+        cur = 1;
+      }
+    }
+    var ending = {
+      formal: endFormal, haeyo: endHaeyo, plain: endPlain,
+      maxRun: maxRun, runKind: runKind === 'formal' ? '합니다체' : (runKind === 'haeyo' ? '해요체' : ''), runAt: runAt,
+      monotone: maxRun >= 3 && runKind !== '',
+      mixed: endFormal > 0 && endHaeyo > 0
+    };
     return {
       reading: {
         chars: result.stats.spokenChars, seconds: result.stats.seconds, secondsMin: result.stats.secondsMin, secondsMax: result.stats.secondsMax,
@@ -1304,6 +1430,7 @@ button,textarea,input{font:inherit; color:inherit;}
       hintTotal: hintTotal, guessTotal: guessTotal,
       warnings: result.warnings,
       hints: result.premiumHints,
+      ending: ending,
       scores: { total: totalScore, structure: structure, rhythm: rhythm, habit: habit, risk: risk }
     };
   }
@@ -1461,6 +1588,7 @@ button,textarea,input{font:inherit; color:inherit;}
 
   /* 단위 사전 (긴 표기부터) */
   var UNITS = [
+    { u: 'km²', k: 'unit', r: '제곱킬로미터' }, { u: '㎢', k: 'unit', r: '제곱킬로미터' }, { u: 'm²', k: 'unit', r: '제곱미터' }, { u: '㎡', k: 'unit', r: '제곱미터' },
     { u: '퍼센트포인트', k: 'pctp' }, { u: '퍼센트', k: 'pct' },
     { u: '개월', k: 'sino' }, { u: '시간', k: 'native' }, { u: '년도', k: 'year' }, { u: '년간', k: 'year' },
     { u: '분기', k: 'sino' }, { u: '마리', k: 'native' }, { u: '달러', k: 'sino' }, { u: '유로', k: 'sino' },
@@ -1656,7 +1784,11 @@ button,textarea,input{font:inherit; color:inherit;}
   }
 
   /* ==========================================================================
-     4) 강조 (문장당 최대 2곳) — 숫자·핵심어·반전어 뒤 주장부
+     4) 강조 3종 — 강하게(강) · 천천히(느림) · 약하게(약)
+        · 강하게 : 숫자 · 핵심어 · 반전어 뒤 주장부 · 중요한 맥락 뒤 핵심 어절
+        · 천천히 : 고유명사(따옴표 명칭 · 기관·기업·학교 명칭 · 인명+직함)
+        · 약하게 : 당부·감사·여운으로 닫는 문장의 마무리 구간
+        문장당 최대 3곳 (강하게는 상황 모드 상한 maxEm, 천천히·약하게는 각 1곳)
      ========================================================================== */
   var TWIST = { '그런데': 1, '그러나': 1, '하지만': 1, '그렇지만': 1, '그럼에도': 1, '그래도': 1, '반면': 1, '오히려': 1, '다만': 1 };
   var KEYWORDS = { '최초': 1, '최대': 1, '최소': 1, '최고': 1, '최악': 1, '유일': 1, '핵심': 1, '반드시': 1, '결국': 1, '마침내': 1, '역대': 1, '전혀': 1, '결코': 1, '가장': 1, '처음으로': 1, '사상': 1, '최우선': 1, '역대급': 1 };
@@ -1664,13 +1796,71 @@ button,textarea,input{font:inherit; color:inherit;}
   function stripTailPunct(w) { return w.replace(/[.,;:!?。？！…"'”’)\]}]+$/, ''); }
   function endsComma(w) { return /[,;][”’"')\]]*$/.test(w); }
 
+  /* ---------- 중요한 맥락 표지 — 앞에 쉼(/), 뒤 핵심 어절 강조 ---------- */
+  var CONTEXT_MARKS_1 = { '하지만': 1, '그런데': 1, '그러나': 1, '결론은': 1, '핵심은': 1, '무엇보다': 1, '무엇보다도': 1, '특히': 1, '정리하면': 1, '사실은': 1, '바로': 1 };
+  var CONTEXT_MARKS_2 = { '중요한 것은': 1, '다시 말해': 1 };
+  function ctxMarkLen(tokens, k) {
+    if (k < 0 || k >= tokens.length) return 0;
+    var a = stripTailPunct(tokens[k].t);
+    if (CONTEXT_MARKS_1[a]) return 1;
+    if (k + 1 < tokens.length) {
+      var b = stripTailPunct(tokens[k + 1].t);
+      if (CONTEXT_MARKS_2[a + ' ' + b]) return 2;
+    }
+    return 0;
+  }
+
+  /* ---------- 고유명사 판별 (보수적 패턴 — 오탐 최소화) ---------- */
+  var PROPER_KNOWN = { '이은스피치랩': 1 };
+  var PROPER_ORG_SUFFIX = ['위원회', '대학교', '대학원', '연구원', '연구소', '인재개발원', '진흥원', '평가원', '관리원', '센터', '협회', '재단', '공사', '공단', '은행', '본부', '박물관', '미술관', '도서관', '병원', '조합', '공제회'];
+  var PROPER_ORG_PREFIX = ['국립', '한국', '서울', '부산', '경기', '인천', '대구', '광주', '대전', '울산', '세종', '제주', '행정', '기획', '교육', '외교', '법무', '국방', '문화', '농림', '산업', '보건', '고용', '여성', '국토', '해양', '중소', '금융', '공정', '경찰', '인사', '국세', '통계', '기상', '조달', '식품', '질병', '개인정보', '방송통신', '산림', '특허', '원자력', '소방', '병무', '관세', '중앙', '지방'];
+  var PROPER_MIN_SUFFIX = ['부', '처', '청', '원'];
+  var PROPER_TITLES = ['대표원장', '위원장', '본부장', '센터장', '해설위원', '주무관', '사무관', '서기관', '원장', '대표', '부장', '과장', '팀장', '실장', '국장', '차장', '소장', '사장', '회장', '교수', '기자', '앵커', '강사', '감독', '변호사', '박사', '장관', '의원', '시장', '군수', '총장', '이사', '상무', '전무', '아나운서', '선생', '목사', '신부', '위원', '처장', '단장'];
+  var PROPER_SURNAME = '김이박최정강조윤장임한오서신권황안송류홍전고문양손배백허유남심노하곽성차주우구민진지엄채원천방공현함변염여추도소석선설마길연위표명기반왕금옥육인맹제탁국어은편용예봉사부';
+  var PROPER_EXCL = { '이번': 1, '이날': 1, '이달': 1, '이후': 1, '이상': 1, '이하': 1, '이내': 1, '이전': 1, '이제': 1, '이런': 1, '이렇': 1, '이같': 1, '이러한': 1, '정부': 1, '정도': 1, '정말': 1, '정책': 1, '조금': 1, '조사': 1, '조치': 1, '조건': 1, '조명': 1, '조율': 1, '조합': 1, '한국': 1, '국민': 1, '사람': 1, '모두': 1, '가장': 1, '최근': 1, '현재': 1, '기준': 1, '문제': 1, '방법': 1, '부분': 1, '상황': 1, '시간': 1, '시작': 1, '신문': 1, '공개': 1, '공식': 1, '공감': 1, '변화': 1, '자리': 1, '주요': 1, '직접': 1, '진행': 1, '마련': 1, '마음': 1, '정상': 1, '전문': 1, '도시': 1, '문서': 1, '자료': 1, '대상': 1, '대표': 1, '서류': 1, '오늘': 1, '정확': 1, '시대': 1, '지역': 1, '기후': 1, '사실': 1, '사업': 1, '기업': 1, '시민': 1, '사회': 1, '경제': 1, '산업': 1, '기술': 1, '기관': 1, '기금': 1, '국회': 1, '정당': 1, '마을': 1, '세계': 1, '현장': 1, '방송': 1, '연구': 1, '효과': 1, '결과': 1, '원인': 1, '과정': 1, '피해': 1, '진단': 1, '공공': 1, '제도': 1, '주민': 1, '학생': 1, '근로': 1, '노동': 1, '소비': 1, '생산': 1, '수출': 1, '수입': 1, '투자': 1, '예산': 1, '세금': 1, '요금': 1, '물가': 1, '고용': 1, '복지': 1, '안전': 1, '환경': 1, '교통': 1, '주택': 1, '의료': 1, '건강': 1, '소식': 1, '사진': 1, '영상': 1, '문장': 1, '보도': 1, '기사': 1 };
+  function properKind(tokens, k) {
+    var tok = tokens[k], raw = tok.t, cw = stripTailPunct(raw), i;
+    if (!cw) return '';
+    var core = cw.replace(/(은|는|이|가|을|를|의|에|에서|에게|도|만|과|와|로|부터|까지|보다|처럼)$/, '');
+    var vars = [cw]; if (core && core !== cw && core.length >= 2) vars.push(core);
+    for (var v = 0; v < vars.length; v++) { if (PROPER_KNOWN[vars[v]]) return 'known'; }
+    if (/^['‘“"「『][^'’”"」』]{2,24}['’”"」』](?:은|는|이|가|을|를|의|에|에서|에게|로|도|만|과|와|라고|라는|이라고|이란)?$/.test(cw)) return 'quote';
+    if (/^(?:㈜|주식회사\s?)/.test(raw)) return 'org';
+    for (var vv = 0; vv < vars.length; vv++) {
+      var w = vars[vv];
+      if (w.length >= 3 && /^[가-힣]+$/.test(w)) {
+        for (i = 0; i < PROPER_ORG_SUFFIX.length; i++) {
+          var suf = PROPER_ORG_SUFFIX[i];
+          if (w.length >= suf.length && w.slice(w.length - suf.length) === suf) return 'org';
+        }
+        for (i = 0; i < PROPER_ORG_PREFIX.length; i++) {
+          var pre = PROPER_ORG_PREFIX[i];
+          if (w.indexOf(pre) === 0 && w.length > pre.length + 1) {
+            var tailCh = w.charAt(w.length - 1);
+            if (PROPER_MIN_SUFFIX.indexOf(tailCh) >= 0) return 'org';
+          }
+        }
+      }
+    }
+    if (cw.length >= 2 && cw.length <= 4 && /^[가-힣]+$/.test(cw) && PROPER_SURNAME.indexOf(cw.charAt(0)) >= 0 && !PROPER_EXCL[cw]) {
+      if (k + 1 < tokens.length) {
+        var nx = stripTailPunct(tokens[k + 1].t);
+        for (i = 0; i < PROPER_TITLES.length; i++) if (nx.indexOf(PROPER_TITLES[i]) === 0) return 'person';
+      }
+    }
+    return '';
+  }
+
+  var SOFT_END_RE = /(?:감사합니다|감사드립니다|고맙습니다|부탁드립니다|부탁드리겠습니다|바랍니다|기원합니다|축하합니다|축하드립니다|해\s*주시기|해\s*주세요|해\s*주셔서|함께해\s*주)/;
+
   function applyEmphasis(tokens, numIdx, maxEm) {
     var n = tokens.length;
     if (!n) return [];
+    var cap = maxEm || MAX_EM;
     var cands = [];
     var hasTwist = false;
     for (var i = 0; i < n; i++) { var c = stripTailPunct(tokens[i].t); if (TWIST[c]) hasTwist = true; }
-    // 숫자(표시가 붙은 토큰 기준, 사슬이면 시작 숫자 토큰)
+    /* 강하게 — 숫자 */
     for (var q = 0; q < numIdx.length; q++) {
       var idx = numIdx[q];
       var tok = tokens[idx];
@@ -1678,18 +1868,48 @@ button,textarea,input{font:inherit; color:inherit;}
       var pri = 2.0;
       if (/%|퍼센트|원|조|억|만|년/.test(readTxt) || /[%]/.test(tok.t) || tok.scale) pri = 3.0;
       if (readTxt.length >= 5) pri += 0.4;
-      cands.push({ i: idx, pri: pri, type: 'num' });
+      cands.push({ i: idx, pri: pri, style: 'strong', type: 'num' });
     }
+    /* 강하게 — 핵심어 */
     for (var k = 0; k < n; k++) {
       var cw = stripTailPunct(tokens[k].t);
-      if (KEYWORDS[cw]) cands.push({ i: k, pri: 2.2, type: 'key' });
+      if (KEYWORDS[cw]) cands.push({ i: k, pri: 2.2, style: 'strong', type: 'key' });
     }
+    /* 강하게 — 반전어 뒤 주장부 */
     if (hasTwist) {
       var li = n - 1;
       var lw = stripTailPunct(tokens[li].t);
       if (LIGHT_VERB[lw] && li >= 1) li = li - 1;
-      if (stripTailPunct(tokens[li].t).length >= 2) cands.push({ i: li, pri: 3.2, type: 'twist' });
+      if (stripTailPunct(tokens[li].t).length >= 2) cands.push({ i: li, pri: 3.2, style: 'strong', type: 'twist' });
     }
+    /* 강하게 — 중요한 맥락(하지만·그런데·그러나·결론은·중요한 것은·핵심은·무엇보다·특히·정리하면·다시 말해·사실은·바로) 뒤 핵심 어절 */
+    for (var mk = 0; mk < n; mk++) {
+      var ml = ctxMarkLen(tokens, mk);
+      if (!ml) continue;
+      var ki = mk + ml, guard = 0;
+      while (ki < n && guard++ < 4) {
+        var kw = stripTailPunct(tokens[ki].t);
+        if (!kw || kw.length < 2 || LIGHT_VERB[kw] || NO_END[kw] || ADNOM_WORDS[kw]) { ki++; continue; }
+        break;
+      }
+      if (ki < n) {
+        var kword = stripTailPunct(tokens[ki].t);
+        if (kword.length >= 2 && !LIGHT_VERB[kword] && !TWIST[kword]) cands.push({ i: ki, pri: 2.6, style: 'strong', type: 'context' });
+      }
+    }
+    /* 천천히 — 고유명사 (명칭·기관명·인명+직함) */
+    for (var pn = 0; pn < n; pn++) {
+      if (properKind(tokens, pn)) cands.push({ i: pn, pri: 2.9, style: 'slow', type: 'proper' });
+    }
+    /* 약하게 — 당부·감사·여운으로 닫는 문장의 마무리 어절 */
+    var flat = tokens.map(function (t) { return t.t; }).join(' ');
+    if (SOFT_END_RE.test(flat) || /…$/.test(tokens[n - 1].t) || /\.\.\.$/.test(tokens[n - 1].t)) {
+      var wi = n - 1;
+      var ww = stripTailPunct(tokens[wi].t);
+      if (LIGHT_VERB[ww] && wi >= 1) wi = wi - 1;
+      if (stripTailPunct(tokens[wi].t).length >= 2) cands.push({ i: wi, pri: 1.6, style: 'weak', type: 'soft' });
+    }
+
     var byIdx = {};
     for (var c2 = 0; c2 < cands.length; c2++) {
       var cd = cands[c2];
@@ -1698,11 +1918,20 @@ button,textarea,input{font:inherit; color:inherit;}
     var list = [];
     for (var key in byIdx) { if (Object.prototype.hasOwnProperty.call(byIdx, key)) list.push(byIdx[key]); }
     list.sort(function (a, b) { return b.pri - a.pri || a.i - b.i; });
-    var picked = list.slice(0, maxEm || MAX_EM);
-    picked.sort(function (a, b) { return a.i - b.i; });
-    var out = [];
-    for (var p = 0; p < picked.length; p++) { tokens[picked[p].i].em = true; out.push(picked[p].i); }
-    return out;
+
+    var used = 0, strongN = 0, slowN = 0, weakN = 0, picked = [];
+    for (var p = 0; p < list.length && used < 3; p++) {
+      var c3 = list[p];
+      if (c3.style === 'strong' && strongN >= cap) continue;
+      if (c3.style === 'slow' && slowN >= 1) continue;
+      if (c3.style === 'weak' && weakN >= 1) continue;
+      tokens[c3.i].emStyle = c3.style;
+      if (c3.style === 'strong') { tokens[c3.i].em = true; tokens[c3.i].emType = c3.type; strongN++; picked.push(c3.i); }
+      else { tokens[c3.i].ema = c3.style; tokens[c3.i].emaType = c3.type; if (c3.style === 'slow') slowN++; else weakN++; }
+      used++;
+    }
+    picked.sort(function (a, b) { return a - b; });
+    return picked;
   }
 
   /* ==========================================================================
@@ -1848,6 +2077,50 @@ button,textarea,input{font:inherit; color:inherit;}
     return tokens;
   }
 
+  /* 중요한 맥락 표지(하지만·그런데·그러나·결론은·중요한 것은·핵심은·무엇보다·특히·정리하면·다시 말해·사실은·바로) 앞에 쉼이 없으면 / 를 넣는다 */
+  function addContextPauses(tokens, cuts) {
+    var n = tokens.length;
+    if (n < 3) return cuts;
+    var has = {}, c;
+    for (c = 0; c < cuts.length; c++) has[cuts[c].before] = cuts[c];
+    for (var k = 2; k < n - 1; k++) {
+      if (!ctxMarkLen(tokens, k)) continue;
+      if (has[k] || has[k - 1]) continue;
+      var cut = { before: k, kind: 'short', ctx: true, breath: false };
+      cuts.push(cut); has[k] = cut;
+    }
+    cuts.sort(function (a, b) { return a.before - b.before; });
+    return cuts;
+  }
+
+  /* ==========================================================================
+     내레이션 연출 배지 — 감정어를 지우지 않고, 어떻게 읽을지 방향만 붙인다
+       [톤 낮춰] · [감정 실어] · [미소 띠며] · [힘 빼고]
+     ========================================================================== */
+  var NAR_LOW = ['사망', '숨지', '숨졌', '별세', '희생', '참사', '사고', '재난', '피해', '위기', '우려', '걱정', '심각', '경고', '책임', '반성', '유감', '애도', '추모', '고통', '상처', '갈등', '논란', '위험', '어려움', '부담', '침체', '우울', '질병', '환자', '장애', '차별', '폭력', '범죄', '체포', '구속', '수사', '사기', '비판', '좌절', '실패', '위협', '공포', '불안', '절망', '슬픔', '슬프', '끔찍', '비극', '한숨', '후회', '반대', '논쟁'];
+  var NAR_SMILE = ['환영', '반갑', '반가', '안녕하세', '축하', '응원', '화이팅', '어서 오', '함께해 주', '만나 뵙', '좋은 소식', '기쁜 소식', '웃으며', '웃는'];
+  var NAR_SOFT = ['감사합니다', '감사드립니다', '고맙습니다', '부탁드립니다', '부탁드려요', '부탁드리겠습니다', '천천히', '잠시', '편안', '편하게', '조심스럽게', '솔직히', '부담 없이', '다행', '괜찮', '여유'];
+  var NAR_EMO = ['감동', '눈물', '설렘', '설레', '기쁨', '기쁘', '기뻐', '행복', '따뜻', '그리움', '그립', '안타깝', '아쉬', '서운', '뭉클', '벅차', '희망', '사랑', '고마', '반갑', '즐겁', '즐거', '웃음', '미소', '환희', '감사', '두근', '떨림', '떨려', '후련', '뿌듯', '자랑', '소중', '아름답', '찬란', '눈부시', '활기', '생생', '뜨거', '감격', '기대'];
+
+  function applyNarration(tokens) {
+    var count = 0, n = tokens.length;
+    for (var i = 0; i < n && count < 2; i++) {
+      var tok = tokens[i];
+      if (tok.nar || tok.ph) continue;
+      var cw = stripTailPunct(tok.t).replace(/^['‘“"「『]+/, '').replace(/['’”"」』]+$/, '');
+      if (!cw || cw.length < 2) continue;
+      var label = '', why = '', k;
+      for (k = 0; k < NAR_LOW.length; k++) if (cw.indexOf(NAR_LOW[k]) >= 0) { label = '톤 낮춰'; why = '무거운 내용 — 한 박자 가라앉혀 또박또박'; break; }
+      if (!label) for (k = 0; k < NAR_SMILE.length; k++) if (cw.indexOf(NAR_SMILE[k]) >= 0) { label = '미소 띠며'; why = '환영·격려 — 표정을 살짝 열고 따뜻하게'; break; }
+      if (!label) for (k = 0; k < NAR_SOFT.length; k++) if (cw.indexOf(NAR_SOFT[k]) >= 0) { label = '힘 빼고'; why = '당부·마무리 — 힘을 빼고 편안하게'; break; }
+      if (!label) for (k = 0; k < NAR_EMO.length; k++) if (cw.indexOf(NAR_EMO[k]) >= 0) { label = '감정 실어'; why = '감정어 — 지우지 말고 마음을 담아'; break; }
+      if (!label) continue;
+      tok.nar = { label: label, why: why };
+      count++;
+    }
+    return count;
+  }
+
   function analyze(text, opts) {
     opts = opts || {};
     var dictOn = opts.dict !== false;
@@ -1861,9 +2134,9 @@ button,textarea,input{font:inherit; color:inherit;}
 
     var result = {
       truncated: truncated, chars: src.trim().length, dictOn: dictOn, premium: premium, mode: modeKey,
-      paragraphs: [], blocks: [], paraReasons: [], cues: [], changes: [], hints: [], warnings: [],
+      paragraphs: [], blocks: [], paraReasons: [], paraCoach: [], cues: [], changes: [], hints: [], warnings: [],
       premiumHints: { lite: [], std: [], long: [], surname: [] },
-      stats: { sentences: 0, eojeol: 0, cuts: 0, breaths: 0, emphasis: 0, replacements: 0, dictReplacements: 0, splits: 0, hints: 0, guesses: 0, cues: 0, spokenChars: 0, seconds: 0, secondsMin: 0, secondsMax: 0 }
+      stats: { sentences: 0, eojeol: 0, cuts: 0, breaths: 0, emphasis: 0, slow: 0, weak: 0, ctxPauses: 0, narration: 0, replacements: 0, dictReplacements: 0, splits: 0, hints: 0, guesses: 0, cues: 0, spokenChars: 0, seconds: 0, secondsMin: 0, secondsMax: 0 }
     };
     /* Executive은 Essential 대체어 규칙 뒤에 8대 심화 규칙(구어체 축약·어휘 순화·경어법·자기소개 어순)을 이어 붙인다 */
     var rulesAll = DICT_RULES;
@@ -1884,10 +2157,11 @@ button,textarea,input{font:inherit; color:inherit;}
       if (!spokenLine || !spokenLine.trim()) continue;
 
       var sents = splitSentences(spokenLine);
-      var paraSents = [], repPool = [], hintPool = [], rSeen = {};
-      var pStats = { cuts: 0, breaths: 0, em: 0, hints: 0, splits: 0, eojeol: 0 };
+      var paraSents = [], repPool = [], hintPool = [], emPool = [], rSeen = {};
+      var pStats = { cuts: 0, breaths: 0, em: 0, slow: 0, weak: 0, ctx: 0, narration: 0, hints: 0, splits: 0, eojeol: 0 };
       function pushRep(s) { if (s && !rSeen['r:' + s]) { rSeen['r:' + s] = 1; repPool.push(s); } }
       function pushHint(s) { if (s && !rSeen['h:' + s]) { rSeen['h:' + s] = 1; hintPool.push(s); } }
+      function pushEm(s) { if (s && !rSeen['e:' + s]) { rSeen['e:' + s] = 1; emPool.push(s); } }
 
       for (var si = 0; si < sents.length; si++) {
         var raw = sents[si];
@@ -1904,6 +2178,7 @@ button,textarea,input{font:inherit; color:inherit;}
           var numIdx = applyNumberHints(tokens);
           var emIdx = applyEmphasis(tokens, numIdx, cfg.maxEm);
           var cuts = computeCuts(tokens, cfg);
+          cuts = addContextPauses(tokens, cuts);
 
           /* 바뀐 것 목록 (대체어 + Executive 어휘·경어법 규칙) */
           for (var sp2 = 0; sp2 < part.spans.length; sp2++) {
@@ -1922,6 +2197,26 @@ button,textarea,input{font:inherit; color:inherit;}
           }
           for (var rr = 0; rr < sentHints.length; rr++) pushHint(sentHints[rr]);
 
+          /* 내레이션 연출 배지 — 감정어는 그대로 두고 [감정 실어]·[톤 낮춰]·[미소 띠며]·[힘 빼고] 방향만 */
+          var nNar = applyNarration(tokens);
+          result.stats.narration += nNar; pStats.narration += nNar;
+
+          /* 강조 3종 — 강하게(강) · 천천히(느림) · 약하게(약) */
+          var nSlow = 0, nWeak = 0;
+          for (var ei = 0; ei < tokens.length; ei++) {
+            var et = tokens[ei];
+            var ew = stripTailPunct(et.t);
+            if (et.em) {
+              pushEm('강하게(강) ‘' + ew + '’' + (et.emType === 'num' ? ' — 숫자' : (et.emType === 'twist' ? ' — 반전어 뒤 주장부' : (et.emType === 'context' ? ' — 중요한 맥락 뒤 핵심 어절' : ' — 핵심어'))));
+            } else if (et.ema === 'slow') {
+              nSlow++;
+              pushEm('천천히(느림) ‘' + ew + '’ — 고유명사·명칭');
+            } else if (et.ema === 'weak') {
+              nWeak++;
+              pushEm('약하게(약) ‘' + ew + '’ — 마무리 여운·당부');
+            }
+          }
+
           /* 숫자 힌트 목록 + 통계 */
           for (var ti = 0; ti < tokens.length; ti++) {
             var tk = tokens[ti];
@@ -1933,8 +2228,12 @@ button,textarea,input{font:inherit; color:inherit;}
           }
           var nc = cuts.filter(function (c) { return c.kind === 'short'; }).length;
           var nb = cuts.filter(function (c) { return c.kind === 'long'; }).length;
+          var nctx = cuts.filter(function (c) { return c.ctx; }).length;
           result.stats.cuts += nc; result.stats.breaths += nb; pStats.cuts += nc; pStats.breaths += nb;
+          result.stats.ctxPauses += nctx; pStats.ctx += nctx;
           result.stats.emphasis += emIdx.length; pStats.em += emIdx.length;
+          result.stats.slow += nSlow; pStats.slow += nSlow;
+          result.stats.weak += nWeak; pStats.weak += nWeak;
           result.stats.eojeol += tokens.length; pStats.eojeol += tokens.length;
           result.stats.sentences += 1;
           for (var tc = 0; tc < tokens.length; tc++) result.stats.spokenChars += tokens[tc].t.length;
@@ -1942,14 +2241,36 @@ button,textarea,input{font:inherit; color:inherit;}
         }
       }
       if (paraSents.length) {
-        /* 첨삭 이유 — 바꾼 것 → 발음·주의 → 리듬 순으로 간결하게 */
+        /* 첨삭 이유 — 바꾼 것 → 강조·발음·주의 → 리듬 순으로 간결하게 */
         var rhythm = [];
         if (pStats.cuts > 0) rhythm.push('끊어 읽기 — 한 덩어리 ' + cfg.maxChunk + '어절을 넘지 않게 / 를 넣었습니다 (' + pStats.cuts + '곳)');
         if (pStats.breaths > 0) rhythm.push('긴 호흡 — 길게 이어지는 자리에 (숨)을 넣었습니다 (' + pStats.breaths + '곳)');
-        if (pStats.em > 0) rhythm.push('강조 ' + pStats.em + '곳 — 숫자·핵심어·반전어 뒤 주장부 (문장당 최대 ' + cfg.maxEm + '곳)');
+        if (pStats.ctx > 0) rhythm.push('중요한 맥락 앞 쉼 — 하지만·결론은·중요한 것은·특히 앞에 / 를 넣었습니다 (' + pStats.ctx + '곳)');
+        if (pStats.em > 0) rhythm.push('강조 ' + pStats.em + '곳 — 강하게(숫자·핵심어·반전·맥락 뒤 주장부) · 문장당 최대 ' + cfg.maxEm + '곳' + (pStats.slow || pStats.weak ? ' · 천천히 ' + pStats.slow + '곳 · 약하게 ' + pStats.weak + '곳' : ''));
         if (pStats.hints > 0) rhythm.push('숫자 읽기 힌트 ' + pStats.hints + '곳 — 괄호 안대로 읽으면 됩니다');
-        var reasons = repPool.slice(0, 4).concat(hintPool.slice(0, 3), rhythm.slice(0, 4));
+        if (pStats.narration > 0) rhythm.push('내레이션 연출 ' + pStats.narration + '곳 — 감정어는 그대로 살리고 [감정 실어]·[톤 낮춰]·[미소 띠며]·[힘 빼고]로 방향만 붙였습니다');
+        var reasons = repPool.slice(0, 4).concat(emPool.slice(0, 3), hintPool.slice(0, 2), rhythm.slice(0, 5));
         result.paraReasons.push(reasons);
+        /* Executive — 문맥·전달 목적 기반 실전 아나운서 첨삭지: 한 줄 현장 지시(전달 코칭 메모) */
+        if (premium) {
+          var coach = [], hasLong = false, hasCresc = false, hasDecresc = false, hasEndTarget = false;
+          for (var cs = 0; cs < paraSents.length; cs++) {
+            var stn = paraSents[cs];
+            if (stn.tokens.length >= 12) hasLong = true;
+            for (var cc = 0; cc < stn.cuts.length; cc++) if (stn.cuts[cc].kind === 'long') hasLong = true;
+            for (var ct2 = 0; ct2 < stn.tokens.length; ct2++) {
+              if (stn.tokens[ct2].em) { hasCresc = true; hasEndTarget = true; }
+              if (stn.tokens[ct2].ema === 'slow') { hasCresc = true; hasEndTarget = true; }
+              if (stn.tokens[ct2].ema === 'weak') hasDecresc = true;
+            }
+            if (stn.tokens.length >= 5) hasDecresc = true;
+          }
+          if (hasLong) coach.push('우다다 읽지 말 것 · 의미 덩어리마다 한 호흡');
+          if (hasCresc) coach.push('상승조에 힘 빼기 — 힘 들어가면 소리가 튐');
+          if (hasDecresc) coach.push('마지막 음절까지 호흡·입모양 유지, 뜨지 않게 마무리');
+          if (hasEndTarget) coach.push('앞만 강조하고 뒤 조사는 가볍게');
+          result.paraCoach.push(coach);
+        }
         result.paragraphs.push(paraSents);
         result.blocks.push({ type: 'p', i: result.paragraphs.length - 1 });
       }
@@ -1963,6 +2284,16 @@ button,textarea,input{font:inherit; color:inherit;}
   }
 
   function escAttr(s) { return esc(String(s == null ? '' : s)).replace(/\n/g, ' '); }
+  function emBadge(style) {
+    if (style === 'strong') return '<span class="emb emb-strong">강</span>';
+    if (style === 'slow') return '<span class="emb emb-slow">느림</span>';
+    return '<span class="emb emb-weak">약</span>';
+  }
+  function coreAndTail(tok) {
+    var tm = /[.,;:!?。？！…"'”’)\]]+$/.exec(tok);
+    if (tm && tm.index > 0) return [tok.slice(0, tm.index), tok.slice(tm.index)];
+    return [tok, ''];
+  }
   function phHtml(tok) {
     var ph = tok.ph;
     if (!ph) return '';
@@ -1976,19 +2307,25 @@ button,textarea,input{font:inherit; color:inherit;}
       var label = (tok.hint.guess ? '추정: ' : '') + tok.hint.read;
       html = before + '<span class="ms-nh' + (tok.hint.guess ? ' guess' : '') + '" title="숫자 읽기 힌트' + (tok.hint.guess ? ' (추정)' : '') + '">(' + esc(label) + ')</span>' + after;
     } else if (tok.em && mode === 'edit') {
-      /* 꼬리 문장부호는 강조 밖으로 */
-      var tm = /[.,;:!?。？！…"'”’)\]]+$/.exec(tok.t);
-      if (tm && tm.index > 0) html = '<strong class="ms-em">' + esc(tok.t.slice(0, tm.index)) + '</strong>' + esc(tok.t.slice(tm.index));
-      else html = '<strong class="ms-em">' + esc(tok.t) + '</strong>';
+      /* 꼬리 문장부호는 강조 밖으로 — 강하게(강) */
+      var ct = coreAndTail(tok.t);
+      html = '<strong class="ms-em">' + esc(ct[0]) + emBadge('strong') + '</strong>' + esc(ct[1]);
+    } else if (tok.ema && mode === 'edit') {
+      /* 천천히(느림) · 약하게(약) */
+      var ct2 = coreAndTail(tok.t);
+      html = '<span class="ms-emv ' + tok.ema + '">' + esc(ct2[0]) + emBadge(tok.ema) + '</span>' + esc(ct2[1]);
     } else {
       html = esc(tok.t);
     }
     if (mode === 'edit') {
-      if (tok.em && tok.hint) html = '<strong class="ms-em">' + html + '</strong>';
+      if (tok.em && tok.hint) html = '<strong class="ms-em">' + html + emBadge('strong') + '</strong>';
+      if (tok.ema && tok.hint) html = '<span class="ms-emv ' + tok.ema + '">' + html + emBadge(tok.ema) + '</span>';
       if (tok.rep) html = '<span class="ms-rep" title="원문: ' + escAttr(tok.from) + '">' + html + '</span>';
       if (tok.warn) html = '<span class="ms-warn" title="' + escAttr(tok.warn.msg || '') + '">' + html + '<span class="ms-warnb">' + esc(tok.warn.label || '주의') + '</span></span>';
     }
     if (tok.ph) html += phHtml(tok);
+    if (tok.gl) html += '<span class="ms-gloss" title="쉽게 풀어서">(' + esc(tok.gl.r) + ')</span>';
+    if (tok.nar && mode === 'edit') html += '<span class="nar-badge" title="' + escAttr(tok.nar.why || '내레이션 연출') + '">[' + esc(tok.nar.label) + ']</span>';
     return html;
   }
   function sentenceHtml(sent, mode) {
@@ -2024,21 +2361,167 @@ button,textarea,input{font:inherit; color:inherit;}
     }
     return out.join('');
   }
+
+  /* ---------- 어조 그래프 (Intonation Curve SVG) ----------
+     첫 어절 강세 → 에스컬레이트처럼 서서히 상승 → 정점(강/느림/약) → 자연스러운 하강 → 마지막 음절 호흡 유지(입모양 고정)
+     쉼(/) 자리는 짧은 골로 표시. 100% 자체 SVG (외부 라이브러리 없음) */
+  function toneTrunc(w, n) {
+    var s = stripTailPunct(String(w || '').replace(/^['‘“"「『]+/, '').replace(/['’”"」』]+$/, ''));
+    return s.length > n ? s.slice(0, n) + '…' : s;
+  }
+  function toneData(sent) {
+    var tokens = sent.tokens, n = tokens.length, i;
+    var cutAt = {};
+    for (var c = 0; c < sent.cuts.length; c++) cutAt[sent.cuts[c].before] = sent.cuts[c];
+    var h = [];
+    for (i = 0; i < n; i++) {
+      var t = n === 1 ? 0 : i / (n - 1);
+      h[i] = t <= 0.62 ? (0.40 + 0.36 * (t / 0.62)) : (0.76 - 0.42 * ((t - 0.62) / 0.38));
+    }
+    h[0] = 0.72;
+    var ems = [];
+    for (i = 0; i < n; i++) {
+      var tk = tokens[i];
+      if (tk.em) { h[i] = 1.0; ems.push({ i: i, style: 'strong' }); }
+      else if (tk.ema === 'slow') {
+        h[i] = 0.86;
+        if (i + 1 < n && !tokens[i + 1].em && !tokens[i + 1].ema) h[i + 1] = Math.min(1, Math.max(h[i + 1], 0.84));
+        ems.push({ i: i, style: 'slow' });
+      } else if (tk.ema === 'weak') { h[i] = 0.30; ems.push({ i: i, style: 'weak' }); }
+    }
+    var lastPeak = -1;
+    for (i = 0; i < ems.length; i++) if (ems[i].style !== 'weak' && ems[i].i > lastPeak) lastPeak = ems[i].i;
+    /* 정점이 첫 어절에 있어도 그 자리는 첫 강세 — 정점 이후(두 번째 어절부터)면 자연스럽게 하강 */
+    if (lastPeak > 0 && lastPeak < n - 1) {
+      var ph = h[lastPeak];
+      for (var j = lastPeak + 1; j < n; j++) {
+        var f = (j - lastPeak) / (n - 1 - lastPeak);
+        h[j] = Math.min(h[j], ph - (ph - 0.26) * f);
+      }
+    }
+    var peakIdx = -1, peakH = 0.85;
+    for (i = 0; i < ems.length; i++) {
+      if (ems[i].style === 'weak') continue;
+      if (h[ems[i].i] > peakH) { peakH = h[ems[i].i]; peakIdx = ems[i].i; }
+    }
+    return { h: h, cutAt: cutAt, ems: ems, peakIdx: peakIdx, n: n };
+  }
+  function n1(v) { return Math.round(v * 10) / 10; }
+  function smoothPath(pts) {
+    if (pts.length < 2) return '';
+    var d = 'M' + n1(pts[0].x) + ' ' + n1(pts[0].y);
+    for (var i = 0; i < pts.length - 1; i++) {
+      var p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || pts[i + 1];
+      var c1x = p1.x + (p2.x - p0.x) / 6, c1y = p1.y + (p2.y - p0.y) / 6;
+      var c2x = p2.x - (p3.x - p1.x) / 6, c2y = p2.y - (p3.y - p1.y) / 6;
+      d += ' C' + n1(c1x) + ' ' + n1(c1y) + ' ' + n1(c2x) + ' ' + n1(c2y) + ' ' + n1(p2.x) + ' ' + n1(p2.y);
+    }
+    return d;
+  }
+  function toneHtml(sent, sentNo) {
+    var tokens = sent.tokens, n = tokens.length;
+    if (!n) return '';
+    var d = toneData(sent);
+    /* 악보처럼 — 오선(5선) 배경 · 곡선(불투명) · 크레센도/데크레센도 헤어핀 · 연한 테라코타 면 */
+    var W = 360, H = 114, padL = 14, padR = 14, top = 16, base = 66;
+    var span = W - padL - padR;
+    var dx = n > 1 ? span / (n - 1) : 0;
+    function xOf(i) { return n > 1 ? padL + i * dx : W / 2; }
+    function yOf(v) { return base - v * (base - top); }
+    var pts = [], i;
+    for (i = 0; i < n; i++) {
+      if (i > 0 && d.cutAt[i]) {
+        var mx = (xOf(i - 1) + xOf(i)) / 2;
+        var off = Math.min(6, dx * 0.16);
+        pts.push({ x: mx - off, y: yOf(d.h[i - 1]) });
+        pts.push({ x: mx, y: base - 2 });
+        pts.push({ x: mx + off, y: yOf(d.h[i]) });
+      }
+      pts.push({ x: xOf(i), y: yOf(d.h[i]) });
+    }
+    var line = smoothPath(pts);
+    var area = line + ' L' + n1(xOf(n - 1)) + ' ' + base + ' L' + n1(xOf(0)) + ' ' + base + ' Z';
+    var gid = 'tg' + sentNo;
+    var s = '<svg class="tone-curve" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="악보식 어조 그래프 — 첫 어절 강세에서 크레센도로 올라가 정점을 찍고 데크레센도로 내려오며 마지막 음절 호흡 유지">' +
+      '<defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0%" stop-color="#C24A30" stop-opacity=".20"/><stop offset="100%" stop-color="#C24A30" stop-opacity=".02"/></linearGradient></defs>';
+    /* 오선 — 얇고 은은한 반투명 가로 기준선 5개 */
+    s += '<g class="tone-staff" stroke="#8C7E76" stroke-width=".9" opacity=".22">';
+    for (i = 0; i < 5; i++) { var sy = top + 4 + i * 10; s += '<line x1="8" y1="' + sy + '" x2="' + (W - 8) + '" y2="' + sy + '"/>'; }
+    s += '</g>';
+    s += '<line class="tone-base" x1="8" y1="' + base + '" x2="' + (W - 8) + '" y2="' + base + '" stroke="#E5DDD7" stroke-width="1"/>';
+    s += '<path class="tone-area" d="' + area + '" fill="url(#' + gid + ')"/>';
+    s += '<path class="tone-line" d="' + line + '" fill="none" stroke="#C24A30" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>';
+    /* 크레센도(‹) · 데크레센도(›) 헤어핀 — 악보의 음량 표기처럼 */
+    var pkX = d.peakIdx >= 0 ? xOf(d.peakIdx) : xOf(Math.round((n - 1) * 0.62));
+    var hpY = 80, hpO = 6;
+    var cA = xOf(0) + 6, cB = pkX - 4;
+    if (cB - cA >= 14) {
+      s += '<g class="tone-hairpin tone-cresc" stroke="#C24A30" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".62">' +
+        '<path d="M' + n1(cA) + ' ' + hpY + ' L' + n1(cB) + ' ' + (hpY - hpO) + ' M' + n1(cA) + ' ' + hpY + ' L' + n1(cB) + ' ' + (hpY + hpO) + '"/>' +
+        '<text x="' + n1((cA + cB) / 2) + '" y="' + (hpY + 17) + '" text-anchor="middle" font-size="8.5" font-weight="700" fill="#A46050" stroke="none">크레센도 — 점점 크게</text></g>';
+    }
+    var dA = pkX + 4, dB = xOf(n - 1) - 4;
+    if (n > 1 && dB - dA >= 14) {
+      s += '<g class="tone-hairpin tone-decresc" stroke="#1D1A18" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".5">' +
+        '<path d="M' + n1(dA) + ' ' + (hpY - hpO) + ' L' + n1(dB) + ' ' + hpY + ' M' + n1(dA) + ' ' + (hpY + hpO) + ' L' + n1(dB) + ' ' + hpY + '"/>' +
+        '<text x="' + n1((dA + dB) / 2) + '" y="' + (hpY + 17) + '" text-anchor="middle" font-size="8.5" font-weight="700" fill="#6B625D" stroke="none">데크레센도 — 점점 작게</text></g>';
+    }
+    /* 쉼 골 표시 */
+    for (i = 1; i < n; i++) {
+      if (!d.cutAt[i]) continue;
+      var cx = (xOf(i - 1) + xOf(i)) / 2;
+      s += '<circle class="tone-pause" cx="' + n1(cx) + '" cy="' + (base - 2) + '" r="2.2" fill="#A46050"/>';
+    }
+    /* 첫 어절 강세 점 */
+    s += '<circle class="tone-start" cx="' + n1(xOf(0)) + '" cy="' + n1(yOf(d.h[0])) + '" r="4.4" fill="#C24A30"/>' +
+      '<text class="tone-tag" x="' + n1(Math.min(W - 70, xOf(0) + 8)) + '" y="11" font-size="10" font-weight="700" fill="#C24A30">첫 강세</text>';
+    /* 정점 · 천천히 · 약하게 점 */
+    for (i = 0; i < d.ems.length; i++) {
+      var e = d.ems[i];
+      var col = e.style === 'strong' ? '#C24A30' : (e.style === 'slow' ? '#1D1A18' : '#7A6F69');
+      var rr = e.style === 'strong' ? 4.6 : 4;
+      s += '<circle class="tone-em tone-em-' + e.style + '" cx="' + n1(xOf(e.i)) + '" cy="' + n1(yOf(d.h[e.i])) + '" r="' + rr + '" fill="' + col + '" stroke="#FFFFFF" stroke-width="1.4"/>';
+    }
+    /* 마지막 음절 — 호흡 유지 · 입모양 고정 */
+    var ex = xOf(n - 1), ey = yOf(d.h[n - 1]);
+    s += '<circle class="tone-end" cx="' + n1(ex) + '" cy="' + n1(ey) + '" r="3.8" fill="#FFFFFF" stroke="#C24A30" stroke-width="2"/>' +
+      '<path class="tone-arrow" d="M' + n1(ex) + ' ' + n1(ey + 6) + ' L' + n1(ex) + ' ' + (base + 6) + ' M' + n1(ex - 3.5) + ' ' + (base + 2.5) + ' L' + n1(ex) + ' ' + (base + 6.5) + ' L' + n1(ex + 3.5) + ' ' + (base + 2.5) + '" fill="none" stroke="#C24A30" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<text class="tone-hint" x="' + (W - 6) + '" y="' + (H - 4) + '" text-anchor="end" font-size="10.5" font-weight="700" fill="#6B625D">호흡 유지 → 입모양 고정</text>' +
+      '</svg>';
+    var lab = '<div class="tone-labels">' +
+      '<span class="tl"><i>첫 어절</i>' + esc(toneTrunc(tokens[0].t, 7)) + '</span>' +
+      (d.peakIdx >= 0 ? '<span class="tl mid"><i>정점 · ' + (tokens[d.peakIdx].em ? '강하게' : (tokens[d.peakIdx].ema === 'slow' ? '천천히' : '약하게')) + '</i>' + esc(toneTrunc(tokens[d.peakIdx].t, 7)) + '</span>' : '') +
+      (n > 1 ? '<span class="tl end"><i>마지막 어절</i>' + esc(toneTrunc(tokens[n - 1].t, 7)) + '</span>' : '') +
+      '</div>';
+    return '<div class="tone-card">' +
+      '<div class="tone-head"><span class="tone-t">어조 그래프</span><span class="tone-n">문장 ' + (sentNo + 1) + '</span>' +
+      (sentNo === 0 ? '<span class="tone-first">첫 문장 강세</span>' : '') + '</div>' +
+      s + lab + '</div>';
+  }
+
   /* 첨삭본 + 문단마다 「왜 이렇게 바꿨는지」 블록 (처음엔 CSS로 숨김, 「첨삭 이유 보기」를 켜면 표시) */
   function toHtmlWithReasons(result) {
     var out = [];
     var blocks = result.blocks || [];
+    var sentNo = 0;
     for (var bi = 0; bi < blocks.length; bi++) {
       var b = blocks[bi];
       if (b.type === 'cue') { out.push(cueHtml(b.text)); continue; }
-      var sents = result.paragraphs[b.i], arr = [];
-      for (var s = 0; s < sents.length; s++) arr.push(sentenceHtml(sents[s], 'edit'));
-      out.push('<p>' + arr.join(' ') + '</p>');
+      var sents = result.paragraphs[b.i];
+      for (var s = 0; s < sents.length; s++) {
+        out.push('<p class="ms-sent">' + sentenceHtml(sents[s], 'edit') + '</p>');
+        out.push(toneHtml(sents[s], sentNo));
+        sentNo++;
+      }
       var rs = (result.paraReasons && result.paraReasons[b.i]) || [];
-      if (rs.length) {
-        var li = '';
+      var cs = (result.paraCoach && result.paraCoach[b.i]) || [];
+      if (rs.length || cs.length) {
+        var li = '', cl = '';
         for (var k = 0; k < rs.length; k++) li += '<li>' + esc(rs[k]) + '</li>';
-        out.push('<div class="why-block"><span class="why-t">왜 이렇게 바꿨는지</span><ul>' + li + '</ul></div>');
+        for (var ck = 0; ck < cs.length; ck++) cl += '<li>' + esc(cs[ck]) + '</li>';
+        out.push('<div class="why-block"><span class="why-t">왜 이렇게 바꿨는지</span><ul>' + li + '</ul>' +
+          (cl ? '<div class="coach"><span class="coach-t">전달 코칭 메모</span><ul>' + cl + '</ul></div>' : '') + '</div>');
       }
     }
     return out.join('');
@@ -2504,7 +2987,7 @@ button,textarea,input{font:inherit; color:inherit;}
     direct:    { ko: '1:1 원장 직강 다이렉트', en: '1:1', sub: '김진숙·박진우 원장 직접 코칭 · 이은스피치랩 연결' }
   };
   function optName(key) { return (OPT_NAMES[key] || OPT_NAMES.essential).ko; }
-  var state = { result: null, tab: 'edit', big: false, premium: false, mode: 'news', why: false };
+  var state = { result: null, tab: 'edit', big: false, premium: false, mode: 'news', why: false, tone: true };
   var $ = function (id) { return document.getElementById(id); };
 
   function toast(msg) {
@@ -2639,6 +3122,8 @@ button,textarea,input{font:inherit; color:inherit;}
     $('panelReport').hidden = tab !== 'report';
     var wt = $('whyToggle');
     if (wt) wt.hidden = tab !== 'edit';
+    var tt = $('toneToggle');
+    if (tt) tt.hidden = tab !== 'edit';
     var cb = $('copyBtn');
     if (cb) {
       cb.classList.remove('done');
@@ -2696,6 +3181,13 @@ button,textarea,input{font:inherit; color:inherit;}
     var v = Math.max(0, Math.min(100, Math.round(val)));
     return '<div class="rep-bar"><span>' + esc(label) + '</span><i><b style="width:' + v + '%"></b></i><em>' + v + '</em></div>';
   }
+  function reportTipHtml() {
+    return '<div class="rep-card"><h3>TONE <span>리듬 · 기본 세팅</span></h3>' +
+      '<p class="rep-p"><b>기본 세팅</b> — 입꼬리를 올리고 윗니가 6개 이상 보이게 한 뒤 시작하세요.</p>' +
+      '<p class="rep-p"><b>마무리 호흡</b> — 매 마지막 음절의 호흡이 다 나갈 때까지 입모양을 유지하세요.</p>' +
+      '<p class="rep-p"><b>어조 그래프</b> — 악보처럼 오선 위에 첫 어절에 강세를 주고 크레센도처럼 서서히 올랐다가 정점에서 데크레센도로 내려옵니다. 강(강하게) · 느림(천천히) · 약(약하게) 세 가지 기법과 중요한 맥락 앞 쉼으로 내레이션 문장을 리드미컬하게 만드세요.</p>' +
+      '<p class="rep-p"><b>내레이션</b> — ‘말하기’가 아니라 ‘내레이션’입니다. 감정어는 지우지 말고 [감정 실어]·[톤 낮춰]·[미소 띠며]·[힘 빼고] 배지로 호흡과 감정 전달을 얹으세요.</p></div>';
+  }
   function obcLi(on, label, text) {
     return '<li><span class="rep-dot ' + (on ? 'on' : 'off') + '">' + (on ? '●' : '○') + '</span><b>' + esc(label) + '</b><span>' + esc(text) + '</span></li>';
   }
@@ -2722,6 +3214,7 @@ button,textarea,input{font:inherit; color:inherit;}
         '</ul></div>';
       h += '<div class="rep-lock"><b>' + esc(optName('executive')) + ' 리포트가 꺼져 있습니다</b><p>미디어 스피치 8대 심화 기준 — 지시문(큐시트) 분리 · 구어체 축약 · 표준발음 · 장단음·성씨 · 어휘 순화 · 경어법·자기소개 어순 · OBC·여음·결론 우선 · 공적 말하기 리스크</p>' +
         '<button type="button" class="btn" id="premAgainBtn">' + esc(optName('executive')) + '로 다시 첨삭</button></div>';
+      h += reportTipHtml();
       body.innerHTML = h;
       var pb = $('premAgainBtn');
       if (pb) pb.addEventListener('click', function () { setOption(true); doAnalyze(); });
@@ -2760,6 +3253,14 @@ button,textarea,input{font:inherit; color:inherit;}
       h2 += '<p class="rep-p">두 번 이상 반복된 낱말이 없습니다.</p>';
     }
     h2 += '</div>';
+    h2 += '<div class="rep-card"><h3>ENDING <span>종결 어미 · 어미 일관성</span></h3>';
+    var ed = r.ending;
+    h2 += '<p class="rep-p">합니다체 <b>' + ed.formal + '</b>문장 · 해요체 <b>' + ed.haeyo + '</b>문장 · 그 외 <b>' + ed.plain + '</b>문장</p>';
+    if (ed.monotone) h2 += '<p class="rep-p"><b>' + ed.runAt + '번째 문장부터 ' + ed.maxRun + '문장 연속 ' + esc(ed.runKind) + '</b> — 종결 어미가 이어져 단조롭습니다. 중간에 한 문장을 바꾸거나 호흡을 끊어 리듬을 만드세요.</p>';
+    else h2 += '<p class="rep-p">같은 종결 어미가 3문장 넘게 이어지지 않습니다.</p>';
+    if (ed.mixed) h2 += '<p class="rep-p"><b>어미 혼용</b> — 합니다체와 해요체가 섞여 있습니다. 한 편에서는 어미를 하나로 통일하세요.</p>';
+    else h2 += '<p class="rep-p">어미 체계가 한 가지로 일관됩니다.</p>';
+    h2 += '</div>';
     h2 += '<div class="rep-card"><h3>RISK <span>공적 말하기 주의</span></h3>';
     if (r.warnings.length) {
       h2 += '<ul class="rep-list">';
@@ -2785,6 +3286,7 @@ button,textarea,input{font:inherit; color:inherit;}
       h2 += '<p class="rep-empty">따로 짚을 발음·장단음이 없습니다.</p>';
     }
     h2 += '<div class="rep-tip"><b>관형격 조사 ‘의’</b> — 방송에서는 [의]보다 <b>[에]</b>로 읽습니다. 예: 우리의 [우리에], 오늘의 [오늘에].</div></div>';
+    h2 += reportTipHtml();
     body.innerHTML = h2;
   }
 
@@ -2806,6 +3308,7 @@ button,textarea,input{font:inherit; color:inherit;}
     L.push('여음 ' + r.fillerTotal + '회' + (r.fillers.length ? ' (' + r.fillers.map(function (x) { return x.word + ' ' + x.count; }).join(', ') + ')' : ''));
     L.push('20어절 초과 장문 ' + r.long20 + '/' + r.sentences + '문장 (' + Math.round(r.longRatio * 100) + '%)');
     if (r.repeats.length) L.push('반복 어휘 상위 — ' + r.repeats.map(function (x) { return x.word + '(' + x.count + ')'; }).join(', '));
+    L.push('종결 어미 — 합니다체 ' + r.ending.formal + ' · 해요체 ' + r.ending.haeyo + ' · 그 외 ' + r.ending.plain + (r.ending.monotone ? ' · ' + (r.ending.runAt + 1) + '번째부터 ' + r.ending.maxRun + '문장 연속 ' + r.ending.runKind + ' (단조로움)' : '') + (r.ending.mixed ? ' · 합니다체/해요체 혼용 (어미 통일 필요)' : ' · 어미 일관성 있음'));
     if (r.warnings.length) {
       L.push('공적 말하기 주의 —');
       for (var i = 0; i < r.warnings.length; i++) L.push('  · [' + r.warnings[i].kind + '] ' + r.warnings[i].text + (r.warnings[i].suggest ? ' → ' + r.warnings[i].suggest : ''));
@@ -2816,6 +3319,8 @@ button,textarea,input{font:inherit; color:inherit;}
     if (hs.long.length) L.push('장단음 확인 — ' + hs.long.map(function (x) { return x.word + '→[' + x.read + ']'; }).join(', '));
     if (hs.surname.length) L.push('성씨 장음 확인 — ' + hs.surname.map(function (x) { return x.word; }).join(', '));
     L.push('관형격 조사 ‘의’는 방송에서 [에]로 읽습니다.');
+    L.push('기본 세팅 — 입꼬리를 올리고 윗니가 6개 이상 보이게 한 뒤 시작 · 마무리 호흡 — 매 마지막 음절의 호흡이 다 나갈 때까지 입모양 유지');
+    L.push('어조 그래프 — 첫 어절 강세 → 에스컬레이트 상승 → 정점(강·느림·약) → 하강 → 마지막 음절 호흡 유지');
     return L.join('\n');
   }
 
@@ -2829,7 +3334,8 @@ button,textarea,input{font:inherit; color:inherit;}
     }
     var meta = $('resMeta');
     if (meta) {
-      meta.innerHTML = '문장 <b>' + st.sentences + '</b> · 어절 <b>' + st.eojeol + '</b> · 끊기 <b>' + st.cuts + '</b> · 호흡 <b>' + st.breaths + '</b> · 강조 <b>' + st.emphasis + '</b> · 대체어 <b>' + st.dictReplacements + '</b> · 숫자 <b>' + st.hints + '</b>' +
+      meta.innerHTML = '문장 <b>' + st.sentences + '</b> · 어절 <b>' + st.eojeol + '</b> · 끊기 <b>' + st.cuts + '</b> · 호흡 <b>' + st.breaths + '</b> · 강조 <b>' + st.emphasis + '</b>' +
+        (st.slow ? ' · 천천히 <b>' + st.slow + '</b>' : '') + (st.weak ? ' · 약하게 <b>' + st.weak + '</b>' : '') + ' · 대체어 <b>' + st.dictReplacements + '</b> · 숫자 <b>' + st.hints + '</b>' +
         (st.splits ? ' · 문장 나누기 <b>' + st.splits + '</b>' : '') +
         (result.dictOn === false ? ' · 대체어 자동 치환 <b>꺼짐</b>' : '') +
         (result.premium ? ' · 심화 변경 <b>' + (st.replacements - st.dictReplacements) + '</b> · 지시문 <b>' + st.cues + '</b>줄 · 예상 낭독 <b>' + fmtKorTime(st.seconds) + '</b>' : '');
@@ -2840,9 +3346,14 @@ button,textarea,input{font:inherit; color:inherit;}
     renderReport(result);
     $('diffCount').textContent = String(result.changes.length);
     var pe = $('panelEdit');
-    if (pe) pe.classList.toggle('show-why', !!state.why);
+    if (pe) {
+      pe.classList.toggle('show-why', !!state.why);
+      pe.classList.toggle('show-tone', state.tone !== false);
+    }
     var wt = $('whyToggle');
     if (wt) wt.setAttribute('aria-pressed', state.why ? 'true' : 'false');
+    var tt = $('toneToggle');
+    if (tt) tt.setAttribute('aria-pressed', state.tone !== false ? 'true' : 'false');
     switchTab('edit');
     $('screenInput').hidden = true;
     $('screenResult').hidden = false;
@@ -2927,6 +3438,12 @@ button,textarea,input{font:inherit; color:inherit;}
       this.setAttribute('aria-pressed', state.why ? 'true' : 'false');
       $('panelEdit').classList.toggle('show-why', state.why);
     });
+    var tgl = $('toneToggle');
+    if (tgl) tgl.addEventListener('click', function () {
+      state.tone = !state.tone;
+      this.setAttribute('aria-pressed', state.tone ? 'true' : 'false');
+      $('panelEdit').classList.toggle('show-tone', state.tone);
+    });
     $('bigToggle').addEventListener('click', function () {
       state.big = !state.big;
       this.setAttribute('aria-pressed', state.big ? 'true' : 'false');
@@ -2986,6 +3503,10 @@ button,textarea,input{font:inherit; color:inherit;}
     contractIpnida: contractIpnida,
     fmtKorTime: fmtKorTime,
     buildReport: buildReport,
+    toneData: toneData,
+    toneHtml: toneHtml,
+    properKind: properKind,
+    ctxMarkLen: ctxMarkLen,
     docxToText: docxToText,
     hwpxToText: hwpxToText,
     hwpToText: hwpToText,
