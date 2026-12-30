@@ -1,5 +1,5 @@
 /* ==========================================================================
-   이은스피치랩 · 아나운서 대본 첨삭 — Cloudflare Worker API (v3.0 · 2026-12-31)
+   이은스피치랩 · 아나운서 대본 첨삭 — Cloudflare Worker API (v3.1 · 2026-12-31)
    라우트
      POST /api/edit         {text, tone, tier, code}
          → basic   : {ok, editedText, coachComment}
@@ -20,7 +20,7 @@
 
 import { buildMessages, PROMPT_VERSION, TONES, CRITERIA } from "./prompt.js";
 
-const VERSION = "3.0.0";
+const VERSION = "3.1.0";
 const INSTRUCTOR_CODE = "VOICE777";
 const LICENSE_PREFIX = "ESL1";
 /* shared/trial-gate.js 의 LICENSE_PUB_JWK 와 같은 공개키 (서명 검증 전용) */
@@ -45,6 +45,8 @@ function pickOrigin(request, env) {
   if (list.includes("*") || list.includes(origin)) return origin;
   /* GitHub Pages 미리보기(github.io 하위)는 허용 */
   try { if (/^https:\/\/[a-z0-9-]+\.github\.io$/i.test(new URL(origin).origin)) return origin; } catch (e) {}
+  /* 로컬 미리보기(localhost·127.0.0.1, 포트 무관)는 허용 */
+  try { if (/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(new URL(origin).origin)) return origin; } catch (e) {}
   return list[0] || "*";
 }
 function corsHeaders(origin) {
@@ -187,22 +189,53 @@ async function callAI(env, messages, maxTokens) {
   if (provider === "gemini") return callGemini(env, messages, maxTokens);
   return callWorkersAI(env, messages, maxTokens);
 }
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+/* 모델이 가끔 문자열 안에 줄바꿈(제어문자)을 그대로 넣거나 \' 같은 잘못된 이스케이프를 낸다.
+   JSON.parse 가 그대로 거부하는 부분만 최소한으로 고친다. */
+function repairJsonText(s) {
+  let out = "", inStr = false;
+  for (let i = 0; i < s.length; i++) {
+    const ch = s[i];
+    if (!inStr) { if (ch === '"') inStr = true; out += ch; continue; }
+    if (ch === '"') {
+      let j = i + 1;
+      while (j < s.length && /\s/.test(s[j])) j++;
+      const nx = s[j];
+      if (nx === undefined || nx === "," || nx === ":" || nx === "}" || nx === "]") { inStr = false; out += ch; }
+      else out += '\\"';
+      continue;
+    }
+    if (ch === "\\") {
+      const nx = s[i + 1];
+      if (nx === undefined) { out += "\\\\"; continue; }
+      if (nx === '"' || nx === "\\" || nx === "/" || nx === "b" || nx === "f" || nx === "n" || nx === "r" || nx === "t" || nx === "u") { out += ch + nx; i++; continue; }
+      if (nx === "'") { out += "'"; i++; continue; }
+      out += nx; i++; continue;   /* 잘못된 이스케이프 — 백슬래시만 버린다 */
+    }
+    if (ch === "\n") { out += "\\n"; continue; }
+    if (ch === "\r") { out += "\\r"; continue; }
+    if (ch === "\t") { out += "\\t"; continue; }
+    out += ch;
+  }
+  return out;
+}
 
 /* ---------------- 모델 응답 JSON 파싱 · 정규화 ---------------- */
 function parseModelJson(raw) {
   let s = String(raw || "").trim();
   if (!s) throw new ApiError(502, "AI가 빈 응답을 보냈습니다. 다시 시도해 주세요.");
-  s = s.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/i, "").trim();
+  s = s.replace(/^```(?:json)?\s*/i, "").replace(/\s*```\s*$/i, "").trim();
   const a = s.indexOf("{"), b = s.lastIndexOf("}");
   if (a < 0 || b <= a) throw new ApiError(502, "AI 응답을 해석하지 못했습니다. 다시 시도해 주세요.");
   s = s.slice(a, b + 1);
   try { return JSON.parse(s); }
   catch (e) {
-    /* 흔한 깨짐: 스마트 따옴표 · 후행 쉼표 · 줄바꿈 없는 문자열 내부 개행 */
-    try {
-      return JSON.parse(s.replace(/[\u201C\u201D]/g, '"').replace(/,\s*([}\]])/g, "$1"));
-    } catch (e2) {
-      throw new ApiError(502, "AI 응답(JSON)을 해석하지 못했습니다. 다시 시도해 주세요.");
+    /* 흔한 깨짐: 문자열 안의 그대로 들어온 줄바꿈(제어문자) · \' 같은 잘못된 이스케이프 · 후행 쉼표 */
+    try { return JSON.parse(repairJsonText(s).replace(/,\s*([}\]])/g, "$1")); }
+    catch (e2) {
+      try { return JSON.parse(repairJsonText(s).replace(/,\s*([}\]])/g, "$1").replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, "")); }
+      catch (e3) { throw new ApiError(502, "AI 응답(JSON)을 해석하지 못했습니다. 다시 시도해 주세요."); }
     }
   }
 }
@@ -275,9 +308,23 @@ async function handleEdit(request, env) {
   }
   const messages = buildMessages({ text, tone, tier });
   const maxTokens = tier === "premium" ? Number(env.MAX_TOKENS_PREMIUM || 5000) : Number(env.MAX_TOKENS_BASIC || 2600);
-  const raw = await callAI(env, messages, maxTokens);
-  const parsed = parseModelJson(raw);
-  const out = normalizeEditResult(parsed, tier);
+  /* 일시적 실패(AI 응답 깨짐·서버 502)는 짧게 쉬었다가 1~2회 다시 묻는다. 429(무료 한도)·코드 오류는 재시도하지 않는다. */
+  let out = null, lastErr = null;
+  const attempts = clampInt(env.AI_RETRIES != null ? Number(env.AI_RETRIES) + 1 : 3, 1, 4);
+  for (let attempt = 0; attempt < attempts; attempt++) {
+    if (attempt > 0) await sleep(attempt === 1 ? 350 : 900);
+    try {
+      const raw = await callAI(env, messages, maxTokens);
+      const parsed = parseModelJson(raw);
+      out = normalizeEditResult(parsed, tier);
+      break;
+    } catch (e) {
+      lastErr = e;
+      const st = (e instanceof ApiError) ? e.status : 502;
+      if (st !== 502) throw e;
+    }
+  }
+  if (!out) throw lastErr || new ApiError(502, "AI 서버가 응답하지 않았습니다. 잠시 후 다시 시도해 주세요.");
   out.provider = pickProvider(env);
   out.promptVersion = PROMPT_VERSION;
   return out;
@@ -318,7 +365,7 @@ export default {
         }
         const rec = { name: name.slice(0, 80), contact: contact.slice(0, 120), kind: kind.slice(0, 80), memo: memo.slice(0, 2000), ts: Date.now(), ua: (request.headers.get("User-Agent") || "").slice(0, 160) };
         const key = "apply:" + new Date().toISOString().slice(0, 10) + ":" + Date.now() + "-" + Math.random().toString(36).slice(2, 8);
-        await env.APPLIES.put(key, JSON.stringify(rec), { expirationTtl: 60 * 60 * 24 * 90 });
+        await env.APPLIES.put(key, JSON.stringify(rec), { expirationTtl: 60 * 60 * 24 * 180 });
         return json({ ok: true, message: "신청이 접수됐습니다. 확인 후 연락드리겠습니다." }, 200, origin);
       }
       throw new ApiError(404, "없는 경로입니다.");

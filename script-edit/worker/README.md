@@ -5,9 +5,10 @@
 ```
 script-edit/
   index.html            화면 (실전 리딩 마킹본 v3)
+  terms.html            이용약관 · 개인정보처리방침 (앵커 #terms, #privacy)
   legacy-engine.js      AI 서버가 없을 때의 로컬 규칙 엔진(6264ce7 이식) · hwp/hwpx/docx 파서
   worker/
-    worker.js           라우트 · AI 어댑터 2개 · 코드 검증 · 신청 저장
+    worker.js           라우트 · AI 어댑터 2개 · 코드 검증 · 신청 저장 (v3.1)
     prompt.js           프롬프트 (v3.0, 2026-12-31 · 이은스피치랩 자체 기준)
     wrangler.toml       배포 설정
     .dev.vars.example   로컬 Gemini 키 예시
@@ -27,7 +28,12 @@ script-edit/
 - `tier`: `basic` | `premium` (premium 은 유효한 강사 코드 필요 — 없으면 403)
 - 강사 코드: `VOICE777`(비상용) 또는 `ESL1.…` 라이선스 키(`shared/trial-gate.js` 와 같은 공개키로 서명·만료 검증)
 - 오류: 400 원고/모드 오류 · 403 강사 코드 · 413 길이 초과 · 429 무료 AI 한도 · 502/503 AI 서버
-- CORS: `ALLOWED_ORIGINS` + `*.github.io` 허용
+- 무료 체험: 프론트에서 앞 400자·3회 제한 (worker 는 받은 원고를 그대로 처리)
+- 안정화(v3.1): 모델이 문자열 안에 그대로 넣은 줄바꿈·잘못된 이스케이프(\')는 JSON.parse 전에 보정하고,
+  그래도 깨지거나 일시적 502 면 350ms→900ms 쉬었다가 최대 3회까지 다시 묻는다(429·403 은 재시도 안 함).
+  프론트도 502/503/504 와 네트워크 끊김을 짧은 지연 후 재시도하고, 429 는 한도 안내를 따로 보여 준다.
+- 신청 저장 TTL: 180일(6개월) — 개인정보처리방침 보유 기간과 일치
+- CORS: `ALLOWED_ORIGINS` + `*.github.io` + `http://localhost:*`·`http://127.0.0.1:*` 허용
 
 ## 배포 절차 (계정이 생기면)
 
@@ -68,7 +74,7 @@ wrangler dev        # http://localhost:8787 · Workers AI 바인딩 포함
 
 | provider | 조건 | 무료 한도 | 기본 모델 |
 |---|---|---|---|
-| `workers-ai` (기본) | `wrangler.toml` 의 `[ai] binding = "AI"` | 10,000 뉴런/일 | `@cf/meta/llama-3.1-8b-instruct` |
+| `workers-ai` (기본) | `wrangler.toml` 의 `[ai] binding = "AI"` | 10,000 뉴런/일 | `@cf/google/gemma-4-26b-a4b-it` |
 | `gemini` | `GEMINI_API_KEY` secret + `AI_PROVIDER="gemini"` | Flash-Lite 15 RPM · 500 RPD | `gemini-2.5-flash-lite` |
 
 - 모델명은 `[vars] MODEL` 로 바꾼다. `MAX_TOKENS_BASIC`(기본 2600) / `MAX_TOKENS_PREMIUM`(기본 5000) / `TEMPERATURE`(0.2) 도 조절 가능.
@@ -77,7 +83,7 @@ wrangler dev        # http://localhost:8787 · Workers AI 바인딩 포함
 
 ## 프롬프트
 
-`prompt.js` — `PROMPT_VERSION = "esl-script-edit-v3.0-2026-12-31"`.
+`prompt.js` — `PROMPT_VERSION = "esl-script-edit-v3.1-2026-12-31"`.
 - 실전 리딩 마킹 문법(`[구간]`, `[감정어 / 어조 / 템포]`, `**강조**`, `==음영==`, `∨`, `/`, `↗↘`, `''`, `남:`/`여:`, `<지시문>`)과 금지 규칙
 - 상황 모드 5종별 어조·템포·구간 지시문 예
 - 이은스피치랩 기준: 구어체·긴 문장 쪼개기·감정어 살리기·표준발음·일본어 잔재/오용어·경어법·공적 말하기 리스크·OBC 구조

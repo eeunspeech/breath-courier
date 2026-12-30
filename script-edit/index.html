@@ -57,10 +57,11 @@ h1 .gold{color:var(--gold)}
 .paper .shade{background:var(--shade);border-radius:8px;padding:2px 6px;
   -webkit-box-decoration-break:clone;box-decoration-break:clone}
 .paper .breath{color:var(--breath);font-weight:700}
-.paper .pause{color:var(--breath);font-size:.78em;font-weight:900;vertical-align:.42em;margin:0 .06em}
+.paper .pause{display:inline-block;position:relative;top:-1.02em;color:var(--breath);font-size:.68em;line-height:1;font-weight:900;margin:0 .1em}
 .paper .longv{position:relative}
 .paper .longv::after{content:"''";position:absolute;top:-.78em;left:50%;transform:translateX(-50%);
   font-size:.6em;color:var(--breath);font-weight:900;letter-spacing:-2px;font-family:'Pretendard Variable',sans-serif}
+.paper .longv:empty::after{content:none}
 .paper .swoosh{position:relative;white-space:nowrap}
 .paper .swoosh svg{position:absolute;left:-2%;top:8%;width:104%;height:96%;overflow:visible;pointer-events:none}
 .paper .swoosh path{fill:none;stroke:var(--pastel);stroke-width:2.6;stroke-linecap:round;opacity:.8}
@@ -105,6 +106,13 @@ button{cursor:pointer;border:none;border-radius:12px;padding:15px 20px;font-size
 .plan button{margin-top:auto;padding:11px 14px;font-size:14px}
 .plan .planbtn{background:transparent;color:var(--gold);border:1.5px solid var(--gold)}
 .plan.plan-main{border-color:rgba(217,194,122,.55)}
+.plan.plan-top{grid-column:1/-1;border:1.5px solid var(--gold);background:linear-gradient(135deg,rgba(217,194,122,.16),rgba(217,194,122,.05) 55%,rgba(255,255,255,.03));box-shadow:0 12px 34px rgba(217,194,122,.14)}
+.plan.plan-top .top-badge{display:inline-block;align-self:flex-start;font-size:11.5px;font-weight:900;letter-spacing:.08em;color:#231a00;background:linear-gradient(90deg,#ecdca3,#d9c27a);border-radius:999px;padding:3px 12px;margin-bottom:10px}
+.plan.plan-top h3{font-size:21px;color:var(--gold2);margin-bottom:8px}
+.plan.plan-top .price{font-size:23px;color:#fff}
+.plan.plan-top .lead{color:var(--muted);font-size:14px;line-height:1.75;margin-bottom:6px}
+.plan.plan-top li b{color:#fff}
+.plan.plan-top .planbtn{background:var(--gold);color:#231a00;border:none}
 footer{color:var(--muted2);font-size:13px;text-align:center;margin-top:44px;line-height:1.9}
 .hidden{display:none!important}
 .err{color:#ff9d9d;margin-top:12px;line-height:1.6}
@@ -151,9 +159,10 @@ table.elem td.kw{color:#cfa6e8;font-weight:800}
 .prompter .scroll .shade{background:rgba(232,170,150,.22);border-radius:8px;padding:2px 6px}
 .prompter .scroll strong{font-weight:900;text-decoration:underline wavy rgba(214,120,90,.8) 1.6px;text-underline-offset:5px}
 .prompter .scroll .breath{color:var(--gold);font-weight:700}
-.prompter .scroll .pause{color:var(--gold);font-size:.78em;font-weight:900;vertical-align:.42em}
+.prompter .scroll .pause{color:var(--gold);font-size:.68em;font-weight:900;display:inline-block;position:relative;top:-1.02em;line-height:1;margin:0 .1em}
 .prompter .scroll .longv{position:relative}
 .prompter .scroll .longv::after{content:"''";position:absolute;top:-.78em;left:50%;transform:translateX(-50%);font-size:.6em;color:var(--gold);font-weight:900}
+.prompter .scroll .longv:empty::after{content:none}
 .prompter .scroll .swoosh{position:relative;white-space:nowrap}
 .prompter .scroll .swoosh svg{position:absolute;left:-2%;top:8%;width:104%;height:96%;overflow:visible;pointer-events:none}
 .prompter .scroll .swoosh path{fill:none;stroke:var(--gold);stroke-width:2.6;stroke-linecap:round;opacity:.85}
@@ -163,13 +172,17 @@ table.cmp th,table.cmp td{border:1px solid var(--line);padding:11px 12px;text-al
 table.cmp th{color:var(--gold);background:rgba(245,211,78,.06)}
 table.cmp td{color:var(--muted)}table.cmp td:first-child{color:#e8ecff;font-weight:700}
 table.cmp td.y{color:var(--gold);font-weight:900;text-align:center}
+table.cmp.prem{margin-top:10px}
+table.cmp.prem td:first-child{width:30%}
+table.cmp.prem th:nth-child(2){white-space:nowrap;width:1%}
+table.cmp.prem td:nth-child(2){white-space:nowrap}
 /* 첨삭 가이드 */
 .glist{margin:10px 0 0 0;padding-left:18px;color:var(--muted);font-size:14.5px;line-height:1.9}
 .glist li{margin:8px 0}
 .glist b,.glist strong{color:#fff}
 .g-strong{font-weight:900;color:#fff;text-decoration:underline wavy rgba(214,120,90,.75) 1.6px;text-underline-offset:5px}
 .g-shade{background:var(--shade);border-radius:6px;padding:1px 6px;color:#fff}
-.g-pause{color:var(--breath);font-weight:900;font-size:.86em;vertical-align:.3em}
+.g-pause{color:var(--breath);font-weight:900;font-size:.78em;display:inline-block;position:relative;top:-.9em;line-height:1}
 .g-breath{color:var(--breath);font-weight:900}
 .g-longv{position:relative;color:#fff}
 .g-longv::after{content:"''";position:absolute;top:-.7em;left:50%;transform:translateX(-50%);font-size:.58em;color:var(--breath);font-weight:900}
@@ -178,7 +191,14 @@ table.cmp td.y{color:var(--gold);font-weight:900;text-align:center}
 .g-guide{color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:1px 7px;font-size:.9em}
 .g-kw{color:#cfa6e8;font-weight:800}
 @media(max-width:480px){.wrap{padding:26px 16px 56px}.paper{padding:24px 20px 26px}.card{padding:22px 18px}
-  table.elem,table.cmp{font-size:12.5px}table.elem th,table.elem td,table.cmp th,table.cmp td{padding:8px 8px}}
+  table.elem,table.cmp{font-size:12.5px}table.elem th,table.elem td,table.cmp th,table.cmp td{padding:8px 8px}
+  table.cmp.prem td:first-child{width:26%}}
+.agree{display:flex;align-items:flex-start;gap:9px;margin-top:14px;color:var(--muted);font-size:13.5px;line-height:1.6;cursor:pointer;font-weight:600}
+.agree input[type=checkbox]{width:18px;height:18px;min-width:18px;margin:1px 0 0;accent-color:var(--gold);flex:none}
+.agree a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+.foot-links{margin-top:14px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.foot-links a{color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+.foot-links a:hover{color:var(--gold)}
 </style>
 </head>
 <body>
@@ -222,11 +242,11 @@ table.cmp td.y{color:var(--gold);font-weight:900;text-align:center}
     </div>
     <label for="tier">첨삭 단계</label>
     <select id="tier">
-      <option value="basic">기본 첨삭 (무료 체험 · 800자 미리보기)</option>
+      <option value="basic">기본 첨삭 (무료 체험 · 400자 미리보기)</option>
       <option value="premium">프리미엄 첨삭 (강사 코드 · 9기준 진단)</option>
     </select>
     <label for="src">원고 입력</label>
-    <textarea id="src" placeholder="AI가 써준 원고, 행사 대본, 발표 원고를 붙여넣으세요. 무료 체험은 앞부분 약 800자까지 첨삭합니다."></textarea>
+    <textarea id="src" placeholder="AI가 써준 원고, 행사 대본, 발표 원고를 붙여넣으세요. 무료 체험은 앞부분 약 400자까지 첨삭합니다."></textarea>
     <div class="meta"><span id="charCount">0자 (공백 제외) · 최대 10,000자</span><span id="trialInfo"></span></div>
     <div class="row" style="margin-top:12px">
       <label class="btn-ghost" style="text-align:center;padding:14px;border-radius:12px;cursor:pointer;margin:0">파일 불러오기
@@ -239,7 +259,7 @@ table.cmp td.y{color:var(--gold);font-weight:900;text-align:center}
     <p class="legend"><b>굵은 단어</b> 강조(고유명사·숫자·이름) · <b>/</b> 끊어읽기 · <b>∨</b> 쉬어가기 ·
       글자 위 <b>''</b> 장음(한 문장 2개 이하) · 파스텔 곡선 어미 상승/하강 ·
       <span class="shade">음영 문장</span> 특히 강조</p>
-    <p class="legend" style="margin-top:6px">무료 체험은 앞부분 약 800자까지 첨삭 미리보기를 제공합니다. 원고 길이에 따라 10초~1분 정도 걸립니다.</p>
+    <p class="legend" style="margin-top:6px">무료 체험은 앞부분 약 400자까지 첨삭 미리보기를 제공합니다. 원고 길이에 따라 10초~1분 정도 걸립니다.</p>
     <p class="legend" style="margin-top:6px">원고는 첨삭을 위해서만 이은스피치랩 AI 서버로 전송되며, 서버에 저장하지 않습니다.</p>
   </section>
 
@@ -280,13 +300,13 @@ table.cmp td.y{color:var(--gold);font-weight:900;text-align:center}
   <!-- 요금제 -->
   <section class="card" id="pricing">
     <h2>요금제</h2>
-    <p class="lead">기본 첨삭으로 무료로 품질을 확인하고, 구조까지 재구성하는 프리미엄, 강사의 눈이 직접 닿는 1:1 첨삭까지 세 단계로 나뉩니다.</p>
+    <p class="lead">기본 첨삭으로 무료로 품질을 확인하고, 구조까지 재구성하는 프리미엄, 강사의 눈이 직접 닿는 1:1 첨삭, 그리고 25년 아나운서가 직접 읽어 들려주는 최고 프리미엄 '아나운서 낭독본'까지 네 단계로 나뉩니다.</p>
     <div class="plans">
       <div class="plan">
         <h3>기본 첨삭</h3>
         <div class="price">무료 체험</div>
         <ul>
-          <li>앞부분 약 800자 첨삭 미리보기 (3회)</li>
+          <li>앞부분 약 400자 첨삭 미리보기 (3회)</li>
           <li>실전 리딩 마킹본 양식 — 구간 헤더·지시 박스·남 : / 여 :·강조어·∨ 쉬어가기·/ 끊어읽기·마지막 구절 대각선 상승·하강 곡선 어미·장음 '' 표시·음영 문장</li>
           <li>끊어읽기·호흡·대체어, 긴 문장 쪼개기</li>
           <li>예상 낭독 시간, 코치 코멘트, 프롬프터 미리보기</li>
@@ -317,6 +337,19 @@ table.cmp td.y{color:var(--gold);font-weight:900;text-align:center}
         </ul>
         <button class="planbtn" type="button" data-goto="apply">1:1 직접 첨삭 신청하기</button>
       </div>
+      <div class="plan plan-top" id="plan-narration">
+        <div class="top-badge">최고 프리미엄</div>
+        <h3>아나운서 낭독본</h3>
+        <div class="price">별도 협의</div>
+        <p class="lead">호흡은 눈이 아니라 귀로 배웁니다. 25년 아나운서가 직접 호흡·쉼·강조를 살려 읽은 대본을, 그대로 듣고 따라 말해 보세요.</p>
+        <ul>
+          <li><b>「아나운서 낭독 파일」</b> — 완성 대본을 호흡·쉼·강조·장음까지 그대로 살려 원장이 직접 읽은 음성 파일</li>
+          <li><b>「영상 코칭 (옵션)」</b> — 시선·표정·제스처·무대 동선까지 담은 영상으로, 현장에 서기 전에 미리 점검</li>
+          <li><b>「현장 맞춤 톤앤매너」</b> — 행사 성격·청중·공간에 맞춘 어조·템포·전달 방식 설계</li>
+          <li><b>「최종 대본 + 프롬프터본」</b> — 첨삭을 마친 최종 대본과 스크롤 프롬프터 원문까지</li>
+        </ul>
+        <button class="planbtn" type="button" data-goto="apply" data-kind="아나운서 낭독본 (최고 프리미엄)">낭독본 신청하기</button>
+      </div>
     </div>
   </section>
 
@@ -332,6 +365,7 @@ table.cmp td.y{color:var(--gold);font-weight:900;text-align:center}
         <select id="applyKind">
           <option>프리미엄 첨삭 (9기준 진단+전체 대본)</option>
           <option>강사 직접 첨삭 1:1</option>
+          <option>아나운서 낭독본 (최고 프리미엄)</option>
           <option>강의 문의</option>
         </select>
       </div>
@@ -355,6 +389,7 @@ table.cmp td.y{color:var(--gold);font-weight:900;text-align:center}
     </select>
     <label for="applyMemo">전하고 싶은 말 (선택)</label>
     <textarea id="applyMemo" style="min-height:80px" placeholder="예: 행사 사회 대본, 다음 주 금요일 행사"></textarea>
+    <label class="agree" for="applyAgree"><input type="checkbox" id="applyAgree"><span>개인정보 수집·이용에 동의합니다 (필수) <a href="terms.html#privacy" target="_blank" rel="noopener">[보기]</a></span></label>
     <button class="btn-main" id="applyBtn" type="button">신청 접수하기</button>
     <p class="ok hidden" id="applyOk"></p>
     <p class="err hidden" id="applyErr"></p>
@@ -367,7 +402,7 @@ table.cmp td.y{color:var(--gold);font-weight:900;text-align:center}
     <table class="cmp">
       <thead><tr><th>비교</th><th>기본 첨삭</th><th>프리미엄 첨삭</th><th>강사 직접 1:1</th></tr></thead>
       <tbody>
-        <tr><td>첨삭 범위</td><td>앞부분 약 800자</td><td>원고 전체</td><td>원고 전체</td></tr>
+        <tr><td>첨삭 범위</td><td>앞부분 약 400자</td><td>원고 전체</td><td>원고 전체</td></tr>
         <tr><td>끊어읽기·강조·대체어</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
         <tr><td>리딩 마킹본 양식 (구간 헤더·지시 박스·∨ 쉬어가기·/ 끊어읽기·곡선 어미·장음·음영 문장)</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
         <tr><td>구간별 4대 요소표</td><td>—</td><td class="y">✓</td><td class="y">✓</td></tr>
@@ -378,6 +413,18 @@ table.cmp td.y{color:var(--gold);font-weight:900;text-align:center}
         <tr><td>대본 다운로드·프롬프터 전체</td><td>—</td><td class="y">✓</td><td class="y">✓</td></tr>
         <tr><td>강사 직접 검수·맞춤 코멘트</td><td>—</td><td>—</td><td class="y">✓</td></tr>
         <tr><td>가격</td><td>무료 체험</td><td>협의</td><td>분량에 따라 협의</td></tr>
+      </tbody>
+    </table>
+    <div class="sec-title" style="margin-top:26px">최고 프리미엄 · 아나운서 낭독본</div>
+    <table class="cmp prem">
+      <thead><tr><th>항목</th><th>낭독본</th><th>내용</th></tr></thead>
+      <tbody>
+        <tr><td>첨삭 범위</td><td class="y">✓</td><td>원고 전체 — 프리미엄 첨삭 전체(9기준 진단·4대 요소표·수정 이유·예상 질문) 포함</td></tr>
+        <tr><td>아나운서 낭독 파일</td><td class="y">✓</td><td>완성 대본을 호흡·쉼·강조·장음까지 그대로 살려 원장이 직접 읽은 음성 파일</td></tr>
+        <tr><td>영상 코칭 (옵션)</td><td class="y">✓</td><td>시선·표정·제스처·무대 동선까지 담은 영상으로, 현장에 서기 전에 미리 점검</td></tr>
+        <tr><td>현장 맞춤 톤앤매너</td><td class="y">✓</td><td>행사 성격·청중·공간에 맞춘 어조·템포·전달 방식 설계</td></tr>
+        <tr><td>최종 대본 + 프롬프터본</td><td class="y">✓</td><td>첨삭을 마친 최종 대본과 스크롤 프롬프터 원문까지</td></tr>
+        <tr><td>가격</td><td class="y">별도 협의</td><td>행사·원고 분량·낭독 파일 범위에 따라 협의</td></tr>
       </tbody>
     </table>
   </section>
@@ -437,7 +484,9 @@ table.cmp td.y{color:var(--gold);font-weight:900;text-align:center}
     <div class="stage"><div class="guide-line"></div><div class="scroll" id="prompterScroll"></div></div>
   </div>
 
-  <footer>이은스피치랩<br>김진숙 30년 · 박진우 25년 아나운서의 실전첨삭. AI는 기본기 있는 사람이 잘 쓴다 — 그 기본기를 대본에서부터 잡아드립니다.<br>설계 이은스피치랩 김진숙 대표원장 · 박진우 원장</footer>
+  <footer>이은스피치랩<br>김진숙 30년 · 박진우 25년 아나운서의 실전첨삭. AI는 기본기 있는 사람이 잘 쓴다 — 그 기본기를 대본에서부터 잡아드립니다.<br>설계 이은스피치랩 김진숙 대표원장 · 박진우 원장
+    <div class="foot-links"><a href="terms.html#terms">이용약관</a><span>·</span><a href="terms.html#privacy">개인정보처리방침</a></div>
+  </footer>
 </div>
 
 <script src="legacy-engine.js"></script>
@@ -451,7 +500,7 @@ table.cmp td.y{color:var(--gold);font-weight:900;text-align:center}
 
 /* ▼▼ 배포 후 이 한 줄만 바꾸세요 (Cloudflare Worker 주소) ▼▼ */
 const API_BASE = (window.__API_BASE__) || "https://eeun-script-edit-api.eeunspeech.workers.dev";
-const FREE_CHAR_LIMIT = 800;   /* 무료 체험 미리보기 글자 수 */
+const FREE_CHAR_LIMIT = 400;   /* 무료 체험 미리보기 글자 수 */
 const FREE_TRIAL_LIMIT = 3;    /* 무료 체험 횟수 */
 const INSTRUCTOR_CODE = "VOICE777"; /* 비상용 강사 코드(오프라인에서도 잠금 해제) */
 const MAX_PASTE_CHARS = 10000;
@@ -535,6 +584,9 @@ function decorateArrows(root) {
       svg.appendChild(path);
       span.appendChild(svg);
       range.insertNode(span);
+      /* extractContents 가 경계에서 남긴 빈 조각(빈 longv 등)을 지운다 — 빈 자리에 장음 '' 가 떠 있지 않게 */
+      let pv = span.previousSibling;
+      while (pv && pv.nodeType === 1 && !pv.textContent && !pv.children.length) { const nx = pv.previousSibling; pv.remove(); pv = nx; }
     } catch (e) { /* 곡선을 못 그려도 화살표는 지워진 상태 */ }
   }
 }
@@ -702,11 +754,27 @@ async function verifyCode(raw) {
 const TONE_MODE = { "뉴스": "news", "발표·강의": "news", "설명": "lecture", "유튜브·쇼츠": "youtube", "행사 사회": "mc" };
 const TONE_PACE = { "뉴스": 300, "발표·강의": 300, "설명": 280, "유튜브·쇼츠": 320, "행사 사회": 300 };
 
-/* 확실한 장음 표시 목록 — 단어와 길게 읽는 글자의 위치(0부터) */
+/* 확실한 장음 표시 목록 — 단어와 길게 읽는 글자의 위치(0부터)
+   어절 맨 앞에서 단어가 통째로 시작하고, 뒤에 조사·어미만 붙은 경우에만 표시한다.
+   (단어 중간에 엉뚱하게 찍히거나 돌림자가 생기지 않게 — 애매하면 표시하지 않는다) */
 const LONG_VOWEL = [
   { w: "말씀", i: 1 }, { w: "대표", i: 0 }, { w: "감사", i: 0 }, { w: "시작", i: 0 },
   { w: "사람", i: 0 }, { w: "회사", i: 0 }, { w: "대통령", i: 0 }, { w: "교수", i: 0 }
 ];
+const LONG_TAIL = /^(?:이|가|은|는|을|를|의|에|께|서|도|만|와|과|로|으로|야|여|다|하|합|했|해|드리|님|들|부터|까지|보다|처럼|째|[.,;:!?。？！…"'”’)\]]|(?:$))/;
+function longVowelPos(core) {
+  const raw = String(core || "");
+  const m = /^["'“”‘’(\[]+/.exec(raw);
+  const off = m ? m[0].length : 0;
+  const s = raw.slice(off);
+  for (const lv of LONG_VOWEL) {
+    if (s.indexOf(lv.w) !== 0) continue;
+    const rest = s.slice(lv.w.length);
+    if (rest && !LONG_TAIL.test(rest)) continue;
+    return off + lv.i;
+  }
+  return -1;
+}
 
 /* 행사 사회 5구간 — Muse의 4대 요소표 문구 그대로 */
 const MC_SECTIONS = {
@@ -890,9 +958,16 @@ function buildMarkup(a, tone) {
       });
       if (best >= 0 && bestScore >= 2) shadeIdx = best;
     }
-    secSentences.forEach((it, si) => {
-      outLines.push(sentenceMarkup(it.sent, { speaker: it.speaker, shade: si === shadeIdx }));
-    });
+    const secLines = secSentences.map((it, si) => sentenceMarkup(it.sent, { speaker: it.speaker, shade: si === shadeIdx }));
+    /* 구간에 쉬어가기(∨)가 한 곳도 없으면 가장 긴 문장 하나에 한 곳 넣는다 */
+    if (secLines.length && !secLines.some(l => l.indexOf("∨") >= 0)) {
+      let bi = -1, bn = 0;
+      secSentences.forEach((it, si) => { const c = (it.sent.tokens || []).length; if (c > bn) { bn = c; bi = si; } });
+      if (bi >= 0 && bn >= 3) {
+        secLines[bi] = sentenceMarkup(secSentences[bi].sent, { speaker: secSentences[bi].speaker, shade: bi === shadeIdx, forceHalf: true });
+      }
+    }
+    secLines.forEach(l => outLines.push(l));
   });
 
   return { editedText: outLines.join("\n"), elementTable };
@@ -913,32 +988,53 @@ function sentenceMarkup(sent, opt) {
     if (!b && L && L.properKind) { try { if (L.properKind(toks, i)) b = true; } catch (e) {} }
     if (b) bold[i] = true;
   }
-  /* ∨ 쉬어가기 — 강조어 직전 · 이름과 직함 사이 · 화제 전환 (문장당 2개 이하, 컷 자리 제외) */
+  /* ∨ 쉬어가기 — 강조어 직전 · 이름과 직함 사이 · 화제 전환 지점. 문장당 0~2곳.
+     그 자리에 끊어읽기( / )가 있으면 / 대신 ∨ 로 바꿔 이중 표기를 피한다. */
   const half = {};
   let halfCount = 0;
-  const addHalf = i => { if (i > 0 && i < n && !cutBefore[i] && !half[i] && !cutBefore[i - 1] && halfCount < 2) { half[i] = true; halfCount++; } };
+  const addHalf = (i, force) => {
+    if (i <= 0 || i >= n || half[i] || half[i - 1] || halfCount >= 2) return false;
+    if (/[,、]$/.test(toks[i - 1].t || "")) return false;   /* 쉼표 바로 뒤에는 ∨ 를 넣지 않는다 */
+    if (cutBefore[i - 1] && !force) return false;   /* ‘/ ∨’ 이중 표기 방지 */
+    if (cutBefore[i - 1]) delete cutBefore[i - 1];
+    half[i] = true; halfCount++; delete cutBefore[i];
+    return true;
+  };
   /* (a) 이름과 직함 사이 — 성씨+이름 뒤 직함이 오면 그 직함 앞 */
-  for (let i = 0; i < n - 1; i++) {
+  for (let i = 0; i < n - 1 && halfCount < 2; i++) {
     const cw = (toks[i].t || "").replace(/^["'“”‘’(\[]+|[.,;:!?。？！…"'”’)\]]+$/g, "");
     const nw = (toks[i + 1].t || "").replace(/^["'“”‘’(\[]+|[.,;:!?。？！…"'”’)\]]+$/g, "");
     if (/^[가-힣]{2,3}$/.test(cw) && "이정조임송심채공변신마맹".indexOf(cw.charAt(0)) >= 0 && /^(님|씨|의원|교수|대표|부장|과장|팀장|실장|국장|차장|원장|소장|사장|회장|선생|박사|변호사|기자|아나운서|앵커|감독|장관|의장|시장|위원|위원장|대사|검사|판사|의사|교장|목사|신부|총리|대통령)/.test(nw)) addHalf(i + 1);
   }
   /* (b) 화제 전환 표지 앞 */
-  for (let i = 1; i < n; i++) {
+  for (let i = 1; i < n && halfCount < 2; i++) {
     const cw = (toks[i].t || "").replace(/[,.]/g, "");
     if (/^(먼저|또한|한편|그런데|그러나|그럼|이제|다음으로|마지막으로|특히|무엇보다|결론적으로|다시 말해)/.test(cw)) addHalf(i);
   }
-  /* (c) 강조어 직전 */
-  for (let i = 1; i < n; i++) if (bold[i] && halfCount < 2) addHalf(i);
-  /* 장음 — 한 문장 2개 이하 */
+  /* (c) 강조어 직전 — 숫자·고유명사·핵심어를 가리지 않고 문장 앞쪽부터 */
+  for (let i = 1; i < n && halfCount < 2; i++) if (bold[i]) addHalf(i);
+  /* 구간에 ∨가 없을 때 — 가장 자연스러운 한 자리를 강제로 고른다 */
+  if (opt.forceHalf && halfCount === 0) {
+    let pick = -1;
+    const lastW = (toks[n - 1].t || ""), prevW = (toks[n - 2] ? toks[n - 2].t : "") || "";
+    /* 서술어 앞 반 박자 — 바로 앞 어절이 쉼표·어간(해·서…)으로 끝나면 피한다 */
+    if (n >= 4 && !/[,、]$/.test(prevW) && !/(해|여|서|하|되|시|어|지)$/.test(prevW.replace(/[.,!?。？！…"'”’)\]]+$/, "")) &&
+        /(합니다|습니다|입니다|바랍니다|드립니다|드리겠습니다|주시기|하겠습니다|됩니다)([↗↘])?[.?!]?$/.test(lastW)) pick = n - 1;
+    if (pick < 0) {
+      const mids = [];
+      for (let i = 2; i < n; i++) if (!cutBefore[i - 1] && !/[,、]$/.test(toks[i - 1].t || "")) mids.push(i);
+      if (mids.length) { mids.sort((a, b) => Math.abs(a - n / 2) - Math.abs(b - n / 2)); pick = mids[0]; }
+      else if (n >= 3 && !/[,、]$/.test(toks[n - 2].t || "")) pick = n - 1;
+      else pick = 2;
+    }
+    if (pick > 0 && pick < n) addHalf(pick, true);
+  }
+  /* 장음 — 한 문장 2개 이하, 확실한 단어 경계만 */
   const longPos = {};
   let longCount = 0;
   for (let i = 0; i < n && longCount < 2; i++) {
-    const core = (toks[i].t || "");
-    for (const lv of LONG_VOWEL) {
-      const p = core.indexOf(lv.w);
-      if (p >= 0) { longPos[i] = p + lv.i; longCount++; break; }
-    }
+    const p = longVowelPos(toks[i].t || "");
+    if (p >= 0) { longPos[i] = p; longCount++; }
   }
   /* 마지막 어절의 문장부호 분리 */
   function splitTail(s) { const m = /[.,;:!?。？！…"'”’)\]]+$/.exec(s); if (m && m.index > 0) return [s.slice(0, m.index), s.slice(m.index)]; return [s, ""]; }
@@ -948,8 +1044,8 @@ function sentenceMarkup(sent, opt) {
   for (let i = 0; i < n; i++) {
     let sep = " ";
     if (i > 0) {
-      if (cutBefore[i]) sep = " / ";
-      else if (half[i]) sep = " ∨ ";
+      if (half[i]) sep = " ∨ ";
+      else if (cutBefore[i]) sep = " / ";
     }
     let [core, tail] = splitTail(toks[i].t || "");
     if (longPos[i] != null && longPos[i] < core.length) core = core.slice(0, longPos[i] + 1) + "''" + core.slice(longPos[i] + 1);
@@ -967,6 +1063,26 @@ function sentenceMarkup(sent, opt) {
   line = line.replace(/\s+/g, " ").trim() + " /";
   if (opt.shade) line = "==" + line + "==";
   return line;
+}
+
+/* 실제 결과 문자열 기준 마킹 집계 — 코치 코멘트·진단 숫자를 결과와 1:1로 맞춘다 */
+function markupCounts(editedText) {
+  const out = { cuts: 0, pauses: 0, bold: 0, sentLines: 0, emphLines: 0, curves: 0, longv: 0 };
+  const lines = String(editedText || "").split(/\n+/).map(s => s.trim()).filter(Boolean);
+  for (const line of lines) {
+    if (/^\[[^\]]+\]$/.test(line)) continue;                 /* 구간 헤더 */
+    if (/^\[[^\]]+?\/[^\]]+\]$/.test(line)) continue;        /* 지시 박스 */
+    if (/^<[^>]{1,80}>$/.test(line)) continue;                  /* 큐 */
+    const body = line.replace(/^==/, "").replace(/==$/, "");
+    out.sentLines++;
+    out.cuts += (body.match(/\//g) || []).length;
+    out.pauses += (body.match(/∨/g) || []).length;
+    const b = (body.match(/\*\*[^*]+\*\*/g) || []).length;
+    out.bold += b; if (b > 0) out.emphLines++;
+    if (/[↗↘]/.test(body)) out.curves++;
+    out.longv += (body.match(/[가-힣]''/g) || []).length;
+  }
+  return out;
 }
 
 /* 9기준 진단 — 실제 규칙 결과로 점수 계산 (가짜 숫자 아님) */
@@ -1007,20 +1123,25 @@ function localPremium(a, tone, editedText) {
   let sColl = clampN(10 - Math.ceil(dictN / 2), 4, 10);
   const cColl = dictN ? "문어체·한자어 " + dictN + "곳을 말하기 좋은 말로 바꿨습니다." : "문어체 어휘가 거의 없어 구어체가 자연스럽습니다.";
 
+  /* 실제 결과 문자열에서 센다 (화면에 보이는 ∨·/·굵은 단어와 1:1) */
+  const mc = markupCounts(editedText);
+
   /* 5 호흡 */
   const rhythm = (r.scores && r.scores.rhythm) || 80;
   let sBreath = clampN(Math.round(rhythm / 10), 2, 10);
-  const cBreath = "20어절 넘는 긴 문장 " + (r.long20 || 0) + "/" + (r.sentences || sents.length) + "문장 · 끊어읽기 " + (st.cuts || 0) + "곳 · 쉬어가기 " + (st.breaths || 0) + "곳.";
+  if (mc.pauses === 0 && mc.sentLines >= 3) sBreath = Math.min(sBreath, 8);
+  const cBreath = "20어절 넘는 긴 문장 " + (r.long20 || 0) + "/" + (r.sentences || sents.length) + "문장 · 끊어읽기 " + mc.cuts + "곳 · 쉬어가기 " + mc.pauses + "곳.";
 
   /* 6 강조 */
-  const withEm = sents.filter(s => (s.tokens || []).some(t => t.em || t.hint || t.ema === "slow")).length;
-  let sEm = sents.length ? clampN(Math.round((withEm / sents.length) * 10), 3, 10) : 3;
-  const cEm = "강조어가 들어간 문장 " + withEm + "/" + sents.length + " — 숫자·고유명사·핵심어에 강약을 실었습니다.";
+  const withEm = mc.emphLines;
+  const totalSent = mc.sentLines || sents.length;
+  let sEm = totalSent ? clampN(Math.round((withEm / totalSent) * 10), 3, 10) : 3;
+  const cEm = "강조어가 들어간 문장 " + withEm + "/" + totalSent + " — 숫자·고유명사·핵심어에 강약을 실었습니다.";
 
   /* 7 발음 */
   const pronN = (hints.std || []).length + (hints.lite || []).length;
   let sPron = clampN(10 - ((r.guessTotal || 0) > 0 ? 1 : 0), 6, 10);
-  const cPron = (pronN || (r.hintTotal || 0)) ? "표준발음·축약 힌트 " + pronN + "곳, 숫자 읽기 힌트 " + (r.hintTotal || 0) + "곳을 점검했습니다." : "따로 짚을 발음 주의점이 없습니다.";
+  const cPron = (pronN || (r.hintTotal || 0) || mc.longv) ? "표준발음·축약 힌트 " + pronN + "곳, 숫자 읽기 힌트 " + (r.hintTotal || 0) + "곳, 장음 " + mc.longv + "곳을 점검했습니다." : "따로 짚을 발음 주의점이 없습니다.";
 
   /* 8 종결어미 */
   let sEnd = 10 - (ending.monotone ? 3 : 0) - (ending.mixed ? 3 : 0);
@@ -1102,9 +1223,9 @@ function localEdit(req) {
     const pr = localPremium(a, req.tone, built.editedText);
     Object.assign(d, pr, { elementTable: built.elementTable });
   } else {
-    const st = a.stats || {};
+    const mc = markupCounts(built.editedText);
     d.coachComment = "예상 낭독 시간 약 " + fmtTime(readingSeconds(built.editedText)) + " · 분당 " + (TONE_PACE[req.tone] || 300) + "자 기준." +
-      (st.cuts ? "\n끊어읽기 " + st.cuts + "곳 · 쉬어가기 " + st.breaths + "곳 · 강조 " + st.emphasis + "곳으로 마킹했습니다." : "");
+      "\n끊어읽기 " + mc.cuts + "곳 · 쉬어가기 " + mc.pauses + "곳 · 강조 " + mc.bold + "곳으로 마킹했습니다.";
   }
   return d;
 }
@@ -1112,20 +1233,30 @@ function localEdit(req) {
 /* ==========================================================================
    6) API 호출
    ========================================================================== */
+const sleepMs = ms => new Promise(r => setTimeout(r, ms));
 async function callEdit(req) {
   if (!apiReady()) { const e = new Error("offline"); e.offline = true; throw e; }
-  let r;
-  try {
-    r = await fetch(API_BASE + "/api/edit", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(req) });
-  } catch (e) { const err = new Error("offline"); err.offline = true; throw err; }
-  let d = null; try { d = await r.json(); } catch (e) {}
-  if (!r.ok || !d || typeof d.editedText !== "string") {
+  const TRIES = 3;   /* 502·503·504(일시적 오류)는 짧게 쉬었다가 다시 묻는다 */
+  let lastErr = null;
+  for (let t = 0; t < TRIES; t++) {
+    if (t > 0) await sleepMs(t === 1 ? 450 : 1100);
+    let r;
+    try {
+      r = await fetch(API_BASE + "/api/edit", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(req) });
+    } catch (e) {
+      const err = new Error("offline"); err.offline = true; lastErr = err;
+      if (t === 0) continue;      /* 네트워크 끊김은 한 번만 더 시도 */
+      throw err;
+    }
+    let d = null; try { d = await r.json(); } catch (e) {}
+    if (r.ok && d && typeof d.editedText === "string") return d;
     const messages = { 400: "원고를 확인해 주세요.", 403: d && d.message ? d.message : "프리미엄 첨삭은 강사 코드가 필요합니다.", 413: "원고가 너무 깁니다 (최대 10,000자).", 429: d && d.message ? d.message : "오늘 무료 AI 한도를 넘었습니다. 잠시 후 다시 시도해 주세요.", 502: d && d.message ? d.message : "AI 첨삭 서버가 응답하지 않았습니다." };
     const err = new Error((d && d.message) || messages[r.status] || "첨삭에 실패했습니다. 잠시 후 다시 시도해 주세요.");
-    err.status = r.status;
+    err.status = r.status; lastErr = err;
+    if ((r.status === 502 || r.status === 503 || r.status === 504) && t < TRIES - 1) continue;
     throw err;
   }
-  return d;
+  throw lastErr || new Error("첨삭에 실패했습니다. 잠시 후 다시 시도해 주세요.");
 }
 
 /* ==========================================================================
@@ -1225,6 +1356,11 @@ $("runBtn").addEventListener("click", async () => {
         d = localEdit({ text, tone: currentTone, tier, code: store.code, clipped });
       } else if (e1.status && (e1.status === 403 || e1.status === 400 || e1.status === 413)) {
         throw e1;
+      } else if (e1.status === 429) {
+        /* 무료 AI 한도 — 일반 폴백과 구분되는 안내 */
+        viaFallback = true;
+        note = (e1.message || "오늘 무료 AI 한도를 넘었습니다.") + " 지금은 이 기기의 규칙 엔진으로 첨삭했습니다. 한도가 풀리면 AI가 더 깊게 다듬습니다.";
+        d = localEdit({ text, tone: currentTone, tier, code: store.code, clipped });
       } else {
         viaFallback = true;
         note = "AI 서버에 연결하지 못해 이 기기의 규칙 엔진으로 첨삭했습니다." + (e1 && e1.message ? " (사유: " + e1.message + ")" : "");
@@ -1271,6 +1407,7 @@ $("dlBtn").addEventListener("click", () => {
 /* 요금제 버튼 → 해당 영역으로 이동 */
 document.querySelectorAll("[data-goto]").forEach(btn => btn.addEventListener("click", () => {
   const t = btn.dataset.goto === "input" ? $("inputCard") : $("apply");
+  if (btn.dataset.kind) { const sel = $("applyKind"); for (const o of sel.options) if (o.value === btn.dataset.kind || o.text === btn.dataset.kind) sel.value = o.value; }
   t.scrollIntoView({ behavior: "smooth", block: "start" });
 }));
 
@@ -1281,15 +1418,16 @@ function applyMailto() {
   const name = $("applyName").value.trim(), contact = $("applyContact").value.trim();
   const kind = $("applyKind").value, origin = $("applyOrigin").value, amount = $("applyAmount").value, memo = $("applyMemo").value.trim();
   const subject = "[이은스피치랩] " + kind + " 신청 — " + (name || "이름 미기재");
-  const body = "신청 종류: " + kind + "\n이름: " + name + "\n연락처: " + contact + "\n원고 종류: " + origin + "\n원고 분량: " + amount + "\n전하고 싶은 말: " + memo;
+  const body = "신청 종류: " + kind + "\n이름: " + name + "\n연락처: " + contact + "\n원고 종류: " + origin + "\n원고 분량: " + amount + "\n전하고 싶은 말: " + memo + "\n개인정보 수집·이용 동의: 예";
   return "mailto:contact@eeunspeechlab.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
 }
 $("applyBtn").addEventListener("click", async () => {
   $("applyOk").classList.add("hidden"); $("applyErr").classList.add("hidden"); $("applyFallback").classList.add("hidden");
   const name = $("applyName").value.trim(), contact = $("applyContact").value.trim();
   if (!name || !contact) { $("applyErr").textContent = "이름과 연락처를 입력해 주세요."; $("applyErr").classList.remove("hidden"); return; }
+  if (!$("applyAgree").checked) { $("applyErr").textContent = "개인정보 수집·이용에 동의해 주세요 (필수)."; $("applyErr").classList.remove("hidden"); return; }
   const kind = $("applyKind").value, origin = $("applyOrigin").value, amount = $("applyAmount").value, note = $("applyMemo").value.trim();
-  const memo = "원고 종류: " + origin + " / 분량: " + amount + (note ? " / " + note : "");
+  const memo = "원고 종류: " + origin + " / 분량: " + amount + (note ? " / " + note : "") + " / 개인정보 수집·이용 동의: 예";
   if (apiReady()) {
     try {
       const r = await fetch(API_BASE + "/api/apply", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name, contact, kind, memo }) });
