@@ -97,6 +97,15 @@ button,textarea,input{font:inherit; color:inherit;}
 }
 #srcText::placeholder{color:var(--ink-4); font-family:var(--font); font-size:14.5px; font-weight:500; letter-spacing:-.01em;}
 .input-foot{display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-top:8px; padding-top:10px; border-top:1px solid var(--hair);}
+.dict-switch{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:8px; padding-top:8px; border-top:1px solid var(--hair); min-height:44px; cursor:pointer; -webkit-user-select:none; user-select:none;}
+.dict-text{display:flex; flex-direction:column; gap:2px; min-width:0;}
+.dict-text b{font-size:13.5px; font-weight:800; letter-spacing:-.01em; color:var(--ink);}
+.dict-hint{font-size:11.5px; font-weight:600; color:var(--ink-3); letter-spacing:-.01em; line-height:1.4; word-break:keep-all;}
+.dict-track{position:relative; flex:0 0 auto; width:46px; height:28px; border-radius:14px; background:var(--paper-3); border:1px solid var(--edge-2); transition:background .2s, border-color .2s;}
+.dict-knob{position:absolute; top:3px; left:3px; width:20px; height:20px; border-radius:50%; background:var(--paper-2); box-shadow:0 2px 5px -1px rgba(70,52,20,.35); transition:transform .2s var(--ease), background .2s;}
+#dictToggle:checked + .dict-track{background:var(--teal); border-color:var(--teal);}
+#dictToggle:checked + .dict-track .dict-knob{transform:translateX(18px); background:#F7EED6;}
+#dictToggle:focus-visible + .dict-track{outline:2px solid var(--teal-2); outline-offset:2px;}
 .char-count{font-family:var(--mono); font-size:11px; font-weight:600; color:var(--ink-3); letter-spacing:.02em;}
 .char-count b{color:var(--ink); font-weight:800;}
 .char-count.over b{color:#B4232A;}
@@ -334,6 +343,11 @@ button,textarea,input{font:inherit; color:inherit;}
           <button type="button" class="btn ghost small" id="sampleBtn">예시 원고</button>
         </div>
       </div>
+      <label class="dict-switch" for="dictToggle">
+        <span class="dict-text"><b>대체어 자동 치환</b><span class="dict-hint">따라서→그래서, 금일→오늘처럼 말하기 좋은 말로</span></span>
+        <input type="checkbox" id="dictToggle" class="sr-only" checked />
+        <span class="dict-track" aria-hidden="true"><span class="dict-knob"></span></span>
+      </label>
       <div class="notice" id="fileNotice" role="status" hidden></div>
     </div>
 
@@ -353,7 +367,7 @@ button,textarea,input{font:inherit; color:inherit;}
         <li><b>끊어 읽기</b>짧게 쉬는 자리에 <i>/</i>, 문장 끝·긴 호흡에 <i>//</i> — 한 덩어리 7어절을 넘지 않게</li>
         <li><b>호흡</b>18어절을 넘는 긴 문장과 문장부호 없이 이어진 접속사 앞에 <i>(숨)</i></li>
         <li><b>강조</b>숫자·핵심어·반전어(그런데·하지만) 뒤 주장부에 밑줄 — 문장당 최대 2곳</li>
-        <li><b>대체어</b>문어체·한자어·번역투 37가지를 말하기 편한 말로 (따라서→그래서, 금일→오늘 …)</li>
+        <li><b>대체어</b>문어체·한자어·번역투 38가지를 말하기 편한 말로 (따라서→그래서, 금일→오늘 …) — 위의 「대체어 자동 치환」을 끄면 빼고 첨삭</li>
         <li><b>숫자 읽기</b>2.3%→이 점 삼 퍼센트, 1,400명→천사백 명처럼 괄호로 낭독 힌트 병기</li>
         <li><b>긴 문장</b>20어절을 넘고 접속사로 이어진 문장은 아나운서 대본처럼 둘로 나누기</li>
       </ul>
@@ -425,7 +439,7 @@ button,textarea,input{font:inherit; color:inherit;}
 
 <script>
 /* ==========================================================================
-   eeunspeechLab · 19 아나운서 대본 첨삭 — 100% 브라우저 로컬 규칙 엔진 (v1.1)
+   eeunspeechLab · 19 아나운서 대본 첨삭 — 100% 브라우저 로컬 규칙 엔진 (v1.2)
    · 서버 호출 없음 · 원고를 저장하거나 전송하지 않음
    · 파일(.txt/.md/.docx/.hwp/.hwpx)은 브라우저 안에서만 읽습니다
    ========================================================================== */
@@ -466,20 +480,20 @@ button,textarea,input{font:inherit; color:inherit;}
   var DICT_RULES = [
     /* 문어체 접속어 */
     { re: /그럼에도\s*불구하고/g, why: '문어체 접속어 → 구어체', fn: function (m) { return rep(m, '그래도', '그래도', 0); } },
-    { re: /그러므로/g, why: '문어체 접속어 → 구어체', fn: function (m) { return rep(m, '그래서', '그래서', 0); } },
+    { re: /그러므로(?!써)/g, why: '문어체 접속어 → 구어체', fn: function (m) { return rep(m, '그래서', '그래서', 0); } },
     { re: /(^|[,;:!?。？！]\s*)따라서(?=\s|,|$)/g, why: '문어체 접속어 → 구어체', fn: function (m, p) { return rep('따라서', '그래서', p + '그래서', p.length); } },
     { re: /(^|[,;:!?。？！]\s*)또한(?=\s|,|$)/g, why: '문어체 접속어 → 구어체', fn: function (m, p) { return rep('또한', '또', p + '또', p.length); } },
-    { re: /([가-힣A-Za-z0-9])\s+및\s+(?=[가-힣A-Za-z0-9])/g, why: '문어체 나열 → 구어체', fn: function (m, a) { return rep('및', '하고', a + ' 하고 ', a.length + 1); } },
+    { re: /([가-힣A-Za-z0-9])\s+및\s+(?=[가-힣A-Za-z0-9])/g, why: '문어체 나열 → 구어체', fn: function (m, a) { return rep('및', '하고', a + '하고 ', a.length); } },
     { re: /즉,\s*/g, why: '문어체 접속어 → 구어체', fn: function (m) { return rep(m, '그러니까,', '그러니까, ', 0); } },
     { re: /아울러/g, why: '문어체 접속어 → 구어체', fn: function (m) { return rep(m, '그리고', '그리고', 0); } },
-    { re: /더불어/g, why: '문어체 부사 → 구어체', fn: function (m) { return rep(m, '함께', '함께', 0); } },
+    { re: /더불어(?!민주)/g, why: '문어체 부사 → 구어체', fn: function (m) { return rep(m, '함께', '함께', 0); } },
     /* 한자어·관청어 */
-    { re: /금일/g, why: '한자어 → 쉬운 말', fn: function (m) { return rep(m, '오늘', '오늘', 0); } },
+    { re: /금일(?!봉)/g, why: '한자어 → 쉬운 말', fn: function (m) { return rep(m, '오늘', '오늘', 0); } },
     { re: /명일/g, why: '한자어 → 쉬운 말', fn: function (m) { return rep(m, '내일', '내일', 0); } },
     { re: /향후/g, why: '한자어 → 쉬운 말', fn: function (m) { return rep(m, '앞으로', '앞으로', 0); } },
     { re: /현재는/g, why: '한자어 → 쉬운 말', fn: function (m) { return rep(m, '지금은', '지금은', 0); } },
-    { re: /현재/g, why: '한자어 → 쉬운 말', fn: function (m) { return rep(m, '지금', '지금', 0); } },
-    { re: /당사(?!자|국)/g, why: '관청어·기업어 → 구어체', fn: function (m) { return rep(m, '우리', '우리', 0); } },
+    { re: /현재(?!가|고|형)/g, why: '한자어 → 쉬운 말', fn: function (m) { return rep(m, '지금', '지금', 0); } },
+    { re: /(^|[^가-힣])당사(?!자|국|항)/g, why: '관청어·기업어 → 구어체', fn: function (m, p) { return rep('당사', '우리', p + '우리', p.length); } },
     { re: /지속적으로/g, why: '한자어 → 쉬운 말', fn: function (m) { return rep(m, '계속', '계속', 0); } },
     { re: /불가피하게/g, why: '한자어 → 쉬운 말', fn: function (m) { return rep(m, '어쩔 수 없이', '어쩔 수 없이', 0); } },
     { re: /불가피한/g, why: '한자어 → 쉬운 말', fn: function (m) { return rep(m, '어쩔 수 없는', '어쩔 수 없는', 0); } },
@@ -488,20 +502,18 @@ button,textarea,input{font:inherit; color:inherit;}
     { re: /매우/g, why: '문어체 부사 → 구어체', fn: function (m) { return rep(m, '아주', '아주', 0); } },
     { re: /상당히/g, why: '문어체 부사 → 구어체', fn: function (m) { return rep(m, '꽤', '꽤', 0); } },
     { re: /대단히/g, why: '문어체 부사 → 구어체', fn: function (m) { return rep(m, '아주', '아주', 0); } },
-    { re: /다소/g, why: '문어체 부사 → 구어체', fn: function (m) { return rep(m, '좀', '좀', 0); } },
+    { re: /다소(?!곳)/g, why: '문어체 부사 → 구어체', fn: function (m) { return rep(m, '좀', '좀', 0); } },
     { re: /반드시/g, why: '문어체 부사 → 구어체', fn: function (m) { return rep(m, '꼭', '꼭', 0); } },
     /* 번역투 */
     { re: /이와\s+같이/g, why: '번역투 → 구어체', fn: function (m) { return rep(m, '이렇게', '이렇게', 0); } },
     { re: /이와\s+같은/g, why: '번역투 → 구어체', fn: function (m) { return rep(m, '이런', '이런', 0); } },
-    { re: /([가-힣]+?)에\s+있어서/g, why: '번역투 → 구어체', fn: function (m, stem) { var to = stem + '에서'; return rep(m, to, to, 0); } },
-    { re: /([가-힣A-Za-z0-9]+?)(을|를)\s+통(?:해|하여)/g, why: '번역투 → 구어체', fn: function (m, stem) { var to = stem + roFor(stem); return rep(m, to, to, 0); } },
+    { re: /([가-힣]+?)에\s+있어서/g, why: '번역투 → 구어체', fn: function (m, stem) { if (!stem || stem.length < 2) return null; var to = stem + '에서'; return rep(m, to, to, 0); } },
     { re: /통하여/g, why: '문어체 → 구어체', fn: function (m) { return rep(m, '통해', '통해', 0); } },
     { re: /([가-힣]{2,}?)함으로써/g, why: '문어체 어미 → 구어체', fn: function (m, stem) { var to = stem + '해서'; return rep(m, to, to, 0); } },
-    { re: /하므로/g, why: '문어체 어미 → 구어체', fn: function (m) { return rep(m, '하니까', '하니까', 0); } },
-    { re: /으므로/g, why: '문어체 어미 → 구어체', fn: function (m) { return rep(m, '으니까', '으니까', 0); } },
-    { re: /이므로/g, why: '문어체 어미 → 구어체', fn: function (m) { return rep(m, '이니까', '이니까', 0); } },
+    { re: /하므로(?!써)/g, why: '문어체 어미 → 구어체', fn: function (m) { return rep(m, '하니까', '하니까', 0); } },
+    { re: /으므로(?!써)/g, why: '문어체 어미 → 구어체', fn: function (m) { return rep(m, '으니까', '으니까', 0); } },
+    { re: /이므로(?!써)/g, why: '문어체 어미 → 구어체', fn: function (m) { return rep(m, '이니까', '이니까', 0); } },
     { re: /([가-힣]+)으나/g, why: '문어체 어미 → 구어체', fn: function (m, stem) { if (m === '그러나' || m === '하나') return null; var to = stem + '지만'; return rep(m, to, to, 0); } },
-    { re: /(할|될|인|일|있는|없는|했는|됐는)\s*여부/g, why: '한자어 → 구어체 어미', fn: function (m, p) { var to = p + '지'; return rep(m, to, to, 0); } },
     { re: /관련하여/g, why: '문어체 → 구어체', fn: function (m) { return rep(m, '관련해서', '관련해서', 0); } },
     { re: /관하여/g, why: '문어체 → 구어체', fn: function (m) { return rep(m, '관해', '관해', 0); } },
     { re: /대하여/g, why: '문어체 → 구어체', fn: function (m) { return rep(m, '대해', '대해', 0); } },
@@ -1095,14 +1107,15 @@ button,textarea,input{font:inherit; color:inherit;}
     return tokens;
   }
 
-  function analyze(text) {
+  function analyze(text, opts) {
+    var dictOn = !(opts && opts.dict === false);
     var src = String(text == null ? '' : text).replace(/\r\n?/g, '\n').replace(/\uFEFF/g, '');
     var truncated = false;
     if (src.length > MAX_CHARS) { src = src.slice(0, MAX_CHARS); truncated = true; }
     var lines = src.split('\n').map(function (s) { return s.trim(); }).filter(function (s) { return s.length > 0; });
 
     var result = {
-      truncated: truncated, chars: src.trim().length,
+      truncated: truncated, chars: src.trim().length, dictOn: dictOn,
       paragraphs: [], changes: [], hints: [],
       stats: { sentences: 0, eojeol: 0, cuts: 0, breaths: 0, emphasis: 0, replacements: 0, splits: 0, hints: 0, guesses: 0 }
     };
@@ -1111,7 +1124,7 @@ button,textarea,input{font:inherit; color:inherit;}
       var paraSents = [];
       for (var si = 0; si < sents.length; si++) {
         var raw = sents[si];
-        var d = applyDict(raw);
+        var d = dictOn ? applyDict(raw) : { text: raw, spans: [], changes: [] };
         var sr = maybeSplitLong(d.text, d.spans);
         if (sr.split) {
           result.changes.push({ type: '문장 나누기', from: raw, to: sr.split.left + ' // ' + sr.split.right, why: SPLIT_SENT + '어절 초과 — 아나운서식 짧은 문장으로' });
@@ -1812,7 +1825,7 @@ button,textarea,input{font:inherit; color:inherit;}
     var st = result.stats;
     var meta = $('resMeta');
     if (meta) {
-      meta.innerHTML = '문장 <b>' + st.sentences + '</b> · 어절 <b>' + st.eojeol + '</b> · 끊기 <b>' + st.cuts + '</b> · 호흡 <b>' + st.breaths + '</b> · 강조 <b>' + st.emphasis + '</b> · 대체어 <b>' + st.replacements + '</b> · 숫자 <b>' + st.hints + '</b>' + (st.splits ? ' · 문장 나누기 <b>' + st.splits + '</b>' : '');
+      meta.innerHTML = '문장 <b>' + st.sentences + '</b> · 어절 <b>' + st.eojeol + '</b> · 끊기 <b>' + st.cuts + '</b> · 호흡 <b>' + st.breaths + '</b> · 강조 <b>' + st.emphasis + '</b> · 대체어 <b>' + st.replacements + '</b> · 숫자 <b>' + st.hints + '</b>' + (st.splits ? ' · 문장 나누기 <b>' + st.splits + '</b>' : '') + (result.dictOn === false ? ' · 대체어 자동 치환 <b>꺼짐</b>' : '');
     }
     $('editText').innerHTML = toHtml(result, 'edit');
     $('readText').innerHTML = toHtml(result, 'read');
@@ -1833,8 +1846,10 @@ button,textarea,input{font:inherit; color:inherit;}
       return;
     }
     setNotice('');
+    var dt = $('dictToggle');
+    var dictOn = !(dt && dt.checked === false);
     var res;
-    try { res = analyze(text); } catch (e) { setNotice('첨삭 중 문제가 생겼습니다. 원고를 조금 다듬어 다시 시도해 주세요.', true); return; }
+    try { res = analyze(text, { dict: dictOn }); } catch (e) { setNotice('첨삭 중 문제가 생겼습니다. 원고를 조금 다듬어 다시 시도해 주세요.', true); return; }
     renderResult(res);
   }
 
@@ -1917,7 +1932,7 @@ button,textarea,input{font:inherit; color:inherit;}
 
   /* 검증·디버그용 공개 API */
   global.ScriptEdit = {
-    version: '1.1',
+    version: '1.2',
     MAX_CHARS: MAX_CHARS,
     MAX_CHUNK: MAX_CHUNK,
     LONG_SENT: LONG_SENT,
