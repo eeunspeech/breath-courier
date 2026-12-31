@@ -1277,21 +1277,6 @@ body::after{
   *{-webkit-print-color-adjust:exact !important; print-color-adjust:exact !important;}
 }
 
-/* ---------- 무료 첨삭 지도 맛보기 팝업 (공개 진단 5단계 완료 후 1회) ---------- */
-.modal.taste-modal{z-index:1300;}
-.taste-card{position:relative; width:100%; max-width:400px; padding:26px 20px 20px; border-radius:24px; text-align:center;
-  background:linear-gradient(165deg,#1b2550 0%,#151d3d 42%,#111830 100%);
-  border:1px solid rgba(217,194,122,.55);
-  box-shadow:0 28px 70px -22px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.08);}
-.taste-x{position:absolute; top:12px; right:12px; width:38px; height:38px; min-height:38px; padding:0; margin:0; display:grid; place-items:center;
-  border-radius:50%; border:1px solid #2c3763; background:rgba(255,255,255,.04); color:#e3cf8f; font:800 15px/1 "Pretendard Variable",Pretendard,sans-serif; cursor:pointer;}
-.taste-x:focus-visible{outline:2px solid #d9c27a; outline-offset:2px;}
-.taste-eyebrow{font-size:11px; font-weight:800; letter-spacing:.22em; color:#d9c27a;}
-.taste-card h2#tasteTitle{margin:8px 0 10px; font-family:'Noto Serif KR',serif; font-size:22px; font-weight:900; letter-spacing:-.02em; color:#fffaf0; line-height:1.3; word-break:keep-all;}
-.taste-desc{margin:0 auto; max-width:322px; font-size:15px; line-height:1.68; font-weight:600; color:#e6eaff; word-break:keep-all; letter-spacing:-.01em;}
-.taste-actions{display:flex; flex-direction:column; gap:8px; margin-top:18px;}
-.taste-actions .btn{width:100%; min-height:50px; font-size:16px;}
-
 /* ==========================================================================
    18번 v2 (2026-12-31) · 숨결 배달부 · 유리창 깨기 · 애드리브 보드 · 무료 첨삭 광고팝업 · 닉네임/국적 · 전체 1등 현황보드
    ========================================================================== */
@@ -1495,6 +1480,46 @@ body::after{
   .lb-name-input{flex:1 1 100%;}
   .lb-country{flex:1 1 auto;}
 }
+
+/* ---------- 결과 화면 · 성적표 아래 후속 카드 (③ 무료 첨삭 1회 이용권 · ④ 이은스피치랩 공식 프로그램 광고판) ---------- */
+.res-report{display:block;}
+.promo-card{position:relative; max-width:760px; margin:16px auto 0; padding:20px 16px 18px; border-radius:22px; text-align:center; overflow:hidden;
+  background:linear-gradient(168deg,#1b2550 0%,#151d3d 46%,#111830 100%);
+  border:1px solid rgba(227,207,143,.55);
+  box-shadow:0 26px 60px -30px rgba(0,0,0,.92), inset 0 1px 0 rgba(255,250,240,.10);}
+.promo-card::before{content:""; position:absolute; left:50%; top:-120px; width:420px; height:250px; transform:translateX(-50%); pointer-events:none;
+  background:radial-gradient(50% 50% at 50% 50%, rgba(227,207,143,.28) 0%, rgba(217,194,122,.07) 55%, rgba(0,0,0,0) 78%);}
+.promo-card > *{position:relative;}
+.promo-badge{display:inline-flex; align-items:center; gap:6px; padding:3px 11px; border-radius:999px; font-family:var(--font-mono); font-size:10px; font-weight:800; letter-spacing:.14em;
+  color:#231a00; background:linear-gradient(135deg,#efe2b6,#d9c27a);}
+.promo-title{margin:10px auto 0; max-width:620px; font-family:'Noto Serif KR',serif; font-size:clamp(21px,5.6vw,27px); font-weight:900; letter-spacing:-.02em; line-height:1.3; color:#fffaf0; word-break:keep-all;}
+.promo-desc{margin:8px auto 0; max-width:600px; font-size:14.5px; line-height:1.64; font-weight:600; color:#e6eaff; word-break:keep-all; letter-spacing:-.01em;}
+.promo-chips{list-style:none; display:flex; justify-content:center; flex-wrap:wrap; gap:6px; margin:12px 0 0; padding:0;}
+.promo-chips li{padding:4px 10px; border-radius:999px; font-size:11.5px; font-weight:800; color:#efe2b6; border:1px solid rgba(227,207,143,.4); background:rgba(227,207,143,.1); white-space:nowrap;}
+.promo-btn{margin-top:15px; min-height:52px; font-size:15.5px; border-radius:16px;}
+.promo-note{margin:9px 2px 0; min-height:1.2em; font-size:12px; font-weight:700; line-height:1.5; color:#d9c27a; word-break:keep-all;}
+
+/* ④ 이은스피치랩 공식 프로그램 광고판 — 딥 네이비 + 금박 이중 테두리 */
+.promo-card.lab-ad{padding:22px 16px 19px; border:1px solid rgba(227,207,143,.8);
+  background:
+    linear-gradient(180deg, rgba(255,250,240,.055) 0%, rgba(255,250,240,0) 26%),
+    linear-gradient(155deg,#1a234c 0%,#121a3a 46%,#0b1226 100%);
+  box-shadow:0 0 0 1px rgba(227,207,143,.22), 0 34px 70px -34px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,250,240,.14);}
+.promo-card.lab-ad::after{content:""; position:absolute; inset:5px; border-radius:16px; border:1px solid rgba(227,207,143,.32); pointer-events:none;}
+.lab-ad .promo-badge{color:#231a00; background:linear-gradient(135deg,#f6ecd0,#d9c27a 58%,#9c8645); box-shadow:0 0 0 1px rgba(239,226,182,.4), 0 6px 18px -8px rgba(227,207,143,.7);}
+.lab-ad .promo-title{color:#f6ecd0;}
+.lab-ad .promo-chips li{background:rgba(227,207,143,.08);}
+.lab-ad .lab-btn{color:#151d3d; border-color:rgba(239,226,182,.75);
+  background:linear-gradient(135deg,#f6ecd0 0%,#e3cf8f 46%,#b79c4f 100%);
+  box-shadow:0 12px 30px rgba(217,194,122,.42), inset 0 1px 0 rgba(255,250,240,.6);}
+.lab-home{display:inline-flex; align-items:center; gap:5px; margin-top:11px; padding:4px 6px; font-size:12.5px; font-weight:800; color:#efe2b6; text-decoration:underline; text-underline-offset:3px; letter-spacing:-.01em;}
+.lab-home:hover{color:#fffaf0;}
+@media (max-width:420px){
+  .promo-card{padding:18px 13px 16px;}
+  .promo-card.lab-ad{padding:20px 13px 17px;}
+  .promo-desc{font-size:14px;}
+  .promo-chips li{font-size:11px; padding:3px 8px;}
+}
 </style>
 <link rel="stylesheet" href="../shared/theme-scriptedit.css">
 </head>
@@ -1502,7 +1527,7 @@ body::after{
 <canvas id="aurora" aria-hidden="true"></canvas>
 <header class="topbar">
   <div class="topbar-left">
-    <a class="el-brand" href="../hub/" aria-label="eeunspeechLab 이은스피치랩 도구 모음">
+    <span class="el-brand" aria-label="eeunspeechLab 이은스피치랩">
       <svg class="el-logo" viewBox="0 0 120 120" fill="none" aria-hidden="true">
         <defs>
           <linearGradient id="elLogoBg" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
@@ -1520,10 +1545,9 @@ body::after{
         <line x1="25" y1="57" x2="66" y2="57" stroke="#f6f2e8" stroke-width="9" stroke-linecap="square"/>
       </svg>
       <span class="el-word"><b>eeunspeechLab</b><small>이은스피치랩 · EXECUTIVE AI SPEECH STUDIO</small></span>
-    </a>
+    </span>
   </div>
   <div class="topbar-right">
-    <a class="nav-btn" href="../hub/" aria-label="도구 모음으로 돌아가기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg>도구 모음</a>
     <button class="sound-btn" id="soundBtn" type="button" aria-label="효과음 켜기/끄기" aria-pressed="true"></button>
     <button class="name-chip" id="nameChip" type="button">이름 입력</button>
   </div>
@@ -1721,24 +1745,34 @@ body::after{
   </section>
 
   <!-- ============ FINAL · 스피치 진단 ============ -->
+  <!-- 완료 화면 순서: ① 5단계 진단 성적표 → ② 전체 1등 현황보드 → ③ 무료 첨삭 1회 이용권 → ④ 이은스피치랩 공식 프로그램 광고판 -->
   <section class="screen" id="screenResult" hidden aria-labelledby="resScore">
-    <div class="res-top">
-      <div class="res-eyebrow">FINAL SCORE · 스피치 진단</div>
-      <div class="res-name" id="resName"></div>
-    </div>
-    <div class="score-hero-big">
-      <div class="score-big" id="resScoreBig"><span id="resScore">0</span><small>점</small></div>
-      <div class="grade-big" id="resGrade">A</div>
-    </div>
-    <div class="res-verdict" id="resVerdict"></div>
-    <div class="res-sec-title">단계별 성적</div>
-    <div class="axis-list" id="axisList" aria-label="단계별 점수 (5축)"></div>
-    <div class="rx-box">
-      <div class="rx-label">가장 약한 축 · 한 줄 처방 <span class="rx-weak" id="resWeak"></span></div>
-      <p class="rx-text" id="resRx"></p>
+
+    <!-- ① 5단계 진단 성적표 : 총점·등급 · 단계별 성적 · 한 줄 처방 · 성적표 보기/PDF -->
+    <div class="res-report" id="resReport">
+      <div class="res-top">
+        <div class="res-eyebrow">FINAL SCORE · 스피치 진단</div>
+        <div class="res-name" id="resName"></div>
+      </div>
+      <div class="score-hero-big">
+        <div class="score-big" id="resScoreBig"><span id="resScore">0</span><small>점</small></div>
+        <div class="grade-big" id="resGrade">A</div>
+      </div>
+      <div class="res-verdict" id="resVerdict"></div>
+      <div class="res-sec-title">단계별 성적</div>
+      <div class="axis-list" id="axisList" aria-label="단계별 점수 (5축)"></div>
+      <div class="rx-box">
+        <div class="rx-label">가장 약한 축 · 한 줄 처방 <span class="rx-weak" id="resWeak"></span></div>
+        <p class="rx-text" id="resRx"></p>
+      </div>
+      <div class="res-cta">
+        <button class="btn primary" id="reportBtn" type="button">성적표 보기</button>
+        <button class="btn ghost" id="pdfBtn" type="button">PDF 저장</button>
+        <button class="btn ghost" id="retryBtn" type="button">다시 진단</button>
+      </div>
     </div>
 
-    <!-- ============ 전체 1등 현황보드 (리더보드) ============ -->
+    <!-- ② 전체 1등 현황보드 (리더보드) -->
     <section class="lb-card" id="lbCard" aria-label="전체 1등 현황보드">
       <div class="lb-head">
         <span class="lb-title">🏆 전체 1등 현황보드</span>
@@ -1759,16 +1793,26 @@ body::after{
       </div>
     </section>
 
-    <div class="res-brand">
-      <div class="res-brand-main">자세한 진단·교정은 강의에서</div>
-      <div class="res-brand-sub">이은스피치랩 · eeunspeechLab — 호흡부터 무대 위기관리까지, 아나운서의 말하기</div>
-    </div>
-    <div class="res-cta">
-      <button class="btn primary" id="reportBtn" type="button">성적표 보기</button>
-      <button class="btn ghost" id="retryBtn" type="button">다시 진단</button>
-      <a class="btn ghost" id="hubBtn" href="../hub/">도구 모음</a>
-    </div>
-    <p class="res-free">무료로 진단해 드립니다.</p>
+    <!-- ③ 무료 첨삭 1회 이용권 — 성적표·현황보드 다음에 나오는 다음 행동 카드 -->
+    <section class="promo-card edit-promo" id="freeEditCard" aria-label="무료 첨삭 1회 이용권">
+      <div class="promo-badge">광고 · FREE EDIT 1회</div>
+      <h2 class="promo-title">무료 첨삭 1회 이용권</h2>
+      <p class="promo-desc">성적표를 확인하셨다면, 30년 아나운서의 1:1 첨삭으로 이어가 보세요. 200자 이내 원고를 1회 무료로 첨삭해 드립니다.</p>
+      <ul class="promo-chips" aria-label="이용 조건"><li>200자 이내</li><li>1회 무료</li><li>30년 아나운서 1:1 첨삭</li></ul>
+      <button class="btn primary promo-btn" id="freeEditBtn" type="button">무료 첨삭 1회 이용권 사용하기</button>
+      <p class="promo-note" id="freeEditState"></p>
+    </section>
+
+    <!-- ④ 이은스피치랩 공식 프로그램 광고판 — 새 탭으로 eeunspeechlab.com 연결 -->
+    <section class="promo-card lab-ad" id="labAdCard" aria-label="이은스피치랩 공식 프로그램 안내">
+      <div class="promo-badge">이은스피치랩 · 공식 프로그램</div>
+      <h2 class="promo-title">이은스피치랩 스피치·보이스 프로그램 안내</h2>
+      <p class="promo-desc">30년 아나운서 김진숙 대표원장과 25년 아나운서 박진우 원장이 직접 코칭하는 1:1 스피치·보이스 과정입니다. 무료 상담으로 나에게 맞는 과정을 안내해 드립니다.</p>
+      <ul class="promo-chips lab-chips" aria-label="대표 프로그램"><li>리더십 스피치</li><li>직장인 실무 스피치</li><li>Executive Speech Circle</li><li>기업·기관 커뮤니케이션</li></ul>
+      <a class="btn promo-btn lab-btn" id="labAdBtn" href="https://eeunspeechlab.com/inc_html/sub3_2.html" target="_blank" rel="noopener noreferrer">이은스피치랩 프로그램 안내 보기 <span aria-hidden="true">↗</span></a>
+      <a class="lab-home" href="https://eeunspeechlab.com/" target="_blank" rel="noopener noreferrer">이은스피치랩 공식 홈페이지 →</a>
+    </section>
+
     <p class="res-local">모든 채점은 이 브라우저에서만 처리됩니다 · 음성은 저장되지 않아요</p>
   </section>
 
@@ -1847,7 +1891,7 @@ body::after{
     </div>
   </section>
 
-  <p class="foot" id="footNote">5단계 무료 스피치 진단 · 채점은 <b>이 기기 안에서만</b> · <a href="../hub/">허브로 돌아가기</a></p>
+  <p class="foot" id="footNote">5단계 무료 스피치 진단 · 채점은 <b>이 기기 안에서만</b> · <a href="https://eeunspeechlab.com/" target="_blank" rel="noopener noreferrer">이은스피치랩 공식 홈페이지 →</a></p>
 </div>
 
 <div class="banner" id="banner" role="status" aria-live="polite"></div>
@@ -1883,19 +1927,6 @@ body::after{
     <div class="modal-actions">
       <button class="btn ghost" id="nameCancel" type="button">취소</button>
       <button class="btn primary" id="nameSave" type="button">저장</button>
-    </div>
-  </div>
-</div>
-
-<div class="modal taste-modal" id="tasteModal" hidden role="dialog" aria-modal="true" aria-labelledby="tasteTitle">
-  <div class="taste-card">
-    <button class="taste-x" id="tasteClose" type="button" aria-label="닫기">✕</button>
-    <div class="taste-eyebrow">FREE EDIT · 1회 무료</div>
-    <h2 id="tasteTitle">무료 첨삭 지도 맛보기</h2>
-    <p class="taste-desc" id="tasteDesc">공개 진단을 모두 완료하셨습니다. 30년 아나운서의 무료 첨삭 지도를 1회 이용할 수 있습니다. (200자 이내)</p>
-    <div class="taste-actions">
-      <button class="btn primary" id="tasteGo" type="button">무료 첨삭 받아 보기</button>
-      <button class="btn ghost" id="tasteLater" type="button">나중에 하기</button>
     </div>
   </div>
 </div>
@@ -3890,7 +3921,7 @@ document.addEventListener('DOMContentLoaded', function () {
      'crisisCard', 'crisisTag', 'crisisSit', 'crisisQ', 'crisisSpeakBtn', 'crisisLabel', 'crisisTimer',
      'crisisTimerWrap', 'crisisLive', 'crisisText', 'crisisBtn', 'crisisTypeToggle', 'crisisNotice', 'crisisResult', 'crisisCtl',
      'resScore', 'resScoreBig', 'resGrade', 'resVerdict', 'resName', 'axisList', 'resWeak', 'resRx',
-     'reportBtn', 'retryBtn', 'hubBtn', 'banner', 'nameModal',
+     'reportBtn', 'pdfBtn', 'retryBtn', 'freeEditBtn', 'freeEditState', 'banner', 'nameModal',
      'ckBackBtn', 'ckSheet', 'ckName', 'ckDate', 'ckSerial', 'ckTotal', 'ckBandCue', 'ckGradeHead',
      'ckVerdict', 'ckDesc', 'ckExtremes', 'ckStamp', 'ckStampGrade', 'ckStampWord',
      'ckRadar', 'ckBars', 'ckItems', 'ckWeakName', 'ckWeakRx', 'ckGuideTotal', 'ckGuideAxis',
@@ -5524,47 +5555,34 @@ document.addEventListener('DOMContentLoaded', function () {
     el.resRx.textContent = AXIS_RX[weak];
     showScreen('screenResult');
     try { StudioAudio.result(U.rankOf(total)); } catch (e) {}
-    maybeShowTasteOffer();
+    refreshFreeEditCard();
     try { lbOnResult(); } catch (e) {}
   }
 
-  /* ---------- 무료 첨삭 지도 맛보기 팝업 — 공개 진단 5단계를 모두 마치면 1회 ----------
-     · localStorage 'eeun_diagnose_taste_offer_v1' 로 이미 띄웠는지 관리(다시 안 띄움)
-     · 진단용 말로 첨삭 무료 체험(eeun_speak_edit_quota_diagnose)을 이미 썼거나 강사 코드로 열려 있으면 안 띄움
-     · 「무료 첨삭 받아 보기」 → shared/speak-edit.js 모달(EeunSpeakEdit.open, 200자·1회) */
-  var TASTE_FLAG = 'eeun_diagnose_taste_offer_v1';
-  var TASTE_QUOTA_KEY = 'eeun_speak_edit_quota_diagnose';
-  var TASTE_UNLOCK_KEY = 'eeun_speak_edit_unlock';
-  var tasteOfferShown = false;
-  function tasteOfferAvailable() {
+  /* ---------- ③ 무료 첨삭 1회 이용권 카드 (성적표 → 현황보드 → 무료 첨삭 → 이은스피치랩 광고판 순서) ----------
+     · 완료 시 자동 팝업 없음 — 사용자가 카드의 버튼을 눌렀을 때만 shared/speak-edit.js 모달을 연다
+     · 18번 스피치 진단(diagnose) 한도: 200자 · 무료 1회 (eeun_speak_edit_quota_diagnose) */
+  var seRootObserved = false;
+  function refreshFreeEditCard() {
+    var st = el.freeEditState;
+    if (!st) return;
+    var q = null;
+    try { q = (window.EeunSpeakEdit && typeof window.EeunSpeakEdit.quota === 'function') ? window.EeunSpeakEdit.quota() : null; } catch (e) {}
+    if (!q) { st.textContent = ''; return; }
+    if (q.unlocked) st.textContent = '강사 코드 인증 · 횟수 제한 없음 · ' + q.maxChars + '자까지';
+    else if (q.remaining > 0) st.textContent = '무료 체험 남은 ' + q.remaining + '회 · ' + q.maxChars + '자까지';
+    else st.textContent = '무료 체험 1회를 이미 사용하셨습니다 · 강사 코드로 계속 이용할 수 있어요';
+  }
+  function openFreeEdit() {
+    try { if (window.EeunSpeakEdit && typeof window.EeunSpeakEdit.open === 'function') window.EeunSpeakEdit.open(); } catch (e) {}
     try {
-      if (localStorage.getItem(TASTE_FLAG)) return false;
-      var raw = localStorage.getItem(TASTE_QUOTA_KEY);
-      if (raw) {
-        var o = JSON.parse(raw);
-        var n = (typeof o === 'number') ? o : (o && +o.used);
-        if (Math.floor(n || 0) >= 1) return false;
+      var root = document.getElementById('eeunSeRoot');
+      if (root && !seRootObserved && window.MutationObserver) {
+        seRootObserved = true;
+        new MutationObserver(refreshFreeEditCard).observe(root, { attributes: true, attributeFilter: ['hidden'] });
       }
-      if (localStorage.getItem(TASTE_UNLOCK_KEY)) return false;
     } catch (e) {}
-    return true;
-  }
-  function openTasteOffer() {
-    var m = document.getElementById('tasteModal');
-    if (!m) return;
-    m.hidden = false;
-    try { localStorage.setItem(TASTE_FLAG, String(Date.now())); } catch (e) {}
-    setTimeout(function () { try { var g = document.getElementById('tasteGo'); if (g) g.focus({ preventScroll: true }); } catch (e) {} }, 30);
-  }
-  function closeTasteOffer() { var m = document.getElementById('tasteModal'); if (m) m.hidden = true; }
-  function maybeShowTasteOffer() {
-    if (tasteOfferShown) return;
-    tasteOfferShown = true;
-    if (!tasteOfferAvailable()) return;
-    setTimeout(function () {
-      var m = document.getElementById('tasteModal');
-      if (m && m.hidden) openTasteOffer();
-    }, 450);
+    refreshFreeEditCard();
   }
 
   function resetAll() {
@@ -6849,6 +6867,8 @@ document.addEventListener('DOMContentLoaded', function () {
     });
     el.retryBtn.addEventListener('click', function () { StudioAudio.tap(); resetAll(); });
     if (el.reportBtn) el.reportBtn.addEventListener('click', function () { StudioAudio.tap(); openCheckup(); });
+    if (el.pdfBtn) el.pdfBtn.addEventListener('click', function () { StudioAudio.tap(); if (state.lastResult) saveCheckupPdf(); });
+    if (el.freeEditBtn) el.freeEditBtn.addEventListener('click', function () { StudioAudio.tap(); openFreeEdit(); });
     if (el.ckBackBtn) el.ckBackBtn.addEventListener('click', function () { StudioAudio.tap(); if (state.lastResult) showScreen('screenResult'); });
     if (el.ckRetryBtn) el.ckRetryBtn.addEventListener('click', function () { StudioAudio.tap(); resetAll(); });
     if (el.ckCopyBtn) el.ckCopyBtn.addEventListener('click', function () { StudioAudio.tap(); copyCheckupText(); });
@@ -6861,21 +6881,10 @@ document.addEventListener('DOMContentLoaded', function () {
       if (state.screen === 'screenResult') finishAll();
       else if (state.screen === 'screenCheckup') renderCheckup();
     });
-    /* 무료 첨삭 지도 맛보기 팝업 — 닫기·나중에·받아 보기·바깥 클릭·ESC */
-    var tModal = document.getElementById('tasteModal'), tGo = document.getElementById('tasteGo'),
-        tLater = document.getElementById('tasteLater'), tClose = document.getElementById('tasteClose');
-    if (tGo) tGo.addEventListener('click', function () {
-      StudioAudio.tap();
-      closeTasteOffer();
-      try { if (window.EeunSpeakEdit && typeof window.EeunSpeakEdit.open === 'function') window.EeunSpeakEdit.open(); } catch (e) {}
-    });
-    if (tLater) tLater.addEventListener('click', function () { StudioAudio.tap(); closeTasteOffer(); });
-    if (tClose) tClose.addEventListener('click', function () { StudioAudio.tap(); closeTasteOffer(); });
-    if (tModal) tModal.addEventListener('click', function (e) { if (e.target === tModal) closeTasteOffer(); });
+    /* 무료 첨삭 1회 카드는 카드의 버튼(#freeEditBtn)을 눌렀을 때만 모달(EeunSpeakEdit)을 연다 — 완료 시 자동 팝업 없음 */
     document.addEventListener('keydown', function (e) {
       if (e.key !== 'Escape') return;
       if (el.adModal && !el.adModal.hidden) { closeAdPopup(); return; }
-      if (tModal && !tModal.hidden) closeTasteOffer();
     });
     window.addEventListener('pagehide', function () {
       stopTts();
@@ -6937,7 +6946,7 @@ document.addEventListener('DOMContentLoaded', function () {
     renderCheckupPdfPages: renderCheckupPdfPages, checkupPdfFileName: checkupPdfFileName, saveCheckupPdf: saveCheckupPdf,
     buildCheckupPdf: buildCheckupPdf,
     drawGauge: drawGauge,
-    tasteOfferAvailable: tasteOfferAvailable, openTasteOffer: openTasteOffer, closeTasteOffer: closeTasteOffer, maybeShowTasteOffer: maybeShowTasteOffer,
+    refreshFreeEditCard: refreshFreeEditCard, openFreeEdit: openFreeEdit,
     openAdPopup: openAdPopup, closeAdPopup: closeAdPopup,
     buildAdlibBoard: buildAdlibBoard, spinAdlib: spinAdlib, pickAdlibWord: pickAdlibWord,
     bgState: function () { return BGF; }, gwState: function () { return GW; },
