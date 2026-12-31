@@ -447,9 +447,147 @@
     .ent-dot-num { background: #0EA5E9; }
     .ent-dot-noun { background: #6366f1; }
     html.dark .ent-dot-noun { background: #d9c27a; }
+
+    /* ===== 음성인식 엔진 상태 칩 (LIVE SPEECH MONITOR 상단) — 지금 어떤 상태인지 눈에 띄게 ===== */
+    .engine-chip {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 3px 9px; border-radius: 999px;
+      border: 1px solid var(--border-card); background: var(--bg-subtle); color: var(--ink-secondary);
+      font-family: 'Pretendard', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 10.5px; font-weight: 800; line-height: 1.3; letter-spacing: -0.01em;
+      white-space: normal; overflow-wrap: anywhere; max-width: 100%;
+      transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+    }
+    .engine-chip[data-state="listening"], .engine-chip[data-state="srOnly"] { background: rgba(5, 150, 105, .15); color: #059669; border-color: rgba(5, 150, 105, .45); }
+    html.dark .engine-chip[data-state="listening"], html.dark .engine-chip[data-state="srOnly"] { background: rgba(16, 185, 129, .16); color: #6ee7b7; border-color: rgba(16, 185, 129, .5); }
+    .engine-chip[data-state="fallback"], .engine-chip[data-state="network"], .engine-chip[data-state="error"] { background: rgba(245, 158, 11, .16); color: #b45309; border-color: rgba(245, 158, 11, .55); }
+    html.dark .engine-chip[data-state="fallback"], html.dark .engine-chip[data-state="network"], html.dark .engine-chip[data-state="error"] { background: rgba(245, 158, 11, .16); color: #fcd34d; border-color: rgba(245, 158, 11, .5); }
+    .engine-chip[data-state="denied"], .engine-chip[data-state="unsupported"] { background: rgba(240, 68, 82, .14); color: #d92d3a; border-color: rgba(240, 68, 82, .5); }
+    html.dark .engine-chip[data-state="denied"], html.dark .engine-chip[data-state="unsupported"] { background: rgba(240, 68, 82, .18); color: #ff9aa1; border-color: rgba(240, 68, 82, .55); }
+
+    /* 하단 도크에도 같은 엔진 상태를 짧게 (기록 중에만) */
+    #recordDock .rd-state { gap: 5px; }
+    #recordDock .rd-engine {
+      display: inline-flex; align-items: center; white-space: nowrap;
+      padding: 1px 6px; border-radius: 999px;
+      font-size: 9.5px; font-weight: 800; line-height: 1.35; letter-spacing: -0.01em;
+      background: rgba(5, 150, 105, .15); color: #059669;
+    }
+    #recordDock .rd-engine[hidden] { display: none !important; }
+    html.dark #recordDock .rd-engine { color: #6ee7b7; }
+    #recordDock .rd-engine[data-state="fallback"], #recordDock .rd-engine[data-state="network"], #recordDock .rd-engine[data-state="error"] { background: rgba(245, 158, 11, .18); color: #b45309; }
+    html.dark #recordDock .rd-engine[data-state="fallback"], html.dark #recordDock .rd-engine[data-state="network"], html.dark #recordDock .rd-engine[data-state="error"] { color: #fcd34d; }
+    #recordDock .rd-engine[data-state="denied"], #recordDock .rd-engine[data-state="unsupported"] { background: rgba(240, 68, 82, .16); color: #d92d3a; }
+    html.dark #recordDock .rd-engine[data-state="denied"], html.dark #recordDock .rd-engine[data-state="unsupported"] { color: #ff9aa1; }
+    html[data-text-scale="130"] #recordDock .rd-engine { font-size: 8.5px; padding: 1px 4px; }
+
+    /* ===== 직접 입력 폴백 (음성인식이 막힌 인앱 브라우저에서도 채점 테스트) ===== */
+    .manual-btn {
+      display: inline-flex; align-items: center; gap: 3px; flex: none;
+      padding: 4px 8px; border-radius: 999px; border: 1px solid var(--border-card);
+      background: var(--bg-card); color: var(--ink-muted);
+      font-family: 'Pretendard', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 10px; font-weight: 800; line-height: 1.2; white-space: nowrap;
+      cursor: pointer; transition: all .15s ease; -webkit-tap-highlight-color: transparent;
+    }
+    .manual-btn:hover { color: var(--ink-primary); border-color: var(--brand-blue); }
+    .manual-btn[aria-pressed="true"] { color: var(--brand-blue); border-color: var(--brand-blue); }
+    #manualInputWrap { display: flex; align-items: center; gap: 6px; }
+    #manualInputWrap.hidden { display: none !important; }
+    #manualSttInput {
+      flex: 1 1 auto; min-width: 0;
+      padding: 8px 10px; border-radius: 12px; border: 1px solid var(--border-card);
+      background: var(--bg-card); color: var(--ink-primary);
+      font-size: 12.5px; font-weight: 600;
+    }
+    #manualSttInput:focus { outline: none; border-color: var(--brand-blue); }
+    #manualApplyBtn {
+      flex: none; padding: 8px 12px; border: 0; border-radius: 12px;
+      background: var(--brand-blue); color: #fff; font-size: 12px; font-weight: 800; cursor: pointer;
+    }
+
+    /* ===== 인앱 브라우저 → 크롬으로 열기 안내 바 (인앱 UA 일 때만 표시) ===== */
+    #chromeOpenBar { display: block; width: 100%; padding: 8px 12px 0; box-sizing: border-box; }
+    #chromeOpenBar[hidden] { display: none !important; }
+    #chromeOpenBar .cob-inner {
+      max-width: 1260px; margin: 0 auto;
+      display: flex; align-items: center; gap: 8px; flex-wrap: nowrap;
+      padding: 9px 10px 9px 12px; border-radius: 16px;
+      background: linear-gradient(135deg, rgba(217, 194, 122, .22), rgba(217, 194, 122, .10));
+      border: 1px solid rgba(217, 194, 122, .55);
+      color: #fff3d1;
+    }
+    html:not(.dark) #chromeOpenBar .cob-inner { color: #5b4a12; background: linear-gradient(135deg, rgba(217, 194, 122, .38), rgba(217, 194, 122, .18)); }
+    #chromeOpenBar .cob-ico { font-size: 15px; flex: none; }
+    #chromeOpenBar .cob-text { flex: 1 1 auto; min-width: 0; font-size: 11.5px; font-weight: 700; line-height: 1.35; letter-spacing: -0.01em; word-break: keep-all; margin: 0; }
+    #chromeOpenBar .cob-btn {
+      flex: none; display: inline-flex; align-items: center; justify-content: center;
+      padding: 7px 12px; border-radius: 999px; text-decoration: none; white-space: nowrap;
+      background: #d9c27a; color: #1a1400; font-size: 11.5px; font-weight: 900; letter-spacing: -0.01em;
+    }
+    #chromeOpenBar .cob-close { flex: none; border: 0; background: transparent; color: inherit; opacity: .7; font-size: 13px; font-weight: 800; padding: 4px 2px; cursor: pointer; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
+
+  <!-- 인앱 브라우저(카카오톡·네이버·인스타그램·웹뷰) → 크롬으로 열기 안내 바 (인앱 UA 일 때만 표시) -->
+  <div id="chromeOpenBar" hidden role="region" aria-label="크롬으로 열기 안내">
+    <div class="cob-inner">
+      <span class="cob-ico" aria-hidden="true">🌐</span>
+      <p class="cob-text">앱 안 브라우저예요. <b>음성인식·실시간 채점</b>은 <b>크롬</b>에서 가장 안정적이에요.</p>
+      <a id="cobChromeBtn" class="cob-btn" href="#" rel="noopener">크롬으로 열기</a>
+      <button id="cobCloseBtn" class="cob-close" type="button" aria-label="안내 닫기">✕</button>
+    </div>
+  </div>
+  <script>
+  /* ==========================================================================
+     인앱 브라우저 → 안드로이드 크롬으로 강제 열기 (hub/index.html 의 kakaotalk escape 패턴)
+     - 일반 안드로이드 크롬 · 데스크톱 브라우저: 아무 동작 없음 (안내 바 hidden 유지)
+     - 인앱 브라우저(카카오톡·네이버·인스타그램·웹뷰 등)에서 열렸을 때만:
+         1) 상단 안내 바 + [크롬으로 열기](intent://…package=com.android.chrome;end)
+         2) 자동 이동은 탭 세션당 1회(sessionStorage 가드 → 무한 리다이렉트 루프 방지).
+            intent:// 로 크롬이 열리면 UA 가 크롬이라 이 코드가 다시는 실행되지 않는다.
+     ========================================================================== */
+  (function () {
+    'use strict';
+    var bar = document.getElementById('chromeOpenBar');
+    if (!bar) return;
+    var ua = String(navigator.userAgent || '');
+    var isAndroid = /android/i.test(ua);
+    var isIOS = /iphone|ipad|ipod/i.test(ua) && !isAndroid;
+    var isInApp = /kakaotalk|kakaostory|naver\(inapp|instagram|fbav|fban|fb_iab|line\/|daumapps|band\/|everytime|; wv\)|webview/i.test(ua);
+    if (!isInApp || (!isAndroid && !isIOS)) { bar.hidden = true; return; }
+
+    var httpsUrl = location.href.replace(/^http:\/\//i, 'https://');
+    var intentUrl = 'intent://' + location.host + location.pathname + location.search + location.hash +
+      '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(httpsUrl) + ';end';
+    var kakaoExternal = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(httpsUrl);
+    var target = isAndroid ? intentUrl : kakaoExternal;
+
+    var btn = document.getElementById('cobChromeBtn');
+    if (btn) {
+      btn.setAttribute('href', target);
+      if (isIOS) btn.textContent = '사파리로 열기';
+    }
+    bar.hidden = false;
+
+    var closeBtn = document.getElementById('cobCloseBtn');
+    if (closeBtn) closeBtn.addEventListener('click', function () { bar.hidden = true; });
+
+    var GUARD = 'kd.chromeEscape.v1';
+    var tried = false;
+    try { tried = sessionStorage.getItem(GUARD) === '1'; } catch (e) {}
+    if (!tried) {
+      try { sessionStorage.setItem(GUARD, '1'); } catch (e) {}
+      setTimeout(function () {
+        try { document.documentElement.setAttribute('data-chrome-escape', 'fired'); } catch (e) {}
+        try { window.location.href = target; } catch (e) {}
+      }, 250);
+    } else {
+      try { document.documentElement.setAttribute('data-chrome-escape', 'guarded'); } catch (e) {}
+    }
+  })();
+  </script>
 
   <!-- Toast Container (Zero alert/confirm) -->
   <div id="toastContainer" class="fixed top-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
@@ -671,7 +809,8 @@
           <!-- Rounded Pill-Bar Audio Visualizer + 5s Pause Tolerance -->
           <div class="tb-subtle rounded-2xl p-3.5 sm:p-4 flex flex-col gap-3">
             <div class="flex items-center justify-between gap-2 flex-wrap text-xs">
-              <div class="flex items-center gap-2">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span id="engineChip" class="engine-chip" data-state="idle" role="status" aria-live="polite">🎤 인식 대기</span>
                 <span id="liveRecIndicator" class="hidden items-center gap-1.5 font-extrabold text-[#F04452]">
                   <span class="w-2 h-2 rounded-full bg-[#F04452] animate-ping"></span>
                   녹음 중
@@ -712,6 +851,12 @@
               <p id="liveSttPreview" class="flex-1 min-w-0 text-xs sm:text-sm font-medium leading-relaxed" style="color: var(--ink-secondary); overflow-wrap: anywhere;">
                 아래 버튼을 누르거나 Space 키를 눌러 또렷하게 읽어보세요. · Tap Start or press Space.
               </p>
+              <button id="manualToggleBtn" type="button" class="manual-btn" aria-pressed="false" title="음성인식 대신 직접 입력한 문장으로 채점해 보기 · Type what you read">⌨️ 직접 입력</button>
+            </div>
+            <!-- 직접 입력 폴백 (음성인식이 막힌 인앱 브라우저·권한 거부에서도 채점 가능) -->
+            <div id="manualInputWrap" class="hidden">
+              <input id="manualSttInput" type="text" autocomplete="off" placeholder="읽은 문장을 입력하고 Enter · 직접 입력한 문장으로 실시간 채점" aria-label="직접 입력 · Type transcript" />
+              <button id="manualApplyBtn" type="button">채점</button>
             </div>
 
             <!-- 숫자·고유명사 색상 하이라이트 범례 -->
@@ -922,6 +1067,7 @@
       <span class="rd-state">
         <span id="dockDot" class="rd-dot" aria-hidden="true"></span>
         <span id="dockStateText" class="rd-state-text">측정 대기</span>
+        <span id="dockEngine" class="rd-engine" hidden></span>
       </span>
       <span id="dockHint" class="rd-hint">Space 키로도 시작 · Space</span>
       <span id="dockLive" class="rd-live">
@@ -1256,6 +1402,13 @@
         isReplaying: false,
         tts: { speaking: false, utt: null, token: 0, watchdog: null, activeBtn: null },
         recognition: null,
+        micSource: null,
+        micAttached: false,
+        micAttaching: false,
+        micMode: 'mic',          // 'mic' = SpeechRecognition + 선택적 getUserMedia · 'sr-only' = 음성인식 단독
+        srOnlyPreferred: false,  // 이 탭에서 마이크 충돌을 겪어 단독 모드로 전환됨
+        engineState: 'idle',
+        manualStt: '',
         finalStt: '',
         interimStt: '',
         activeWordIndex: 0,
@@ -1307,6 +1460,12 @@
         errorExplainList: document.getElementById('errorExplainList'),
         micDot: document.getElementById('micDot'),
         micText: document.getElementById('micText'),
+        engineChip: document.getElementById('engineChip'),
+        dockEngine: document.getElementById('dockEngine'),
+        manualToggleBtn: document.getElementById('manualToggleBtn'),
+        manualInputWrap: document.getElementById('manualInputWrap'),
+        manualSttInput: document.getElementById('manualSttInput'),
+        manualApplyBtn: document.getElementById('manualApplyBtn'),
         teleprompterWords: document.getElementById('teleprompterWords'),
         battleMeta: document.getElementById('battleMeta'),
         battleLevelBadge: document.getElementById('battleLevelBadge'),
@@ -1955,6 +2114,8 @@
           resetGameHud();
           el.liveSttPreview.textContent = IDLE_PREVIEW;
         }
+        state.manualStt = '';
+        if (el.manualSttInput) el.manualSttInput.value = '';
       }
 
       // =========================================================================
@@ -2259,9 +2420,271 @@
       }, { passive: true });
 
       // =========================================================================
-      // 7. PERSISTENT MIC + DUAL-STAGE RECORDING
+      // 7. 실시간 음성인식 우선 · 선택적 마이크 연결 · 듀얼 스테이지 녹음
+      //   · 1순위 = SpeechRecognition(실시간 인식 → 어절 채점). 클릭·Space 제스처 안에서 곧바로 start().
+      //     (예전처럼 getUserMedia 를 먼저 await 하며 마이크를 점유하지 않는다.)
+      //   · 2순위(선택) = getUserMedia → 파형·dB·5초 침묵 종료·내 목소리 재생(MediaRecorder).
+      //     안드로이드 크롬은 마이크를 getUserMedia 가 쥐고 있으면 SpeechRecognition 이
+      //     audio-capture/aborted 로, 또는 아무 결과 없이 조용히 죽으므로
+      //     gUM 은 인식이 시작(onstart)된 뒤에만 '선택적으로' 연결한다.
+      //   · 충돌이 감지되면(audio-capture·aborted·결과 없는 onend) gUM 트랙을 즉시 해제하고
+      //     SpeechRecognition 단독 모드로 자동 전환·재시작한다(모니터 카드·도크에 배지).
+      //   · 안드로이드 크롬은 continuous=true 여도 짧은 쉼 뒤 onend 가 오므로 onend 마다
+      //     이전 확정 문장(committed)을 보존한 채 자동 재시작한다.
+      //   · results 배열은 세션 동안 누적되므로 index→확정문장 Map 에 '덮어쓰기'해
+      //     final 이 두 번 붙는 중복(interim/final 꼬임)을 막는다.
       // =========================================================================
-      async function getPersistentMic() {
+      const SR = () => window.SpeechRecognition || window.webkitSpeechRecognition || null;
+
+      const ENGINE_LABEL = {
+        idle: '🎤 인식 대기',
+        starting: '🎤 인식 대기',
+        listening: '🟢 실시간 인식 중',
+        fallback: '⚠️ 음성인식 충돌 — 단독 모드로 전환',
+        srOnly: '🟢 실시간 인식 중 · 단독 모드',
+        denied: '⚠️ 권한 필요',
+        unsupported: '⚠️ 이 브라우저는 음성인식 미지원(크롬 권장)',
+        network: '⚠️ 음성인식 네트워크 오류 — 다시 연결 중',
+        error: '⚠️ 음성인식 오류 — 다시 시도 중'
+      };
+      const DOCK_LABEL = {
+        starting: '🎤 인식 대기', listening: '🎤 인식 중', fallback: '⚠️ 단독 모드',
+        srOnly: '🎤 단독 모드', denied: '⚠️ 권한 필요', unsupported: '⚠️ 미지원',
+        network: '⚠️ 네트워크', error: '⚠️ 인식 오류'
+      };
+
+      function setEngineChip(key, text) {
+        state.engineState = key;
+        if (el.engineChip) {
+          el.engineChip.dataset.state = key;
+          el.engineChip.textContent = text || ENGINE_LABEL[key] || '';
+        }
+        if (el.dockEngine) {
+          const dt = state.isRecording ? (DOCK_LABEL[key] || '') : '';
+          if (dt) { el.dockEngine.hidden = false; el.dockEngine.dataset.state = key; el.dockEngine.textContent = dt; }
+          else { el.dockEngine.hidden = true; el.dockEngine.textContent = ''; }
+        }
+      }
+      function initEngineChip() {
+        if (state.srOnlyPreferred) { setEngineChip('srOnly'); return; }
+        if (SR()) { setEngineChip('idle'); return; }
+        setEngineChip('unsupported');
+        openManualInput(true);      // 음성인식 미지원 브라우저 — 직접 입력으로도 채점 가능
+      }
+
+      // ── 실시간 인식 세션 상태 ────────────────────────────────────────────────
+      const stt = {
+        current: null,        // 현재 SpeechRecognition 인스턴스 래퍼 { rec, id, started }
+        seq: 0,
+        committed: '',        // 이전 인식 세션에서 확정된 문장 (재시작해도 보존)
+        map: new Map(),       // 현재 세션: result index → 확정 문장 (같은 index 는 덮어쓰기 → 중복 없음)
+        sessionFinal: '',     // 현재 세션 확정 문장
+        interim: '',          // 현재 세션 임시 문장
+        gotResult: false,     // 이번 녹음에서 결과를 한 번이라도 받았는가
+        startedAt: 0,         // 현재 인스턴스 start 시각
+        restartTimer: null,
+        attachTimer: null,
+        retry: 0,
+        conflictSwitched: false,
+        lastError: ''
+      };
+
+      function combinedSttText() {
+        return [stt.committed, stt.sessionFinal, stt.interim, state.manualStt]
+          .join(' ').replace(/\s+/g, ' ').trim();
+      }
+      function resetSttSession() {
+        stt.committed = ''; stt.map = new Map(); stt.sessionFinal = ''; stt.interim = '';
+        stt.gotResult = false; stt.retry = 0; stt.conflictSwitched = false; stt.lastError = '';
+      }
+      function commitSessionFinal(promoteInterim) {
+        // onend 로 세션이 끝날 때 아직 final 로 오지 않은 interim 꼬리가 있으면 버리지 않고 확정에 합친다
+        if (promoteInterim && stt.interim && stt.interim.trim()) {
+          const tail = stt.interim.replace(/\s+/g, ' ').trim();
+          const base = stt.sessionFinal.trim();
+          if (!base || !base.endsWith(tail)) stt.sessionFinal = (base ? base + ' ' + tail : tail);
+        }
+        if (stt.sessionFinal) {
+          if (!stt.committed.endsWith(stt.sessionFinal)) {   // 같은 문장이 다시 들어온 경우 중복 커밋 방지
+            stt.committed = (stt.committed ? stt.committed + ' ' + stt.sessionFinal : stt.sessionFinal).replace(/\s+/g, ' ').trim();
+          }
+        }
+        stt.map = new Map();
+        stt.sessionFinal = '';
+        stt.interim = '';
+      }
+      // 음성인식(interim/final)·직접 입력 어느 쪽이든 → 실시간 인식 문장 + 점수·COMBO·어절 추적 갱신
+      function refreshLiveScoring() {
+        const full = combinedSttText();
+        state.finalStt = stt.committed;
+        state.interimStt = [stt.sessionFinal, stt.interim, state.manualStt].filter(Boolean).join(' ').replace(/\s+/g, ' ').trim();
+        if (!full) return;
+        state.hasSpoken = true;
+        applyLiveTranscript(full);
+        updateLiveWordTracking(full);
+      }
+
+      // ── SpeechRecognition 인스턴스 수명 ───────────────────────────────────────
+      function detachInstance(inst) {
+        if (!inst) return;
+        const rec = inst.rec;
+        try { rec.onstart = null; rec.onaudiostart = null; rec.onresult = null; rec.onerror = null; rec.onend = null; } catch (_) {}
+        try { if (typeof rec.abort === 'function') rec.abort(); else rec.stop(); } catch (_) {}
+        if (stt.current === inst) stt.current = null;
+        if (state.recognition === rec) state.recognition = null;
+      }
+      function stopRecognition() {
+        clearTimeout(stt.restartTimer); stt.restartTimer = null;
+        clearTimeout(stt.attachTimer); stt.attachTimer = null;
+        const inst = stt.current;
+        stt.current = null;
+        if (inst) detachInstance(inst);
+        state.recognition = null;
+      }
+      function startRecognitionInstance() {
+        const SRClass = SR();
+        if (!SRClass || !state.isRecording) return;
+        clearTimeout(stt.restartTimer); stt.restartTimer = null;
+        if (stt.current) detachInstance(stt.current);
+        let rec;
+        try { rec = new SRClass(); } catch (_) { setEngineChip('unsupported'); return; }
+        try {
+          rec.lang = 'ko-KR';
+          rec.continuous = true;
+          rec.interimResults = true;
+          rec.maxAlternatives = 1;
+        } catch (_) {}
+        const inst = { rec, id: ++stt.seq, started: false };
+        stt.current = inst;
+        state.recognition = rec;
+        stt.map = new Map();
+        stt.sessionFinal = '';
+        stt.interim = '';
+        stt.startedAt = Date.now();
+        stt.lastError = '';
+
+        rec.onstart = () => {
+          if (stt.current !== inst) return;
+          inst.started = true;
+          stt.lastError = '';
+          if (!state.isRecording) return;
+          if (state.micMode === 'sr-only') { if (state.engineState !== 'fallback') setEngineChip('srOnly'); }
+          else setEngineChip('listening');
+          // 인식이 실제로 시작된 뒤에만 getUserMedia 를 '선택적으로' 연결(충돌 최소화)
+          attachMicForRecording();
+        };
+        rec.onaudiostart = () => { if (stt.current === inst) inst.started = true; };
+        rec.onresult = (e) => { if (stt.current !== inst) return; inst.started = true; handleSRResult(e); };
+        rec.onerror = (e) => { if (stt.current !== inst) return; handleSRError(e); };
+        rec.onend = () => { if (stt.current !== inst) return; handleSREnd(inst); };
+        try {
+          rec.start();
+        } catch (_) {
+          if (stt.current === inst) stt.current = null;
+          scheduleRestart(350, state.micMode === 'sr-only' ? 'srOnly' : 'starting');
+        }
+      }
+
+      function handleSRResult(e) {
+        let interim = '';
+        const map = stt.map || (stt.map = new Map());
+        const results = (e && e.results) || [];
+        const startIdx = (e && typeof e.resultIndex === 'number') ? e.resultIndex : 0;
+        for (let i = startIdx; i < results.length; i++) {
+          const res = results[i];
+          if (!res || !res.length) continue;
+          const t = String((res[0] && res[0].transcript != null) ? res[0].transcript : '');
+          if (res.isFinal) map.set(i, t);
+          else interim += t;
+        }
+        stt.interim = interim;
+        stt.sessionFinal = map.size
+          ? [...map.keys()].sort((a, b) => a - b).map(k => String(map.get(k) || '').trim()).filter(Boolean).join(' ')
+          : '';
+        stt.gotResult = true;
+        stt.retry = 0;
+        stt.lastError = '';
+        if (!state.isRecording) return;
+        if (state.micMode === 'sr-only') setEngineChip('srOnly');
+        else if (state.engineState !== 'listening') setEngineChip('listening');
+        refreshLiveScoring();
+      }
+
+      function handleSRError(ev) {
+        const code = (ev && ev.error) || 'unknown';
+        if (!state.isRecording) return;
+        stt.lastError = code;
+        if (code === 'no-speech') {
+          // 조용한 구간 — onend 가 안 오는 구현도 있어 여기서 바로 다음 세션을 예약한다
+          stt.lastError = '';
+          scheduleRestart(250, state.micMode === 'sr-only' ? 'srOnly' : 'listening');
+          return;
+        }
+        if (code === 'aborted') {
+          if (state.micMode !== 'sr-only' && !stt.gotResult) { switchToSrOnly('aborted'); return; }
+          scheduleRestart(220, state.micMode === 'sr-only' ? 'srOnly' : 'listening');
+          return;
+        }
+        if (code === 'audio-capture') {
+          if (state.micMode !== 'sr-only') { switchToSrOnly('audio-capture'); return; }
+          setEngineChip('error', '⚠️ 마이크를 찾을 수 없음 — 다시 시도 중');
+          scheduleRestart(700, 'error');
+          return;
+        }
+        if (code === 'not-allowed' || code === 'service-not-allowed') { handlePermissionDenied(); return; }
+        if (code === 'network') {
+          stt.retry++;
+          setEngineChip('network');
+          scheduleRestart(stt.retry > 3 ? 1800 : 700, 'network');
+          return;
+        }
+        if (code === 'language-not-supported') {
+          setEngineChip('unsupported', '⚠️ 이 브라우저는 한국어 음성인식 미지원(크롬 권장)');
+          abortRecording();
+          return;
+        }
+        setEngineChip('error');
+        scheduleRestart(450, 'error');
+      }
+
+      function recentSpeechEnergy() {
+        if (!state.rmsSamples || !state.rmsSamples.length) return false;
+        const tail = state.rmsSamples.slice(-12);
+        let mx = 0;
+        for (const v of tail) if (v > mx) mx = v;
+        return mx > 0.02;
+      }
+
+      function handleSREnd(inst) {
+        if (stt.current !== inst) return;
+        stt.current = null;
+        if (state.recognition === inst.rec) state.recognition = null;
+        commitSessionFinal(true);             // 확정 문장(남은 interim 꼬리 포함) 보존 → 재시작해도 사라지지 않는다
+        if (!state.isRecording) return;
+        refreshLiveScoring();
+        if (stt.lastError) { stt.lastError = ''; return; }   // onerror 쪽에서 이미 재시작을 예약했다
+        const elapsed = Date.now() - stt.startedAt;
+        if (state.micMode !== 'sr-only' && !stt.gotResult && (elapsed < 1500 || recentSpeechEnergy())) {
+          // getUserMedia 가 마이크를 쥐고 있어 인식이 결과 없이 끝났다 → 단독 모드로 전환
+          switchToSrOnly('silent-end');
+          return;
+        }
+        scheduleRestart(180, state.micMode === 'sr-only' ? 'srOnly' : 'listening');
+      }
+
+      function scheduleRestart(delay, chipKey) {
+        if (!state.isRecording) return;
+        clearTimeout(stt.restartTimer);
+        if (chipKey && chipKey !== 'listening' && chipKey !== 'srOnly') setEngineChip(chipKey);
+        stt.restartTimer = setTimeout(() => {
+          stt.restartTimer = null;
+          if (!state.isRecording) return;
+          startRecognitionInstance();
+        }, Math.max(60, delay || 180));
+      }
+
+      // ── 마이크(gUM)·파형·녹음 — 선택 사항, 충돌 시 즉시 해제 ──────────────────
+      async function acquireMic() {
         if (state.mediaStream && state.mediaStream.active) return state.mediaStream;
         state.mediaStream = await navigator.mediaDevices.getUserMedia({
           audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
@@ -2271,50 +2694,38 @@
         return state.mediaStream;
       }
 
-      async function startRecording() {
-        if (state.isRecording) return;
+      function teardownMic() {
+        cancelAnimationFrame(state.animId); state.animId = null;
+        const mr = state.mediaRecorder;
+        state.mediaRecorder = null;
+        if (mr) {
+          try { mr.ondataavailable = null; mr.onstop = null; if (mr.state !== 'inactive') mr.stop(); } catch (_) {}
+        }
+        try { if (state.micSource) state.micSource.disconnect(); } catch (_) {}
+        state.micSource = null;
+        state.analyser = null;
+        const st = state.mediaStream;
+        state.mediaStream = null;
+        if (st) { try { st.getTracks().forEach(t => { try { t.stop(); } catch (_) {} }); } catch (_) {} }
+        state.micAttached = false;
+        state.micAttaching = false;
+      }
+
+      async function attachMicForRecording() {
+        if (!state.isRecording || state.micMode === 'sr-only') return;
+        if (state.micAttaching || state.micAttached) return;
+        state.micAttaching = true;
         try {
-          const stream = await getPersistentMic();
-          playCue('start');
-
-          if (demo.active) stopDemo(true);   // 데모 중이면 즉시 리셋
-          if (state.tts.speaking) stopTts();
-          releaseAudioUrl();                  // 새 녹음 시작 시 이전 objectURL 해제
-
-          state.isRecording = true;
-          state.finalStt = '';
-          state.interimStt = '';
-          state.audioChunks = [];
-          state.activeWordIndex = 0;
-          state.hasSpoken = false;
-          state.silenceStart = null;
-          state.rmsSamples = [];
-          state.recordStartTime = Date.now();
-
-          el.feedbackSection.classList.add('hidden');
-          el.liveRecIndicator.classList.remove('hidden');
-          el.liveRecIndicator.classList.add('flex');
-          el.standbyIndicator.classList.add('hidden');
-          el.liveSttPreview.textContent = '듣고 있어요... 자연스럽게 또렷하게 읽어보세요.';
-          resetGameHud();
-
-          el.recordBtn.classList.add('rd-btn-rec');
-          el.recordBtnDot.classList.add('rd-btn-dot-sq');
-          el.recordBtnText.innerHTML = '녹음 종료 및 분석하기 <span class="bi-en">· Stop</span>';
-          el.recordDock.classList.add('is-recording');
-          el.dockStateText.textContent = '녹음 중';
-          el.dockDb.textContent = '-60 dB';
-          el.dockTimer.textContent = '00:00';
-
-          renderTeleprompter(0);
-          beginAutoScroll();
-
+          const stream = await acquireMic();
+          if (!state.isRecording || state.micMode === 'sr-only') { state.micAttaching = false; return; }
           if (!state.audioCtx) state.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-          if (state.audioCtx.state === 'suspended') await state.audioCtx.resume();
-          const src = state.audioCtx.createMediaStreamSource(stream);
+          if (state.audioCtx.state === 'suspended') { try { await state.audioCtx.resume(); } catch (_) {} }
+          if (!state.isRecording || state.micMode === 'sr-only') { state.micAttaching = false; return; }
+          state.micSource = state.audioCtx.createMediaStreamSource(stream);
           state.analyser = state.audioCtx.createAnalyser();
           state.analyser.fftSize = 512;
-          src.connect(state.analyser);
+          state.micSource.connect(state.analyser);
+          state.micAttached = true;
           startVisualizer();
 
           if (typeof MediaRecorder !== 'undefined') {
@@ -2329,43 +2740,159 @@
           } else {
             state.mediaRecorder = null;   // MediaRecorder 미지원 환경 — 녹음 저장 없이 인식만
           }
-
-          const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-          if (SR) {
-            state.recognition = new SR();
-            state.recognition.lang = 'ko-KR';
-            state.recognition.continuous = true;
-            state.recognition.interimResults = true;
-            state.recognition.onresult = (e) => {
-              let interim = '';
-              for (let i = e.resultIndex; i < e.results.length; i++) {
-                const t = e.results[i][0].transcript;
-                if (e.results[i].isFinal) state.finalStt += t + ' ';
-                else interim += t;
-              }
-              state.interimStt = interim;
-              const full = (state.finalStt + state.interimStt).trim();
-              if (full) {
-                state.hasSpoken = true;
-                applyLiveTranscript(full);
-                updateLiveWordTracking(full);
-              }
-            };
-            state.recognition.onerror = () => {};
-            try { state.recognition.start(); } catch (_) {}
-          }
-
-          state.timerInterval = setInterval(() => {
-            const sec = Math.floor((Date.now() - state.recordStartTime) / 1000);
-            const timeText = `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
-            el.timerReadout.textContent = timeText;
-            el.dockTimer.textContent = timeText;
-          }, 250);
-
-        } catch (_) {
-          showToast('마이크 권한을 허용해 주세요.', 'error');
+        } catch (err) {
+          const name = (err && err.name) || '';
           el.micDot.className = 'w-2 h-2 rounded-full bg-[#F04452]';
-          el.micText.textContent = '마이크 거부됨';
+          el.micText.textContent = (name === 'NotAllowedError' || name === 'SecurityError') ? '마이크 권한 거부됨' : '마이크 연결 실패';
+          if (name === 'NotAllowedError' || name === 'SecurityError') showToast('마이크 권한을 허용해 주세요.', 'error');
+          // 마이크 없이도 음성인식(실시간 채점)은 계속 살아 있게 둔다
+        } finally {
+          state.micAttaching = false;
+        }
+      }
+
+      // getUserMedia·MediaRecorder·파형을 거두고 SpeechRecognition 단독 모드로 전환
+      function switchToSrOnly(reason) {
+        if (state.micMode === 'sr-only') { scheduleRestart(260, 'srOnly'); return; }
+        state.micMode = 'sr-only';
+        state.srOnlyPreferred = true;          // 이 탭에서는 다음 측정부터 처음부터 단독 모드
+        stt.conflictSwitched = true;
+        const inst = stt.current;
+        stt.current = null;
+        if (inst) detachInstance(inst);
+        teardownMic();                         // 트랙 해제 → 마이크를 음성인식에 양보
+        el.micDot.className = 'w-2 h-2 rounded-full bg-[#F59E0B]';
+        el.micText.textContent = '음성인식 단독 모드';
+        drawIdleBars();
+        el.dbReadout.textContent = '— dB';
+        el.dockDb.textContent = '— dB';
+        setEngineChip('fallback');             // ⚠️ 음성인식 충돌 — 단독 모드로 전환
+        showToast('마이크 충돌을 감지해 음성인식 단독 모드로 전환했어요.', 'info');
+        scheduleRestart(260, 'fallback');
+      }
+
+      function handlePermissionDenied() {
+        setEngineChip('denied');               // ⚠️ 권한 필요
+        el.micDot.className = 'w-2 h-2 rounded-full bg-[#F04452]';
+        el.micText.textContent = '마이크 권한 거부됨';
+        showToast('마이크 권한이 필요합니다. 주소창 🔒 → 마이크 허용 후 다시 시작해 주세요.', 'error');
+        abortRecording();                      // 채점 결과 화면 없이 측정 취소
+        openManualInput(true);                 // 직접 입력으로도 채점해 볼 수 있게
+      }
+
+      function abortRecording() {
+        if (!state.isRecording) return;
+        state.isRecording = false;
+        endAutoScroll();
+        clearInterval(state.timerInterval);
+        stopRecognition();
+        teardownMic();
+        el.liveRecIndicator.classList.add('hidden');
+        el.liveRecIndicator.classList.remove('flex');
+        el.standbyIndicator.classList.remove('hidden');
+        el.silenceWrap.classList.add('hidden');
+        el.silenceWrap.classList.remove('flex');
+        el.recordBtn.classList.remove('rd-btn-rec');
+        el.recordBtnDot.classList.remove('rd-btn-dot-sq');
+        el.recordBtnText.innerHTML = '측정 시작하기 <span class="bi-en">· Start</span>';
+        el.recordDock.classList.remove('is-recording');
+        el.dockStateText.textContent = '측정 대기';
+        el.dockDb.textContent = '-60 dB';
+        el.dockTimer.textContent = '00:00';
+        el.dbReadout.textContent = '-60 dB';
+        el.timerReadout.textContent = '00:00';
+        el.liveSttPreview.textContent = IDLE_PREVIEW;
+        resetGameHud();
+        renderTeleprompter(-1);
+        if (el.dockEngine) el.dockEngine.hidden = true;
+        drawIdleBars();
+        if (state.engineState !== 'denied') setEngineChip(SR() ? 'idle' : 'unsupported');
+      }
+
+      // ── 직접 입력 폴백 (음성인식이 막힌 인앱 브라우저·권한 거부에서도 채점) ─────
+      function openManualInput(open) {
+        if (!el.manualInputWrap) return;
+        el.manualInputWrap.classList.toggle('hidden', !open);
+        if (el.manualToggleBtn) el.manualToggleBtn.setAttribute('aria-pressed', open ? 'true' : 'false');
+        if (open) { try { el.manualSttInput.focus({ preventScroll: true }); } catch (_) {} }
+      }
+      function closeManualInput(clear) {
+        if (!el.manualInputWrap) return;
+        el.manualInputWrap.classList.add('hidden');
+        if (el.manualToggleBtn) el.manualToggleBtn.setAttribute('aria-pressed', 'false');
+        if (clear && el.manualSttInput) el.manualSttInput.value = '';
+        if (clear) state.manualStt = '';
+      }
+      function applyManualTranscript() {
+        const v = (el.manualSttInput.value || '').replace(/\s+/g, ' ').trim();
+        if (!v) { showToast('읽은 문장을 먼저 입력해 주세요.', 'info'); return; }
+        state.manualStt = v;
+        refreshLiveScoring();
+        showToast(state.isRecording ? '직접 입력한 문장을 실시간 채점에 반영했어요.' : '직접 입력한 문장으로 채점했어요.', 'success');
+      }
+
+      async function startRecording() {
+        if (state.isRecording) return;
+        const hasSR = !!SR();
+        if (demo.active) stopDemo(true);   // 데모 중이면 즉시 리셋
+        if (state.tts.speaking) stopTts();
+        playCue('start');
+        releaseAudioUrl();                  // 새 녹음 시작 시 이전 objectURL 해제
+
+        state.isRecording = true;
+        state.finalStt = '';
+        state.interimStt = '';
+        state.manualStt = '';
+        state.audioChunks = [];
+        state.activeWordIndex = 0;
+        state.hasSpoken = false;
+        state.silenceStart = null;
+        state.rmsSamples = [];
+        state.recordStartTime = Date.now();
+        state.micMode = (hasSR && state.srOnlyPreferred) ? 'sr-only' : 'mic';
+        state.micAttached = false;
+        state.micAttaching = false;
+        state.mediaRecorder = null;
+        resetSttSession();
+        closeManualInput(true);
+
+        el.feedbackSection.classList.add('hidden');
+        el.liveRecIndicator.classList.remove('hidden');
+        el.liveRecIndicator.classList.add('flex');
+        el.standbyIndicator.classList.add('hidden');
+        el.liveSttPreview.textContent = '듣고 있어요... 자연스럽게 또렷하게 읽어보세요.';
+        resetGameHud();
+
+        el.recordBtn.classList.add('rd-btn-rec');
+        el.recordBtnDot.classList.add('rd-btn-dot-sq');
+        el.recordBtnText.innerHTML = '녹음 종료 및 분석하기 <span class="bi-en">· Stop</span>';
+        el.recordDock.classList.add('is-recording');
+        el.dockStateText.textContent = '녹음 중';
+        el.dockDb.textContent = '— dB';
+        el.dockTimer.textContent = '00:00';
+
+        renderTeleprompter(0);
+        beginAutoScroll();
+
+        state.timerInterval = setInterval(() => {
+          const sec = Math.floor((Date.now() - state.recordStartTime) / 1000);
+          const timeText = `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
+          el.timerReadout.textContent = timeText;
+          el.dockTimer.textContent = timeText;
+        }, 250);
+
+        // 1) 음성인식 최우선 — 이 클릭(사용자 제스처) 안에서 곧바로 시작한다
+        if (hasSR) {
+          setEngineChip(state.micMode === 'sr-only' ? 'srOnly' : 'starting');
+          startRecognitionInstance();
+          // 일부 구현은 onstart 를 늦게·안 주므로 350ms 뒤에는 선택적 마이크 연결을 시도
+          clearTimeout(stt.attachTimer);
+          stt.attachTimer = setTimeout(() => { if (state.isRecording) attachMicForRecording(); }, 350);
+        } else {
+          // 음성인식 미지원(인앱 브라우저 등) — 파형만, 직접 입력으로 채점
+          setEngineChip('unsupported');
+          openManualInput(true);
+          attachMicForRecording();
         }
       }
 
@@ -2377,7 +2904,7 @@
 
         const durationSec = Math.max(0.8, (Date.now() - state.recordStartTime) / 1000);
         clearInterval(state.timerInterval);
-        cancelAnimationFrame(state.animId);
+        stopRecognition();
 
         el.liveRecIndicator.classList.add('hidden');
         el.liveRecIndicator.classList.remove('flex');
@@ -2385,7 +2912,7 @@
         el.silenceWrap.classList.add('hidden');
         el.silenceWrap.classList.remove('flex');
         el.dbReadout.textContent = '-60 dB';
-        drawIdleBars();
+        el.timerReadout.textContent = '00:00';
 
         el.recordBtn.classList.remove('rd-btn-rec');
         el.recordBtnDot.classList.remove('rd-btn-dot-sq');
@@ -2394,25 +2921,26 @@
         el.dockStateText.textContent = '측정 대기';
         el.dockDb.textContent = '-60 dB';
         el.dockTimer.textContent = '00:00';
-
-        if (state.recognition) {
-          try { state.recognition.stop(); } catch (_) {}
-        }
+        if (el.dockEngine) el.dockEngine.hidden = true;
+        setEngineChip(SR() ? 'idle' : 'unsupported');
 
         const audioBlob = await new Promise((resolve) => {
-          if (!state.mediaRecorder || state.mediaRecorder.state === 'inactive') return resolve(null);
-          state.mediaRecorder.onstop = () => {
-            const blob = new Blob(state.audioChunks, { type: state.mediaRecorder.mimeType || 'audio/webm' });
+          const mr = state.mediaRecorder;
+          if (!mr || mr.state === 'inactive') return resolve(null);
+          mr.onstop = () => {
+            const blob = new Blob(state.audioChunks, { type: mr.mimeType || 'audio/webm' });
             resolve(blob);
           };
-          state.mediaRecorder.stop();
+          try { mr.stop(); } catch (_) { resolve(null); }
         });
+        teardownMic();                      // 다음 측정의 음성인식 시작을 막지 않도록 마이크 해제
+        drawIdleBars();
 
         releaseAudioUrl();
         state.lastAudioUrl = audioBlob ? URL.createObjectURL(audioBlob) : null;
         setReplayUi(false);
 
-        const rawStt = (state.finalStt + ' ' + state.interimStt).trim();
+        const rawStt = combinedSttText();
         await evaluateSpeech(audioBlob, rawStt, durationSec);
       }
 
@@ -3071,6 +3599,19 @@
       el.demoBtn.addEventListener('click', toggleDemo);
       el.replayVoiceBtn.addEventListener('click', toggleReplayVoice);
 
+      // 직접 입력 폴백 (음성인식이 막힌 인앱 브라우저·권한 거부에서도 채점)
+      el.manualToggleBtn.addEventListener('click', () => {
+        openManualInput(el.manualInputWrap.classList.contains('hidden'));
+      });
+      el.manualApplyBtn.addEventListener('click', applyManualTranscript);
+      el.manualSttInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); applyManualTranscript(); }
+      });
+      el.manualSttInput.addEventListener('input', () => {
+        state.manualStt = (el.manualSttInput.value || '').replace(/\s+/g, ' ').trim();
+        if (state.manualStt) refreshLiveScoring();
+      });
+
       function goNext() {
         state.idx = (state.idx + 1) % SCRIPTS[state.cat].length;
         el.feedbackSection.classList.add('hidden');
@@ -3161,6 +3702,7 @@
         syncHintChips();
         renderTeleprompter(-1);
         resetGameHud();
+        initEngineChip();
         renderLeaderboard();
         resizeCanvas();
       });
