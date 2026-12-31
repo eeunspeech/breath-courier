@@ -1042,7 +1042,7 @@ body::after{
 .hint-pill{display:block; margin-top:1px; padding:0 6px; border-radius:999px; font-size:11px; font-weight:700; line-height:1.5;
   color:#efe2b6; background:rgba(227,207,143,.12); border:1px solid rgba(227,207,143,.28); white-space:nowrap;}
 
-/* ---------- 04 룰렛 ---------- */
+/* ---------- 04 애드리브 단어 보드 (.alo-*) ---------- */
 .wheel-card{display:flex; align-items:center; gap:12px; padding:11px 13px;}
 .wheel-cv{display:block; flex:0 0 auto; width:min(146px, 40vw); height:auto; aspect-ratio:1 / 1;}
 .wheel-side{flex:1; min-width:0; text-align:center;}
@@ -1291,6 +1291,210 @@ body::after{
 .taste-desc{margin:0 auto; max-width:322px; font-size:15px; line-height:1.68; font-weight:600; color:#e6eaff; word-break:keep-all; letter-spacing:-.01em;}
 .taste-actions{display:flex; flex-direction:column; gap:8px; margin-top:18px;}
 .taste-actions .btn{width:100%; min-height:50px; font-size:16px;}
+
+/* ==========================================================================
+   18번 v2 (2026-12-31) · 숨결 배달부 · 유리창 깨기 · 애드리브 보드 · 무료 첨삭 광고팝업 · 닉네임/국적 · 전체 1등 현황보드
+   ========================================================================== */
+
+/* ---------- 첫 화면 닉네임 · 국적 입력 ---------- */
+.cover-profile{display:flex; gap:7px; width:min(440px,100%); margin:18px auto 0;}
+.cover-name{flex:1 1 auto; min-width:0; height:52px; padding:0 15px; border-radius:16px; font-family:var(--font); font-size:16px; font-weight:800; letter-spacing:-.2px;
+  color:#fffaf0; background:rgba(21,29,61,.86); border:1px solid rgba(227,207,143,.34); outline:none;}
+.cover-name::placeholder{color:#8b96c4; font-weight:700; font-size:14px;}
+.cover-name:focus{border-color:#e3cf8f; box-shadow:0 0 0 3px rgba(227,207,143,.18);}
+.cover-country,.lb-country{flex:0 0 auto; height:52px; padding:0 12px; border-radius:16px; font-family:var(--font); font-size:14.5px; font-weight:800; color:#fffaf0;
+  background:rgba(21,29,61,.86); border:1px solid rgba(227,207,143,.34); outline:none; appearance:none; -webkit-appearance:none;}
+.cover-country option,.lb-country option{color:#182040; background:#fffaf0;}
+.cover-country:focus,.lb-country:focus{border-color:#e3cf8f;}
+@media (max-width:420px){ .cover-profile{flex-wrap:wrap;} .cover-name{flex:1 1 100%;} .cover-country{flex:1 1 100%;} }
+
+/* ---------- 무료 첨삭 1회 이용권 광고 (첫 화면 칩 + 진입 팝업) ---------- */
+.cover-ad{display:inline-flex; align-items:center; justify-content:center; gap:7px; flex-wrap:wrap; margin:12px auto 0; padding:8px 14px; border-radius:999px;
+  font-size:12.5px; font-weight:700; color:#f6ecd0; border:1px solid rgba(227,207,143,.5); line-height:1.4;
+  background:linear-gradient(135deg, rgba(227,207,143,.20) 0%, rgba(217,194,122,.08) 100%); word-break:keep-all;}
+.cover-ad b{font-weight:800; color:#efe2b6;}
+.cover-ad .ad-tag{display:inline-flex; align-items:center; padding:1px 7px; border-radius:999px; font-family:var(--font-mono); font-size:9.5px; font-weight:800; letter-spacing:.1em; color:#231a00; background:linear-gradient(135deg,#efe2b6,#d9c27a);}
+.modal.ad-modal{z-index:1200;}
+.ad-card{position:relative; width:100%; max-width:410px; padding:26px 20px 20px; border-radius:26px; text-align:center; overflow:hidden;
+  background:linear-gradient(165deg,#1b2550 0%,#151d3d 44%,#111830 100%);
+  border:1px solid rgba(227,207,143,.62);
+  box-shadow:0 30px 80px -22px rgba(0,0,0,.95), 0 0 0 1px rgba(227,207,143,.18), inset 0 1px 0 rgba(255,250,240,.12);
+  animation:popIn .34s var(--ease-spring);}
+.ad-card::before{content:""; position:absolute; left:50%; top:-90px; width:340px; height:220px; transform:translateX(-50%); pointer-events:none;
+  background:radial-gradient(50% 50% at 50% 50%, rgba(227,207,143,.32) 0%, rgba(217,194,122,.08) 55%, rgba(0,0,0,0) 78%);}
+.ad-x{position:absolute; top:12px; right:12px; width:38px; height:38px; min-height:38px; padding:0; margin:0; display:grid; place-items:center;
+  border-radius:50%; border:1px solid #2c3763; background:rgba(255,255,255,.04); color:#e3cf8f; font:800 15px/1 "Pretendard Variable",Pretendard,sans-serif; cursor:pointer;}
+.ad-badge{position:relative; display:inline-flex; align-items:center; gap:6px; padding:3px 11px; border-radius:999px; font-family:var(--font-mono); font-size:10px; font-weight:800; letter-spacing:.14em;
+  color:#231a00; background:linear-gradient(135deg,#efe2b6,#d9c27a);}
+.ad-kicker{position:relative; margin-top:12px; font-size:12px; font-weight:800; letter-spacing:.04em; color:#e3cf8f;}
+.ad-card h2{margin:6px 0 8px; font-family:'Noto Serif KR',serif; font-size:clamp(24px,7vw,30px); font-weight:900; letter-spacing:-.02em; line-height:1.24; color:#fffaf0; word-break:keep-all;}
+.ad-desc{position:relative; margin:0 auto; max-width:334px; font-size:16.5px; line-height:1.62; font-weight:700; color:#f6ecd0; word-break:keep-all; letter-spacing:-.01em;}
+.ad-benefit{position:relative; display:flex; justify-content:center; gap:6px; flex-wrap:wrap; margin-top:12px;}
+.ad-benefit span{padding:4px 9px; border-radius:999px; font-size:11.5px; font-weight:800; color:#efe2b6; border:1px solid rgba(227,207,143,.4); background:rgba(227,207,143,.1);}
+.ad-actions{position:relative; display:flex; flex-direction:column; gap:8px; margin-top:18px;}
+.ad-actions .btn{width:100%; min-height:52px; font-size:16px; border-radius:16px;}
+
+/* ---------- 첫 화면 현재 1등 요약 ---------- */
+.cover-lb{display:inline-flex; align-items:center; justify-content:center; gap:7px; flex-wrap:wrap; margin:12px auto 0; padding:9px 15px; border-radius:16px; max-width:100%;
+  font-size:12.5px; font-weight:700; color:#e6eaff; border:1px solid rgba(255,250,240,.13); background:rgba(21,29,61,.62); word-break:keep-all;}
+.cover-lb b{font-weight:800; color:#efe2b6;}
+.cover-lb .lb-flag{font-size:15px; line-height:1;}
+.cover-lb .lb-empty{color:#c3cbec;}
+
+/* ---------- STEP 01 · 숨결 배달부 ---------- */
+.bg-card{padding:10px 12px 12px; text-align:left;}
+.bg-hud{display:flex; align-items:center; gap:6px; flex-wrap:wrap;}
+.bg-pill{display:inline-flex; align-items:baseline; gap:4px; padding:4px 9px; border-radius:999px; font-size:11px; font-weight:800; color:var(--ink-dim);
+  border:1px solid rgba(227,207,143,.28); background:rgba(227,207,143,.08); white-space:nowrap;}
+.bg-pill b{font-family:var(--font-mono); font-size:13px; font-weight:800; color:#fffaf0; font-variant-numeric:tabular-nums;}
+.bg-pill#bgTimePill{margin-left:auto;}
+.bg-pill.safe{border-color:rgba(227,207,143,.55);}
+.bg-pill.warn{border-color:rgba(227,207,143,.4);}
+.bg-pill.danger{border-color:rgba(255,157,157,.6); background:rgba(255,157,157,.12);}
+.bg-progress{height:5px; margin:7px 1px 7px; border-radius:999px; background:rgba(255,250,240,.08); overflow:hidden;}
+.bg-progress i{display:block; height:100%; width:0%; border-radius:999px; background:linear-gradient(90deg,#d9c27a,#e3cf8f);}
+.bg-cv{display:block; width:100%; height:300px; border-radius:14px; border:1px solid rgba(255,250,240,.10); background:#0a112c;}
+.bg-msg{margin:8px 2px 0; font-size:12.5px; font-weight:800; color:#efe2b6; text-align:center; word-break:keep-all; min-height:1.4em;}
+.bg-meter{margin-top:7px;}
+.bg-meter .meter-mark{left:48%;}
+@media (max-width:760px){ .bg-cv{height:268px;} }
+@media (max-width:380px){ .bg-cv{height:240px;} }
+
+/* ---------- STEP 02 · 유리창 깨기 ---------- */
+.glass-wall{position:relative; border-radius:18px; padding:9px 10px 10px;
+  background:linear-gradient(180deg,#182040 0%, #151d3d 55%, #111a39 100%);
+  border:1px solid rgba(255,250,240,.14);
+  box-shadow:0 14px 26px -18px rgba(24,32,64,.65), inset 0 1px 0 rgba(255,250,240,.12), inset 0 0 30px -14px rgba(169,179,221,.55);
+  color:#fffaf0; overflow:hidden; transition:box-shadow .4s ease, border-color .4s ease;}
+.glass-wall.all-broken{border-color:rgba(227,207,143,.7); box-shadow:0 14px 26px -18px rgba(24,32,64,.65), inset 0 1px 0 rgba(255,250,240,.12), 0 0 0 1px rgba(227,207,143,.35), 0 0 26px -6px rgba(227,207,143,.55);}
+.gw-head{position:relative; z-index:2; display:flex; align-items:center; gap:6px; height:20px; margin-bottom:6px; white-space:nowrap;}
+.gw-title{display:inline-flex; align-items:center; gap:4px; font-size:11.5px; font-weight:800; color:#e3cf8f; letter-spacing:-.2px;}
+.gw-next{margin-left:auto; font-size:11px; font-weight:700; color:#a9b3dd; letter-spacing:-.1px;}
+.gw-next b{font-family:var(--font-mono); font-size:12px; font-weight:800; color:#fffaf0;}
+.gw-count{flex:0 0 auto; display:inline-flex; align-items:center; gap:3px; height:20px; padding:0 8px; border-radius:999px; background:rgba(227,207,143,.16); border:1px solid rgba(227,207,143,.5); color:#efe2b6; font-size:11px; font-weight:800; letter-spacing:-.2px;}
+.gw-count b{font-family:var(--font-mono); font-size:12px; color:#fffaf0;}
+.gw-count.pop{animation:gwPop .5s var(--ease-spring);}
+@keyframes gwPop{0%{transform:scale(.78);} 55%{transform:scale(1.16);} 100%{transform:scale(1);}}
+.gw-count.done{background:rgba(227,207,143,.92); border-color:#efe2b6; color:#231a00;}
+.gw-count.done b{color:#231a00;}
+.gw-row{position:relative; z-index:2; display:grid; grid-template-columns:repeat(6, minmax(0,1fr)); gap:6px;}
+.gw-cell{position:relative; height:86px; min-width:0;}
+.gw-cell canvas{position:absolute; inset:0; width:100%; height:100%; display:block;}
+.gw-cell[data-next="true"]::after{content:""; position:absolute; inset:-2px; border-radius:10px 10px 6px 6px; pointer-events:none;
+  box-shadow:0 0 0 1.5px rgba(227,207,143,.85), 0 0 13px 1px rgba(227,207,143,.42); animation:gwNext 1.5s ease-in-out infinite;}
+@keyframes gwNext{0%,100%{opacity:.42;} 50%{opacity:1;}}
+.gw-cell[data-state="crack"] canvas{animation:gwTremble .085s linear infinite;}
+@keyframes gwTremble{0%{transform:translate(0,0) rotate(0);} 25%{transform:translate(-.8px,.5px) rotate(-.5deg);} 50%{transform:translate(.9px,-.5px) rotate(.5deg);} 75%{transform:translate(-.5px,-.6px) rotate(-.3deg);} 100%{transform:translate(.6px,.4px) rotate(.3deg);}}
+.glass-fx{position:fixed; inset:0; width:100%; height:100%; z-index:12; pointer-events:none; display:block;}
+.voice-read{display:flex; align-items:center; justify-content:center; gap:10px; flex-wrap:wrap; margin-top:8px; text-align:center;}
+.voice-read .gauge-read{margin-top:0;}
+.voice-read .gauge-read b{font-size:clamp(30px, 7vw, 42px);}
+.voice-read .gauge-tier{margin-top:0;}
+.voice-read .gauge-sub{flex:1 1 100%; margin-top:0; font-size:12.5px;}
+.voice-timer{display:inline-flex; align-items:baseline; gap:2px; padding:5px 11px; border-radius:999px; border:1px solid rgba(227,207,143,.36); background:rgba(227,207,143,.1); font-family:var(--font-mono); font-weight:800; color:#efe2b6; font-size:12px;}
+.voice-timer b{font-size:20px; font-variant-numeric:tabular-nums; letter-spacing:-.5px;}
+.voice-timer.hot{color:#ff9d9d; border-color:rgba(255,157,157,.5);}
+@media (max-width:420px){ .gw-cell{height:72px;} .gw-row{gap:4px;} .glass-wall{padding:8px 8px 9px;} }
+@media (prefers-reduced-motion: reduce){ .gw-cell[data-state="crack"] canvas, .gw-cell[data-next="true"]::after{animation:none;} }
+
+/* ---------- STEP 04 · 애드리브 단어 보드 ---------- */
+.alo-card-wrap{padding:10px 11px 11px;}
+.alo-chips{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px;}
+.alo-chip{appearance:none; -webkit-appearance:none; cursor:pointer; min-height:34px; padding:0 11px; border-radius:999px; font-family:var(--font); font-size:12px; font-weight:800;
+  color:var(--ink-dim); border:1px solid rgba(227,207,143,.22); background:rgba(255,250,240,.04);}
+.alo-chip.active{color:#182040; border-color:rgba(239,226,182,.8); background:linear-gradient(135deg,#efe2b6,#d9c27a);}
+.alo-chip.locked,.alo-grid.locked{opacity:.55; pointer-events:none;}
+.alo-grid{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:7px;}
+.alo-card{appearance:none; -webkit-appearance:none; cursor:pointer; position:relative; min-height:52px; padding:8px 6px; border-radius:14px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; text-align:center;
+  font-family:var(--font); font-size:13.5px; font-weight:800; letter-spacing:-.3px; line-height:1.25; color:#f6f2e8; word-break:keep-all;
+  border:1px solid rgba(255,250,240,.13); background:linear-gradient(160deg, rgba(21,29,61,.9) 0%, rgba(17,24,48,.94) 100%);
+  box-shadow:inset 0 1px 0 rgba(255,250,240,.07); transition:transform .18s var(--ease-spring), border-color .18s, box-shadow .18s, background .18s;}
+.alo-card small{font-family:var(--font-mono); font-size:8.5px; font-weight:800; letter-spacing:.12em; color:#9c8645;}
+.alo-card:hover{border-color:rgba(227,207,143,.55);}
+.alo-card:active{transform:scale(.97);}
+.alo-card.hit{border-color:rgba(227,207,143,.95); box-shadow:0 0 0 1px rgba(227,207,143,.65), 0 0 18px -2px rgba(227,207,143,.6); transform:translateY(-2px);}
+.alo-card.selected{border-color:#e3cf8f; background:linear-gradient(160deg, rgba(227,207,143,.26) 0%, rgba(217,194,122,.12) 100%); color:#fffaf0; box-shadow:0 0 0 1.5px rgba(227,207,143,.75), 0 12px 26px -14px rgba(227,207,143,.55);}
+.alo-card.selected small{color:#efe2b6;}
+.alo-card.landed{animation:aloLand .45s var(--ease-spring);}
+@keyframes aloLand{0%{transform:scale(.9);} 55%{transform:scale(1.06);} 100%{transform:scale(1);}}
+.alo-foot{display:flex; align-items:center; gap:10px; margin-top:10px;}
+.alo-picked{flex:1 1 auto; min-width:0; text-align:left;}
+.alo-picked-label{display:block; font-family:var(--font-mono); font-size:9.5px; font-weight:800; letter-spacing:.16em; color:#e3cf8f;}
+.alo-picked b{display:block; margin-top:2px; font-size:clamp(19px, 5vw, 24px); font-weight:800; letter-spacing:-.6px; line-height:1.2; color:#efe2b6; word-break:keep-all; text-shadow:0 0 20px rgba(227,207,143,.3);}
+.alo-draw{flex:0 0 auto; width:auto; min-width:96px; min-height:46px; padding:0 16px; font-size:13.5px; border-radius:14px; white-space:nowrap;}
+.alo-foot .alo-picked{flex:1 1 auto; min-width:0;}
+@media (max-width:360px){ .alo-grid{grid-template-columns:repeat(2, minmax(0,1fr));} }
+
+/* ---------- 결과 화면 · 단계별 성적 제목 + 전체 1등 현황보드 ---------- */
+.res-sec-title{display:flex; align-items:center; gap:8px; max-width:640px; margin:14px auto 0; font-family:var(--font-mono); font-size:10.5px; font-weight:800; letter-spacing:.18em; color:#e3cf8f; text-align:left;}
+.res-sec-title::after{content:""; flex:1; height:1px; background:rgba(227,207,143,.22);}
+.lb-card{max-width:760px; margin:18px auto 0; padding:14px 13px 13px; border-radius:22px; text-align:left;
+  background:linear-gradient(165deg,#1b2550 0%,#151d3d 46%,#111830 100%);
+  border:1px solid rgba(227,207,143,.46);
+  box-shadow:0 26px 60px -30px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,250,240,.09);}
+.lb-head{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;}
+.lb-title{font-family:'Noto Serif KR',serif; font-size:19px; font-weight:900; letter-spacing:-.5px; color:#fffaf0;}
+.lb-status{margin-left:auto; display:inline-flex; align-items:center; gap:4px; padding:3px 9px; border-radius:999px; font-family:var(--font-mono); font-size:9.5px; font-weight:800; letter-spacing:.04em;
+  color:#c3cbec; border:1px solid rgba(255,250,240,.16); background:rgba(255,250,240,.04); white-space:nowrap;}
+.lb-status.online{color:#231a00; background:linear-gradient(135deg,#efe2b6,#d9c27a); border-color:rgba(239,226,182,.8);}
+.lb-compare{padding:9px 11px 10px; border-radius:14px; border:1px solid rgba(255,250,240,.11); background:rgba(255,250,240,.03);}
+.lb-compare-labels{display:flex; align-items:baseline; justify-content:space-between; gap:8px; font-size:12px; font-weight:800; flex-wrap:wrap;}
+.lb-compare-labels .kr{color:#efe2b6;}
+.lb-compare-labels .gl{color:#c3cbec;}
+.lb-compare-labels b{font-family:var(--font-mono); font-size:14px; color:#fffaf0;}
+.lb-compare-labels .wait{font-family:var(--font); font-size:11px; font-weight:700; color:#8b96c4;}
+.lb-compare-bar{position:relative; display:flex; height:8px; margin-top:8px; border-radius:999px; overflow:hidden; background:rgba(255,250,240,.08);}
+.lb-compare-bar .seg-kr{display:block; height:100%; background:linear-gradient(90deg,#d9c27a,#efe2b6); transition:width .5s var(--ease-out);}
+.lb-compare-bar .seg-gl{display:block; height:100%; background:linear-gradient(90deg,#8b96c4,#c3cbec); transition:width .5s var(--ease-out);}
+.lb-champ{margin-top:9px; padding:12px 13px; border-radius:16px; border:1px solid rgba(227,207,143,.6);
+  background:linear-gradient(135deg, rgba(227,207,143,.22) 0%, rgba(217,194,122,.06) 100%);
+  display:flex; align-items:center; gap:10px;}
+.lb-champ .champ-rank{flex:0 0 auto; width:34px; height:34px; border-radius:50%; display:grid; place-items:center; font-size:17px;
+  background:linear-gradient(160deg,#efe2b6,#d9c27a); color:#182040; box-shadow:0 8px 18px -8px rgba(227,207,143,.7);}
+.lb-champ .champ-flag{font-size:24px; line-height:1; flex:0 0 auto;}
+.lb-champ .champ-body{flex:1; min-width:0;}
+.lb-champ .champ-name{font-size:17px; font-weight:800; letter-spacing:-.4px; color:#fffaf0; word-break:keep-all;}
+.lb-champ .champ-sub{margin-top:1px; font-size:11.5px; font-weight:700; color:#c3cbec;}
+.lb-champ .champ-score{flex:0 0 auto; text-align:right;}
+.lb-champ .champ-score b{font-family:var(--font-mono); font-size:30px; font-weight:800; letter-spacing:-1.5px; color:#efe2b6; line-height:1;}
+.lb-champ .champ-score small{display:block; margin-top:2px; font-size:11px; font-weight:800; color:#c3cbec;}
+.lb-champ .champ-score .grade{display:inline-block; margin-left:4px; padding:1px 7px; border-radius:999px; font-family:var(--font-mono); font-size:10px; font-weight:800; color:#182040; background:#e3cf8f;}
+.lb-empty{margin-top:9px; padding:14px 12px; border-radius:16px; border:1px dashed rgba(227,207,143,.4); text-align:center; font-size:13px; font-weight:800; color:#d9c27a; background:rgba(227,207,143,.05); word-break:keep-all;}
+.lb-cats{display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); gap:5px; margin-top:9px;}
+.lb-cat{padding:7px 4px 8px; border-radius:12px; text-align:center; border:1px solid rgba(255,250,240,.10); background:rgba(255,250,240,.035); min-width:0;}
+.lb-cat .cat-name{display:block; font-size:9.5px; font-weight:800; letter-spacing:-.1px; color:#e3cf8f;}
+.lb-cat .cat-score{display:block; margin-top:2px; font-family:var(--font-mono); font-size:16px; font-weight:800; color:#fffaf0; line-height:1.1;}
+.lb-cat .cat-who{display:block; margin-top:2px; font-size:9.5px; font-weight:700; color:#c3cbec; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.lb-cat .cat-who b{font-weight:800; color:#efe2b6;}
+.lb-list{list-style:none; margin:10px 0 0; padding:0; display:grid; gap:5px;}
+.lb-row{display:flex; align-items:center; gap:8px; padding:8px 9px; border-radius:12px; border:1px solid rgba(255,250,240,.09); background:rgba(255,250,240,.03);}
+.lb-row.mine{border-color:#e3cf8f; box-shadow:0 0 0 1px rgba(227,207,143,.5); background:linear-gradient(135deg, rgba(227,207,143,.16) 0%, rgba(217,194,122,.04) 100%);}
+.lb-row .r-rank{flex:0 0 20px; text-align:center; font-family:var(--font-mono); font-size:13px; font-weight:800; color:#e3cf8f;}
+.lb-row .r-flag{flex:0 0 auto; font-size:17px; line-height:1;}
+.lb-row .r-body{flex:1; min-width:0;}
+.lb-row .r-name{font-size:13.5px; font-weight:800; letter-spacing:-.2px; color:#fffaf0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.lb-row .r-name em{font-style:normal; margin-left:5px; padding:1px 6px; border-radius:999px; font-size:9px; font-weight:800; color:#182040; background:#e3cf8f;}
+.lb-row .r-sub{display:block; margin-top:1px; font-family:var(--font-mono); font-size:10.5px; font-weight:700; letter-spacing:.01em; color:#c3cbec; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.lb-row .r-total{flex:0 0 auto; font-family:var(--font-mono); font-size:19px; font-weight:800; letter-spacing:-.8px; color:#efe2b6;}
+.lb-row .r-total small{font-size:10px; font-weight:800; color:#c3cbec;}
+.lb-me{margin-top:11px; padding-top:10px; border-top:1px solid rgba(255,250,240,.08);}
+.lb-me-label{display:block; margin-bottom:5px; font-family:var(--font-mono); font-size:9.5px; font-weight:800; letter-spacing:.14em; color:#e3cf8f;}
+.lb-me-row{display:flex; gap:6px;}
+.lb-name-input{flex:1 1 auto; min-width:0; height:46px; padding:0 12px; border-radius:13px; font-family:var(--font); font-size:14.5px; font-weight:800; color:#fffaf0;
+  background:rgba(21,29,61,.86); border:1px solid rgba(227,207,143,.34); outline:none;}
+.lb-name-input::placeholder{color:#8b96c4; font-weight:700; font-size:12.5px;}
+.lb-name-input:focus{border-color:#e3cf8f;}
+.lb-country{height:46px; padding:0 9px; border-radius:13px; font-size:13.5px;}
+.lb-save{flex:0 0 auto; min-height:46px; padding:0 67px; border-radius:13px; font-size:13.5px; white-space:nowrap;}
+.lb-note{margin:6px 1px 0; font-size:10.5px; font-weight:600; line-height:1.5; color:var(--ink-faint); word-break:keep-all;}
+@media (max-width:520px){
+  .lb-cats{grid-template-columns:repeat(3, minmax(0,1fr));}
+  .lb-champ .champ-score b{font-size:26px;}
+  .lb-save{width:100%; margin-top:2px;}
+  .lb-me-row{flex-wrap:wrap;}
+  .lb-name-input{flex:1 1 100%;}
+  .lb-country{flex:1 1 auto;}
+}
 </style>
 <link rel="stylesheet" href="../shared/theme-scriptedit.css">
 </head>
@@ -1338,17 +1542,23 @@ body::after{
       <span class="ct-line grad">무료로 진단해 드립니다.</span>
     </h1>
     <p class="cover-subline">호흡 · 발성 · 발음 · 순발력 · 위기관리 — 5단계 100점</p>
+    <div class="cover-profile">
+      <input id="coverName" class="cover-name" type="text" maxlength="12" placeholder="이름 또는 닉네임 (예: 김아나)" autocomplete="nickname" enterkeyhint="done" aria-label="이름 또는 닉네임" />
+      <select id="coverCountry" class="cover-country" aria-label="국적"></select>
+    </div>
     <div class="cover-cta">
       <button class="btn primary big" id="goStartBtn" type="button">진단 시작 · 마이크 1회 허용</button>
     </div>
+    <div class="cover-ad" id="coverAd" role="note"><span class="ad-tag">광고</span><span>진단 완료 시 <b>무료로 30년 아나운서의 첨삭 1회 이용권</b></span></div>
     <ul class="cover-flow cover-flow-5" aria-label="5단계 진단 순서">
-      <li><b>STEP 01 · 20점</b>호흡 — ‘후~’ 5초 버티기</li>
-      <li><b>STEP 02 · 20점</b>발성 — ‘아~’ dB · 지속</li>
-      <li><b>STEP 03 · 20점</b>발음 — 한 문장 낭독</li>
-      <li><b>STEP 04 · 20점</b>순발력 — 룰렛 단어 30초</li>
+      <li><b>STEP 01 · 20점</b>호흡 — 숨결 배달부</li>
+      <li><b>STEP 02 · 20점</b>발성 — 유리창 깨기</li>
+      <li><b>STEP 03 · 20점</b>발음 — 고난도 한 문장 낭독</li>
+      <li><b>STEP 04 · 20점</b>순발력 — 애드리브 단어 30초</li>
       <li><b>STEP 05 · 20점</b>위기관리 — 압박 질문 30초</li>
     </ul>
-    <p class="cover-note">약 2분 30초 · 마이크는 처음 한 번만 허용 · 서버 없이 이 기기에서만 채점합니다</p>
+    <div class="cover-lb" id="coverLb" aria-live="polite">현재 1등 현황을 불러오는 중…</div>
+    <p class="cover-note">약 3분 · 마이크는 처음 한 번만 허용 · 점수는 이 기기에서만 계산하고, 닉네임·국적·점수만 순위표에 올라가요</p>
   </section>
 
   <!-- ============ 5-STEP STAGE ============ -->
@@ -1364,14 +1574,19 @@ body::after{
       <p class="screen-desc" id="stepDesc">숨을 크게 들이마신 뒤, 마이크에 대고 가늘고 길게 불어 주세요.</p>
     </div>
 
-    <!-- ---- STEP 01 · 호흡 ---- -->
-    <div class="stage-panel" id="panelBreath">
-      <div class="card gauge-card">
-        <canvas id="breathGauge" class="gauge-cv" width="560" height="260" aria-hidden="true"></canvas>
-        <div class="gauge-read"><b id="breathSec">0.0</b><small> / 5.0초</small></div>
-        <div class="gauge-sub" id="breathMsg">준비되면 아래 ‘측정 시작’을 누르세요</div>
-        <div class="meter"><i id="breathBar"></i><span class="meter-mark" aria-hidden="true"></span></div>
-        <div class="meter-legend"><span>0</span><span>기준선</span><span>강한 호흡</span></div>
+    <!-- ---- STEP 01 · 호흡 — 숨결 배달부 (01번 도구 미로 게임 이식) ---- -->
+    <div class="stage-panel" id="panelBreath" hidden>
+      <div class="card bg-card">
+        <div class="bg-hud">
+          <span class="bg-pill safe" id="bgSafetyPill">안전도 <b id="bgSafety">100</b>%</span>
+          <span class="bg-pill" id="bgRingPill">링 <b id="bgRings">0</b>/9</span>
+          <span class="bg-pill" id="bgTimePill">남은 시간 <b id="bgTime">15</b>초</span>
+        </div>
+        <div class="bg-progress"><i id="bgProgress"></i></div>
+        <canvas id="bgCanvas" class="bg-cv" width="360" height="300" aria-label="숨결 배달부 — ‘후~’ 호흡으로 열기구를 띄워 황금 링을 통과하며 도착 우체통까지 가는 미로"></canvas>
+        <div class="bg-msg" id="breathMsg">준비되면 아래 ‘측정 시작’을 누르세요</div>
+        <div class="meter bg-meter"><i id="breathBar"></i><span class="meter-mark" aria-hidden="true"></span></div>
+        <div class="meter-legend"><span>숨 멈춤</span><span>안정 숨결</span><span>너무 세요</span></div>
       </div>
       <div class="stage-actions">
         <button class="btn primary big" id="breathBtn" type="button">● 측정 시작</button>
@@ -1381,15 +1596,21 @@ body::after{
       <p class="mic-once"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor" fill-opacity=".2"/><path d="M5.8 11.4a6.2 6.2 0 0 0 12.4 0M12 17.6V21M8.6 21h6.8"/></svg><span>마이크를 한 번 허용하면 이 페이지가 끝날 때까지 다시 묻지 않아요</span></p>
     </div>
 
-    <!-- ---- STEP 02 · 발성 ---- -->
+    <!-- ---- STEP 02 · 발성 — 유리창 깨기 (16번 도구 아치형 유리창 6장 이식) ---- -->
     <div class="stage-panel" id="panelVoice" hidden>
-      <div class="card gauge-card">
-        <canvas id="voiceGauge" class="gauge-cv" width="560" height="260" aria-hidden="true"></canvas>
+      <section class="glass-wall" id="glassWall" aria-label="데시벨 유리창 6장 — 70, 80, 90, 100, 120, 150 dB를 넘을 때마다 한 장씩 깨져요">
+        <div class="gw-head">
+          <span class="gw-title">유리창 6장</span>
+          <span class="gw-next" id="glassNext">다음 <b>70 dB</b></span>
+          <span class="gw-count" id="glassCount"><b>6</b>장 남음</span>
+        </div>
+        <div class="gw-row" id="glassRow" role="list"></div>
+      </section>
+      <div class="voice-read">
         <div class="gauge-read"><b id="voiceDb">--</b><small> dB</small></div>
         <div class="gauge-tier" id="voiceTier">측정 대기</div>
+        <span class="ans-timer voice-timer" id="voiceTimerWrap"><b id="voiceTimer">10</b><small>초</small></span>
         <div class="gauge-sub" id="voiceMsg">준비되면 아래 ‘측정 시작’을 누르세요</div>
-        <div class="meter"><i id="voiceBar"></i><span class="meter-mark" style="left:75.7%" aria-hidden="true"></span></div>
-        <div class="meter-legend"><span>30</span><span>83 dB · 대강당 투사</span><span>100</span></div>
       </div>
       <div class="stage-actions">
         <button class="btn primary big" id="voiceBtn" type="button">● 측정 시작</button>
@@ -1426,12 +1647,21 @@ body::after{
 
     <!-- ---- STEP 04 · 순발력 ---- -->
     <div class="stage-panel" id="panelAgility" hidden>
-      <div class="card wheel-card" id="wheelCard">
-        <canvas id="wheelCv" class="wheel-cv" width="320" height="320" aria-hidden="true"></canvas>
-        <div class="wheel-side">
-          <div class="wheel-label">오늘의 단어</div>
-          <div class="wheel-word" id="agilityWord">—</div>
-          <button class="btn primary" id="agilitySpinBtn" type="button">룰렛 돌리기</button>
+      <div class="card alo-card-wrap" id="adlibBoard">
+        <div class="alo-chips" id="aloChips" role="group" aria-label="단어 종류">
+          <button class="alo-chip active" data-cat="all" type="button">전체</button>
+          <button class="alo-chip" data-cat="emotion" type="button">감정</button>
+          <button class="alo-chip" data-cat="work" type="button">직장 상황</button>
+          <button class="alo-chip" data-cat="thing" type="button">사물</button>
+          <button class="alo-chip" data-cat="twist" type="button">반전 조건</button>
+        </div>
+        <div class="alo-grid" id="aloGrid" role="listbox" aria-label="애드리브 단어 카드 — 카드를 고르거나 [랜덤 뽑기]를 누르세요"></div>
+        <div class="alo-foot">
+          <div class="alo-picked">
+            <span class="alo-picked-label">오늘의 단어</span>
+            <b id="agilityWord">—</b>
+          </div>
+          <button class="btn primary alo-draw" id="agilitySpinBtn" type="button">랜덤 뽑기</button>
         </div>
       </div>
       <div class="agl-talk talk-ctl" id="aglTalk" hidden>
@@ -1501,11 +1731,34 @@ body::after{
       <div class="grade-big" id="resGrade">A</div>
     </div>
     <div class="res-verdict" id="resVerdict"></div>
-    <div class="axis-list" id="axisList" aria-label="5축 점수"></div>
+    <div class="res-sec-title">단계별 성적</div>
+    <div class="axis-list" id="axisList" aria-label="단계별 점수 (5축)"></div>
     <div class="rx-box">
       <div class="rx-label">가장 약한 축 · 한 줄 처방 <span class="rx-weak" id="resWeak"></span></div>
       <p class="rx-text" id="resRx"></p>
     </div>
+
+    <!-- ============ 전체 1등 현황보드 (리더보드) ============ -->
+    <section class="lb-card" id="lbCard" aria-label="전체 1등 현황보드">
+      <div class="lb-head">
+        <span class="lb-title">🏆 전체 1등 현황보드</span>
+        <span class="lb-status" id="lbStatus">이 기기에 저장</span>
+      </div>
+      <div class="lb-compare" id="lbCompare"></div>
+      <div class="lb-champ" id="lbChamp"></div>
+      <div class="lb-cats" id="lbCats" aria-label="단계별 1등"></div>
+      <ol class="lb-list" id="lbList" aria-label="전체 순위 Top 10"></ol>
+      <div class="lb-me">
+        <label class="lb-me-label" for="lbNameInput">내 닉네임 · 국적</label>
+        <div class="lb-me-row">
+          <input id="lbNameInput" class="lb-name-input" type="text" maxlength="12" placeholder="이름 또는 닉네임 (예: 김아나)" autocomplete="nickname" aria-label="리더보드 닉네임" />
+          <select id="lbCountry" class="lb-country" aria-label="국적"></select>
+          <button class="btn primary lb-save" id="lbSaveBtn" type="button">저장</button>
+        </div>
+        <p class="lb-note" id="lbNote">닉네임·국적·점수만 순위표에 올라가요. 점수는 이 기기에서 채점한 값 그대로이고, 이름은 결과 화면에서도 바꿀 수 있어요.</p>
+      </div>
+    </section>
+
     <div class="res-brand">
       <div class="res-brand-main">자세한 진단·교정은 강의에서</div>
       <div class="res-brand-sub">이은스피치랩 · eeunspeechLab — 호흡부터 무대 위기관리까지, 아나운서의 말하기</div>
@@ -1598,6 +1851,24 @@ body::after{
 </div>
 
 <div class="banner" id="banner" role="status" aria-live="polite"></div>
+
+<canvas class="glass-fx" id="glassFx" aria-hidden="true"></canvas>
+
+<!-- ============ 무료 첨삭 1회 이용권 광고 팝업 (진단 첫 화면 진입 시) ============ -->
+<div class="modal ad-modal" id="adModal" hidden role="dialog" aria-modal="true" aria-labelledby="adTitle">
+  <div class="ad-card">
+    <button class="ad-x" id="adClose" type="button" aria-label="닫기">✕</button>
+    <div class="ad-badge">광고 · FREE EDIT 1회</div>
+    <div class="ad-kicker">30년 아나운서의 1:1 첨삭</div>
+    <h2 id="adTitle">무료 첨삭 1회 이용권</h2>
+    <p class="ad-desc" id="adDesc">이 진단을 모두 완료하면 무료로 30년 아나운서의 첨삭 1회 이용권을 드립니다</p>
+    <div class="ad-benefit"><span>5단계 100점 진단</span><span>200자 1회 첨삭</span><span>완료 후 자동 제공</span></div>
+    <div class="ad-actions">
+      <button class="btn primary" id="adStart" type="button">닫고 진단 시작</button>
+      <button class="btn ghost" id="adConfirm" type="button">확인</button>
+    </div>
+  </div>
+</div>
 
 <div class="modal" id="nameModal" hidden role="dialog" aria-modal="true" aria-labelledby="nameModalTitle">
   <div class="modal-card">
@@ -2803,16 +3074,17 @@ document.addEventListener('DOMContentLoaded', function () {
    흐름: 표지 → 01 호흡 → 02 발성 → 03 발음 → 04 순발력 → 05 위기관리 → 스피치 진단(100점)
          → 스피치 건강검진 성적표 (총점 5구간 · 5축 레이더 · 축별 검진 결과 · 기준 가이드)
 
-   재사용 엔진
-   · 01 호흡   — hunter BreathDetector: 공기 대역(1.2–7kHz) 대비 저역 비율(airWeight) ·
-                 자동 보정 520ms(noiseFloor 중간값) · threshold = max(base, noiseFloor×(1.7+g×3.2))
-   · 02 발성   — db-call: REF 98 · db = clamp(98 + 20·log10(rms), 20, 108) ·
-                 attack 0.55 / release 0.12 스무딩 · 3초 창 최고 평균(bestWindow)
-   · 03 발음   — diction: normalizeWithMap · align(Levenshtein) · 표준 발음 힌트(HINTS)
-   · 04 순발력 — roulette 30초 타이머 · press-qa 속도·군말 규칙
+   재사용 엔진 (2026-12-31 v2)
+   · 01 호흡   — 숨결 배달부(01번 도구 이식): hunter BreathDetector 공기 대역(1.2–7kHz) 비율 ·
+                 자동 보정 520ms · ‘후~’ 세기로 열기구를 띄워 15초 미로 통로·황금 링 통과 → 20점
+   · 02 발성   — 유리창 깨기(16번 도구 이식): db-call REF 98 · db = clamp(98 + 20·log10(rms), 20, 160) ·
+                 아치형 유리창 6장(70·80·90·100·120·150 dB) 균열→파쇄·파편·리미터 사운드 → 20점
+   · 03 발음   — diction: normalizeWithMap · align(Levenshtein) · 아나운서 실전급 고난도 문장(힌트 없음)
+   · 04 순발력 — 애드리브 보드(06번 도구 키워드) 단어 카드 선택·랜덤 뽑기 + 30초 타이머
    · 05 위기관리 — press-qa HEDGE_TERMS(20) · FILLERS(7) · 결론/근거/대책 구조 규칙
 
-   서버·외부 API 없음 · 마이크 권한(getUserMedia)은 페이지 수명 1회
+   서버 없이 이 기기에서 채점 · 마이크 권한(getUserMedia)은 페이지 수명 1회
+   · 닉네임·국적·점수만 리더보드(Firebase RTDB diagnoseLeaderboard, 실패 시 localStorage)에 기록
    ========================================================================== */
 (function () {
   'use strict';
@@ -2827,13 +3099,32 @@ document.addEventListener('DOMContentLoaded', function () {
   var VOICED_DB = 60;
   var LIMIT_AGILITY = 30, LIMIT_CRISIS = 30;
 
-  /* 03 발음 — 기존 diction 문장 풀(1단계 잰말놀이)에서 한 문장 + 표준 발음 힌트 */
-  var DIC_SENTENCE = '중앙청 창살은 쌍창살이고, 시청 창살은 외창살이다.';
-  var DIC_HINTS = { '창살은': '[창쌀은]', '쌍창살이고': '[쌍창쌀이고]', '외창살이다': '[외창쌀이다]' };
+  /* 03 발음 — 아나운서 실전급 고난도 낭독 문장 3종 (겹받침 · 비음화 · 유음화 · 치찰음 · 된소리)
+     · 괄호·힌트 표기는 노출하지 않는다 (2026-12-31 지시 #79239 · #79251) */
+  var DIC_SENTENCES = [
+    '쌀쌀한 새벽, 국립극장 돌계단에 앉아 낡은 대본을 읽던 그는 값진 삶을 읊조렸다.',
+    '넓적한 잎사귀에 맑은 이슬이 맺히고, 곱게 핀 들꽃은 찬 바람에 얇게 떨었다.',
+    '앓는 사람 곁에서 밟히고 눌린 삶의 값어치를 읽어 내는 것이 진짜 어른의 말이다.'
+  ];
+  var dicIdx = 0;
+  var DIC_SENTENCE = DIC_SENTENCES[dicIdx];
 
-  /* 04 순발력 — 룰렛 단어 20개 */
-  var WORDS = ['사과', '겨울', '지하철', '커피', '약속', '창문', '고양이', '우산', '라면', '여행',
-               '운동', '시계', '꿈', '가족', '편지', '바다', '기차', '휴대폰', '책상', '노래'];
+  /* 04 순발력 — 애드리브 보드(06번 도구)의 키워드 카테고리·단어 그대로 */
+  var ADLIB_CATS = {
+    emotion: { label: '감정', items: ['설렘', '뿌듯함', '아쉬움', '당황', '기쁨', '긴장', '후련함', '서운함', '용기', '감사', '집중', '웃음'] },
+    work: { label: '직장 상황', items: ['월요일 아침 회의', '첫 출근', '보고서 마감', '점심 메뉴 고민', '팀 회식', '이직 면접', '상사 칭찬', '발표 하루 전', '엘리베이터 고장', '연차 신청', '재택근무', '모르는 신입'] },
+    thing: { label: '사물', items: ['우산', '오래된 지하철 노선도', '장난감 기차', '텀블러', '낡은 달력', '고무장화', '숟가락', '택배 상자', '손거울', '화분', '비행기 모드', '거울 속 메모'] },
+    twist: { label: '반전 조건', items: ['3초 안에 말하기', '질문으로 시작하기', '노래하듯이 말하기', '뉴스 앵커처럼', '상사에게 보고하듯', '아이에게 설명하듯', '친구에게 비밀 얘기하듯', '속삭이듯 말하기', '결론부터 말하기', '웃으면서 말하기', '숫자 하나 꼭 넣기', '앞 사람 말 이어받기'] }
+  };
+  var ADLIB_CAT_KEYS = ['emotion', 'work', 'thing', 'twist'];
+
+  /* 02 발성 — 유리창 깨기(16번 도구의 데시벨 유리창 6장 그대로) */
+  var GLASS_DB = [70, 80, 90, 100, 120, 150];
+  var GLASS_CRACK_MS = 430, GLASS_GUARD_MS = 450, GLASS_LIMIT_MS = 10000;
+
+  /* 01 호흡 — 숨결 배달부(01번 도구의 15초 코스·쉼터·중력·상승 규칙 그대로) */
+  var BG_COURSE_SEC = 15, BG_REST = [{ start: 0.30, end: 0.39 }, { start: 0.64, end: 0.73 }];
+  var BG_START_Y = 0.60, BG_START_DROP_VY = 0.16, BG_FLOOR_GRACE = 1.9;
 
   /* 05 위기관리 — 짧은 위기 상황 + 압박 질문 1개 (3개 중 하나를 뽑아 쓴다) */
   var CRISES = [
@@ -2895,10 +3186,10 @@ document.addEventListener('DOMContentLoaded', function () {
   ];
 
   var AXIS_RX = {
-    breath: '호흡 — 문장 끝까지 공기를 아끼지 마세요. ‘후~’ 5초 버티기를 하루 세 번, 2주만 버텨 보십시오.',
-    voice: '발성 — ‘아~’를 강의실 뒷자리까지 닿게 3초간(83dB). 지르지 말고 배로 밀어 올리는 연습부터입니다.',
-    diction: '발음 — 받침이 만나는 자리(창살은[창쌀은])부터 붙잡으세요. 한 박자씩, 또박또박.',
-    agility: '순발력 — 30초에 45어절입니다. 룰렛 단어로 “결론 한 문장 → 이유 → 예시”를 매일 세 번 말해 보세요.',
+    breath: '호흡 — 숨결 배달부처럼 ‘후~’를 흔들림 없이 길게 내보내는 연습을 하루 세 번 하십시오. 통로 벽에 부딪히지 않는 세기가 핵심입니다.',
+    voice: '발성 — ‘아~’를 지르지 말고 배로 밀어 대강당 투사(83~90 dB)까지 보내 보십시오. 유리창 3장을 깰 수 있는 힘이면 됩니다.',
+    diction: '발음 — 겹받침과 받침이 만나는 자리부터 붙잡으세요. 한 박자씩, 또박또박 소리 내어 읽으십시오.',
+    agility: '순발력 — 30초에 45어절입니다. 애드리브 단어 카드로 “결론 한 문장 → 이유 → 예시”를 매일 세 번 말해 보세요.',
     crisis: '위기관리 — ‘검토 중·확인 중·아마도’를 지우고, 결론 → 근거 → 기한(까지 하겠습니다) 순서로 답하십시오.'
   };
 
@@ -2943,30 +3234,30 @@ document.addEventListener('DOMContentLoaded', function () {
   /* 축 × 단계별 한 줄 처방 (25개) — 축별로 그 점수 구간에서 바로 할 수 있는 것 하나 */
   var AXIS_TIER_RX = {
     breath: {
-      t5: '5초 유지가 안 됩니다. 어깨 힘을 빼고 ‘쉬~’ 소리로 10초 버티기부터 하루 세 번 하십시오.',
-      t4: '5초를 채우기 전에 숨이 끊깁니다. ‘쉬~’ 하며 7초를 버티는 연습을 시작하십시오.',
-      t3: '기준 5초는 버텨 내지만 후반에 힘이 빠집니다. ‘후~’를 7초로 늘려 하루 세 번 해 보십시오.',
-      t2: '끝까지 공기가 버텨 줍니다. 문장 끝을 살짝 길게 늘여 마무리하는 연습을 더해 보십시오.',
-      t1: '5초를 넘겨도 숨이 흔들리지 않습니다. 문장 전체를 한 호흡에 읽는 연습으로 넓혀 보십시오.'
+      t5: '호흡이 중간에 끊기거나 통로를 크게 벗어납니다. 어깨 힘을 빼고 ‘쉬~’ 소리로 10초 버티기부터 하루 세 번 하십시오.',
+      t4: '중간에 숨이 끊기거나 벽에 자주 부딪힙니다. ‘쉬~’ 하며 일정한 세기로 7초를 버티는 연습을 시작하십시오.',
+      t3: '15초를 끝까지 이어 냈지만 후반에 흔들렸습니다. ‘후~’를 10초로 늘려 하루 세 번 해 보십시오.',
+      t2: '코스 끝까지 공기가 고르게 버텨 줍니다. 문장 끝을 살짝 길게 늘여 마무리하는 연습을 더해 보십시오.',
+      t1: '15초 내내 통로 가운데로 숨이 흔들리지 않습니다. 문장 전체를 한 호흡에 읽는 연습으로 넓혀 보십시오.'
     },
     voice: {
       t5: '소리가 목에 머물고 있습니다. 아침마다 ‘아~’ 4초, 배에 손을 얹고 밀어 올리는 연습부터 하십시오.',
-      t4: '음량이 작고 금방 꺾입니다. ‘아~’를 지르지 말고 배로 밀어 강의실 뒷벽까지 보내 보십시오.',
+      t4: '음량이 작아 유리창이 잘 깨지지 않습니다. ‘아~’를 지르지 말고 배로 밀어 강의실 뒷벽까지 보내 보십시오.',
       t3: '소리는 나오지만 오래 버티지 못합니다. ‘아~’를 4초씩 세 번, 끝까지 같은 크기로 내 보십시오.',
       t2: '뒷자리까지 닿는 소리가 나옵니다. 문장 끝의 음량이 처지지 않게만 신경 쓰십시오.',
-      t1: '3초 이상, 뒷자리까지 닿는 소리입니다. 높낮이를 바꿔 말하는 톤 연습으로 넓혀 보십시오.'
+      t1: '90 dB 안팎, 뒷자리까지 닿는 소리입니다. 높낮이를 바꿔 말하는 톤 연습으로 넓혀 보십시오.'
     },
     diction: {
       t5: '글자를 삼키는 곳이 많습니다. 하루 한 문장을 또박또박 소리 내어 읽고 녹음해 비교해 보십시오.',
       t4: '정확도가 낮습니다. 문장을 반으로 끊어 천천히 읽으며 받침을 끝까지 발음해 보십시오.',
-      t3: '절반 넘게 정확했지만 받침에서 흔들립니다. 받침이 겹치는 말(쌍창살·외창살)부터 붙잡으십시오.',
+      t3: '절반 넘게 정확했지만 받침에서 흔들립니다. 겹받침과 받침이 겹치는 말부터 붙잡으십시오.',
       t2: '받침 대부분을 정확히 발음했습니다. 틀린 단어만 따로 세 번씩 소리 내어 익히십시오.',
       t1: '정확도가 거의 100%입니다. 속도를 조금 올려도 또박함이 유지되는지 확인해 보십시오.'
     },
     agility: {
       t5: '분량도 속도도 아직 자리가 잡히지 않았습니다. 좋아하는 주제 하나로 30초 말하기를 매일 세 번 녹음하며 하십시오.',
       t4: '30초를 채우기 전에 말이 끊깁니다. 30초를 10초씩 세 토막 내어 한 토막에 한 문장씩 꽉 채워 보십시오.',
-      t3: '말은 이어지지만 중간에 끊기거나 빨라집니다. 룰렛 단어로 ‘결론 한 문장 → 이유 → 예시’를 매일 세 번 말해 보십시오.',
+      t3: '말은 이어지지만 중간에 끊기거나 빨라집니다. 애드리브 단어로 ‘결론 한 문장 → 이유 → 예시’를 매일 세 번 말해 보십시오.',
       t2: '분량과 속도가 고르게 나옵니다. 군말만 줄이면 훨씬 또렷해집니다.',
       t1: '30초를 끝까지 채우고 속도도 안정적입니다. 결론을 첫 문장에 두는 연습을 더해 보십시오.'
     },
@@ -2980,14 +3271,14 @@ document.addEventListener('DOMContentLoaded', function () {
   };
 
   var STEPS = [
-    { n: 1, key: 'breath', eyebrow: 'STEP 01 · 호흡', title: '‘후~’ 하고 5초를 버텨 보세요',
-      desc: '숨을 크게 들이마신 뒤, 마이크에 대고 가늘고 길게 불어 주세요. 5초 동안 게이지가 차오릅니다.', panel: 'panelBreath' },
-    { n: 2, key: 'voice', eyebrow: 'STEP 02 · 발성', title: '‘아~’ 소리를 3초 이상, 멀리 보내 보세요',
-      desc: '강의실 뒷자리까지 닿도록 배에 힘을 주고 고르게 밀어 올려 4초간 소리 내어 주세요. (기기 상대 dB)', panel: 'panelVoice' },
-    { n: 3, key: 'diction', eyebrow: 'STEP 03 · 발음', title: '문장 하나를 또박또박 읽어 보세요',
-      desc: '음성 인식이 받아 적은 글자와 정답을 한 글자씩 대조해 채점합니다. [ ] 안은 표준 발음입니다.', panel: 'panelDiction' },
-    { n: 4, key: 'agility', eyebrow: 'STEP 04 · 순발력', title: '룰렛 단어 하나로 30초 스피치',
-      desc: '룰렛을 돌려 단어를 뽑고, 30초 동안 멈추지 말고 말해 보세요. 말한 분량과 속도를 채점합니다.', panel: 'panelAgility' },
+    { n: 1, key: 'breath', eyebrow: 'STEP 01 · 호흡 — 숨결 배달부', title: '‘후~’ 불어서 풍선을 도착 우체통까지 띄워 보세요',
+      desc: '숨을 길게 불어 열기구를 통로 가운데로 띄우세요. 들숨 쉼터에서는 숨을 고르고, 15초 안에 도착하면 점수가 높아집니다. (링 통과 8 · 안정 유지 7 · 안전도 5)', panel: 'panelBreath' },
+    { n: 2, key: 'voice', eyebrow: 'STEP 02 · 발성 — 유리창 깨기', title: '‘아~’ 소리로 유리창 6장을 차례로 깨 보세요',
+      desc: '70 · 80 · 90 · 100 · 120 · 150 dB — 10초 동안 ‘아~’ 소리를 내어 유리창을 한 장씩 깨 보세요. 90 dB를 넘기면 고득점입니다. (기기 상대 dB)', panel: 'panelVoice' },
+    { n: 3, key: 'diction', eyebrow: 'STEP 03 · 발음', title: '고난도 문장을 또박또박 읽어 보세요',
+      desc: '음성 인식이 받아 적은 글자와 정답을 한 글자씩 대조해 채점합니다. 겹받침·비음화·치찰음이 촘촘히 들어간 아나운서 실전급 문장입니다. · [다른 문장]으로 바꿔 볼 수 있어요.', panel: 'panelDiction' },
+    { n: 4, key: 'agility', eyebrow: 'STEP 04 · 순발력 — 애드리브 보드', title: '애드리브 단어를 골라 30초 스피치',
+      desc: '단어 카드를 직접 고르거나 [랜덤 뽑기]로 단어를 정하고, 30초 동안 멈추지 말고 말해 보세요. 말한 분량과 속도를 채점합니다.', panel: 'panelAgility' },
     { n: 5, key: 'crisis', eyebrow: 'STEP 05 · 위기관리', title: '압박 질문 하나에 30초 안에 답하세요',
       desc: '결론 → 근거 → 기한 순서로 답하면 점수가 오르고, ‘검토 중·아마도’ 같은 회피 표현은 감점입니다.', panel: 'panelCrisis' }
   ];
@@ -3442,11 +3733,22 @@ document.addEventListener('DOMContentLoaded', function () {
     return { sustain: sustain, strength: strength, total: Math.round(sustain + strength) };
   }
 
-  /* --- 02 발성 (20) : 지속 12 + 음량 8 --- */
-  function scoreVoice(voicedSec, heldDb) {
-    var sustain = round1(U.clamp(voicedSec / VOICE_MIN_SEC, 0, 1) * 12);
-    var loud = round1(U.clamp((heldDb - 55) / (83 - 55), 0, 1) * 8);
-    return { sustain: sustain, loud: loud, total: Math.round(sustain + loud) };
+  /* --- 02 발성 유리창 깨기 (20) : 파쇄 10(90 dB·3장까지 만점) + 최대 음량 6(90 dB 만점) + 지속 4(60 dB 이상 5초) ---
+     실제 폰 마이크 상한이 ~95 dB라 70~90 dB를 넘기면 고득점이 나오는 현실적 곡선 —
+     100·120·150 dB 창은 ‘전설의 난도’(합성·과구동·고성량만 도달) */
+  function scoreGlass(broken, peakDb, voicedSec) {
+    var smash = round1(U.clamp(Math.min(broken, 3) / 3, 0, 1) * 10);
+    var loud = round1(U.clamp((peakDb - 60) / 30, 0, 1) * 6);
+    var hold = round1(U.clamp(voicedSec / 5, 0, 1) * 4);
+    return { smash: smash, loud: loud, hold: hold, total: Math.round(smash + loud + hold) };
+  }
+  /* --- 01 호흡 숨결 배달부 (20) : 링 통과 8 + 안정 숨결 유지 7 + 안전도 5 --- */
+  function scoreBreathGame(d) {
+    var ringsTot = Math.max(1, d.ringsTotal || 9);
+    var reach = round1(U.clamp((d.ringsGot || 0) / ringsTot, 0, 1) * 8);
+    var steady = round1(U.clamp(d.sweetRatio || 0, 0, 1) * 7);
+    var safe = round1(U.clamp((d.safety || 0) / 100, 0, 1) * 5);
+    return { reach: reach, steady: steady, safe: safe, total: Math.round(reach + steady + safe) };
   }
 
   /* --- 03 발음 (20) : 정확도(글자 일치 %) × 0.2 --- */
@@ -3563,7 +3865,7 @@ document.addEventListener('DOMContentLoaded', function () {
     scores: { breath: null, voice: null, diction: null, agility: null, crisis: null },
     details: {}, mode: 'mic', sttSupported: true,
     audio: { stream: null, ctx: null, src: null, analyser: null, timeBuf: null, freqDb: null, sessionReady: false, error: null },
-    word: '', wheelRot: 0, spinning: false, crisis: null,
+    word: '', spinning: false, crisis: null, aloCat: 'all', aloCards: [],
     dictionBuilt: false, lastResult: null,
     checkupSerial: null, checkupIssuedAt: null
   };
@@ -3572,17 +3874,18 @@ document.addEventListener('DOMContentLoaded', function () {
   var T = {};
   var M = null;                 /* 진행 중인 아날로그 측정(호흡/발성) */
   var B = { noiseFloor: 0.00008, calibUntil: 0, calibSamples: [], voiceUntil: 0, lastTrigger: 0 };
-  var lastWheelIdx = -1;
 
   function cacheDom() {
     ['screenCover', 'screenStage', 'screenResult', 'screenCheckup', 'footNote',
      'goStartBtn', 'prevBtn', 'stepDots', 'stepCounter', 'stepEyebrow', 'stepTitle', 'stepDesc',
      'panelBreath', 'panelVoice', 'panelDiction', 'panelAgility', 'panelCrisis',
-     'breathGauge', 'breathSec', 'breathMsg', 'breathBar', 'breathBtn', 'breathNotice', 'breathResult',
-     'voiceGauge', 'voiceDb', 'voiceTier', 'voiceMsg', 'voiceBar', 'voiceBtn', 'voiceNotice', 'voiceResult',
+     'breathMsg', 'breathBar', 'breathBtn', 'breathNotice', 'breathResult',
+     'bgCanvas', 'bgSafety', 'bgSafetyPill', 'bgRings', 'bgRingPill', 'bgTime', 'bgProgress',
+     'voiceDb', 'voiceTier', 'voiceMsg', 'voiceBtn', 'voiceNotice', 'voiceResult',
+     'glassWall', 'glassRow', 'glassNext', 'glassCount', 'glassFx', 'voiceTimer', 'voiceTimerWrap',
      'dicSentence', 'dicLabel', 'dicTimer', 'dicTimerWrap', 'dicLive', 'dicText', 'dicBtn', 'dicTypeToggle',
      'dicNotice', 'dicResult', 'dicCtl',
-     'wheelCv', 'wheelCard', 'agilityWord', 'agilitySpinBtn', 'aglTalk', 'aglLabel', 'aglTimer', 'aglTimerWrap',
+     'adlibBoard', 'aloGrid', 'aloChips', 'agilityWord', 'agilitySpinBtn', 'aglTalk', 'aglLabel', 'aglTimer', 'aglTimerWrap',
      'aglLive', 'aglText', 'aglBtn', 'aglTypeToggle', 'aglNotice', 'aglResult',
      'crisisCard', 'crisisTag', 'crisisSit', 'crisisQ', 'crisisSpeakBtn', 'crisisLabel', 'crisisTimer',
      'crisisTimerWrap', 'crisisLive', 'crisisText', 'crisisBtn', 'crisisTypeToggle', 'crisisNotice', 'crisisResult', 'crisisCtl',
@@ -3591,7 +3894,9 @@ document.addEventListener('DOMContentLoaded', function () {
      'ckBackBtn', 'ckSheet', 'ckName', 'ckDate', 'ckSerial', 'ckTotal', 'ckBandCue', 'ckGradeHead',
      'ckVerdict', 'ckDesc', 'ckExtremes', 'ckStamp', 'ckStampGrade', 'ckStampWord',
      'ckRadar', 'ckBars', 'ckItems', 'ckWeakName', 'ckWeakRx', 'ckGuideTotal', 'ckGuideAxis',
-     'ckCopyBtn', 'ckSaveBtn', 'ckRetryBtn'
+     'ckCopyBtn', 'ckSaveBtn', 'ckRetryBtn',
+     'adModal', 'adClose', 'adStart', 'adConfirm',
+     'coverName', 'coverCountry', 'coverLb', 'lbChamp', 'lbCats', 'lbList', 'lbCompare', 'lbStatus', 'lbNameInput', 'lbCountry', 'lbSaveBtn', 'lbNote'
     ].forEach(function (id) { el[id] = $(id); });
   }
 
@@ -3656,7 +3961,11 @@ document.addEventListener('DOMContentLoaded', function () {
       .catch(function (err) { A.error = (err && err.name) || 'error'; A.sessionReady = false; return false; });
   }
 
-  function stopAnalysis() { M = null; }
+  function stopAnalysis() {
+    M = null;
+    if (typeof bgStop === 'function') bgStop();
+    if (typeof glassStop === 'function') glassStop();
+  }
 
   /* ---------- 01 호흡 프레임 — hunter BreathDetector 수식 그대로 ---------- */
   function breathThreshold() {
@@ -3701,7 +4010,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
     /* 주변 바닥 추종 — 지속 측정 중 ‘후~’가 이어지는 동안에는 바닥을 올리지 않는다
        (hunter 는 짧은 ‘훗!’ 연타용이라 바닥이 서서히 오르지만, 5초 지속 측정에서는 호흡을 깎아 먹는다) */
-    if (!voicedLike && now - B.lastTrigger > 260 && !(M && M.blowing)) {
+    if (!voicedLike && now - B.lastTrigger > 260 && !(BGF && BGF.phase === 'playing' && BGF.breathLevel > 0.2)) {
       var k = rawScore > B.noiseFloor ? 0.015 : 0.05;
       B.noiseFloor = U.clamp(B.noiseFloor * (1 - k) + rawScore * k, 0.0000015, 0.0035);
     }
@@ -3709,10 +4018,10 @@ document.addEventListener('DOMContentLoaded', function () {
     return { ratio: ratio, calib: false, airRatio: airRatio, airWeight: airWeight, rawScore: rawScore, score: score };
   }
 
-  /* ---------- 02 발성 dB — db-call 수식 그대로 ---------- */
-  function dbFromRms(rms) {
-    if (!(rms > 1e-6)) return FLOOR_DB;
-    return U.clamp(REF_OFFSET + 20 * Math.log10(rms), FLOOR_DB, 108);
+  /* ---------- 02 발성 dB — db-call(REF 98) 수식, 유리창 깨기 상한 160 dB ---------- */
+  function glassDbFromRms(rms) {
+    if (!(rms > 1e-5)) return FLOOR_DB;
+    return U.clamp(20 * Math.log10(rms) + 98, 20, 160);
   }
   var DB_TIERS = [
     { min: 0, max: 55, label: '속삭임 · 1:1 대화' },
@@ -3726,96 +4035,12 @@ document.addEventListener('DOMContentLoaded', function () {
     for (var i = DB_TIERS.length - 1; i >= 0; i--) if (db >= DB_TIERS[i].min) return DB_TIERS[i];
     return DB_TIERS[0];
   }
-  function bestWindow(samples, W) {
-    var n = samples.length; if (!n) return 0;
-    var sum = 0, l = 0, best = 0;
-    for (var j = 0; j < n; j++) {
-      sum += samples[j].db;
-      while (samples[j].t - samples[l].t > W) { sum -= samples[l].db; l++; }
-      var m = sum / (j - l + 1);
-      if (m > best) best = m;
-    }
-    return best;
-  }
-  function meanDb(samples) {
-    if (!samples.length) return 0;
-    var s = 0; for (var i = 0; i < samples.length; i++) s += samples[i].db;
-    return s / samples.length;
-  }
-
-  /* ---------- 아날로그 측정 루프 ---------- */
-  function loop() {
-    if (!M) return;
-    var now = U.nowMs();
-    if (M.kind === 'breath') breathTick(now);
-    else if (M.kind === 'voice') voiceTick(now);
-    if (M) requestAnimationFrame(loop);
-  }
-
   function failMeasure(noticeEl, msg) {
-    M = null;
+    if (typeof bgStop === 'function') bgStop();
+    glassStop();
     if (noticeEl) { noticeEl.hidden = false; noticeEl.textContent = msg; }
     if (state.step === 1) { el.breathBtn.disabled = false; el.breathBtn.textContent = '● 측정 시작'; el.breathMsg.textContent = '준비되면 아래 ‘측정 시작’을 누르세요'; }
     if (state.step === 2) { el.voiceBtn.disabled = false; el.voiceBtn.textContent = '● 측정 시작'; el.voiceMsg.textContent = '준비되면 아래 ‘측정 시작’을 누르세요'; }
-  }
-
-  function breathTick(now) {
-    if (!audioAlive()) { failMeasure(el.breathNotice, '마이크 연결이 끊겼습니다. [다시 측정]을 눌러 주세요.'); return; }
-    var f = breathFrame(now);
-    var dt = Math.min(120, Math.max(0, now - M.lastNow)); M.lastNow = now;
-    if (now < M.winStart) {
-      el.breathMsg.textContent = '마이크 보정 중… ' + Math.max(0, (M.winStart - now) / 1000).toFixed(1) + '초';
-      drawGauge(el.breathGauge, 0, 0.4);
-      return;
-    }
-    var ratio = f.ratio || 0;
-    if (!M.blowing && ratio >= 0.8) M.blowing = true;
-    else if (M.blowing && ratio < 0.55) M.blowing = false;
-    if (M.blowing) {
-      M.blowMs += dt; M.ratioAcc += ratio * dt; M.ratioMs += dt;
-      if (ratio > M.peak) M.peak = ratio;
-    }
-    var gaugeV = U.clamp(ratio / 2, 0, 1);
-    el.breathSec.textContent = (Math.min(LIMIT_BLOW_MS, M.blowMs) / 1000).toFixed(1);
-    el.breathBar.style.width = (gaugeV * 100).toFixed(1) + '%';
-    drawGauge(el.breathGauge, gaugeV, 0.4);
-    if (M.blowing) el.breathMsg.textContent = '좋아요 — 그대로 유지하세요!';
-    else if (M.blowMs > 0) el.breathMsg.textContent = '숨이 끊겼어요. 다시 이어 불어 보세요.';
-    else el.breathMsg.textContent = '지금! 마이크에 대고 길게 ‘후~’';
-    if (now - M.winStart >= LIMIT_BLOW_MS) {
-      var avg = M.ratioMs > 0 ? M.ratioAcc / M.ratioMs : 0;
-      finishBreath(M.blowMs, avg, M.peak);
-    }
-  }
-
-  function voiceTick(now) {
-    if (!audioAlive()) { failMeasure(el.voiceNotice, '마이크 연결이 끊겼습니다. [다시 측정]을 눌러 주세요.'); return; }
-    var A = state.audio;
-    A.analyser.getFloatTimeDomainData(A.timeBuf);
-    var n = A.timeBuf.length, s = 0;
-    for (var i = 0; i < n; i++) s += A.timeBuf[i] * A.timeBuf[i];
-    var db = dbFromRms(Math.sqrt(s / n));
-    var dt = Math.min(120, Math.max(0, now - M.lastNow)); M.lastNow = now;
-    if (!M.has) { M.has = true; M.disp = db; }
-    else if (db > M.disp) M.disp += (db - M.disp) * 0.55;
-    else M.disp += (db - M.disp) * 0.12;
-    var elp = now - M.startedAt;
-    if (now - M.lastSampleAt >= 30) {
-      M.lastSampleAt = now;
-      M.samples.push({ t: elp, db: db });
-      if (db > M.peak) M.peak = db;
-    }
-    if (M.disp >= VOICED_DB) M.voicedMs += dt;
-    M.held3 = bestWindow(M.samples, 3000);
-    var gaugeV = U.clamp((M.disp - DB_FLOOR) / (DB_CEIL - DB_FLOOR), 0, 1);
-    el.voiceDb.textContent = M.disp.toFixed(1);
-    el.voiceTier.textContent = tierOfDb(M.disp).label;
-    el.voiceBar.style.width = (gaugeV * 100).toFixed(1) + '%';
-    drawGauge(el.voiceGauge, gaugeV, 0.757);
-    el.voiceMsg.textContent = M.disp >= VOICED_DB ? '좋아요 — 그대로 3초 이상 유지하세요!' : '‘아~’ 하고 길게 소리 내어 주세요';
-    if (elp >= LIMIT_VOICE_MS) {
-      finishVoice(Math.min(VOICE_MIN_SEC, M.voicedMs / 1000), M.held3 || meanDb(M.samples), M.peak);
-    }
   }
 
   /* ==========================================================================
@@ -3827,7 +4052,380 @@ document.addEventListener('DOMContentLoaded', function () {
   }
   function rankOfAxis(v) { return v >= 18 ? 'S' : v >= 16 ? 'A' : v >= 13 ? 'B' : 'C'; }
 
-  /* ---- 01 호흡 ---- */
+  /* ---- 01 호흡 · 숨결 배달부 (01번 도구 이식) ---- */
+  var BGF = null;   /* 진행 중인 숨결 배달부 게임 상태 */
+  function bgIsRest(p) { for (var i = 0; i < BG_REST.length; i++) if (p >= BG_REST[i].start && p <= BG_REST[i].end) return true; return false; }
+  function bgCourseProfile(p) {
+    var intro = Math.min(1, p / 0.08);
+    var wave = Math.sin(p * Math.PI * 2.5 - 0.3) * 0.14 + Math.sin(p * Math.PI * 5.2 + 0.8) * 0.07;
+    var center = 0.48 + wave * intro;
+    /* 01번 도구와 같은 통로 폭(15초 0.39) + 시작·끝·쉼터 여유 */
+    var gap = 0.39;
+    if (p < 0.1 || p > 0.93) gap += 0.08;
+    if (bgIsRest(p)) gap += 0.09;
+    return { center: center, gap: Math.min(0.60, gap) };
+  }
+  function bgSeedRings() {
+    var rings = [], count = 9;
+    for (var i = 1; i <= count; i++) { var p = i / (count + 1); rings.push({ p: p, y: bgCourseProfile(p).center, got: false }); }
+    return rings;
+  }
+  function bgResize() {
+    var cv = el.bgCanvas; if (!cv) return null;
+    var r = cv.getBoundingClientRect(); if (r.width < 20 || r.height < 20) return null;
+    var dpr = Math.min(3, window.devicePixelRatio || 1);
+    var w = Math.round(r.width), h = Math.round(r.height);
+    if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+    var c = cv.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { c: c, w: w, h: h };
+  }
+  function bgGeom(w, h) {
+    var top = 12, bot = h - 12, span = Math.max(40, bot - top);
+    return { top: top, span: span, px: w * 0.26, worldW: w * 1.8 };
+  }
+  function bgRound(c, x, y, w, h, r) {
+    r = Math.min(r, w / 2, h / 2);
+    c.beginPath(); c.moveTo(x + r, y); c.lineTo(x + w - r, y); c.arcTo(x + w, y, x + w, y + r, r);
+    c.lineTo(x + w, y + h - r); c.arcTo(x + w, y + h, x + w - r, y + h, r); c.lineTo(x + r, y + h);
+    c.arcTo(x, y + h, x, y + h - r, r); c.lineTo(x, y + r); c.arcTo(x, y, x + r, y, r); c.closePath();
+  }
+  function bgStop() {
+    if (!BGF) return;
+    if (BGF.raf) { try { cancelAnimationFrame(BGF.raf); } catch (e) {} BGF.raf = 0; }
+    if (BGF.phase === 'calib' || BGF.phase === 'playing') BGF.phase = 'idle';
+  }
+  function bgPreview() {
+    if (BGF && (BGF.phase === 'calib' || BGF.phase === 'playing')) return;
+    if (!BGF || BGF.phase === 'done') {
+      BGF = { phase: 'idle', dur: BG_COURSE_SEC, elapsed: 0, playTime: 0, balloonY: 0.62, balloonVy: 0, safety: 100, bumps: 0,
+              bumpCooldown: 0, shakeTime: 0, breathLevel: 0, sweetTicks: 0, totalTicks: 0, inRestPrev: false,
+              rings: bgSeedRings(), ringsGot: 0, particles: [], fx: [], trail: [], animT: 0, lastTs: 0, raf: 0, sim: null, msg: '', msgUntil: 0 };
+    }
+    bgRender();
+  }
+  function bgStart(sim) {
+    bgStop();
+    var now = U.nowMs();
+    B.noiseFloor = 0.00008; B.calibSamples = []; B.calibUntil = now + CALIB_MS; B.voiceUntil = 0; B.lastTrigger = 0;
+    var dur = (sim && sim.dur) ? sim.dur : BG_COURSE_SEC;
+    BGF = { phase: 'calib', calibUntil: now + (sim ? 0 : CALIB_MS), dur: dur, elapsed: 0, playTime: 0,
+            balloonY: BG_START_Y, balloonVy: BG_START_DROP_VY, safety: 100, bumps: 0, bumpCooldown: 0, shakeTime: 0,
+            breathLevel: 0, sweetTicks: 0, totalTicks: 0, inRestPrev: false, rings: bgSeedRings(), ringsGot: 0,
+            particles: [], fx: [], trail: [], animT: 0, lastTs: 0, raf: 0, sim: sim || null, msg: '', msgUntil: 0 };
+    el.breathBtn.disabled = true; el.breathBtn.hidden = false; el.breathBtn.textContent = '측정 중…';
+    el.breathMsg.textContent = sim ? '지금! 길게 ‘후~’ 불어서 풍선을 띄우세요' : '마이크 보정 중…';
+    el.breathBar.style.width = '0%';
+    el.bgSafety.textContent = '100'; el.bgSafetyPill.className = 'bg-pill safe';
+    el.bgRings.textContent = '0'; el.bgTime.textContent = String(Math.ceil(dur)); el.bgProgress.style.width = '0%';
+    BGF.lastTs = 0;
+    BGF.raf = requestAnimationFrame(bgFrame);
+  }
+  function bgBump(isTop) {
+    if (!BGF) return;
+    BGF.bumps++; BGF.safety = Math.max(10, BGF.safety - 8); BGF.bumpCooldown = 0.6; BGF.shakeTime = 0.26;
+    BGF.msg = isTop ? '살짝만 덜 세게 불어요!' : '후~ 더 불어 주세요!';
+    BGF.msgUntil = BGF.animT + 1.0;
+    try { StudioAudio.bump(); } catch (e) {}
+    bgSpawnSparks(isTop);
+  }
+  function bgSpawnSparks(isTop) {
+    if (!BGF || !el.bgCanvas) return;
+    var w = el.bgCanvas.clientWidth || 360, h = el.bgCanvas.clientHeight || 300, g = bgGeom(w, h);
+    var py = g.top + BGF.balloonY * g.span + (isTop ? -14 : 16);
+    for (var i = 0; i < 10; i++) {
+      var a = (isTop ? -Math.PI / 2 : Math.PI / 2) + (Math.random() - 0.5) * 2.4;
+      var sp = 60 + Math.random() * 130;
+      BGF.particles.push({ x: g.px, y: py, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, r: 1.4 + Math.random() * 2.4, life: 0.45 + Math.random() * 0.35, age: 0, color: i % 2 ? '#ffe2e2' : '#fdf8ec', g: 220 });
+    }
+  }
+  function bgFrame(ts) {
+    if (!BGF) return;
+    if (!BGF.lastTs) BGF.lastTs = ts;
+    var dt = Math.min(0.05, Math.max(0, (ts - BGF.lastTs) / 1000)); BGF.lastTs = ts;
+    var now = U.nowMs();
+    BGF.animT += dt;
+    var raw = 0;
+    if (BGF.phase === 'playing') {
+      if (BGF.sim) raw = U.clamp((BGF.sim.level == null ? 0.5 : BGF.sim.level), 0, 1);
+      else if (audioAlive()) { var f = breathFrame(now); raw = U.clamp(((f.ratio || 0) - 0.35) / 1.2, 0, 1); }
+      else { failMeasure(el.breathNotice, '마이크 연결이 끊겼습니다. [다시 측정]을 눌러 주세요.'); return; }
+    } else if (BGF.phase === 'calib') {
+      if (!BGF.sim && audioAlive()) breathFrame(now);
+    }
+    BGF.breathLevel += (raw - BGF.breathLevel) * Math.min(1, dt * 11);
+
+    if (BGF.phase === 'calib') {
+      if (now >= BGF.calibUntil) {
+        BGF.phase = 'playing'; BGF.elapsed = 0; BGF.playTime = 0;
+        el.breathMsg.textContent = '지금! ‘후~’ 불어서 풍선을 띄우세요';
+        try { StudioAudio.go(); } catch (e) {}
+      }
+      bgRender();
+      BGF.raf = requestAnimationFrame(bgFrame);
+      return;
+    }
+    if (BGF.phase !== 'playing') return;
+
+    BGF.elapsed += dt; BGF.playTime += dt;
+    var p = Math.min(1, BGF.elapsed / BGF.dur);
+    var remaining = Math.max(0, BGF.dur - BGF.elapsed);
+    var inRest = bgIsRest(p);
+    if (inRest && !BGF.inRestPrev) { BGF.msg = '들숨 쉼터! 숨 잠깐 고르세요'; BGF.msgUntil = BGF.animT + 1.4; try { StudioAudio.rest(); } catch (e) {} }
+    BGF.inRestPrev = inRest;
+
+    var gravity = inRest ? 0.24 : 0.50;
+    var lift = BGF.breathLevel * (inRest ? 0.72 : 1.05);
+    BGF.balloonVy += (gravity - lift) * dt;
+    BGF.balloonVy *= Math.pow(0.28, dt);
+    BGF.balloonY += BGF.balloonVy * dt;
+    if (BGF.balloonY < 0.06) { BGF.balloonY = 0.06; BGF.balloonVy = Math.abs(BGF.balloonVy) * 0.35; }
+    if (BGF.balloonY > 0.94) { BGF.balloonY = 0.94; BGF.balloonVy = -Math.abs(BGF.balloonVy) * 0.35; }
+
+    var prof = bgCourseProfile(p);
+    var halfGap = prof.gap / 2;
+    var topLimit = prof.center - halfGap + 0.036, botLimit = prof.center + halfGap - 0.036;
+    if (BGF.bumpCooldown > 0) BGF.bumpCooldown = Math.max(0, BGF.bumpCooldown - dt);
+    if (BGF.shakeTime > 0) BGF.shakeTime = Math.max(0, BGF.shakeTime - dt);
+
+    if (BGF.balloonY < topLimit) {
+      BGF.balloonY = topLimit; BGF.balloonVy = Math.max(0.06, Math.abs(BGF.balloonVy) * 0.4);
+      if (BGF.bumpCooldown <= 0) bgBump(true);
+    } else if (BGF.balloonY > botLimit) {
+      BGF.balloonY = botLimit;
+      if (BGF.playTime < BG_FLOOR_GRACE) { BGF.balloonVy = 0; }
+      else { BGF.balloonVy = -Math.max(0.06, Math.abs(BGF.balloonVy) * 0.4); if (BGF.bumpCooldown <= 0) bgBump(false); }
+    }
+
+    BGF.totalTicks++;
+    if (Math.abs(BGF.balloonY - prof.center) < halfGap * 0.55) BGF.sweetTicks++;
+
+    for (var ri = 0; ri < BGF.rings.length; ri++) {
+      var ring = BGF.rings[ri];
+      if (!ring.got && Math.abs(ring.p - p) < 0.025 && Math.abs(ring.y - BGF.balloonY) < 0.11) {
+        ring.got = true; BGF.ringsGot++; BGF.safety = Math.min(100, BGF.safety + 1);
+        try { StudioAudio.ring(); } catch (e) {}
+      }
+    }
+    for (var ti = BGF.trail.length - 1; ti >= 0; ti--) { BGF.trail[ti].age += dt; if (BGF.trail[ti].age > 0.62) BGF.trail.splice(ti, 1); }
+    BGF.trail.push({ y: BGF.balloonY, age: 0 }); if (BGF.trail.length > 24) BGF.trail.shift();
+    for (var pi = BGF.particles.length - 1; pi >= 0; pi--) {
+      var pt = BGF.particles[pi]; pt.age += dt; pt.x += pt.vx * dt; pt.y += pt.vy * dt; pt.vx *= Math.pow(0.35, dt);
+      if (pt.g) pt.vy += pt.g * dt;
+      if (pt.age >= pt.life) BGF.particles.splice(pi, 1);
+    }
+
+    var sInt = Math.round(BGF.safety);
+    el.bgSafety.textContent = String(sInt);
+    el.bgSafetyPill.className = 'bg-pill ' + (sInt >= 80 ? 'safe' : (sInt >= 55 ? 'warn' : 'danger'));
+    el.bgRings.textContent = String(BGF.ringsGot);
+    el.bgTime.textContent = String(Math.ceil(remaining));
+    el.bgProgress.style.width = Math.round(p * 100) + '%';
+    var lv = BGF.breathLevel;
+    el.breathBar.style.width = Math.round(lv * 100) + '%';
+    el.breathMsg.textContent = (BGF.msgUntil && BGF.animT < BGF.msgUntil) ? BGF.msg
+      : (lv < 0.1 ? (inRest ? '들숨 쉼터 — 숨을 고르세요' : '숨 멈춤 — ‘후~’ 불어서 띄우세요')
+        : (lv >= 0.32 && lv <= 0.68 ? '안정 숨결! 그대로 유지하세요' : (lv > 0.68 ? '너무 세요! 살짝만 불어요' : '부드럽게 후~')));
+
+    bgRender();
+    if (p >= 1) { bgFinish(); return; }
+    BGF.raf = requestAnimationFrame(bgFrame);
+  }
+  function bgFinish() {
+    if (!BGF) return;
+    var d = { safety: BGF.safety, bumps: BGF.bumps, ringsGot: BGF.ringsGot, ringsTotal: BGF.rings.length,
+              sweetRatio: BGF.totalTicks > 0 ? (BGF.sweetTicks / BGF.totalTicks) : 0, secs: BGF.dur };
+    var sc = scoreBreathGame(d);
+    state.scores.breath = sc.total;
+    state.details.breath = { safety: d.safety, bumps: d.bumps, ringsGot: d.ringsGot, ringsTotal: d.ringsTotal, sweetRatio: d.sweetRatio, secs: d.secs, sc: sc };
+    BGF.phase = 'done';
+    if (BGF.raf) { try { cancelAnimationFrame(BGF.raf); } catch (e) {} BGF.raf = 0; }
+    el.breathBtn.disabled = false; el.breathBtn.hidden = true; el.breathBtn.textContent = '● 다시 측정';
+    el.breathMsg.textContent = d.bumps > 0 ? '도착! 통로 벽에 ' + d.bumps + '번 부딪혔어요.' : '도착! 한 번도 부딪히지 않고 통과했어요.';
+    renderBreathResult();
+    el.breathResult.hidden = false;
+    bgRender();
+    try { StudioAudio.result(rankOfAxis(sc.total)); } catch (e) {}
+  }
+  function bgDrawWind(c, px, by, lv, t) {
+    if (lv < 0.08) return;
+    c.save(); c.lineCap = 'round';
+    for (var i = 0; i < 7; i++) {
+      var u = (t * 2.6 + i / 7) % 1;
+      var yy = by + 30 + Math.sin(i * 2.3) * 16 - u * 44;
+      var xx = px - 12 - u * 34 + Math.sin(i * 1.7) * 5;
+      c.globalAlpha = lv * (1 - u) * 0.8;
+      c.strokeStyle = lv > 0.68 ? 'rgba(255,194,194,.95)' : 'rgba(255,250,240,.9)';
+      c.lineWidth = 1.8 - u * 1.0;
+      c.beginPath(); c.moveTo(xx, yy); c.quadraticCurveTo(xx - 8, yy - 3.5, xx - 16, yy + 1); c.stroke();
+    }
+    c.restore();
+  }
+  function bgDrawBalloon(c, x, y, lv, sway, t, w) {
+    var sc = w < 420 ? 0.72 : (w < 700 ? 0.9 : 1.0);
+    c.save(); c.translate(x, y); c.rotate(sway || 0); c.scale(sc, sc);
+    if (lv > 0.08) {
+      var auraR = 44 + lv * 34;
+      var ag = c.createRadialGradient(0, -12, 4, 0, -12, auraR);
+      ag.addColorStop(0, 'rgba(239,226,182,' + (0.3 + 0.26 * lv).toFixed(3) + ')');
+      ag.addColorStop(0.5, 'rgba(227,207,143,' + (0.1 + 0.1 * lv).toFixed(3) + ')');
+      ag.addColorStop(1, 'rgba(227,207,143,0)');
+      c.fillStyle = ag; c.beginPath(); c.arc(0, -12, auraR, 0, 6.2832); c.fill();
+    }
+    c.strokeStyle = 'rgba(253,248,236,.92)'; c.lineWidth = 1.2; c.lineCap = 'round';
+    c.beginPath(); c.moveTo(-8, 10); c.quadraticCurveTo(-8, 16, -6, 21); c.moveTo(8, 10); c.quadraticCurveTo(8, 16, 6, 21); c.stroke();
+    if (lv > 0.05) {
+      var fl = 0.78 + 0.22 * Math.sin(t * 34) + 0.07 * Math.sin(t * 51);
+      var fh = (7 + lv * 15) * fl;
+      var fg = c.createRadialGradient(0, 20, 1, 0, 20, fh + 5);
+      fg.addColorStop(0, 'rgba(255,250,240,.98)');
+      fg.addColorStop(0.35, lv > 0.68 ? 'rgba(255,157,157,.95)' : 'rgba(227,207,143,.95)');
+      fg.addColorStop(1, 'rgba(217,194,122,0)');
+      c.save(); c.shadowColor = lv > 0.68 ? '#ff9d9d' : '#e3cf8f'; c.shadowBlur = 18;
+      c.fillStyle = fg; c.beginPath(); c.moveTo(0, 21);
+      c.quadraticCurveTo(5 + lv * 3, 21 - fh * 0.4, 0, 21 - fh);
+      c.quadraticCurveTo(-5 - lv * 3, 21 - fh * 0.4, 0, 21); c.fill(); c.restore();
+    }
+    var RX = 20, RY = 22, CY = -12;
+    c.save(); c.shadowColor = 'rgba(227,207,143,.55)'; c.shadowBlur = 14; c.fillStyle = '#d9c27a';
+    c.beginPath(); c.ellipse(0, CY, RX, RY, 0, 0, 6.2832); c.fill(); c.restore();
+    c.save(); c.beginPath(); c.ellipse(0, CY, RX, RY, 0, 0, 6.2832); c.clip();
+    var bg = c.createLinearGradient(-RX, CY - RY, RX, CY + RY);
+    bg.addColorStop(0, '#fdf8ec'); bg.addColorStop(0.28, '#e3cf8f'); bg.addColorStop(0.62, '#d9c27a'); bg.addColorStop(1, '#8c4e4e');
+    c.fillStyle = bg; c.fillRect(-RX, CY - RY, RX * 2, RY * 2);
+    var bands = [[RX * 0.72, '#e3cf8f'], [RX * 0.36, '#d9c27a'], [RX * 0.07, '#fdf8ec']];
+    for (var bi = 0; bi < bands.length; bi++) {
+      var bwid = bands[bi][0], gg = c.createLinearGradient(-bwid, 0, bwid, 0);
+      gg.addColorStop(0, 'rgba(24,32,64,.3)'); gg.addColorStop(0.45, bands[bi][1]); gg.addColorStop(1, 'rgba(24,32,64,.32)');
+      c.fillStyle = gg; c.beginPath(); c.ellipse(0, CY, bwid, RY, 0, 0, 6.2832); c.fill();
+    }
+    var hg = c.createRadialGradient(-RX * 0.42, CY - RY * 0.5, 1, -RX * 0.42, CY - RY * 0.5, RX * 1.05);
+    hg.addColorStop(0, 'rgba(255,250,240,.78)'); hg.addColorStop(0.34, 'rgba(255,250,240,.18)'); hg.addColorStop(0.7, 'rgba(255,250,240,0)');
+    c.fillStyle = hg; c.fillRect(-RX, CY - RY, RX * 2, RY * 2); c.restore();
+    var bx = -8, by2 = 21, bw = 16, bh = 11;
+    var wk = c.createLinearGradient(bx, by2, bx + bw, by2 + bh);
+    wk.addColorStop(0, '#d9c27a'); wk.addColorStop(0.5, '#b79c4f'); wk.addColorStop(1, '#2d2412');
+    c.fillStyle = wk; bgRound(c, bx, by2, bw, bh, 3); c.fill();
+    c.fillStyle = '#e3cf8f'; bgRound(c, bx - 1.5, by2 - 1, bw + 3, 3.4, 1.6); c.fill();
+    c.restore();
+  }
+  function bgRender() {
+    var sz = bgResize(); if (!sz || !BGF) return;
+    var c = sz.c, w = sz.w, h = sz.h, g = bgGeom(w, h);
+    var top = g.top, span = g.span, px = g.px, worldW = g.worldW;
+    var phase = BGF.phase, t = BGF.animT;
+    var pNow = (phase === 'playing' || phase === 'calib') ? Math.min(1, BGF.elapsed / BGF.dur) : (phase === 'done' ? 1 : 0);
+    c.clearRect(0, 0, w, h);
+    c.save();
+    if (BGF.shakeTime > 0) { var amt = BGF.shakeTime * 26; c.translate((Math.random() - 0.5) * amt, (Math.random() - 0.5) * amt); }
+    /* 하늘 */
+    var sky = c.createLinearGradient(0, 0, 0, h);
+    sky.addColorStop(0, '#070c24'); sky.addColorStop(0.30, '#162c68'); sky.addColorStop(0.58, '#4b3c7a');
+    sky.addColorStop(0.76, '#8a5a62'); sky.addColorStop(1, '#181230');
+    c.fillStyle = sky; c.fillRect(-20, -20, w + 40, h + 40);
+    for (var si = 0; si < 26; si++) {
+      var sx = ((si * 97 + 13) % 100) / 100 * w, sy = ((si * 57 + 7) % 100) / 100 * h * 0.52;
+      c.globalAlpha = 0.22 + 0.4 * (0.5 + 0.5 * Math.sin(t * 1.6 + si));
+      c.fillStyle = si % 5 ? '#f6f2e8' : '#fdf8ec'; c.beginPath(); c.arc(sx, sy, 0.8 + (si % 3) * 0.4, 0, 6.2832); c.fill();
+    }
+    c.globalAlpha = 1;
+    /* 들숨 쉼터 */
+    for (var zi = 0; zi < BG_REST.length; zi++) {
+      var z = BG_REST[zi], x1 = px + (z.start - pNow) * worldW, x2 = px + (z.end - pNow) * worldW;
+      if (x2 < -20 || x1 > w + 20) continue;
+      var rg = c.createLinearGradient(x1, 0, x2, 0);
+      rg.addColorStop(0, 'rgba(227,207,143,0)'); rg.addColorStop(0.3, 'rgba(227,207,143,.18)'); rg.addColorStop(0.7, 'rgba(227,207,143,.18)'); rg.addColorStop(1, 'rgba(227,207,143,0)');
+      c.fillStyle = rg; c.fillRect(x1, top, x2 - x1, span);
+      c.strokeStyle = 'rgba(239,226,182,.7)'; c.lineWidth = 1.5;
+      c.beginPath(); c.moveTo(x1, top); c.lineTo(x1, top + span); c.moveTo(x2, top); c.lineTo(x2, top + span); c.stroke();
+      if (x2 - x1 > 26 && x2 > 0 && x1 < w) {
+        c.fillStyle = 'rgba(246,236,208,.96)'; c.font = '800 10px Pretendard, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+        var midp = bgCourseProfile((z.start + z.end) / 2);
+        c.fillText('들숨 쉼터', (x1 + x2) / 2, top + (midp.center + midp.gap / 2) * span - 10);
+      }
+    }
+    /* 통로 경계 */
+    var topLine = [], botLine = [], x;
+    for (x = -16; x <= w + 16; x += 8) {
+      var pc = Math.max(0, Math.min(1, pNow + (x - px) / worldW));
+      var pr = bgCourseProfile(pc);
+      topLine.push([x, top + (pr.center - pr.gap / 2) * span]);
+      botLine.push([x, top + (pr.center + pr.gap / 2) * span]);
+    }
+    c.beginPath(); c.moveTo(-16, -10);
+    for (var i = 0; i < topLine.length; i++) c.lineTo(topLine[i][0], topLine[i][1]);
+    c.lineTo(w + 16, -10); c.closePath(); c.fillStyle = 'rgba(11,17,40,.94)'; c.fill();
+    c.beginPath(); c.moveTo(-16, h + 10);
+    for (i = 0; i < botLine.length; i++) c.lineTo(botLine[i][0], botLine[i][1]);
+    c.lineTo(w + 16, h + 10); c.closePath(); c.fill();
+    c.save(); c.lineJoin = 'round'; c.lineCap = 'round'; c.shadowColor = '#e3cf8f'; c.shadowBlur = 9;
+    c.strokeStyle = 'rgba(239,226,182,.92)'; c.lineWidth = 2.2;
+    c.beginPath(); for (i = 0; i < topLine.length; i++) { if (i === 0) c.moveTo(topLine[i][0], topLine[i][1]); else c.lineTo(topLine[i][0], topLine[i][1]); } c.stroke();
+    c.beginPath(); for (i = 0; i < botLine.length; i++) { if (i === 0) c.moveTo(botLine[i][0], botLine[i][1]); else c.lineTo(botLine[i][0], botLine[i][1]); } c.stroke();
+    c.restore();
+    /* 도착 우체통 */
+    var finX = px + (1 - pNow) * worldW;
+    if (finX > -30 && finX < w + 40) {
+      var prof1 = bgCourseProfile(1), gy1 = top + (prof1.center - prof1.gap / 2) * span, gy2 = top + (prof1.center + prof1.gap / 2) * span, gm = (gy1 + gy2) / 2;
+      c.save(); c.strokeStyle = 'rgba(253,248,236,.85)'; c.lineWidth = 1.8; c.setLineDash([5, 7]); c.lineDashOffset = -t * 26;
+      c.beginPath(); c.moveTo(finX, gy1 - 14); c.lineTo(finX, gy2 + 14); c.stroke(); c.setLineDash([]);
+      c.shadowColor = '#e3cf8f'; c.shadowBlur = 14; c.fillStyle = 'rgba(17,24,48,.9)';
+      c.beginPath(); c.arc(finX, gm, 13, 0, 6.2832); c.fill();
+      c.strokeStyle = 'rgba(253,248,236,.95)'; c.lineWidth = 1.8; c.beginPath(); c.arc(finX, gm, 13, 0, 6.2832); c.stroke();
+      c.shadowBlur = 0; c.fillStyle = '#fdf8ec'; c.font = '800 9px Pretendard, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('도착', finX, gm + 0.5);
+      c.restore();
+    }
+    /* 황금 링 */
+    for (var rI = 0; rI < BGF.rings.length; rI++) {
+      var ring = BGF.rings[rI]; if (ring.got) continue;
+      var rx = px + (ring.p - pNow) * worldW; if (rx < -24 || rx > w + 24) continue;
+      var cy = top + ring.y * span, pulse = 0.5 + 0.5 * Math.sin(t * 3 + ring.p * 22);
+      var ex = 6 + pulse * 4, ey = 14 + pulse * 2;
+      c.save(); c.shadowColor = 'rgba(227,207,143,.95)'; c.shadowBlur = 12;
+      c.strokeStyle = 'rgba(239,226,182,.96)'; c.lineWidth = 2.2; c.beginPath(); c.ellipse(rx, cy, ex, ey, 0, 0, 6.2832); c.stroke();
+      c.shadowBlur = 0; c.strokeStyle = 'rgba(255,250,240,.9)'; c.lineWidth = 1; c.beginPath(); c.ellipse(rx, cy, ex, ey, 0, 0, 6.2832); c.stroke();
+      c.restore();
+    }
+    /* 궤적 */
+    var by = top + BGF.balloonY * span;
+    if (BGF.trail.length > 2 && phase === 'playing') {
+      var speed = worldW / Math.max(0.5, BGF.dur);
+      c.save(); c.lineCap = 'round'; c.lineJoin = 'round';
+      for (var pass = 0; pass < 2; pass++) {
+        c.beginPath(); var started = false;
+        for (var ti = 0; ti < BGF.trail.length; ti++) {
+          var tp = BGF.trail[ti]; if (tp.age < 0.04) continue;
+          var tx = px + tp.age * speed;
+          var ty = top + tp.y * span + Math.sin(tp.age * 12 + ti * 0.55) * (2.2 + pass * 2.2) * Math.min(1, tp.age * 3);
+          if (!started) { c.moveTo(tx, ty); started = true; } else c.lineTo(tx, ty);
+        }
+        c.strokeStyle = pass === 0 ? 'rgba(239,226,182,.3)' : 'rgba(227,207,143,.85)';
+        c.lineWidth = pass === 0 ? 9 : 2.6; c.stroke();
+      }
+      c.restore();
+    }
+    bgDrawWind(c, px, by, phase === 'playing' ? BGF.breathLevel : 0, t);
+    bgDrawBalloon(c, px, by, phase === 'done' ? 0.3 : BGF.breathLevel, phase === 'done' ? Math.sin(t * 1.2) * 0.04 : BGF.balloonVy * 0.25, t, w);
+    /* 불꽃 파편 */
+    for (var pi = 0; pi < BGF.particles.length; pi++) {
+      var pt = BGF.particles[pi], a = Math.max(0, 1 - pt.age / pt.life);
+      c.save(); c.globalAlpha = Math.min(1, a); c.shadowColor = pt.color; c.shadowBlur = 8;
+      c.fillStyle = pt.color; c.beginPath(); c.arc(pt.x, pt.y, Math.max(0.4, pt.r * a), 0, 6.2832); c.fill(); c.restore();
+    }
+    if (phase === 'calib') {
+      c.fillStyle = 'rgba(253,248,236,.85)'; c.font = '800 11px Pretendard, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.fillText('마이크 보정 중…', w / 2, h * 0.24);
+    }
+    c.restore();
+  }
+  function renderBreathResult() {
+    var d = state.details.breath; if (!d) return;
+    el.breathResult.innerHTML =
+      '<div class="sr-head"><span class="sr-kicker">호흡 점수 · 숨결 배달부</span><span class="sr-score"><b>' + d.sc.total + '</b><small> / 20</small></span></div>'
+      + '<div class="sr-rows">' + srRow('링 통과', d.sc.reach, 8) + srRow('안정 유지', d.sc.steady, 7) + srRow('안전도', d.sc.safe, 5) + '</div>'
+      + '<p class="sr-note">' + Math.round(d.secs) + '초 코스 · 황금 링 ' + d.ringsGot + ' / ' + d.ringsTotal + '개 통과 · 안정 숨결 ' + Math.round(d.sweetRatio * 100) + '% · 충돌 ' + d.bumps + '회 · 안전도 ' + Math.round(d.safety) + '%</p>'
+      + '<div class="sr-actions"><button class="mini-btn js-redo" data-redo="breath" type="button">다시 측정</button>'
+      + '<button class="btn primary big js-next" data-next="2" type="button">다음 단계 → 발성</button></div>';
+  }
   function beginBreath() {
     if (state.busy) return;
     state.busy = true;
@@ -3835,65 +4433,507 @@ document.addEventListener('DOMContentLoaded', function () {
     el.breathResult.hidden = true;
     el.breathNotice.hidden = true;
     el.breathBtn.hidden = false;
+    el.breathBtn.textContent = '● 마이크 준비 중…';
     ensureAudioSession().then(function (ok) {
       state.busy = false;
-      if (!ok) {
-        el.breathBtn.disabled = false; el.breathBtn.hidden = false; el.breathBtn.textContent = '● 측정 시작';
+      var sim = (window.__diagSim && window.__diagSim.breathGame) || null;
+      if (!ok && !sim) {
+        el.breathBtn.disabled = false; el.breathBtn.textContent = '● 측정 시작';
         el.breathNotice.hidden = false; el.breathNotice.textContent = micErrorText();
         return;
       }
-      if (window.__diagSim && window.__diagSim.breath) {                 /* 헤드리스 검증용 합성 입력 */
-        var sim = window.__diagSim.breath;
-        el.breathBtn.textContent = '측정 중…';
-        el.breathMsg.textContent = '마이크 보정 중…';
-        setTimeout(function () { finishBreath(sim.ms, sim.ratio, sim.ratio); }, 350);
-        return;
-      }
-      if (!state.audio.analyser) {
+      if (!sim && !state.audio.analyser) {
         el.breathBtn.disabled = false; el.breathBtn.textContent = '● 측정 시작';
         el.breathNotice.hidden = false;
         el.breathNotice.textContent = '마이크 소리를 분석할 수 없습니다. 크롬(Chrome)에서 다시 시도해 주세요.';
         return;
       }
-      var now = U.nowMs();
-      B.noiseFloor = 0.00008; B.calibSamples = []; B.calibUntil = now + CALIB_MS; B.voiceUntil = 0; B.lastTrigger = 0;
-      M = { kind: 'breath', winStart: now + CALIB_MS, lastNow: now, blowing: false, blowMs: 0, ratioAcc: 0, ratioMs: 0, peak: 0 };
-      el.breathBtn.hidden = false;
-      el.breathBtn.textContent = '측정 중…';
-      el.breathMsg.textContent = '마이크 보정 중…';
-      el.breathSec.textContent = '0.0';
-      el.breathBar.style.width = '0%';
-      drawGauge(el.breathGauge, 0, 0.4);
-      requestAnimationFrame(loop);
+      bgStart(sim);
     });
   }
 
-  function finishBreath(ms, avgRatio, peak) {
-    M = null;
-    el.breathBtn.disabled = false; el.breathBtn.textContent = '● 다시 측정';
-    el.breathBtn.hidden = true;
-    var sc = scoreBreath(ms, avgRatio);
-    state.scores.breath = sc.total;
-    state.details.breath = { ms: ms, avgRatio: avgRatio, peak: peak || avgRatio, sc: sc };
-    el.breathSec.textContent = (Math.min(LIMIT_BLOW_MS, ms) / 1000).toFixed(1);
-    el.breathBar.style.width = (U.clamp(avgRatio / 2, 0, 1) * 100).toFixed(1) + '%';
-    drawGauge(el.breathGauge, U.clamp(avgRatio / 2, 0, 1), 0.4);
-    el.breathMsg.textContent = ms < 1000 ? '호흡이 거의 잡히지 않았어요 — 마이크를 입 가까이 대고 다시 해 보세요.' : '';
-    renderBreathResult();
-    el.breathResult.hidden = false;
-    try { StudioAudio.result(rankOfAxis(sc.total)); } catch (e) {}
+  /* ---- 02 발성 · 유리창 깨기 (16번 도구의 GLASS_DB 6장·균열·파쇄·파편·사운드 이식) ---- */
+  var TAU = Math.PI * 2;
+  function grnd(a, b) { return a + Math.random() * (b - a); }
+  var GMONO = '"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace';
+  var GREDUCED = false;
+  try { GREDUCED = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) {}
+  var GW = { cells: [], state: [], broken: 0, active: -1, activeT0: 0, maxDb: 0, allBroken: false, guardUntil: 0,
+             phase: 'idle', dur: GLASS_LIMIT_MS, elapsed: 0, dispDb: 0, peakDb: 0, voicedMs: 0, lastTs: 0, raf: 0, sim: null, lastShown: 0 };
+  var GFX = { cv: null, c: null, w: 0, h: 0, dpr: 1, shards: [], flashes: [], raf: 0, last: 0 };
+
+  /* 유리 파열음 — 전용 버스(게인 1.0) → 리미터 · 짧은 잔향. 상단 음소거 버튼(StudioAudio)을 존중 */
+  var GlassSnd = (function () {
+    var ac = null, master = null, limiter = null, loud = null, wet = null;
+    function on() { try { return !window.StudioAudio || StudioAudio.isEnabled(); } catch (e) { return true; } }
+    function ctx() {
+      if (ac && ac.state !== 'closed') return ac;
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      try {
+        ac = new AC();
+        master = ac.createGain(); master.gain.value = 0.85;
+        limiter = ac.createDynamicsCompressor();
+        try { limiter.threshold.value = -1.5; limiter.knee.value = 0; limiter.ratio.value = 20; limiter.attack.value = 0.002; limiter.release.value = 0.18; } catch (e2) {}
+        master.connect(limiter); limiter.connect(ac.destination);
+        loud = ac.createGain(); loud.gain.value = 1.0; loud.connect(limiter);
+        try {
+          var sr = ac.sampleRate, len = Math.max(1, Math.floor(sr * 0.6)), ir = ac.createBuffer(2, len, sr);
+          for (var ch = 0; ch < 2; ch++) { var d = ir.getChannelData(ch); for (var i = 0; i < len; i++) { var tt = i / len; d[i] = (Math.random() * 2 - 1) * Math.pow(1 - tt, 3.4) * (i < 120 ? i / 120 : 1); } }
+          var conv = ac.createConvolver(); conv.buffer = ir;
+          var wetG = ac.createGain(); wetG.gain.value = 0.5; conv.connect(wetG); wetG.connect(limiter); wet = conv;
+        } catch (e3) { wet = null; }
+      } catch (e) { ac = null; }
+      return ac;
+    }
+    function unlock() { if (!on()) return; var c = ctx(); if (c && c.state === 'suspended') { try { c.resume(); } catch (e) {} } }
+    function tone(o) {
+      if (!on()) return; var c = ctx(); if (!c || c.state === 'closed') return;
+      try {
+        var t0 = c.currentTime + (o.at || 0), dur = o.dur || 0.15;
+        var osc = c.createOscillator(), g = c.createGain();
+        osc.type = o.type || 'sine';
+        osc.frequency.setValueAtTime(o.f, t0);
+        if (o.f2) osc.frequency.exponentialRampToValueAtTime(o.f2, t0 + dur);
+        g.gain.setValueAtTime(0.0001, t0);
+        g.gain.exponentialRampToValueAtTime(Math.max(0.0002, o.vol || 0.15), t0 + 0.012);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+        osc.connect(g); g.connect(o.out || master); osc.start(t0); osc.stop(t0 + dur + 0.05);
+      } catch (e) {}
+    }
+    function noise(o) {
+      if (!on()) return; var c = ctx(); if (!c || c.state === 'closed') return;
+      try {
+        var t0 = c.currentTime + (o.at || 0), dur = o.dur || 0.1;
+        var len = Math.max(1, Math.floor(c.sampleRate * dur));
+        var buf = c.createBuffer(1, len, c.sampleRate), d = buf.getChannelData(0);
+        for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
+        var src = c.createBufferSource(); src.buffer = buf;
+        var flt = c.createBiquadFilter(); flt.type = o.type || 'bandpass';
+        flt.frequency.setValueAtTime(o.f || 900, t0);
+        if (o.f2) flt.frequency.exponentialRampToValueAtTime(o.f2, t0 + dur);
+        flt.Q.value = o.q || 0.8;
+        var g = c.createGain(); g.gain.value = o.vol || 0.1;
+        src.connect(flt); flt.connect(g); g.connect(o.out || master); src.start(t0);
+      } catch (e) {}
+    }
+    function crack() {
+      if (!on()) return; var c = ctx(); if (!c || c.state === 'closed') return;
+      try { noise({ dur: 0.04, f: 3800, f2: 5200, vol: 0.14, type: 'bandpass', q: 1.4 }); tone({ f: 2300, f2: 3400, dur: 0.05, vol: 0.1, type: 'triangle' }); } catch (e) {}
+    }
+    function glassBreak(power) {
+      if (!on()) return; var c = ctx(); if (!c || c.state === 'closed') return;
+      try { if (c.state === 'suspended') c.resume(); } catch (e) {}
+      var pw = power || 1, i, n;
+      try {
+        noise({ dur: 0.05, f: 3600, f2: 9500, vol: 0.95 * pw, type: 'highpass', q: 0.7, out: loud });
+        noise({ dur: 0.10, f: 5200, vol: 0.75 * pw, type: 'bandpass', q: 0.9, at: 0.012, out: loud });
+        tone({ f: 155, f2: 52, dur: 0.17, vol: 0.55 * pw, type: 'triangle', out: loud });
+        n = 18 + Math.floor(grnd(0, 8));
+        for (i = 0; i < n; i++) {
+          var f = grnd(2300, 8400), at = grnd(0.015, 0.46), v = grnd(0.2, 0.55) * pw * (at < 0.2 ? 1 : 0.7);
+          tone({ f: f, f2: f * grnd(0.8, 0.98), dur: grnd(0.04, 0.17), vol: v, type: (i % 3) ? 'sine' : 'triangle', at: at, out: loud });
+        }
+        noise({ dur: 0.36, f: 2300, f2: 5600, vol: 0.32 * pw, type: 'bandpass', q: 0.5, at: 0.03, out: loud });
+        if (wet) {
+          noise({ dur: 0.06, f: 4200, vol: 0.55 * pw, type: 'highpass', out: wet });
+          for (i = 0; i < 7; i++) tone({ f: grnd(2600, 7400), dur: grnd(0.05, 0.13), vol: grnd(0.14, 0.34) * pw, type: 'sine', at: grnd(0.02, 0.38), out: wet });
+          tone({ f: 140, f2: 60, dur: 0.18, vol: 0.4 * pw, type: 'triangle', out: wet });
+        }
+      } catch (e) {}
+    }
+    return { unlock: unlock, crack: crack, glassBreak: glassBreak };
+  })();
+
+  function glassGeom(w, h) {
+    var t = Math.max(2.4, Math.min(3.4, w * 0.062));
+    var sill = Math.max(8.5, Math.round(h * 0.15));
+    var ox0 = 1.2, ox1 = w - 1.2, oy0 = 1.2, oy1 = h - sill - 1.2;
+    var x0 = ox0 + t, x1 = ox1 - t, y0 = oy0 + t, y1 = oy1 - t;
+    var cxA = (x0 + x1) / 2, rA = (x1 - x0) / 2, cyA = y0 + rA;
+    return { t: t, sill: sill, ox0: ox0, ox1: ox1, oy0: oy0, oy1: oy1, x0: x0, x1: x1, y0: y0, y1: y1, cxA: cxA, cyA: cyA, rA: rA, w: w, h: h };
   }
-  function renderBreathResult() {
-    var d = state.details.breath; if (!d) return;
-    el.breathResult.innerHTML =
-      '<div class="sr-head"><span class="sr-kicker">호흡 점수</span><span class="sr-score"><b>' + d.sc.total + '</b><small> / 20</small></span></div>'
-      + '<div class="sr-rows">' + srRow('버티기', d.sc.sustain, 12) + srRow('세기', d.sc.strength, 8) + '</div>'
-      + '<p class="sr-note">5.0초 중 ' + (Math.min(LIMIT_BLOW_MS, d.ms) / 1000).toFixed(1) + '초 유지 · 평균 세기 기준선의 ' + d.avgRatio.toFixed(2) + '배</p>'
-      + '<div class="sr-actions"><button class="mini-btn js-redo" data-redo="breath" type="button">다시 측정</button>'
-      + '<button class="btn primary big js-next" data-next="2" type="button">다음 단계 → 발성</button></div>';
+  function glassPath(c, x0, x1, y0, y1) {
+    var cx = (x0 + x1) / 2, r = (x1 - x0) / 2, cy = y0 + r;
+    c.beginPath(); c.moveTo(x0, y1); c.lineTo(x0, cy);
+    c.arc(cx, cy, r, Math.PI, 0, false);
+    c.lineTo(x1, y1); c.closePath();
+  }
+  function glassOuterPath(c, g) { glassPath(c, g.ox0, g.ox1, g.oy0, g.oy1); }
+  function glassInnerPath(c, g) { glassPath(c, g.x0, g.x1, g.y0, g.y1); }
+  function inGlass(g, x, y) {
+    if (x < g.x0 || x > g.x1 || y < g.y0 || y > g.y1) return false;
+    if (y >= g.cyA) return true;
+    var dx = x - g.cxA; return dx * dx + (y - g.cyA) * (y - g.cyA) <= g.rA * g.rA;
+  }
+  function glassMaxRadius(g, px, py, th) {
+    var cxx = Math.cos(th), syy = Math.sin(th), d = 0, lim = Math.hypot(g.w, g.h);
+    while (d < lim && inGlass(g, px + cxx * (d + 0.8), py + syy * (d + 0.8))) d += 0.8;
+    return Math.max(2, d);
+  }
+  function polyStroke(c, pts, lw, col) {
+    c.beginPath(); c.moveTo(pts[0][0], pts[0][1]);
+    for (var i = 1; i < pts.length; i++) c.lineTo(pts[i][0], pts[i][1]);
+    c.lineWidth = lw; c.strokeStyle = col; c.stroke();
+  }
+  function grr(c, x, y, w, h, r) { bgRound(c, x, y, w, h, r); }
+
+  function makeFracture(g) {
+    var W_ = g.x1 - g.x0, H_ = g.y1 - g.y0;
+    var px = g.cxA + grnd(-0.10, 0.10) * W_;
+    var py = g.y0 + H_ * grnd(0.48, 0.60);
+    var N = 10, k, j;
+    var rays = [], rad = [], a0 = grnd(0, TAU);
+    for (k = 0; k < N; k++) { rays.push(a0 + k * TAU / N + grnd(-0.15, 0.15)); rad.push(0); }
+    var F = [0.22, 0.50, 0.76, 0.90], pl = [];
+    for (k = 0; k < N; k++) {
+      var Rk = glassMaxRadius(g, px, py, rays[k]); rad[k] = Rk;
+      var arr = [];
+      for (j = 0; j < 4; j++) {
+        var f = F[j] * (0.9 + 0.2 * Math.random());
+        if (j > 0 && f < arr[j - 1].f + 0.11) f = arr[j - 1].f + 0.12;
+        if (f > 0.94) f = 0.94;
+        arr.push({ f: f, x: px + Math.cos(rays[k]) * Rk * f, y: py + Math.sin(rays[k]) * Rk * f });
+      }
+      pl.push(arr);
+    }
+    var cells = [], center = [];
+    for (k = 0; k < N; k++) center.push([pl[k][0].x, pl[k][0].y]);
+    cells.push(center);
+    for (j = 0; j < 3; j++) {
+      for (k = 0; k < N; k++) {
+        var k2 = (k + 1) % N;
+        cells.push([[pl[k][j].x, pl[k][j].y], [pl[k][j + 1].x, pl[k][j + 1].y], [pl[k2][j + 1].x, pl[k2][j + 1].y], [pl[k2][j].x, pl[k2][j].y]]);
+      }
+    }
+    var rim = [];
+    for (k = 0; k < N; k++) {
+      var k2b = (k + 1) % N;
+      rim.push([[pl[k][3].x, pl[k][3].y], [px + Math.cos(rays[k]) * rad[k] * 1.12, py + Math.sin(rays[k]) * rad[k] * 1.12],
+                [px + Math.cos(rays[k2b]) * rad[k2b] * 1.12, py + Math.sin(rays[k2b]) * rad[k2b] * 1.12], [pl[k2b][3].x, pl[k2b][3].y]]);
+    }
+    return { px: px, py: py, rays: rays, pl: pl, N: N, cells: cells, rim: rim };
+  }
+  function drawGlassCracks(c, g, pat, prog) {
+    var N = pat.N, k, j, F = [0.22, 0.50, 0.76, 0.90];
+    var e = Math.pow(U.clamp(prog, 0, 1), 0.72);
+    c.save(); c.lineCap = 'round'; c.lineJoin = 'round';
+    for (k = 0; k < N; k++) {
+      var pts = [[pat.px, pat.py]];
+      for (j = 0; j < 4; j++) pts.push([pat.pl[k][j].x, pat.pl[k][j].y]);
+      var total = e * 4, out = [pts[0]];
+      for (var s = 0; s < 4; s++) {
+        var f = U.clamp(total - s, 0, 1);
+        if (f <= 0) break;
+        out.push([pts[s][0] + (pts[s + 1][0] - pts[s][0]) * f, pts[s][1] + (pts[s + 1][1] - pts[s][1]) * f]);
+        if (f < 1) break;
+      }
+      if (out.length > 1) { polyStroke(c, out, 2.2, 'rgba(10,24,58,.5)'); polyStroke(c, out, 0.95, 'rgba(255,255,255,.97)'); }
+    }
+    for (j = 0; j < 4; j++) {
+      var rf = U.clamp((e - F[j]) / 0.20, 0, 1);
+      if (rf <= 0) continue;
+      for (k = 0; k < N; k++) {
+        var k2 = (k + 1) % N;
+        var ax = pat.pl[k][j].x, ay = pat.pl[k][j].y, bx = pat.pl[k2][j].x, by = pat.pl[k2][j].y;
+        var mx = (ax + bx) / 2, my = (ay + by) / 2, hf = U.clamp(rf * 2, 0, 1);
+        var ex = ax + (mx - ax) * hf, ey = ay + (my - ay) * hf, fx2 = bx + (mx - bx) * hf, fy2 = by + (my - by) * hf;
+        polyStroke(c, [[ax, ay], [ex, ey]], 1.8, 'rgba(10,24,58,.45)'); polyStroke(c, [[ax, ay], [ex, ey]], 0.8, 'rgba(255,255,255,.92)');
+        polyStroke(c, [[bx, by], [fx2, fy2]], 1.8, 'rgba(10,24,58,.45)'); polyStroke(c, [[bx, by], [fx2, fy2]], 0.8, 'rgba(255,255,255,.92)');
+      }
+    }
+    var r0 = Math.max(1.1, g.rA * 0.06) * (0.5 + 0.7 * U.clamp(prog, 0, 1));
+    c.fillStyle = 'rgba(255,255,255,.96)'; c.beginPath(); c.arc(pat.px, pat.py, r0, 0, TAU); c.fill();
+    c.strokeStyle = 'rgba(255,255,255,.85)'; c.lineWidth = 0.85;
+    for (k = 0; k < 7; k++) {
+      var a = k / 7 * TAU + 0.3;
+      c.beginPath(); c.moveTo(pat.px + Math.cos(a) * r0, pat.py + Math.sin(a) * r0);
+      c.lineTo(pat.px + Math.cos(a) * r0 * 2.5, pat.py + Math.sin(a) * r0 * 2.5); c.stroke();
+    }
+    c.restore();
+  }
+  function drawGlassCell(idx, prog) {
+    var cell = GW.cells[idx]; if (!cell || !cell.c || !cell.geo) return;
+    var c = cell.c, g = cell.geo, w = cell.w, h = cell.h, st = GW.state[idx];
+    c.setTransform(cell.dpr, 0, 0, cell.dpr, 0, 0);
+    c.clearRect(0, 0, w, h);
+    var cx = g.cxA;
+    /* 금색 창대 */
+    var sg = c.createLinearGradient(0, g.oy1 - 1, 0, h - 1);
+    sg.addColorStop(0, '#f3e3b0'); sg.addColorStop(.5, '#d1b872'); sg.addColorStop(1, '#9b8342');
+    grr(c, g.ox0 - 1.2, g.oy1 - 1.6, (g.ox1 - g.ox0) + 2.4, h - g.oy1 + 0.3, 2);
+    c.fillStyle = sg; c.fill();
+    c.fillStyle = 'rgba(255,250,240,.55)'; c.fillRect(g.ox0 - 0.8, g.oy1 - 1.5, (g.ox1 - g.ox0) + 1.6, 0.8);
+    /* 아치 창틀 */
+    glassOuterPath(c, g);
+    var fg = c.createLinearGradient(0, g.oy0, 0, g.oy1);
+    fg.addColorStop(0, '#f8ecc4'); fg.addColorStop(.42, '#dcc684'); fg.addColorStop(1, '#a28843');
+    c.fillStyle = fg; c.fill();
+    c.save(); glassOuterPath(c, g); c.clip();
+    c.lineWidth = Math.max(1.1, g.t * 0.62); c.strokeStyle = 'rgba(255,250,240,.72)';
+    glassOuterPath(c, g); c.stroke(); c.restore();
+    glassInnerPath(c, g); c.lineWidth = 1.1; c.strokeStyle = 'rgba(34,28,8,.55)'; c.stroke();
+    /* 유리면 */
+    c.save(); glassInnerPath(c, g); c.clip();
+    if (st === 'broken') {
+      var hg = c.createLinearGradient(0, g.y0, 0, g.y1);
+      hg.addColorStop(0, '#060b1f'); hg.addColorStop(.55, '#0a112c'); hg.addColorStop(1, '#101a40');
+      c.fillStyle = hg; c.fillRect(0, 0, w, h);
+      c.fillStyle = 'rgba(169,179,221,.13)';
+      c.beginPath(); c.arc(cx - g.rA * 0.18, g.cyA * 0.92, g.rA * 0.5, 0, TAU); c.fill();
+      var pat = cell.pat;
+      if (pat) {
+        for (var k = 0; k < pat.rim.length; k++) {
+          var pl = pat.rim[k];
+          c.beginPath(); c.moveTo(pl[0][0], pl[0][1]);
+          for (var q = 1; q < pl.length; q++) c.lineTo(pl[q][0], pl[q][1]);
+          c.closePath();
+          var rg2 = c.createLinearGradient(0, g.y0, 0, g.y1);
+          rg2.addColorStop(0, 'rgba(214,236,255,.9)'); rg2.addColorStop(1, 'rgba(150,186,230,.82)');
+          c.fillStyle = rg2; c.fill();
+          c.lineWidth = 0.7; c.strokeStyle = 'rgba(255,255,255,.88)'; c.stroke();
+        }
+        c.beginPath();
+        for (var r = 0; r < pat.N; r++) { var pp = pat.pl[r][3]; if (r === 0) c.moveTo(pp.x, pp.y); else c.lineTo(pp.x, pp.y); }
+        c.closePath();
+        c.lineWidth = 2.6; c.strokeStyle = 'rgba(120,160,220,.4)'; c.stroke();
+        c.lineWidth = 1.25; c.strokeStyle = 'rgba(242,249,255,.96)'; c.stroke();
+      }
+    } else {
+      var gg = c.createLinearGradient(g.x0, g.y0, g.x1 * 0.55, g.y1);
+      gg.addColorStop(0, '#e4f2ff'); gg.addColorStop(.34, '#bfdbf7'); gg.addColorStop(.68, '#9bc0e9'); gg.addColorStop(1, '#7fa8d6');
+      c.fillStyle = gg; c.fillRect(0, 0, w, h);
+      var lg = c.createLinearGradient(0, g.y0, 0, g.y1);
+      lg.addColorStop(0, 'rgba(255,255,255,.6)'); lg.addColorStop(.4, 'rgba(255,255,255,.05)'); lg.addColorStop(1, 'rgba(255,255,255,.14)');
+      c.fillStyle = lg; c.fillRect(0, 0, w, h);
+      c.save(); c.translate(cx, (g.y0 + g.y1) / 2); c.rotate(-0.55);
+      var bh = g.y1 - g.y0 + g.rA * 2;
+      c.fillStyle = 'rgba(255,255,255,.36)'; c.fillRect(-g.rA * 0.62, -bh, g.rA * 0.2, bh * 2);
+      c.fillStyle = 'rgba(255,255,255,.17)'; c.fillRect(-g.rA * 0.24, -bh, g.rA * 0.085, bh * 2);
+      c.fillStyle = 'rgba(255,255,255,.1)'; c.fillRect(g.rA * 0.35, -bh, g.rA * 0.05, bh * 2);
+      c.restore();
+      c.save(); c.globalAlpha = .5;
+      var hlg = c.createRadialGradient(cx - g.rA * 0.3, g.cyA - g.rA * 0.15, 0, cx - g.rA * 0.3, g.cyA - g.rA * 0.15, g.rA * 0.7);
+      hlg.addColorStop(0, 'rgba(255,255,255,.75)'); hlg.addColorStop(1, 'rgba(255,255,255,0)');
+      c.fillStyle = hlg; c.fillRect(0, 0, w, h); c.restore();
+      var ig = c.createRadialGradient(cx, (g.y0 + g.y1) / 2, g.rA * 0.25, cx, (g.y0 + g.y1) / 2, g.rA * 1.18);
+      ig.addColorStop(0, 'rgba(24,32,64,0)'); ig.addColorStop(.62, 'rgba(24,32,64,0)'); ig.addColorStop(1, 'rgba(24,32,64,.36)');
+      c.fillStyle = ig; c.fillRect(0, 0, w, h);
+      c.lineWidth = 1.2; c.strokeStyle = 'rgba(255,255,255,.78)'; glassPath(c, g.x0 + 0.7, g.x1 - 0.7, g.y0 + 0.7, g.y1 - 0.2); c.stroke();
+      if (st === 'crack' && cell.pat) drawGlassCracks(c, g, cell.pat, prog === undefined ? (cell.prog || 0) : prog);
+    }
+    c.restore();
+    /* 라벨 */
+    c.textAlign = 'center'; c.textBaseline = 'middle';
+    if (st === 'broken') {
+      c.font = '800 ' + Math.max(7, Math.round(w * 0.155)) + 'px ' + GMONO;
+      c.fillStyle = 'rgba(227,207,143,.8)';
+      c.fillText(cell.db + ' dB', cx, g.cyA + (g.y1 - g.cyA) * 0.46);
+    } else {
+      var big = Math.max(10, Math.round(w * 0.34));
+      var ly = g.cyA + (g.y1 - g.cyA) * 0.03;
+      c.font = '800 ' + big + 'px ' + GMONO;
+      c.fillStyle = 'rgba(255,255,255,.7)'; c.fillText(String(cell.db), cx, ly + 1.1);
+      c.fillStyle = '#14234f'; c.fillText(String(cell.db), cx, ly);
+      c.font = '800 ' + Math.max(6.5, Math.round(w * 0.145)) + 'px ' + GMONO;
+      c.fillStyle = 'rgba(20,35,79,.86)'; c.fillText('dB', cx, ly + big * 0.60);
+    }
+    c.textAlign = 'left'; c.textBaseline = 'alphabetic';
   }
 
-  /* ---- 02 발성 ---- */
+  /* ---- 유리 파편 물리 (전체 화면 오버레이 캔버스) ---- */
+  function gfxResize() {
+    if (!GFX.cv) return;
+    GFX.dpr = Math.min(2, window.devicePixelRatio || 1);
+    GFX.w = window.innerWidth; GFX.h = window.innerHeight;
+    GFX.cv.width = Math.max(1, Math.round(GFX.w * GFX.dpr)); GFX.cv.height = Math.max(1, Math.round(GFX.h * GFX.dpr));
+    GFX.c.setTransform(GFX.dpr, 0, 0, GFX.dpr, 0, 0);
+  }
+  function gfxStart() { if (GFX.raf) return; GFX.last = performance.now(); GFX.raf = requestAnimationFrame(gfxFrame); }
+  function drawShard(c, s) {
+    c.save(); c.globalAlpha = s.alpha; c.translate(s.x, s.y); c.rotate(s.rot);
+    c.beginPath();
+    for (var i = 0; i < s.pts.length; i++) { if (i === 0) c.moveTo(s.pts[i][0], s.pts[i][1]); else c.lineTo(s.pts[i][0], s.pts[i][1]); }
+    c.closePath();
+    c.fillStyle = s.col; c.fill();
+    c.lineWidth = 0.9; c.strokeStyle = 'rgba(255,255,255,.92)'; c.stroke();
+    c.beginPath(); c.moveTo(s.pts[0][0], s.pts[0][1]); c.lineTo(s.pts[1][0], s.pts[1][1]); c.lineTo(0, 0); c.closePath();
+    c.fillStyle = 'rgba(255,255,255,.34)'; c.fill();
+    c.restore();
+  }
+  function gfxFrame(now) {
+    GFX.raf = 0;
+    if (!GFX.c) return;
+    var dt = (now - GFX.last) / 1000; GFX.last = now;
+    if (!(dt > 0)) dt = 1 / 60; if (dt > 0.05) dt = 0.05;
+    var c = GFX.c, i, floor = GFX.h - 3;
+    c.clearRect(0, 0, GFX.w, GFX.h);
+    for (i = GFX.shards.length - 1; i >= 0; i--) {
+      var s = GFX.shards[i];
+      if (!s.frozen) {
+        s.vy += 1500 * dt; s.vx *= (1 - 0.35 * dt);
+        s.x += s.vx * dt; s.y += s.vy * dt; s.rot += s.vr * dt;
+        if (s.y >= floor - 3 && s.vy > 0) {
+          s.y = floor - 3;
+          if (Math.abs(s.vy) > 90 && s.bounce < 3) { s.vy = -s.vy * 0.36; s.vx *= 0.72; s.vr *= 0.65; s.bounce++; }
+          else { s.frozen = true; s.rest = 0; s.vy = 0; s.vx = 0; }
+        }
+      } else {
+        s.rest += dt; s.alpha = s.rest < 1.9 ? 1 : Math.max(0, 1 - (s.rest - 1.9) / 0.6);
+      }
+      if (s.x < -70 || s.x > GFX.w + 70 || (s.frozen && s.alpha <= 0)) { GFX.shards.splice(i, 1); continue; }
+      drawShard(c, s);
+    }
+    for (i = GFX.flashes.length - 1; i >= 0; i--) {
+      var f = GFX.flashes[i], u = (now - f.t0) / 300;
+      if (u < 0) continue;
+      if (u >= 1) { GFX.flashes.splice(i, 1); continue; }
+      var rw = f.max * (0.35 + u * 0.9), a = (1 - u) * 0.62;
+      c.save(); c.globalCompositeOperation = 'lighter';
+      var fg2 = c.createRadialGradient(f.x, f.y, 0, f.x, f.y, rw);
+      fg2.addColorStop(0, 'rgba(255,255,255,' + (a * 0.9).toFixed(3) + ')'); fg2.addColorStop(0.5, 'rgba(190,225,255,' + (a * 0.45).toFixed(3) + ')'); fg2.addColorStop(1, 'rgba(190,225,255,0)');
+      c.fillStyle = fg2; c.beginPath(); c.arc(f.x, f.y, rw, 0, TAU); c.fill(); c.restore();
+    }
+    if (GFX.shards.length || GFX.flashes.length) GFX.raf = requestAnimationFrame(gfxFrame);
+    else c.clearRect(0, 0, GFX.w, GFX.h);
+  }
+  function spawnGlassShards(idx) {
+    var cell = GW.cells[idx], pat = cell.pat; if (!pat) return;
+    var r = cell.cv.getBoundingClientRect();
+    if (!GFX.w || !GFX.h) gfxResize();
+    var cols = ['rgba(222,240,255,.9)', 'rgba(188,216,246,.88)', 'rgba(236,247,255,.86)', 'rgba(166,198,236,.86)'];
+    var n = pat.cells.length;
+    for (var i = 0; i < n; i++) {
+      var poly = pat.cells[i], m = poly.length, ccx = 0, ccy = 0, area = 0;
+      for (var k = 0; k < m; k++) { var p = poly[k], q = poly[(k + 1) % m]; ccx += p[0]; ccy += p[1]; area += p[0] * q[1] - q[0] * p[1]; }
+      ccx /= m; ccy /= m; area = Math.abs(area) / 2;
+      if (area < 3) continue;
+      var dx = ccx - pat.px, dy = ccy - pat.py, dl = Math.hypot(dx, dy) || 1;
+      var distN = U.clamp(dl / (cell.geo.rA * 1.15), 0, 1);
+      var sp = GREDUCED ? 70 : (640 + (180 - 640) * distN) + grnd(0, 110);
+      var pts = [];
+      for (var k2 = 0; k2 < m; k2++) pts.push([poly[k2][0] - ccx, poly[k2][1] - ccy]);
+      GFX.shards.push({
+        x: r.left + ccx, y: r.top + ccy,
+        vx: dx / dl * sp * grnd(0.8, 1.25) + grnd(-40, 40),
+        vy: dy / dl * sp * 0.55 - grnd(80, 250) - (1 - distN) * 170,
+        rot: GREDUCED ? 0 : grnd(-0.5, 0.5), vr: GREDUCED ? 0 : grnd(-13, 13),
+        pts: pts, col: cols[i % 4], bounce: 0, frozen: false, rest: 0, alpha: 1
+      });
+    }
+    if (!GREDUCED) {
+      for (var gI = 0; gI < 4; gI++) GFX.flashes.push({ x: r.left + pat.px + grnd(-8, 8), y: r.top + pat.py + grnd(-8, 8), t0: performance.now() + gI * 26, max: cell.w * (0.62 + gI * 0.24) });
+    } else {
+      GFX.flashes.push({ x: r.left + pat.px, y: r.top + pat.py, t0: performance.now(), max: cell.w * 1.1 });
+    }
+    if (GFX.shards.length > 300) GFX.shards.splice(0, GFX.shards.length - 300);
+    gfxStart();
+  }
+  function glassShake(power) {
+    if (GREDUCED || !el.glassWall || !el.glassWall.animate) return;
+    try {
+      if (GFX.shake) GFX.shake.cancel();
+      var amp = 4.2 * (power || 1), kf = [], i;
+      for (i = 0; i <= 6; i++) { var f = 1 - i / 6; kf.push({ transform: 'translate(' + grnd(-1, 1) * amp * f + 'px,' + grnd(-1, 1) * amp * f + 'px)' }); }
+      kf.push({ transform: 'translate(0,0)' });
+      GFX.shake = el.glassWall.animate(kf, { duration: 280, easing: 'ease-out' });
+    } catch (e) {}
+  }
+
+  function buildGlassWall() {
+    if (!el.glassRow) return;
+    el.glassRow.innerHTML = '';
+    GW.cells = []; GW.state = [];
+    for (var i = 0; i < GLASS_DB.length; i++) {
+      var d = document.createElement('div');
+      d.className = 'gw-cell'; d.setAttribute('role', 'listitem');
+      d.setAttribute('data-i', String(i)); d.setAttribute('data-state', 'intact');
+      d.setAttribute('aria-label', GLASS_DB[i] + ' dB 유리창');
+      var cv = document.createElement('canvas'); d.appendChild(cv);
+      el.glassRow.appendChild(d);
+      GW.cells.push({ i: i, db: GLASS_DB[i], el: d, cv: cv, c: cv.getContext('2d'), w: 0, h: 0, dpr: 1, geo: null, pat: null, prog: 0 });
+      GW.state.push('intact');
+    }
+    GW.broken = 0; GW.active = -1; GW.maxDb = 0; GW.allBroken = false; GW.phase = 'idle';
+    if (el.glassFx) { GFX.cv = el.glassFx; GFX.c = el.glassFx.getContext('2d'); gfxResize(); }
+    paintGlassHeader();
+    layoutGlassWall();
+  }
+  function layoutGlassWall() {
+    if (!GW.cells.length || !el.glassRow) return;
+    var rowRect = el.glassRow.getBoundingClientRect();
+    if (rowRect.width < 12) return;
+    for (var i = 0; i < GW.cells.length; i++) {
+      var c = GW.cells[i], r = c.el.getBoundingClientRect();
+      var w = Math.round(r.width), h = Math.round(r.height);
+      if (w < 12 || h < 12) continue;
+      if (w !== c.w || h !== c.h) {
+        c.w = w; c.h = h; c.dpr = Math.min(3, window.devicePixelRatio || 1);
+        c.cv.width = Math.round(w * c.dpr); c.cv.height = Math.round(h * c.dpr);
+        c.geo = glassGeom(w, h);
+        if (GW.state[i] === 'broken') c.pat = makeFracture(c.geo);
+        else if (GW.state[i] !== 'crack') c.pat = null;
+      }
+      if (c.geo) drawGlassCell(i, c.prog || 0);
+    }
+  }
+  function paintGlassHeader() {
+    var rem = GLASS_DB.length - GW.broken;
+    if (el.glassCount) {
+      el.glassCount.innerHTML = GW.allBroken ? '🎉 <b>완파!</b>' : '<b>' + rem + '</b>장 남음';
+      el.glassCount.classList.toggle('done', !!GW.allBroken);
+    }
+    if (el.glassNext) {
+      if (GW.allBroken) el.glassNext.innerHTML = '6장 모두 깼어요';
+      else el.glassNext.innerHTML = '다음 <b>' + GLASS_DB[GW.broken] + ' dB</b>' + (GW.broken === GLASS_DB.length - 1 ? ' · 최종' : '');
+    }
+    for (var i = 0; i < GW.cells.length; i++) GW.cells[i].el.setAttribute('data-next', (!GW.allBroken && i === GW.broken) ? 'true' : 'false');
+    if (el.glassWall) el.glassWall.classList.toggle('all-broken', !!GW.allBroken);
+  }
+  function startGlassCrack(idx, now) {
+    var cell = GW.cells[idx]; if (!cell) return;
+    GW.active = idx; GW.activeT0 = now; GW.state[idx] = 'crack';
+    cell.pat = makeFracture(cell.geo); cell.prog = 0;
+    cell.el.setAttribute('data-state', 'crack');
+    GlassSnd.crack();
+    drawGlassCell(idx, 0);
+  }
+  function shatterGlass(idx, now) {
+    var cell = GW.cells[idx]; if (!cell) return;
+    GW.state[idx] = 'broken'; GW.active = -1;
+    cell.el.setAttribute('data-state', 'broken');
+    drawGlassCell(idx);
+    if (cell.pat) spawnGlassShards(idx);
+    GW.broken = idx + 1;
+    if (GW.broken >= GLASS_DB.length) GW.allBroken = true;
+    GW.guardUntil = now + GLASS_GUARD_MS;
+    paintGlassHeader();
+    if (el.glassCount) { el.glassCount.classList.remove('pop'); void el.glassCount.offsetWidth; el.glassCount.classList.add('pop'); }
+    GlassSnd.glassBreak(1);
+    glassShake(1 + (GW.allBroken ? 0.45 : 0));
+    el.voiceMsg.textContent = GW.allBroken ? (GLASS_DB[idx] + ' dB! 유리창 6장 완파!') : (GLASS_DB[idx] + ' dB! 유리창 한 장 깨짐 · ' + (GLASS_DB.length - GW.broken) + '장 남음');
+  }
+  function voiceReset() {
+    if (!GW.cells.length) return;
+    GW.broken = 0; GW.active = -1; GW.maxDb = 0; GW.allBroken = false; GW.guardUntil = 0;
+    GW.phase = 'idle'; GW.elapsed = 0; GW.dispDb = 0; GW.peakDb = 0; GW.voicedMs = 0; GW.lastShown = 0; GW.sim = null;
+    if (GW.raf) { try { cancelAnimationFrame(GW.raf); } catch (e) {} GW.raf = 0; }
+    GFX.shards.length = 0; GFX.flashes.length = 0; if (GFX.c) GFX.c.clearRect(0, 0, GFX.w, GFX.h);
+    for (var i = 0; i < GW.cells.length; i++) {
+      GW.state[i] = 'intact'; GW.cells[i].pat = null; GW.cells[i].prog = 0; GW.cells[i].el.setAttribute('data-state', 'intact');
+    }
+    paintGlassHeader(); layoutGlassWall();
+    if (el.voiceDb) el.voiceDb.textContent = '--';
+    if (el.voiceTier) el.voiceTier.textContent = '측정 대기';
+    if (el.voiceTimer) el.voiceTimer.textContent = String(Math.round(GLASS_LIMIT_MS / 1000));
+    if (el.voiceTimerWrap) el.voiceTimerWrap.classList.remove('hot');
+  }
+  function glassStop() {
+    if (GW.phase === 'playing') {
+      GW.phase = 'idle';
+      if (GW.raf) { try { cancelAnimationFrame(GW.raf); } catch (e) {} GW.raf = 0; }
+    }
+  }
   function beginVoice() {
     if (state.busy) return;
     state.busy = true;
@@ -3901,49 +4941,88 @@ document.addEventListener('DOMContentLoaded', function () {
     el.voiceResult.hidden = true;
     el.voiceNotice.hidden = true;
     el.voiceBtn.hidden = false;
+    el.voiceBtn.textContent = '● 마이크 준비 중…';
     ensureAudioSession().then(function (ok) {
       state.busy = false;
-      if (!ok) {
-        el.voiceBtn.disabled = false; el.voiceBtn.hidden = false; el.voiceBtn.textContent = '● 측정 시작';
+      var sim = (window.__diagSim && window.__diagSim.glass) || null;
+      if (!ok && !sim) {
+        el.voiceBtn.disabled = false; el.voiceBtn.textContent = '● 측정 시작';
         el.voiceNotice.hidden = false; el.voiceNotice.textContent = micErrorText();
         return;
       }
-      if (window.__diagSim && window.__diagSim.voice) {
-        var sim = window.__diagSim.voice;
-        el.voiceBtn.textContent = '측정 중…';
-        setTimeout(function () { finishVoice(sim.voicedSec, sim.heldDb, sim.peakDb || sim.heldDb); }, 350);
-        return;
-      }
-      if (!state.audio.analyser) {
+      if (!sim && !state.audio.analyser) {
         el.voiceBtn.disabled = false; el.voiceBtn.textContent = '● 측정 시작';
         el.voiceNotice.hidden = false;
         el.voiceNotice.textContent = '마이크 소리를 분석할 수 없습니다. 크롬(Chrome)에서 다시 시도해 주세요.';
         return;
       }
-      var now = U.nowMs();
-      M = { kind: 'voice', startedAt: now, lastNow: now, lastSampleAt: -1, disp: 0, has: false, samples: [], peak: 0, voicedMs: 0, held3: 0 };
-      el.voiceBtn.hidden = false;
-      el.voiceBtn.textContent = '측정 중…';
-      el.voiceMsg.textContent = '지금! ‘아~’ 하고 길게 소리 내어 주세요';
-      el.voiceDb.textContent = '--'; el.voiceTier.textContent = '측정 중';
-      el.voiceBar.style.width = '0%';
-      drawGauge(el.voiceGauge, 0, 0.757);
-      requestAnimationFrame(loop);
+      if (!GW.cells.length) buildGlassWall();
+      voiceReset();
+      layoutGlassWall();
+      GlassSnd.unlock();
+      var dur = (sim && sim.dur) ? sim.dur : GLASS_LIMIT_MS;
+      GW.phase = 'playing'; GW.dur = dur; GW.elapsed = 0; GW.dispDb = 0; GW.peakDb = 0; GW.voicedMs = 0; GW.lastTs = 0; GW.sim = sim;
+      el.voiceBtn.disabled = true; el.voiceBtn.textContent = '측정 중…';
+      el.voiceMsg.textContent = '지금! ‘아~’ 소리로 유리창을 깨 보세요';
+      el.voiceTimer.textContent = String(Math.ceil(dur / 1000));
+      el.voiceTimerWrap.classList.remove('hot');
+      GW.raf = requestAnimationFrame(voiceFrame);
     });
   }
+  function voiceFrame(ts) {
+    if (GW.phase !== 'playing') return;
+    if (!GW.lastTs) GW.lastTs = ts;
+    var dt = Math.min(0.05, Math.max(0, (ts - GW.lastTs) / 1000)); GW.lastTs = ts;
+    var now = U.nowMs();
+    GW.elapsed += dt * 1000;
+    var remaining = Math.max(0, GW.dur - GW.elapsed);
+    /* dB 읽기 — 마이크(REF 98 · 상한 160) 또는 검증용 합성값 __diagSim.glass = { db, dur } */
+    var raw = null;
+    if (GW.sim) raw = (typeof GW.sim.db === 'function') ? GW.sim.db(GW.elapsed) : GW.sim.db;
+    else if (audioAlive()) {
+      var A = state.audio; A.analyser.getFloatTimeDomainData(A.timeBuf);
+      var n = A.timeBuf.length, s = 0;
+      for (var i = 0; i < n; i++) s += A.timeBuf[i] * A.timeBuf[i];
+      raw = glassDbFromRms(Math.sqrt(s / n));
+    }
+    if (raw !== null) {
+      if (!GW.dispDb) GW.dispDb = raw;
+      var kk = raw > GW.dispDb ? (1 - Math.exp(-dt * 20)) : (1 - Math.exp(-dt * 5));
+      GW.dispDb += (raw - GW.dispDb) * kk;
+    }
+    var shown = Math.round(GW.dispDb * 10) / 10;
+    GW.lastShown = shown;
+    if (now >= GW.guardUntil && shown > GW.maxDb) GW.maxDb = shown;
+    if (shown >= VOICED_DB) GW.voicedMs += dt * 1000;
+    if (shown > GW.peakDb) GW.peakDb = shown;
+    el.voiceDb.textContent = shown.toFixed(1);
+    el.voiceTier.textContent = tierOfDb(shown).label;
+    el.voiceTimer.textContent = String(Math.ceil(remaining / 1000));
+    el.voiceTimerWrap.classList.toggle('hot', remaining <= 3000);
+    if (GW.active < 0) el.voiceMsg.textContent = GW.allBroken ? '6장 모두 깼어요!' : (shown >= 60 ? '좋아요 — 그대로 더 크게!' : '‘아~’ 소리로 유리창을 향해 크게 내지르세요');
 
-  function finishVoice(voicedSec, heldDb, peakDb) {
-    M = null;
-    el.voiceBtn.disabled = false; el.voiceBtn.textContent = '● 다시 측정';
-    el.voiceBtn.hidden = true;
-    var sc = scoreVoice(voicedSec, heldDb);
+    if (GW.active < 0 && GW.broken < GLASS_DB.length && GW.maxDb >= GLASS_DB[GW.broken]) startGlassCrack(GW.broken, now);
+    if (GW.active >= 0) {
+      var p = U.clamp((now - GW.activeT0) / (GREDUCED ? 130 : GLASS_CRACK_MS), 0, 1);
+      var cell = GW.cells[GW.active];
+      if (p >= 1) shatterGlass(GW.active, now);
+      else if (p - (cell.prog || 0) >= 0.03) { cell.prog = p; drawGlassCell(GW.active, p); }
+    }
+    if (GW.elapsed >= GW.dur) { voiceFinish(); return; }
+    GW.raf = requestAnimationFrame(voiceFrame);
+  }
+  function voiceFinish() {
+    if (GW.phase !== 'playing') return;
+    GW.phase = 'done';
+    if (GW.raf) { try { cancelAnimationFrame(GW.raf); } catch (e) {} GW.raf = 0; }
+    if (GW.active >= 0) { try { shatterGlass(GW.active, U.nowMs()); } catch (e) {} }
+    var d = { broken: GW.broken, peakDb: Math.round(GW.peakDb * 10) / 10, voicedSec: Math.round(GW.voicedMs / 100) / 10 };
+    var sc = scoreGlass(Math.min(d.broken, GLASS_DB.length), d.peakDb, d.voicedSec);
     state.scores.voice = sc.total;
-    state.details.voice = { voicedSec: voicedSec, heldDb: heldDb, peakDb: peakDb || heldDb, sc: sc };
-    el.voiceDb.textContent = heldDb.toFixed(1);
-    el.voiceTier.textContent = tierOfDb(heldDb).label;
-    el.voiceBar.style.width = (U.clamp((heldDb - DB_FLOOR) / (DB_CEIL - DB_FLOOR), 0, 1) * 100).toFixed(1) + '%';
-    drawGauge(el.voiceGauge, U.clamp((heldDb - DB_FLOOR) / (DB_CEIL - DB_FLOOR), 0, 1), 0.757);
-    el.voiceMsg.textContent = heldDb < 55 ? '아직 속삭임 구간이에요 — 배에 공기를 채우고 다시 밀어 올려 보세요.' : '';
+    state.details.voice = { broken: d.broken, peakDb: d.peakDb, voicedSec: d.voicedSec, sc: sc };
+    el.voiceBtn.disabled = false; el.voiceBtn.hidden = true; el.voiceBtn.textContent = '● 다시 측정';
+    el.voiceTimer.textContent = '0'; el.voiceTimerWrap.classList.remove('hot');
+    el.voiceMsg.textContent = d.broken === 0 ? '아직 유리창이 그대로예요 — 배에 공기를 채우고 ‘아~’를 크게 내 보세요.' : (GW.allBroken ? '6장 모두 깼어요!' : '유리창 ' + d.broken + '장을 깼어요!');
     renderVoiceResult();
     el.voiceResult.hidden = false;
     try { StudioAudio.result(rankOfAxis(sc.total)); } catch (e) {}
@@ -3951,9 +5030,9 @@ document.addEventListener('DOMContentLoaded', function () {
   function renderVoiceResult() {
     var d = state.details.voice; if (!d) return;
     el.voiceResult.innerHTML =
-      '<div class="sr-head"><span class="sr-kicker">발성 점수</span><span class="sr-score"><b>' + d.sc.total + '</b><small> / 20</small></span></div>'
-      + '<div class="sr-rows">' + srRow('지속', d.sc.sustain, 12) + srRow('음량', d.sc.loud, 8) + '</div>'
-      + '<p class="sr-note">3초 창 최고 평균 ' + d.heldDb.toFixed(1) + ' dB · 최고 ' + d.peakDb.toFixed(1) + ' dB · 60dB 이상 ' + d.voicedSec.toFixed(1) + '초</p>'
+      '<div class="sr-head"><span class="sr-kicker">발성 점수 · 유리창 깨기</span><span class="sr-score"><b>' + d.sc.total + '</b><small> / 20</small></span></div>'
+      + '<div class="sr-rows">' + srRow('파쇄', d.sc.smash, 10) + srRow('음량', d.sc.loud, 6) + srRow('지속', d.sc.hold, 4) + '</div>'
+      + '<p class="sr-note">유리창 ' + d.broken + ' / 6장 파쇄 · 최고 ' + d.peakDb.toFixed(1) + ' dB · 60 dB 이상 ' + d.voicedSec.toFixed(1) + '초 유지</p>'
       + '<div class="sr-actions"><button class="mini-btn js-redo" data-redo="voice" type="button">다시 측정</button>'
       + '<button class="btn primary big js-next" data-next="3" type="button">다음 단계 → 발음</button></div>';
   }
@@ -4209,6 +5288,7 @@ document.addEventListener('DOMContentLoaded', function () {
     el.aglTalk.hidden = true;
     renderAgilityResult();
     el.aglResult.hidden = false;
+    if (typeof aloLock === 'function') aloLock(true);
     try { StudioAudio.result(rankOfAxis(sc.total)); } catch (e) {}
   }
   function renderAgilityResult() {
@@ -4290,16 +5370,21 @@ document.addEventListener('DOMContentLoaded', function () {
       el.breathBtn.hidden = true;
       el.breathBtn.disabled = false; el.breathBtn.textContent = '● 다시 측정';
       var d = state.details.breath;
-      el.breathSec.textContent = (Math.min(LIMIT_BLOW_MS, d.ms) / 1000).toFixed(1);
-      drawGauge(el.breathGauge, U.clamp(d.avgRatio / 2, 0, 1), 0.4);
-      el.breathBar.style.width = (U.clamp(d.avgRatio / 2, 0, 1) * 100).toFixed(1) + '%';
+      el.bgSafety.textContent = String(Math.round(d.safety)); el.bgRings.textContent = String(d.ringsGot);
+      el.bgTime.textContent = '0'; el.bgProgress.style.width = '100%';
+      el.bgSafetyPill.className = 'bg-pill ' + (d.safety >= 80 ? 'safe' : (d.safety >= 55 ? 'warn' : 'danger'));
+      el.breathBar.style.width = Math.round(U.clamp(d.sweetRatio, 0, 1) * 100) + '%';
+      el.breathMsg.textContent = '도착! 결과는 아래와 같아요.';
+      bgPreview();
     } else {
       el.breathResult.hidden = true;
       el.breathBtn.hidden = false;
       el.breathBtn.disabled = false; el.breathBtn.textContent = '● 측정 시작';
-      el.breathSec.textContent = '0.0'; el.breathBar.style.width = '0%';
+      el.bgSafety.textContent = '100'; el.bgSafetyPill.className = 'bg-pill safe'; el.bgRings.textContent = '0';
+      el.bgTime.textContent = String(BG_COURSE_SEC); el.bgProgress.style.width = '0%';
+      el.breathBar.style.width = '0%';
       el.breathMsg.textContent = '준비되면 아래 ‘측정 시작’을 누르세요';
-      drawGauge(el.breathGauge, 0, 0.4);
+      bgPreview();
     }
     if (!audioAlive() && state.audio.sessionReady && state.audio.analyser === null && state.audio.error) {
       el.breathNotice.hidden = false; el.breathNotice.textContent = micErrorText();
@@ -4308,39 +5393,57 @@ document.addEventListener('DOMContentLoaded', function () {
 
   function enterVoice() {
     el.voiceNotice.hidden = true;
+    if (!GW.cells.length) buildGlassWall();
+    layoutGlassWall();
     if (state.details.voice) {
       renderVoiceResult();
       el.voiceResult.hidden = false;
       el.voiceBtn.hidden = true;
       el.voiceBtn.disabled = false; el.voiceBtn.textContent = '● 다시 측정';
       var d = state.details.voice;
-      el.voiceDb.textContent = d.heldDb.toFixed(1);
-      el.voiceTier.textContent = tierOfDb(d.heldDb).label;
-      el.voiceBar.style.width = (U.clamp((d.heldDb - DB_FLOOR) / (DB_CEIL - DB_FLOOR), 0, 1) * 100).toFixed(1) + '%';
-      drawGauge(el.voiceGauge, U.clamp((d.heldDb - DB_FLOOR) / (DB_CEIL - DB_FLOOR), 0, 1), 0.757);
+      el.voiceDb.textContent = d.peakDb.toFixed(1);
+      el.voiceTier.textContent = tierOfDb(d.peakDb).label;
+      el.voiceTimer.textContent = '0'; el.voiceTimerWrap.classList.remove('hot');
+      el.voiceMsg.textContent = '측정이 끝났어요 — 결과는 아래와 같아요.';
+      paintGlassHeader(); layoutGlassWall();
     } else {
       el.voiceResult.hidden = true;
       el.voiceBtn.hidden = false;
       el.voiceBtn.disabled = false; el.voiceBtn.textContent = '● 측정 시작';
-      el.voiceDb.textContent = '--'; el.voiceTier.textContent = '측정 대기';
-      el.voiceBar.style.width = '0%';
       el.voiceMsg.textContent = '준비되면 아래 ‘측정 시작’을 누르세요';
-      drawGauge(el.voiceGauge, 0, 0.757);
+      voiceReset();
     }
   }
 
   function renderDictionSentence() {
     var parts = DIC_SENTENCE.split(/\s+/);
-    var html = '<div class="dic-kicker"><span>낭독 문장</span><em>표준 발음은 [ ] 안</em></div><p class="dic-line">';
+    /* 2026-12-31 지시: 괄호 힌트·발음 표기 없이 문장만 — 아나운서 실전급 고난도 철자 */
+    var html = '<div class="dic-kicker"><span>낭독 문장</span><em>고난도 · ' + (dicIdx + 1) + ' / ' + DIC_SENTENCES.length + '</em></div><p class="dic-line">';
     for (var i = 0; i < parts.length; i++) {
-      var w = parts[i], bare = stripPunct(w), hint = DIC_HINTS[bare] || '';
-      html += '<span class="dic-word">' + U.esc(w) + (hint ? '<span class="hint-pill">' + U.esc(hint) + '</span>' : '') + '</span>';
+      html += '<span class="dic-word">' + U.esc(parts[i]) + '</span> ';
     }
-    html += '</p>';
+    html += '</p>' + (state.details.diction ? '' : '<button class="mini-btn js-dic-change dic-change" type="button">다른 문장 →</button>');
     el.dicSentence.innerHTML = html;
+  }
+  function changeDictionSentence() {
+    if (state.details.diction || state.busy) return;
+    if (T.diction && T.diction.listening) return;
+    StudioAudio.tap();
+    dicIdx = (dicIdx + 1) % DIC_SENTENCES.length;
+    DIC_SENTENCE = DIC_SENTENCES[dicIdx];
+    state.dictionBuilt = false;
+    renderDictionSentence(); state.dictionBuilt = true;
+    if (T.diction) {
+      T.diction.limit = dictLimitSec();
+      T.diction.timerEl.textContent = String(T.diction.limit);
+      T.diction.seconds = 0;
+    }
+    el.dicTimer.textContent = String(dictLimitSec());
+    el.dicLabel.textContent = state.mode === 'type' ? '읽은 문장을 직접 입력하고 [채점하기]' : '문장을 읽고 [낭독 시작]';
   }
   function enterDiction() {
     if (!state.dictionBuilt) { renderDictionSentence(); state.dictionBuilt = true; }
+    if (T.diction) T.diction.limit = dictLimitSec();
     if (state.details.diction) {
       el.dicCtl.hidden = true; el.dicResult.hidden = false; renderDictionResult();
     } else {
@@ -4351,22 +5454,24 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   function enterAgility() {
-    drawWheel(state.wheelRot);
+    if (!state.aloCards.length) buildAdlibBoard(state.aloCat);
     if (state.details.agility) {
       el.aglTalk.hidden = true; el.aglResult.hidden = false; renderAgilityResult();
       el.agilityWord.textContent = state.word || '—';
-      el.agilitySpinBtn.disabled = true;
+      el.agilitySpinBtn.disabled = true; aloLock(true);
+      markAdlibSelected(state.word);
     } else if (state.word) {
       el.aglResult.hidden = true; el.aglTalk.hidden = false;
       el.agilityWord.textContent = state.word;
-      el.agilitySpinBtn.disabled = true;
+      el.agilitySpinBtn.disabled = false; aloLock(false);
+      markAdlibSelected(state.word);
       setTalkIdle(T.agility);
       el.aglLabel.textContent = '이 단어로 30초 스피치';
     } else {
       el.aglResult.hidden = true; el.aglTalk.hidden = true;
       el.agilityWord.textContent = '—';
-      el.agilitySpinBtn.disabled = false;
-      el.agilitySpinBtn.textContent = '룰렛 돌리기';
+      el.agilitySpinBtn.disabled = false; el.agilitySpinBtn.textContent = '랜덤 뽑기'; aloLock(false);
+      markAdlibSelected('');
     }
   }
 
@@ -4420,6 +5525,7 @@ document.addEventListener('DOMContentLoaded', function () {
     showScreen('screenResult');
     try { StudioAudio.result(U.rankOf(total)); } catch (e) {}
     maybeShowTasteOffer();
+    try { lbOnResult(); } catch (e) {}
   }
 
   /* ---------- 무료 첨삭 지도 맛보기 팝업 — 공개 진단 5단계를 모두 마치면 1회 ----------
@@ -4466,23 +5572,30 @@ document.addEventListener('DOMContentLoaded', function () {
     state.scores = { breath: null, voice: null, diction: null, agility: null, crisis: null };
     state.details = {};
     state.lastResult = null; state.checkupSerial = null; state.checkupIssuedAt = null;
-    state.crisis = null; state.word = ''; state.wheelRot = 0; state.spinning = false;
+    state.crisis = null; state.word = ''; state.spinning = false; state.aloCat = 'all'; state.aloCards = [];
+    LB.myId = '';
     ['breathResult', 'voiceResult', 'dicResult', 'aglResult', 'crisisResult'].forEach(function (id) {
       el[id].hidden = true; el[id].innerHTML = '';
     });
     el.breathNotice.hidden = true; el.voiceNotice.hidden = true;
-    el.breathSec.textContent = '0.0'; el.breathBar.style.width = '0%';
+    el.breathBar.style.width = '0%';
     el.breathMsg.textContent = '준비되면 아래 ‘측정 시작’을 누르세요';
-    el.breathBtn.hidden = false; el.voiceBtn.hidden = false;
-    drawGauge(el.breathGauge, 0, 0.4);
-    el.voiceDb.textContent = '--'; el.voiceTier.textContent = '측정 대기'; el.voiceBar.style.width = '0%';
+    el.breathBtn.hidden = false; el.breathBtn.disabled = false; el.breathBtn.textContent = '● 측정 시작';
+    el.voiceBtn.hidden = false; el.voiceBtn.disabled = false; el.voiceBtn.textContent = '● 측정 시작';
+    el.bgSafety.textContent = '100'; el.bgSafetyPill.className = 'bg-pill safe'; el.bgRings.textContent = '0';
+    el.bgTime.textContent = String(BG_COURSE_SEC); el.bgProgress.style.width = '0%';
+    BGF = null; bgPreview();
+    el.voiceBtn.textContent = '● 측정 시작';
     el.voiceMsg.textContent = '준비되면 아래 ‘측정 시작’을 누르세요';
-    drawGauge(el.voiceGauge, 0, 0.757);
+    voiceReset();
     el.dicCtl.hidden = false; el.crisisCtl.hidden = false;
     el.aglTalk.hidden = true;
-    el.agilityWord.textContent = '—'; el.agilitySpinBtn.disabled = false; el.agilitySpinBtn.textContent = '룰렛 돌리기';
+    el.agilityWord.textContent = '—'; el.agilitySpinBtn.disabled = false; el.agilitySpinBtn.textContent = '랜덤 뽑기';
+    aloLock(false);
+    buildAdlibBoard('all');
+    dicIdx = 0; DIC_SENTENCE = DIC_SENTENCES[dicIdx]; state.dictionBuilt = false; renderDictionSentence(); state.dictionBuilt = true;
+    if (T.diction) { T.diction.limit = dictLimitSec(); T.diction.timerEl.textContent = String(T.diction.limit); }
     setTalkIdle(T.diction); setTalkIdle(T.agility); setTalkIdle(T.crisis);
-    drawWheel(0);
     goStep(1);
   }
 
@@ -5236,7 +6349,7 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   /* ==========================================================================
-     7) 게이지 · 룰렛 캔버스
+     7) 게이지 캔버스
      ========================================================================== */
   function drawGauge(cv, value01, mark01) {
     if (!cv) return;
@@ -5270,70 +6383,371 @@ document.addEventListener('DOMContentLoaded', function () {
     c.shadowBlur = 0;
   }
 
-  function drawWheel(rot) {
-    var cv = el.wheelCv; if (!cv) return;
-    var sz = U.fitCanvas(cv);
-    var c = sz.ctx, w = sz.w, h = sz.h;
-    if (w < 24 || h < 24) return;
-    c.clearRect(0, 0, w, h);
-    var cx = w / 2, cy = h / 2 + 4, R = Math.min(w, h) / 2 - 8;
-    var n = WORDS.length, step = Math.PI * 2 / n;
-    for (var i = 0; i < n; i++) {
-      var a0 = rot + i * step, a1 = a0 + step;
-      c.beginPath(); c.moveTo(cx, cy); c.arc(cx, cy, R, a0, a1); c.closePath();
-      c.fillStyle = (i % 2) ? 'rgba(217,194,122,.26)' : 'rgba(227,207,143,.15)';
-      c.fill();
-      c.lineWidth = 1; c.strokeStyle = 'rgba(255,250,240,.12)'; c.stroke();
-      c.save();
-      c.translate(cx, cy); c.rotate(a0 + step / 2);
-      c.textAlign = 'right'; c.textBaseline = 'middle';
-      c.font = '700 ' + Math.max(9, Math.round(R * 0.125)) + 'px Pretendard, "Noto Sans KR", sans-serif';
-      c.fillStyle = (i === lastWheelIdx) ? '#fdf8ec' : '#f6f2e8';
-      c.fillText(WORDS[i], R - 8, 0);
-      c.restore();
+  /* ==========================================================================
+     7-B) STEP 04 · 애드리브 단어 카드 보드 (06번 도구의 키워드·뽑기 방식)
+           카드를 직접 고르거나 [랜덤 뽑기] → 단어 확정 → 30초 애드리브 발화
+     ========================================================================== */
+  function adlibPool(cat) {
+    if (cat !== 'all' && ADLIB_CATS[cat]) {
+      return ADLIB_CATS[cat].items.map(function (w) { return { text: w, cat: cat, catLabel: ADLIB_CATS[cat].label }; });
     }
-    c.beginPath(); c.arc(cx, cy, R * 0.2, 0, 6.2832);
-    c.fillStyle = '#111830'; c.fill();
-    c.lineWidth = 2; c.strokeStyle = 'rgba(239,226,182,.65)'; c.stroke();
-    /* top pointer */
-    c.beginPath(); c.moveTo(cx - 9, 0); c.lineTo(cx + 9, 0); c.lineTo(cx, 18); c.closePath();
-    c.fillStyle = '#efe2b6'; c.fill();
-  }
-
-  function spinWheel() {
-    if (state.spinning || state.details.agility) return;
-    state.spinning = true;
-    el.agilitySpinBtn.disabled = true;
-    var idx = Math.floor(Math.random() * WORDS.length);
-    if (WORDS.length > 1 && idx === lastWheelIdx) idx = (idx + 1 + Math.floor(Math.random() * (WORDS.length - 1))) % WORDS.length;
-    lastWheelIdx = idx;
-    state.word = WORDS[idx];
-    var n = WORDS.length, step = Math.PI * 2 / n, p = -Math.PI / 2;
-    var target = p - (idx + 0.5) * step;
-    var start = state.wheelRot % (Math.PI * 2);
-    var delta = ((target - start) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2) + Math.PI * 2 * 5;
-    var t0 = U.nowMs(), dur = 1500;
-    function frame() {
-      var t = Math.min(1, (U.nowMs() - t0) / dur);
-      var e = 1 - Math.pow(1 - t, 3);
-      state.wheelRot = start + delta * e;
-      drawWheel(state.wheelRot);
-      if (t < 1) requestAnimationFrame(frame);
-      else onWordPicked();
+    /* 전체 — 네 갈래에서 세 장씩 고르게 섞어 12장 */
+    var out = [];
+    for (var i = 0; i < ADLIB_CAT_KEYS.length; i++) {
+      var k = ADLIB_CAT_KEYS[i], items = ADLIB_CATS[k].items.slice();
+      for (var j = items.length - 1; j > 0; j--) { var r = Math.floor(Math.random() * (j + 1)); var tmp = items[j]; items[j] = items[r]; items[r] = tmp; }
+      for (var m = 0; m < 3; m++) out.push({ text: items[m], cat: k, catLabel: ADLIB_CATS[k].label });
     }
-    requestAnimationFrame(frame);
-    try { StudioAudio.whoosh && StudioAudio.whoosh(); } catch (e) {}
+    for (var s = out.length - 1; s > 0; s--) { var r2 = Math.floor(Math.random() * (s + 1)); var t2 = out[s]; out[s] = out[r2]; out[r2] = t2; }
+    return out;
   }
-  function onWordPicked() {
-    state.spinning = false;
-    el.agilityWord.textContent = state.word;
-    el.agilitySpinBtn.disabled = true;
-    el.aglResult.hidden = true;
-    el.aglTalk.hidden = false;
+  function buildAdlibBoard(cat) {
+    state.aloCat = cat || 'all';
+    state.aloCards = adlibPool(state.aloCat);
+    if (el.aloChips) {
+      var chips = el.aloChips.querySelectorAll('.alo-chip');
+      for (var c = 0; c < chips.length; c++) chips[c].classList.toggle('active', chips[c].getAttribute('data-cat') === state.aloCat);
+    }
+    if (!el.aloGrid) return;
+    var html = '';
+    for (var i = 0; i < state.aloCards.length; i++) {
+      var card = state.aloCards[i];
+      html += '<button class="alo-card" type="button" role="option" data-word="' + U.esc(card.text) + '" data-cat="' + card.cat + '" aria-selected="false">'
+        + U.esc(card.text) + '<small>' + U.esc(card.catLabel) + '</small></button>';
+    }
+    el.aloGrid.innerHTML = html;
+    markAdlibSelected(state.word);
+  }
+  function markAdlibSelected(word) {
+    if (!el.aloGrid) return;
+    var cards = el.aloGrid.querySelectorAll('.alo-card');
+    for (var i = 0; i < cards.length; i++) {
+      var on = !!word && cards[i].getAttribute('data-word') === word;
+      cards[i].classList.toggle('selected', on);
+      cards[i].setAttribute('aria-selected', on ? 'true' : 'false');
+    }
+  }
+  function aloLock(lock) {
+    if (el.aloGrid) el.aloGrid.classList.toggle('locked', !!lock);
+    if (el.aloChips) el.aloChips.classList.toggle('locked', !!lock);
+  }
+  function pickAdlibWord(word, cardEl, quiet) {
+    if (!word) return;
+    if (state.details.agility || state.spinning) return;
+    if (T.agility && T.agility.listening) return;
+    if (!quiet) StudioAudio.tap();
+    state.word = word;
+    el.agilityWord.textContent = word;
+    markAdlibSelected(word);
+    if (cardEl) { cardEl.classList.remove('landed'); void cardEl.offsetWidth; cardEl.classList.add('landed'); }
+    el.aglResult.hidden = true; el.aglTalk.hidden = false;
     setTalkIdle(T.agility);
     el.aglLabel.textContent = '이 단어로 30초 스피치';
     try { StudioAudio.reveal && StudioAudio.reveal(); } catch (e) {}
   }
+  function spinAdlib() {
+    if (state.spinning || state.details.agility) return;
+    if (T.agility && T.agility.listening) return;
+    var cards = el.aloGrid ? el.aloGrid.querySelectorAll('.alo-card') : [];
+    if (!cards.length) return;
+    state.spinning = true; el.agilitySpinBtn.disabled = true;
+    var list = state.aloCards;
+    var finalIdx = Math.floor(Math.random() * list.length);
+    if (list.length > 1 && state.word && list[finalIdx].text === state.word) finalIdx = (finalIdx + 1) % list.length;
+    try { StudioAudio.whoosh && StudioAudio.whoosh(); } catch (e) {}
+    var N = 14, seq = [];
+    for (var i = 0; i < N - 1; i++) seq.push(Math.floor(Math.random() * list.length));
+    seq.push(finalIdx);
+    var dur = 1100, t0 = U.nowMs(), last = -1;
+    function step() {
+      var p = Math.min(1, (U.nowMs() - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+      var idx = Math.max(0, Math.min(N - 1, Math.floor(e * N)));
+      if (idx !== last) {
+        last = idx;
+        for (var k = 0; k < cards.length; k++) cards[k].classList.remove('hit', 'selected');
+        var c = cards[seq[idx] % cards.length]; if (c) c.classList.add('hit');
+        if (idx > 4) { try { StudioAudio.tick(); } catch (e) {} }
+      }
+      if (p < 1) { requestAnimationFrame(step); return; }
+      for (var k2 = 0; k2 < cards.length; k2++) cards[k2].classList.remove('hit');
+      state.spinning = false; el.agilitySpinBtn.disabled = false;
+      var fi = finalIdx % cards.length;
+      pickAdlibWord(list[fi].text, cards[fi], true);
+    }
+    requestAnimationFrame(step);
+  }
+
+  /* ==========================================================================
+     7-C) 전체 1등 현황보드 (리더보드) — 닉네임 · 국적 · 단계별 성적
+     · 기록: Firebase RTDB `diagnoseLeaderboard` (LiveSync 기본 공개 DB · REST)
+       → 실패·오프라인이면 localStorage 'eeun_diagnose_lb_local_v1'에 내 기록만 저장·표시
+     · 시드·가짜 기록 없음 — 비어 있으면 “첫 1등의 주인공이 되어 보세요”
+     ========================================================================== */
+  var LB_COUNTRIES = [
+    { code: 'KR', flag: '🇰🇷', name: '대한민국' },
+    { code: 'US', flag: '🇺🇸', name: '미국' },
+    { code: 'JP', flag: '🇯🇵', name: '일본' },
+    { code: 'CN', flag: '🇨🇳', name: '중국' },
+    { code: 'FR', flag: '🇫🇷', name: '프랑스' },
+    { code: 'GB', flag: '🇬🇧', name: '영국' },
+    { code: 'DE', flag: '🇩🇪', name: '독일' },
+    { code: 'CA', flag: '🇨🇦', name: '캐나다' },
+    { code: 'AU', flag: '🇦🇺', name: '호주' },
+    { code: 'VN', flag: '🇻🇳', name: '베트남' },
+    { code: 'TH', flag: '🇹🇭', name: '태국' },
+    { code: 'OTHER', flag: '🌍', name: '기타' }
+  ];
+  var LB_PROFILE_KEY = 'eeun_diagnose_profile_v1';
+  var LB_LOCAL_KEY = 'eeun_diagnose_lb_local_v1';
+  var LB_PATH = 'diagnoseLeaderboard';
+  var LB_AXIS_NAMES = ['호흡', '발성', '발음', '순발력', '위기관리'];
+  var LB = { mine: [], remote: [], myId: '', online: false, loading: false, fetched: false, lastErr: '' };
+
+  function lbCountryOf(code) {
+    var c = String(code || '').toUpperCase();
+    for (var i = 0; i < LB_COUNTRIES.length; i++) if (LB_COUNTRIES[i].code === c) return LB_COUNTRIES[i];
+    return LB_COUNTRIES[LB_COUNTRIES.length - 1];
+  }
+  function lbFlag(code) { return lbCountryOf(code).flag; }
+  function lbCleanName(v) { return String(v == null ? '' : v).replace(/\s+/g, ' ').trim().slice(0, 12); }
+  function lbReadProfile() {
+    try { var o = JSON.parse(localStorage.getItem(LB_PROFILE_KEY) || '{}'); return { name: lbCleanName(o.name), country: o && o.country ? lbCountryOf(o.country).code : 'KR' }; } catch (e) { return { name: '', country: 'KR' }; }
+  }
+  function lbWriteProfile(p) { try { localStorage.setItem(LB_PROFILE_KEY, JSON.stringify({ name: lbCleanName(p.name), country: lbCountryOf(p.country).code })); } catch (e) {} }
+  function lbNorm(r) {
+    if (!r || typeof r !== 'object') return null;
+    var raw = Array.isArray(r.scores) ? r.scores : [];
+    var sc = [], sum = 0;
+    for (var i = 0; i < 5; i++) { var v = U.clamp(Math.round(Number(raw[i]) || 0), 0, 20); sc.push(v); sum += v; }
+    var total = (typeof r.total === 'number' && isFinite(r.total)) ? U.clamp(Math.round(r.total), 0, 100) : U.clamp(sum, 0, 100);
+    return { id: String(r.id || ''), name: lbCleanName(r.name) || '도전자', country: lbCountryOf(r.country).code, scores: sc, total: total, ts: Number(r.ts) || 0 };
+  }
+  function lbReadLocal() {
+    try {
+      var a = JSON.parse(localStorage.getItem(LB_LOCAL_KEY) || '[]');
+      if (!Array.isArray(a)) return [];
+      var out = [];
+      for (var i = 0; i < a.length; i++) { var n = lbNorm(a[i]); if (n && n.id) out.push(n); }
+      return out;
+    } catch (e) { return []; }
+  }
+  function lbWriteLocal(arr) { try { localStorage.setItem(LB_LOCAL_KEY, JSON.stringify(arr)); } catch (e) {} }
+  function lbUpsertMine(rec) {
+    var found = false;
+    for (var i = 0; i < LB.mine.length; i++) if (LB.mine[i].id === rec.id) { LB.mine[i] = rec; found = true; break; }
+    if (!found) LB.mine.unshift(rec);
+    if (LB.mine.length > 30) LB.mine = LB.mine.slice(0, 30);
+    lbWriteLocal(LB.mine);
+  }
+  function lbMerge() {
+    var map = {}, out = [], i, r;
+    for (i = 0; i < LB.remote.length; i++) { r = LB.remote[i]; if (r && r.id) map[r.id] = r; }
+    for (i = 0; i < LB.mine.length; i++) { r = LB.mine[i]; if (r && r.id) map[r.id] = r; }
+    for (var k in map) if (Object.prototype.hasOwnProperty.call(map, k)) out.push(map[k]);
+    out.sort(function (a, b) { return (b.total - a.total) || (a.ts - b.ts); });
+    return out;
+  }
+  function lbDbUrl() {
+    try {
+      if (window.LiveSync && typeof LiveSync.getFirebaseConfig === 'function') {
+        var c = LiveSync.getFirebaseConfig();
+        if (c && c.databaseURL) return String(c.databaseURL).replace(/\/+$/, '');
+      }
+    } catch (e) {}
+    return '';
+  }
+  function lbFetchRemote() {
+    var db = lbDbUrl(); if (!db || !window.fetch) return Promise.resolve(null);
+    var to = null;
+    var timeout = new Promise(function (res) { to = setTimeout(function () { res(null); }, 5000); });
+    var req = fetch(db + '/' + LB_PATH + '.json', { cache: 'no-store' })
+      .then(function (r) { if (!r || !r.ok) throw new Error('HTTP ' + (r && r.status)); return r.json(); })
+      .catch(function (e) { LB.lastErr = String((e && e.message) || e); return null; });
+    return Promise.race([req, timeout]).then(function (data) { clearTimeout(to); return data; });
+  }
+  function lbParseRemote(data) {
+    var out = [];
+    if (!data || typeof data !== 'object') return out;
+    var keys = Object.keys(data);
+    for (var i = 0; i < keys.length; i++) {
+      var id = keys[i], r = data[id]; if (!r || typeof r !== 'object') continue;
+      var n = lbNorm(r); if (!n) continue;
+      n.id = id; out.push(n);
+    }
+    return out;
+  }
+  function lbPushRemote(rec) {
+    var db = lbDbUrl(); if (!db || !window.fetch) return Promise.resolve(false);
+    var to = null;
+    var timeout = new Promise(function (res) { to = setTimeout(function () { res(false); }, 6000); });
+    var body = JSON.stringify({ name: rec.name, country: rec.country, scores: rec.scores, total: rec.total, ts: rec.ts });
+    var req = fetch(db + '/' + LB_PATH + '/' + encodeURIComponent(rec.id) + '.json', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: body })
+      .then(function (r) { return !!r && r.ok; })
+      .catch(function (e) { LB.lastErr = String((e && e.message) || e); return false; });
+    return Promise.race([req, timeout]).then(function (ok) { clearTimeout(to); return ok; });
+  }
+  function lbFillSelect(sel, val) {
+    if (!sel) return;
+    if (!sel.options.length) {
+      var h = '';
+      for (var i = 0; i < LB_COUNTRIES.length; i++) h += '<option value="' + LB_COUNTRIES[i].code + '">' + LB_COUNTRIES[i].flag + ' ' + LB_COUNTRIES[i].name + '</option>';
+      sel.innerHTML = h;
+    }
+    sel.value = lbCountryOf(val).code;
+  }
+  function lbSyncInputs() {
+    var p = lbReadProfile();
+    lbFillSelect(el.coverCountry, p.country); lbFillSelect(el.lbCountry, p.country);
+    if (el.coverName && document.activeElement !== el.coverName) el.coverName.value = p.name;
+    if (el.lbNameInput && document.activeElement !== el.lbNameInput) el.lbNameInput.value = p.name;
+  }
+  function lbSaveProfileFromCover() {
+    var p = lbReadProfile();
+    var n = el.coverName ? lbCleanName(el.coverName.value) : p.name;
+    var c = el.coverCountry ? el.coverCountry.value : p.country;
+    lbWriteProfile({ name: n, country: c });
+    if (el.lbNameInput) el.lbNameInput.value = n;
+    if (el.lbCountry) el.lbCountry.value = lbCountryOf(c).code;
+  }
+  function lbRenderCover() {
+    if (!el.coverLb) return;
+    var list = lbMerge();
+    if (!list.length) { el.coverLb.innerHTML = '<span class="lb-empty" style="margin:0;padding:0;border:0;background:none">🏆 아직 1등이 없어요 — 첫 1등의 주인공이 되어 보세요</span>'; return; }
+    var top = list[0], band = checkupBandOf(top.total);
+    el.coverLb.innerHTML = '<span>🏆 현재 1등</span><span class="lb-flag">' + lbFlag(top.country) + '</span><b>' + U.esc(top.name) + '</b><b>' + top.total + '점</b><span>· ' + band.g + '등급</span>' + (LB.online ? '' : '<span style="opacity:.65">(이 기기)</span>');
+  }
+  function lbRender() {
+    if (!el.lbChamp) return;
+    var list = lbMerge(), i, j;
+    if (el.lbStatus) {
+      el.lbStatus.textContent = LB.online ? '☁️ 온라인 순위 반영' : (LB.loading ? '순위 불러오는 중…' : '📱 이 기기에 저장');
+      el.lbStatus.classList.toggle('online', !!LB.online);
+    }
+    /* 🇰🇷 한국 최고 vs 🌍 글로벌 최고 */
+    if (el.lbCompare) {
+      var krBest = null, glBest = null;
+      for (i = 0; i < list.length; i++) {
+        if (list[i].country === 'KR') { if (!krBest || list[i].total > krBest.total) krBest = list[i]; }
+        else { if (!glBest || list[i].total > glBest.total) glBest = list[i]; }
+      }
+      var k = krBest ? krBest.total : 0, g = glBest ? glBest.total : 0, sum = k + g;
+      var kw = sum > 0 ? Math.round(k / sum * 100) : 0, gw = sum > 0 ? 100 - kw : 0;
+      el.lbCompare.innerHTML = '<div class="lb-compare-labels">'
+        + '<span class="kr">🇰🇷 한국 최고 ' + (krBest ? '<b>' + krBest.total + '점</b>' : '<span class="wait">도전 대기</span>') + '</span>'
+        + '<span class="gl">🌍 글로벌 최고 ' + (glBest ? '<b>' + glBest.total + '점</b>' : '<span class="wait">도전 대기</span>') + '</span></div>'
+        + '<div class="lb-compare-bar"><i class="seg-kr" style="width:' + kw + '%"></i><i class="seg-gl" style="width:' + gw + '%"></i></div>';
+    }
+    /* 전체 1등 하이라이트 */
+    if (el.lbChamp) {
+      if (!list.length) {
+        el.lbChamp.className = 'lb-empty';
+        el.lbChamp.innerHTML = '아직 기록이 없어요 — <b>첫 1등의 주인공이 되어 보세요!</b>';
+      } else {
+        var top = list[0], b = checkupBandOf(top.total);
+        el.lbChamp.className = 'lb-champ';
+        el.lbChamp.innerHTML = '<span class="champ-rank">👑</span><span class="champ-flag">' + lbFlag(top.country) + '</span>'
+          + '<div class="champ-body"><div class="champ-name">' + U.esc(top.name) + ' <span style="font-size:11px;font-weight:700;color:#c3cbec">' + U.esc(lbCountryOf(top.country).name) + '</span></div>'
+          + '<div class="champ-sub">단계별 ' + top.scores.join(' / ') + '</div></div>'
+          + '<div class="champ-score"><b>' + top.total + '</b><small>/ 100점 · ' + b.g + ' ' + U.esc(b.name) + '</small></div>';
+      }
+    }
+    /* 단계별 1등 5칸 */
+    if (el.lbCats) {
+      var catHtml = '';
+      for (var ci = 0; ci < 5; ci++) {
+        var best = null;
+        for (j = 0; j < list.length; j++) { if (list[j].scores[ci] > 0 && (!best || list[j].scores[ci] > best.scores[ci])) best = list[j]; }
+        catHtml += '<div class="lb-cat" data-axis="' + AXES[ci].key + '"><span class="cat-name">' + LB_AXIS_NAMES[ci] + '</span>'
+          + '<span class="cat-score">' + (best ? best.scores[ci] : '—') + '</span>'
+          + '<span class="cat-who">' + (best ? lbFlag(best.country) + ' <b>' + U.esc(best.name) + '</b>' : '도전 대기') + '</span></div>';
+      }
+      el.lbCats.innerHTML = catHtml;
+    }
+    /* 전체 순위 Top 10 (+ 내 기록이 10위 밖이면 함께) */
+    if (el.lbList) {
+      var rows = '', top10 = list.slice(0, 10), myRank = -1;
+      for (i = 0; i < list.length; i++) if (LB.myId && list[i].id === LB.myId) { myRank = i; break; }
+      var rowHtml = function (rec, rank) {
+        var mine = !!(LB.myId && rec.id === LB.myId);
+        return '<li class="lb-row' + (mine ? ' mine' : '') + '" data-rank="' + rank + '"' + (mine ? ' data-mine="true"' : '') + '>'
+          + '<span class="r-rank">' + rank + '</span><span class="r-flag">' + lbFlag(rec.country) + '</span>'
+          + '<div class="r-body"><div class="r-name">' + U.esc(rec.name) + (mine ? '<em>내 기록</em>' : '') + '</div>'
+          + '<span class="r-sub" aria-label="단계별 점수">' + rec.scores.join(' / ') + '</span></div>'
+          + '<span class="r-total">' + rec.total + '<small>점</small></span></li>';
+      };
+      for (var t = 0; t < top10.length; t++) rows += rowHtml(top10[t], t + 1);
+      if (myRank > 9) rows += rowHtml(list[myRank], myRank + 1);
+      if (!rows) rows = '<li class="lb-empty" style="list-style:none">아직 순위가 비어 있어요 — 진단을 마치면 첫 기록이 올라갑니다.</li>';
+      el.lbList.innerHTML = rows;
+    }
+  }
+  function lbLoad() {
+    LB.mine = lbReadLocal();
+    lbSyncInputs();
+    lbRenderCover(); lbRender();
+    if (LB.loading) return;
+    LB.loading = true; lbRender();
+    lbFetchRemote().then(function (data) {
+      LB.loading = false; LB.fetched = true;
+      if (data !== null) { LB.remote = lbParseRemote(data); LB.online = true; }
+      else { LB.online = false; }
+      lbRenderCover(); lbRender();
+    });
+  }
+  function lbOnResult() {
+    if (!state.lastResult) return;
+    var p = lbReadProfile();
+    var name = p.name || '도전자';
+    var scores = [];
+    for (var i = 0; i < AXES.length; i++) scores.push(U.clamp(Math.round(state.scores[AXES[i].key] || 0), 0, 20));
+    var rec = { id: LB.myId || ('r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6)), name: name, country: p.country, scores: scores, total: state.lastResult.total, ts: Date.now() };
+    for (var k = 0; k < LB.mine.length; k++) if (LB.mine[k].id === rec.id) { rec.ts = LB.mine[k].ts || rec.ts; break; }
+    LB.myId = rec.id;
+    lbUpsertMine(rec);
+    if (el.lbNameInput && !lbCleanName(el.lbNameInput.value)) el.lbNameInput.value = name;
+    lbRender(); lbRenderCover();
+    lbPushRemote(rec).then(function (ok) {
+      if (ok) { LB.online = true; } else if (!LB.online) { LB.online = false; }
+      lbRender();
+      return lbFetchRemote();
+    }).then(function (data) {
+      LB.loading = false; LB.fetched = true;
+      if (data !== null) { LB.remote = lbParseRemote(data); LB.online = true; }
+      lbRender(); lbRenderCover();
+    });
+  }
+  function lbSaveFromResult() {
+    var entered = lbCleanName(el.lbNameInput ? el.lbNameInput.value : '');
+    var n = entered || '도전자';
+    var c = lbCountryOf(el.lbCountry ? el.lbCountry.value : lbReadProfile().country).code;
+    lbWriteProfile({ name: n, country: c });
+    if (el.lbNameInput) el.lbNameInput.value = n;
+    if (el.coverName) el.coverName.value = n;
+    if (el.coverCountry) el.coverCountry.value = c;
+    if (el.lbCountry) el.lbCountry.value = c;
+    if (!state.lastResult) { lbRenderCover(); return; }
+    if (!LB.myId) { lbOnResult(); return; }
+    var rec = null;
+    for (var i = 0; i < LB.mine.length; i++) if (LB.mine[i].id === LB.myId) { rec = LB.mine[i]; break; }
+    if (!rec) { lbOnResult(); return; }
+    rec.name = n; rec.country = c;
+    lbUpsertMine(rec);
+    lbRender(); lbRenderCover();
+    lbPushRemote(rec).then(function (ok) {
+      if (ok) { LB.online = true; } lbRender();
+      return lbFetchRemote();
+    }).then(function (data) {
+      if (data !== null) { LB.remote = lbParseRemote(data); LB.online = true; }
+      lbRender(); lbRenderCover();
+    });
+  }
+
+  /* ==========================================================================
+     7-D) 무료 첨삭 1회 이용권 광고 팝업 (진단 첫 화면 진입 시)
+     ========================================================================== */
+  function openAdPopup() { if (el.adModal) el.adModal.hidden = false; }
+  function closeAdPopup() { if (el.adModal) el.adModal.hidden = true; }
+
 
   /* ==========================================================================
      8) TTS · 이벤트 · 초기화
@@ -5357,6 +6771,7 @@ document.addEventListener('DOMContentLoaded', function () {
   function onStart() {
     if (state.starting) return;
     state.starting = true;
+    try { lbSaveProfileFromCover(); closeAdPopup(); } catch (e) {}
     StudioAudio.tap();
     el.goStartBtn.disabled = true;
     ensureAudioSession().then(function () {
@@ -5369,8 +6784,8 @@ document.addEventListener('DOMContentLoaded', function () {
   function redo(key) {
     if (key === 'breath') { state.details.breath = null; state.scores.breath = null; el.breathResult.hidden = true; beginBreath(); }
     else if (key === 'voice') { state.details.voice = null; state.scores.voice = null; el.voiceResult.hidden = true; beginVoice(); }
-    else if (key === 'diction') { state.details.diction = null; state.scores.diction = null; el.dicResult.hidden = true; el.dicCtl.hidden = false; setTalkIdle(T.diction); el.dicLabel.textContent = state.mode === 'type' ? '읽은 문장을 직접 입력하고 [채점하기]' : '문장을 읽고 [낭독 시작]'; }
-    else if (key === 'agility') { state.details.agility = null; state.scores.agility = null; el.aglResult.hidden = true; el.aglTalk.hidden = false; setTalkIdle(T.agility); el.aglLabel.textContent = '이 단어로 30초 스피치'; }
+    else if (key === 'diction') { state.details.diction = null; state.scores.diction = null; el.dicResult.hidden = true; el.dicCtl.hidden = false; setTalkIdle(T.diction); el.dicLabel.textContent = state.mode === 'type' ? '읽은 문장을 직접 입력하고 [채점하기]' : '문장을 읽고 [낭독 시작]'; renderDictionSentence(); }
+    else if (key === 'agility') { state.details.agility = null; state.scores.agility = null; el.aglResult.hidden = true; el.aglTalk.hidden = !state.word; aloLock(false); el.agilitySpinBtn.disabled = false; setTalkIdle(T.agility); el.aglLabel.textContent = '이 단어로 30초 스피치'; markAdlibSelected(state.word); }
     else if (key === 'crisis') { state.details.crisis = null; state.scores.crisis = null; el.crisisResult.hidden = true; el.crisisCtl.hidden = false; setTalkIdle(T.crisis); el.crisisLabel.textContent = state.mode === 'type' ? '답변을 직접 입력하고 [채점하기]' : '20초 이상 답해 보세요'; }
   }
 
@@ -5381,6 +6796,8 @@ document.addEventListener('DOMContentLoaded', function () {
     if (nx) { StudioAudio.tap(); goStep(parseInt(nx.getAttribute('data-next'), 10)); return; }
     var rd = t.closest('.js-redo');
     if (rd) { StudioAudio.tap(); redo(rd.getAttribute('data-redo')); return; }
+    var dc = t.closest('.js-dic-change');
+    if (dc) { changeDictionSentence(); return; }
     var fin = t.closest('.js-finish');
     if (fin) { StudioAudio.tap(); finishAll(); return; }
   }
@@ -5389,12 +6806,41 @@ document.addEventListener('DOMContentLoaded', function () {
     el.goStartBtn.addEventListener('click', onStart);
     el.prevBtn.addEventListener('click', function () {
       StudioAudio.tap();
+      stopAnalysis(); abortAllTalks(); stopTts();
       if (state.step <= 1) { showScreen('screenCover'); return; }
       goStep(state.step - 1);
     });
     el.breathBtn.addEventListener('click', beginBreath);
     el.voiceBtn.addEventListener('click', beginVoice);
-    el.agilitySpinBtn.addEventListener('click', function () { StudioAudio.tap(); spinWheel(); });
+    el.agilitySpinBtn.addEventListener('click', function () { StudioAudio.tap(); spinAdlib(); });
+    if (el.aloGrid) el.aloGrid.addEventListener('click', function (e) {
+      var card = e.target && e.target.closest ? e.target.closest('.alo-card') : null;
+      if (!card) return;
+      pickAdlibWord(card.getAttribute('data-word'), card);
+    });
+    if (el.aloChips) el.aloChips.addEventListener('click', function (e) {
+      var ch = e.target && e.target.closest ? e.target.closest('.alo-chip') : null;
+      if (!ch) return;
+      if (state.details.agility || (T.agility && T.agility.listening)) return;
+      StudioAudio.tap();
+      state.word = '';
+      el.agilityWord.textContent = '—';
+      el.aglTalk.hidden = true;
+      buildAdlibBoard(ch.getAttribute('data-cat'));
+    });
+    /* 닉네임 · 국적 (첫 화면 ↔ 결과 리더보드 동기화 · localStorage 저장) */
+    if (el.coverName) el.coverName.addEventListener('input', function () { lbSaveProfileFromCover(); });
+    if (el.coverCountry) el.coverCountry.addEventListener('change', function () { lbSaveProfileFromCover(); lbSyncInputs(); });
+    if (el.lbSaveBtn) el.lbSaveBtn.addEventListener('click', function () { StudioAudio.tap(); lbSaveFromResult(); });
+    if (el.lbNameInput) el.lbNameInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); lbSaveFromResult(); } });
+    /* 무료 첨삭 광고 팝업 — 닫기 · 확인 · 시작 · 바깥 클릭 · ESC */
+    if (el.adStart) el.adStart.addEventListener('click', function () { StudioAudio.tap(); closeAdPopup(); });
+    if (el.adConfirm) el.adConfirm.addEventListener('click', function () { StudioAudio.tap(); closeAdPopup(); });
+    if (el.adClose) el.adClose.addEventListener('click', function () { StudioAudio.tap(); closeAdPopup(); });
+    if (el.adModal) el.adModal.addEventListener('click', function (e) { if (e.target === el.adModal) closeAdPopup(); });
+    window.addEventListener('resize', function () {
+      try { if (state.step === 2) layoutGlassWall(); if (state.step === 1 && BGF && (BGF.phase === 'idle' || BGF.phase === 'done')) bgPreview(); } catch (e) {}
+    });
     el.crisisSpeakBtn.addEventListener('click', function () {
       StudioAudio.tap();
       if (!state.crisis) return;
@@ -5426,7 +6872,11 @@ document.addEventListener('DOMContentLoaded', function () {
     if (tLater) tLater.addEventListener('click', function () { StudioAudio.tap(); closeTasteOffer(); });
     if (tClose) tClose.addEventListener('click', function () { StudioAudio.tap(); closeTasteOffer(); });
     if (tModal) tModal.addEventListener('click', function (e) { if (e.target === tModal) closeTasteOffer(); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && tModal && !tModal.hidden) closeTasteOffer(); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      if (el.adModal && !el.adModal.hidden) { closeAdPopup(); return; }
+      if (tModal && !tModal.hidden) closeTasteOffer();
+    });
     window.addEventListener('pagehide', function () {
       stopTts();
       stopAnalysis();
@@ -5457,22 +6907,26 @@ document.addEventListener('DOMContentLoaded', function () {
       placeholder: '‘답변 시작’을 누르고 말씀하시면 여기에 실시간으로 받아 적혀요', onGrade: gradeCrisis
     });
     if (window.Diagnose) window.Diagnose.T = T;
-    drawGauge(el.breathGauge, 0, 0.4);
-    drawGauge(el.voiceGauge, 0, 0.757);
-    drawWheel(0);
+    lbSyncInputs();
+    buildAdlibBoard('all');
+    buildGlassWall();
+    bgPreview();
     bind();
     showScreen('screenCover');
+    lbLoad();
     try { if (ttsAvailable()) window.speechSynthesis.getVoices(); } catch (e) {}
+    setTimeout(openAdPopup, 200);
   }
 
   document.addEventListener('DOMContentLoaded', init);
 
   /* 검증·디버그용 노출 */
   window.Diagnose = {
-    state: state, AXES: AXES, AXIS_RX: AXIS_RX, WORDS: WORDS, CRISES: CRISES, STEPS: STEPS,
-    DIC_SENTENCE: DIC_SENTENCE, DIC_HINTS: DIC_HINTS,
+    state: state, AXES: AXES, AXIS_RX: AXIS_RX, CRISES: CRISES, STEPS: STEPS,
+    DIC_SENTENCES: DIC_SENTENCES, getDIC: function () { return DIC_SENTENCE; }, changeDictionSentence: changeDictionSentence,
+    ADLIB_CATS: ADLIB_CATS, GLASS_DB: GLASS_DB, BG_COURSE_SEC: BG_COURSE_SEC,
     CHECKUP_BANDS: CHECKUP_BANDS, AXIS_TIERS: AXIS_TIERS, AXIS_TIER_RX: AXIS_TIER_RX,
-    scoreBreath: scoreBreath, scoreVoice: scoreVoice, scoreDiction: scoreDiction,
+    scoreBreath: scoreBreath, scoreBreathGame: scoreBreathGame, scoreGlass: scoreGlass, scoreDiction: scoreDiction,
     scoreAgility: scoreAgility, scoreCrisis: scoreCrisis, gradeOf: gradeOf,
     checkupBandOf: checkupBandOf, axisTierOf: axisTierOf, axisRxOf: axisRxOf,
     paceScore100: paceScore100, eojeolCount: eojeolCount, countFillers: countFillers,
@@ -5482,8 +6936,12 @@ document.addEventListener('DOMContentLoaded', function () {
     nextCheckupSerial: nextCheckupSerial, radarSvg: radarSvg,
     renderCheckupPdfPages: renderCheckupPdfPages, checkupPdfFileName: checkupPdfFileName, saveCheckupPdf: saveCheckupPdf,
     buildCheckupPdf: buildCheckupPdf,
-    drawWheel: drawWheel, drawGauge: drawGauge,
-    tasteOfferAvailable: tasteOfferAvailable, openTasteOffer: openTasteOffer, closeTasteOffer: closeTasteOffer, maybeShowTasteOffer: maybeShowTasteOffer
+    drawGauge: drawGauge,
+    tasteOfferAvailable: tasteOfferAvailable, openTasteOffer: openTasteOffer, closeTasteOffer: closeTasteOffer, maybeShowTasteOffer: maybeShowTasteOffer,
+    openAdPopup: openAdPopup, closeAdPopup: closeAdPopup,
+    buildAdlibBoard: buildAdlibBoard, spinAdlib: spinAdlib, pickAdlibWord: pickAdlibWord,
+    bgState: function () { return BGF; }, gwState: function () { return GW; },
+    LB: LB, lbLoad: lbLoad, lbRender: lbRender, lbSaveFromResult: lbSaveFromResult, lbOnResult: lbOnResult
   };
 })();
 
