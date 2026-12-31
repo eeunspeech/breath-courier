@@ -184,6 +184,8 @@ async function callGemini(env, messages, maxTokens) {
 }
 function mapAiError(e) {
   const s = String((e && e.message) || e || "");
+  /* Workers AI 무료 하루 한도 소진(4006: daily free allocation of 10,000 neurons) — 한국 시간 매일 09:00 에 초기화된다 */
+  if (/4006|neurons?\b|allocation|daily free/i.test(s)) return new ApiError(429, "오늘 무료 AI 한도를 넘었습니다. 무료 한도는 매일 오전 9시(한국 시간)에 다시 채워집니다.");
   if (/429|rate|limit|quota|exceed/i.test(s)) return new ApiError(429, "오늘 무료 AI 한도를 넘었습니다. 잠시 후 다시 시도해 주세요.");
   return new ApiError(502, "AI 서버가 응답하지 않았습니다. 잠시 후 다시 시도해 주세요.");
 }
