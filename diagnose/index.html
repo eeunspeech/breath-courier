@@ -1314,17 +1314,12 @@ body::after{
 .ad-kicker{position:relative; margin-top:12px; font-size:12px; font-weight:800; letter-spacing:.04em; color:#e3cf8f;}
 .ad-card h2{margin:6px 0 8px; font-family:'Noto Serif KR',serif; font-size:clamp(24px,7vw,30px); font-weight:900; letter-spacing:-.02em; line-height:1.24; color:#fffaf0; word-break:keep-all;}
 .ad-desc{position:relative; margin:0 auto; max-width:334px; font-size:16.5px; line-height:1.62; font-weight:700; color:#f6ecd0; word-break:keep-all; letter-spacing:-.01em;}
-/* 아나운서 프로필 행 + 무대 투샷 (작게 · 남색·금색 톤 유지) */
+/* 아나운서 프로필 행 (작게 · 남색·금색 톤 유지) */
 .ad-team{position:relative; display:flex; justify-content:center; align-items:flex-start; gap:20px; margin-top:13px;}
 .ad-person{display:flex; flex-direction:column; align-items:center; gap:5px; margin:0; min-width:0;}
 .ad-person img{display:block; width:54px; height:54px; border-radius:50%; object-fit:cover; object-position:center 30%; background:#232d55;
   border:2px solid rgba(227,207,143,.74); box-shadow:0 0 0 3px rgba(227,207,143,.10), 0 8px 16px -8px rgba(0,0,0,.85);}
 .ad-person figcaption{font-size:12px; font-weight:800; line-height:1.2; letter-spacing:-.01em; color:#e3cf8f; white-space:nowrap;}
-.ad-stage{position:relative; margin:11px auto 0; width:100%; max-width:284px;}
-.ad-stage img{display:block; width:100%; height:78px; object-fit:cover; object-position:center 36%; border-radius:14px;
-  background:linear-gradient(120deg,#2a355f,#151d3d 55%,#232d55); border:1px solid rgba(227,207,143,.46);
-  box-shadow:0 12px 24px -14px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,250,240,.08);}
-.ad-stage figcaption{margin-top:5px; font-size:10.5px; font-weight:700; line-height:1.3; letter-spacing:.01em; color:rgba(227,207,143,.8); white-space:nowrap;}
 .ad-benefit{position:relative; display:flex; justify-content:center; gap:6px; flex-wrap:wrap; margin-top:12px;}
 .ad-benefit span{padding:4px 9px; border-radius:999px; font-size:11.5px; font-weight:800; color:#efe2b6; border:1px solid rgba(227,207,143,.4); background:rgba(227,207,143,.1);}
 .ad-actions{position:relative; display:flex; flex-direction:column; gap:8px; margin-top:18px;}
@@ -2032,12 +2027,8 @@ body::after{
       </figure>
     </div>
     <div class="ad-benefit"><span>5단계 100점 진단</span><span>200자 1회 첨삭</span><span>완료 후 자동 제공</span></div>
-    <figure class="ad-stage">
-      <img src="img/announcer-stage.jpg" alt="2019 KCAB 무대에서 김진숙·박진우 아나운서" width="720" height="358" loading="eager" decoding="async">
-      <figcaption>2019 KCAB 무대 · 김진숙 · 박진우 아나운서</figcaption>
-    </figure>
     <div class="ad-actions">
-      <button class="btn primary" id="adStart" type="button">닫고 진단 시작</button>
+      <button class="btn primary" id="adStart" type="button">진단 시작</button>
       <button class="btn ghost" id="adConfirm" type="button">확인</button>
     </div>
   </div>
