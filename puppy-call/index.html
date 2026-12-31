@@ -4,13 +4,16 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
 <meta name="theme-color" content="#fdf8ec" />
-<title>아기 부르기 360° · 아장아장 아기 부르기 | STUDIO EDITION · eeunspeechLab</title>
+<title>유리창 깨기 · 데시벨 유리창 6장 한 장씩 깨기 | STUDIO EDITION · eeunspeechLab</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <style>
 /* ==========================================================================
-   eeunspeechLab · STUDIO EDITION — 👶 아기 부르기 360°
-   360° 원형 놀이방 · 가장 크게 부르는 쪽으로 아장아장 기어오는 아기
+   eeunspeechLab · STUDIO EDITION — 🪟 유리창 깨기 (16)
+   데시벨 유리창 6장(70·80·90·100·120·150 dB) · 360° 원형 놀이방
+   - 화면의 dB가 임계값(70·80·90·100·120·150)을 넘을 때마다 유리창이 한 장씩:
+     떨림 → 부챗살 균열 → 파쇄(파편 회전·비산·낙하·바닥 튕김·잔해) + 유리 파열음
+   - 360° 원형 놀이방: 가장 크게 부르는 쪽으로 아장아장 기어오는 아기
    - 원형 가장자리에 균등 배치된 참가자 · 실시간 dB 링 게이지
    - 참가자 폰: '나'가 6시 방향 고정 · 아기가 내 쪽(아래)으로 다가오면 커지고,
      다른 사람 쪽으로 가면 돌아서서 멀어짐(0.72 → 1.38 원근 스케일)
@@ -202,6 +205,50 @@ body[data-phase="winner"] .mw-led{background:#e3cf8f; box-shadow:0 0 10px #e3cf8
   color:#9c8645; background:rgba(227,207,143,.16); border:1px solid rgba(227,207,143,.5);
 }
 
+/* ---------- 데시벨 유리창 6장 (70·80·90·100·120·150 dB) ---------- */
+.glass-wall{
+  position:relative; z-index:3; border-radius:16px; padding:5px 9px 7px;
+  background:linear-gradient(180deg,#182040 0%, #151d3d 55%, #111a39 100%);
+  border:1px solid rgba(255,250,240,.14);
+  box-shadow:0 14px 26px -18px rgba(24,32,64,.65), inset 0 1px 0 rgba(255,250,240,.12), inset 0 0 30px -14px rgba(169,179,221,.55);
+  color:#fffaf0; overflow:hidden; transition:box-shadow .4s ease, border-color .4s ease;
+}
+.glass-wall.all-broken{
+  border-color:rgba(227,207,143,.7);
+  box-shadow:0 14px 26px -18px rgba(24,32,64,.65), inset 0 1px 0 rgba(255,250,240,.12), 0 0 0 1px rgba(227,207,143,.35), 0 0 26px -6px rgba(227,207,143,.55);
+}
+.glass-wall::before{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:repeating-linear-gradient(90deg, rgba(255,250,240,.03) 0 1px, transparent 1px 9px);
+}
+.gw-head{position:relative; z-index:2; display:flex; align-items:center; gap:6px; height:15px; margin-bottom:4px; white-space:nowrap;}
+.gw-title{display:inline-flex; align-items:center; gap:4px; font-size:10.5px; font-weight:800; color:#e3cf8f; letter-spacing:-.2px;}
+.gw-title svg{width:12px; height:12px; flex:0 0 auto;}
+.gw-next{margin-left:auto; font-size:9.5px; font-weight:700; color:#a9b3dd; letter-spacing:-.1px;}
+.gw-next b{font-family:var(--mono); font-size:10.5px; font-weight:800; color:#fffaf0;}
+.gw-count{flex:0 0 auto; display:inline-flex; align-items:center; gap:3px; height:17px; padding:0 7px; border-radius:999px;
+  background:rgba(227,207,143,.16); border:1px solid rgba(227,207,143,.5); color:#efe2b6; font-size:9.5px; font-weight:800; letter-spacing:-.2px;}
+.gw-count b{font-family:var(--mono); font-size:11px; color:#fffaf0;}
+.gw-count.pop{animation:gwPop .5s var(--ease);}
+@keyframes gwPop{0%{transform:scale(.78);} 55%{transform:scale(1.16);} 100%{transform:scale(1);}}
+.gw-count.done{background:rgba(227,207,143,.92); border-color:#efe2b6; color:#231a00;}
+.gw-count.done b{color:#231a00;}
+.gw-row{position:relative; z-index:2; display:grid; grid-template-columns:repeat(6, minmax(0,1fr)); gap:5px;}
+.gw-cell{position:relative; height:56px; min-width:0;}
+.gw-cell canvas{position:absolute; inset:0; width:100%; height:100%; display:block;}
+.gw-cell[data-next="true"]::after{
+  content:""; position:absolute; inset:-2px; border-radius:10px 10px 6px 6px; pointer-events:none;
+  box-shadow:0 0 0 1.5px rgba(227,207,143,.85), 0 0 13px 1px rgba(227,207,143,.42);
+  animation:gwNext 1.5s ease-in-out infinite;
+}
+@keyframes gwNext{0%,100%{opacity:.42;} 50%{opacity:1;}}
+.gw-cell[data-state="crack"] canvas{animation:gwTremble .085s linear infinite;}
+@keyframes gwTremble{0%{transform:translate(0,0) rotate(0);} 25%{transform:translate(-.8px,.5px) rotate(-.5deg);} 50%{transform:translate(.9px,-.5px) rotate(.5deg);} 75%{transform:translate(-.5px,-.6px) rotate(-.3deg);} 100%{transform:translate(.6px,.4px) rotate(.3deg);}}
+.glass-fx{position:fixed; inset:0; width:100%; height:100%; z-index:15; pointer-events:none; display:block;}
+@media (prefers-reduced-motion: reduce){
+  .gw-cell[data-state="crack"] canvas, .gw-cell[data-next="true"]::after{animation:none;}
+}
+
 /* ---------- 360° 원형 아기 놀이방 ---------- */
 .arena-zone{
   position:relative; flex:1 1 auto; min-height:250px; border-radius:22px; overflow:hidden;
@@ -354,10 +401,11 @@ body[data-phase="winner"] .mw-led{background:#e3cf8f; box-shadow:0 0 10px #e3cf8
   .wrap{
     display:grid; max-width:1320px; flex: 0 0 auto; min-height:0;
     grid-template-columns: 360px minmax(0, 1fr);
-    grid-template-rows: auto auto auto auto 1fr;
+    grid-template-rows: auto auto auto auto auto 1fr;
     grid-template-areas:
       "head arena"
       "meter arena"
+      "glass arena"
       "notice arena"
       "players arena"
       "tail arena";
@@ -370,6 +418,7 @@ body[data-phase="winner"] .mw-led{background:#e3cf8f; box-shadow:0 0 10px #e3cf8
   .name-row{justify-content:flex-start; margin-top:6px;}
   .baby-name{flex:0 1 150px; height:34px; font-size:16px;}
   .meter-window{grid-area:meter;}
+  .glass-wall{grid-area:glass;}
   .mw-num{font-size:46px;}
   .notice{grid-area:notice;}
   .arena-zone{grid-area:arena; align-self: stretch; height: calc(100dvh - 124px); min-height:440px; max-height:860px;}
@@ -391,7 +440,7 @@ body[data-phase="winner"] .mw-led{background:#e3cf8f; box-shadow:0 0 10px #e3cf8
 <link rel="stylesheet" href="../shared/theme-scriptedit.css">
 <style id="theme-scriptedit-page">
 :root{--glass:rgba(21,29,61,.84) !important; --glass-2:rgba(17,24,48,.9) !important; --bd:#2c3763 !important; --bd-hi:rgba(217,194,122,.3) !important;}
-/* 16 아기 부르기 360° — 남색·금색 통일(2026-12-31): 종이 놀이방·종이 카드는 유지, 페이지 크롬은 남색·금색 */
+/* 16 유리창 깨기 — 남색·금색 통일(2026-12-31): 종이 놀이방·종이 카드는 유지, 페이지 크롬은 남색·금색 */
 .head h1{color:#fffaf0 !important;}
 .head h1 em{color:#e3cf8f !important;}
 .eyebrow{color:#d9c27a !important;}
@@ -419,7 +468,7 @@ body[data-phase="winner"] .mw-led{background:#e3cf8f; box-shadow:0 0 10px #e3cf8
   <a class="hub-link" href="../hub/" aria-label="스피치 도구 허브로 돌아가기">← 허브</a>
   <span class="brand-pill">
     <span class="brand-dot" aria-hidden="true"></span>
-    <span class="brand-name">BABY CALL · 아기 부르기 360°</span>
+    <span class="brand-name">dB GLASS · 유리창 깨기</span>
     <span class="studio-tag">STUDIO</span>
   </span>
   <button class="sound-btn" id="soundBtn" type="button" aria-label="효과음 켜기/끄기" aria-pressed="true"></button>
@@ -427,8 +476,8 @@ body[data-phase="winner"] .mw-led{background:#e3cf8f; box-shadow:0 0 10px #e3cf8
 
 <main class="wrap">
   <div class="head">
-    <div class="eyebrow">Baby Call · 360°</div>
-    <h1>아기 부르기 <em>360°</em></h1>
+    <div class="eyebrow">dB Glass · 360°</div>
+    <h1>유리창 <em>깨기</em></h1>
     <div class="name-row">
       <label class="name-lab" for="babyName">아기 이름</label>
       <input id="babyName" class="baby-name" type="text" maxlength="10" autocomplete="off" spellcheck="false" aria-label="아기 이름 (직접 입력해서 바꿀 수 있어요)" />
@@ -456,6 +505,15 @@ body[data-phase="winner"] .mw-led{background:#e3cf8f; box-shadow:0 0 10px #e3cf8
     </div>
   </section>
 
+  <section class="glass-wall" id="glassWall" aria-label="데시벨 유리창 6장 — 70, 80, 90, 100, 120, 150 dB를 넘을 때마다 한 장씩 깨져요">
+    <div class="gw-head">
+      <span class="gw-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V11a7 7 0 0 1 14 0v10z" fill="currentColor" fill-opacity=".18"/><path d="M12 21V4M5 13h14"/></svg>유리창 6장</span>
+      <span class="gw-next" id="glassNext">다음 <b>70 dB</b></span>
+      <span class="gw-count" id="glassCount"><b>6</b>장 남음</span>
+    </div>
+    <div class="gw-row" id="glassRow" role="list"></div>
+  </section>
+
   <div class="notice" id="micNotice" hidden></div>
 
   <section class="arena-zone" id="arenaZone" aria-label="360도 원형 아기 놀이방">
@@ -478,7 +536,7 @@ body[data-phase="winner"] .mw-led{background:#e3cf8f; box-shadow:0 0 10px #e3cf8
 
   <section class="players" aria-label="참가자 실시간 데시벨">
     <div class="pl-head">
-      <span class="pl-title" id="plTitle">“우리아기”야~ 크게 불러 보세요!<small>현재 / 최고</small></span>
+      <span class="pl-title" id="plTitle">“우리아기”야~ 크게 불러 유리창을 깨 보세요!<small>현재 / 최고</small></span>
       <span class="pl-seg" id="countSeg" role="group" aria-label="로컬 참가자 수">
         <button type="button" data-n="2">2명</button>
         <button type="button" data-n="4" class="on">4명</button>
@@ -502,7 +560,7 @@ body[data-phase="winner"] .mw-led{background:#e3cf8f; box-shadow:0 0 10px #e3cf8
 <div class="modal" id="roomModal" hidden>
   <div class="modal-card" role="dialog" aria-modal="true" aria-label="방 코드와 참가자 QR">
     <button class="modal-x" id="roomModalX" type="button" aria-label="닫기">✕</button>
-    <div class="rm-eyebrow">ROOM CODE · 아기 부르기 360°</div>
+    <div class="rm-eyebrow">ROOM CODE · 유리창 깨기</div>
     <div class="rm-code" id="rmCode">----</div>
     <div class="rm-sub">참가자 폰으로 이 방에 입장하면 원형 가장자리에 자리가 생겨요</div>
     <div class="rm-qr" id="rmQr"></div>
@@ -511,17 +569,19 @@ body[data-phase="winner"] .mw-led{background:#e3cf8f; box-shadow:0 0 10px #e3cf8
       <button class="rm-copy" id="rmCopy" type="button">🔗 입장 링크 복사</button>
       <span class="rm-count" id="rmCount">입장 0명</span>
     </div>
-    <div class="rm-tip">QR을 찍거나 링크로 입장 → <b>▶ 부르기 시작</b> → 아기 이름을 크게 불러 주세요.<br>호스트 화면에서 <b>3·2·1 발표</b>로 당첨자를 뽑아요.</div>
+    <div class="rm-tip">QR을 찍거나 링크로 입장 → <b>▶ 부르기 시작</b> → 아기 이름을 크게 부르면, 화면의 dB가 <b>70·80·90·100·120·150</b>을 넘을 때마다 유리창이 한 장씩 깨져요.<br>호스트 화면에서 <b>3·2·1 발표</b>로 당첨자를 뽑아요.</div>
   </div>
 </div>
+
+<canvas class="glass-fx" id="glassFx" aria-hidden="true"></canvas>
 
 <script src="../shared/mic-select.js?v=1.2" data-mic-mode="analysis" data-mic-theme="kd"></script>
 <script src="../shared/qr-generator.js"></script>
 <script>
 /* ==========================================================================
-   eeunspeechLab · STUDIO EDITION — 👶 아기 부르기 360° runtime
+   eeunspeechLab · STUDIO EDITION — 🪟 유리창 깨기 runtime
    1) Util        — 수치·이징·색상 헬퍼
-   2) Snd         — Web Audio (옹알이·까르르·기어가기·카운트 비프·팡파르)
+   2) Snd         — Web Audio (옹알이·까르르·기어가기·카운트 비프·팡파르·유리 파열음)
    3) Mic         — getUserMedia 1회 원칙(시작 버튼 클릭 때만) + Analyser
    4) 상태        — 참가자(로컬 2~8 / Firebase 방) · 라운드 · 리더
    5) Room        — Firebase Realtime Database REST + SSE (자체 포함)
@@ -598,6 +658,7 @@ body[data-phase="winner"] .mw-led{background:#e3cf8f; box-shadow:0 0 10px #e3cf8
   /* ---------------------------------------------------------------- 2) Snd */
   var Snd = (function () {
     var ac = null, master = null, enabled = true;
+    var limiter = null, loud = null, wet = null;   /* 유리 파열음 전용: 큰 게인(1.0) → 리미터 · 잔향 */
     var events = [];
     try { var ls = localStorage.getItem('eeun_baby_sound'); if (ls === '0') enabled = false; } catch (e) {}
     function ctx() {
@@ -605,7 +666,28 @@ body[data-phase="winner"] .mw-led{background:#e3cf8f; box-shadow:0 0 10px #e3cf8
       var AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return null;
       try {
-        ac = new AC(); master = ac.createGain(); master.gain.value = 0.85; master.connect(ac.destination);
+        ac = new AC();
+        master = ac.createGain(); master.gain.value = 0.85;
+        limiter = ac.createDynamicsCompressor();
+        try {
+          limiter.threshold.value = -1.5; limiter.knee.value = 0; limiter.ratio.value = 20;
+          limiter.attack.value = 0.002; limiter.release.value = 0.18;
+        } catch (e2) {}
+        master.connect(limiter); limiter.connect(ac.destination);
+        /* 유리 깨지는 소리 전용 버스 — 다른 효과음(0.1 안팎)보다 훨씬 크게(게인 1.0 → 리미터로 찌그러짐 방지) */
+        loud = ac.createGain(); loud.gain.value = 1.0; loud.connect(limiter);
+        /* 짧은 유리 잔향 — 합성 임펄스 응답 */
+        try {
+          var sr = ac.sampleRate, len = Math.max(1, Math.floor(sr * 0.6)), ir = ac.createBuffer(2, len, sr);
+          for (var ch = 0; ch < 2; ch++) {
+            var d = ir.getChannelData(ch);
+            for (var i = 0; i < len; i++) { var tt = i / len; d[i] = (Math.random() * 2 - 1) * Math.pow(1 - tt, 3.4) * (i < 120 ? i / 120 : 1); }
+          }
+          var conv = ac.createConvolver(); conv.buffer = ir;
+          var wetG = ac.createGain(); wetG.gain.value = 0.5;
+          conv.connect(wetG); wetG.connect(limiter);
+          wet = conv;
+        } catch (e3) { wet = null; }
       } catch (e) { ac = null; }
       return ac;
     }
@@ -625,7 +707,7 @@ body[data-phase="winner"] .mw-led{background:#e3cf8f; box-shadow:0 0 10px #e3cf8
         g.gain.setValueAtTime(0.0001, t0);
         g.gain.exponentialRampToValueAtTime(Math.max(0.0002, o.vol || 0.15), t0 + 0.012);
         g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
-        osc.connect(g); g.connect(master); osc.start(t0); osc.stop(t0 + dur + 0.05);
+        osc.connect(g); g.connect(o.out || master); osc.start(t0); osc.stop(t0 + dur + 0.05);
       } catch (e) {}
     }
     function noise(o) {
@@ -641,7 +723,7 @@ body[data-phase="winner"] .mw-led{background:#e3cf8f; box-shadow:0 0 10px #e3cf8
         if (o.f2) flt.frequency.exponentialRampToValueAtTime(o.f2, t0 + dur);
         flt.Q.value = o.q || 0.8;
         var g = c.createGain(); g.gain.value = o.vol || 0.1;
-        src.connect(flt); flt.connect(g); g.connect(master); src.start(t0);
+        src.connect(flt); flt.connect(g); g.connect(o.out || master); src.start(t0);
       } catch (e) {}
     }
     return {
@@ -675,7 +757,44 @@ body[data-phase="winner"] .mw-led{background:#e3cf8f; box-shadow:0 0 10px #e3cf8
         tone({ f: 1568, dur: 0.75, vol: 0.11, type: 'triangle', at: 0.6 });
         noise({ dur: 0.55, f: 6200, vol: 0.03, type: 'highpass', at: 0.6 });
       },
-      heart: function () { log('heart'); tone({ f: 1174, f2: 1568, dur: 0.12, vol: 0.05, type: 'sine' }); }
+      heart: function () { log('heart'); tone({ f: 1174, f2: 1568, dur: 0.12, vol: 0.05, type: 'sine' }); },
+      /* 유리 떨림 — 균열 시작을 알리는 짧은 긴장음 */
+      crack: function () {
+        log('crack');
+        if (!enabled) return; var c = ctx(); if (!c || c.state === 'closed') return;
+        try {
+          noise({ dur: 0.04, f: 3800, f2: 5200, vol: 0.14, type: 'bandpass', q: 1.4 });
+          tone({ f: 2300, f2: 3400, dur: 0.05, vol: 0.1, type: 'triangle' });
+        } catch (e) {}
+      },
+      /* 유리 파열음 — 다른 효과음보다 훨씬 크게(전용 버스 1.0 + 리미터), 연달아 깨지면 겹쳐 터진다 */
+      glassBreak: function (power) {
+        log('glass');
+        if (!enabled) return; var c = ctx(); if (!c || c.state === 'closed') return;
+        try { if (c.state === 'suspended') c.resume(); } catch (e) {}
+        var pw = power || 1, i, n;
+        try {
+          /* 1) 파열 스냅 — 날카로운 초고역 파열음 */
+          noise({ dur: 0.05, f: 3600, f2: 9500, vol: 0.95 * pw, type: 'highpass', q: 0.7, out: loud });
+          noise({ dur: 0.10, f: 5200, vol: 0.75 * pw, type: 'bandpass', q: 0.9, at: 0.012, out: loud });
+          /* 2) 묵직한 '쿵' — 유리판이 깨질 때의 바디 */
+          tone({ f: 155, f2: 52, dur: 0.17, vol: 0.55 * pw, type: 'triangle', out: loud });
+          /* 3) 유리 조각 틴클 — 고음 사인파가 랜덤하게 쏟아짐 */
+          n = 18 + Math.floor(rnd(0, 8));
+          for (i = 0; i < n; i++) {
+            var f = rnd(2300, 8400), at = rnd(0.015, 0.46), v = rnd(0.2, 0.55) * pw * (at < 0.2 ? 1 : 0.7);
+            tone({ f: f, f2: f * rnd(0.8, 0.98), dur: rnd(0.04, 0.17), vol: v, type: (i % 3) ? 'sine' : 'triangle', at: at, out: loud });
+          }
+          /* 4) 조각이 흩어지는 '쏴악' 노이즈 테일 */
+          noise({ dur: 0.36, f: 2300, f2: 5600, vol: 0.32 * pw, type: 'bandpass', q: 0.5, at: 0.03, out: loud });
+          /* 5) 유리 잔향 */
+          if (wet) {
+            noise({ dur: 0.06, f: 4200, vol: 0.55 * pw, type: 'highpass', out: wet });
+            for (i = 0; i < 7; i++) tone({ f: rnd(2600, 7400), dur: rnd(0.05, 0.13), vol: rnd(0.14, 0.34) * pw, type: 'sine', at: rnd(0.02, 0.38), out: wet });
+            tone({ f: 140, f2: 60, dur: 0.18, vol: 0.4 * pw, type: 'triangle', out: wet });
+          }
+        } catch (e) {}
+      }
     };
   })();
 
@@ -734,7 +853,9 @@ body[data-phase="winner"] .mw-led{background:#e3cf8f; box-shadow:0 0 10px #e3cf8
       } catch (e) { return null; }
       var rms = Math.sqrt(sum / analyser.fftSize);
       var db = 20 * Math.log10(Math.max(rms, 1e-5)) + 98;
-      return clamp(db, 20, 108);
+      /* 상한 160 dB — 실제 마이크는 풀스케일(±1)에서 95 dB 안팎이 최대라 100·120·150 dB는 '전설의 난도'.
+         마이크 게인(최대 200%)·합성 입력처럼 ±1을 넘는 과구동 입력은 그대로 계산된다. */
+      return clamp(db, 20, 160);
     }
     function release() {
       try { if (stream) stream.getTracks().forEach(function (t) { try { t.stop(); } catch (e) {} }); } catch (e) {}
@@ -819,7 +940,9 @@ body[data-phase="winner"] .mw-led{background:#e3cf8f; box-shadow:0 0 10px #e3cf8
     plTitle: $('plTitle'), playerGrid: $('playerGrid'), countSeg: $('countSeg'), touchCallBtn: $('touchCallBtn'),
     dock: $('dock'), roomBtn: $('roomBtn'), announceBtn: $('announceBtn'), mainBtn: $('mainBtn'),
     soundBtn: $('soundBtn'), babyName: $('babyName'), hairBtn: $('hairBtn'), roomChip: $('roomChip'), roomChipTxt: $('roomChipTxt'),
-    roomModal: $('roomModal'), roomModalX: $('roomModalX'), rmCode: $('rmCode'), rmQr: $('rmQr'), rmLink: $('rmLink'), rmCopy: $('rmCopy'), rmCount: $('rmCount')
+    roomModal: $('roomModal'), roomModalX: $('roomModalX'), rmCode: $('rmCode'), rmQr: $('rmQr'), rmLink: $('rmLink'), rmCopy: $('rmCopy'), rmCount: $('rmCount'),
+    wrap: document.querySelector('.wrap'),
+    glassWall: $('glassWall'), glassRow: $('glassRow'), glassNext: $('glassNext'), glassCount: $('glassCount'), glassFx: $('glassFx')
   };
   var stepEls = el.tierSteps.querySelectorAll('span');
   var ctx = el.arenaCv.getContext('2d');
@@ -1251,6 +1374,8 @@ body[data-phase="winner"] .mw-led{background:#e3cf8f; box-shadow:0 0 10px #e3cf8
     el.arenaCv.height = Math.round(H * DPR);
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     buildBg();
+    layoutGlassWall();
+    if (FX.cv) fxResize();
     cardSig = '';
   }
 
@@ -1955,6 +2080,442 @@ body[data-phase="winner"] .mw-led{background:#e3cf8f; box-shadow:0 0 10px #e3cf8
     drawParticles();
   }
 
+  /* ------------------------------------------------------- 9-b) 데시벨 유리창 6장 */
+  var GLASS_DB = [70, 80, 90, 100, 120, 150];
+  var GLASS_CRACK_MS = 430;      /* 떨림 → 부챗살 균열 → 파쇄까지 */
+  var GLASS_GUARD_MS = 450;      /* 파열음이 마이크로 되들어와 곧바로 다음 창을 깨지 않게 */
+  var REDUCED = false;
+  try { REDUCED = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) {}
+  var GW = { cells: [], state: [], broken: 0, active: -1, activeT0: 0, maxDb: 0, allBroken: false, guardUntil: 0 };
+  var FX = { cv: null, c: null, w: 0, h: 0, dpr: 1, shards: [], flashes: [], raf: 0, last: 0, shake: null };
+
+  /* ---- 유리창 기하 (아치 창 + 아래 창대) ---- */
+  function glassGeom(w, h) {
+    var t = Math.max(2.4, Math.min(3.4, w * 0.062));
+    var sill = Math.max(8.5, Math.round(h * 0.15));
+    var ox0 = 1.2, ox1 = w - 1.2, oy0 = 1.2, oy1 = h - sill - 1.2;
+    var x0 = ox0 + t, x1 = ox1 - t, y0 = oy0 + t, y1 = oy1 - t;
+    var cxA = (x0 + x1) / 2, rA = (x1 - x0) / 2, cyA = y0 + rA;
+    return { t: t, sill: sill, ox0: ox0, ox1: ox1, oy0: oy0, oy1: oy1, x0: x0, x1: x1, y0: y0, y1: y1, cxA: cxA, cyA: cyA, rA: rA, w: w, h: h };
+  }
+  function glassPath(c, x0, x1, y0, y1) {
+    var cx = (x0 + x1) / 2, r = (x1 - x0) / 2, cy = y0 + r;
+    c.beginPath(); c.moveTo(x0, y1); c.lineTo(x0, cy);
+    c.arc(cx, cy, r, Math.PI, 0, false);
+    c.lineTo(x1, y1); c.closePath();
+  }
+  function glassOuterPath(c, g) { glassPath(c, g.ox0, g.ox1, g.oy0, g.oy1); }
+  function glassInnerPath(c, g) { glassPath(c, g.x0, g.x1, g.y0, g.y1); }
+  function inGlass(g, x, y) {
+    if (x < g.x0 || x > g.x1 || y < g.y0 || y > g.y1) return false;
+    if (y >= g.cyA) return true;
+    var dx = x - g.cxA; return dx * dx + (y - g.cyA) * (y - g.cyA) <= g.rA * g.rA;
+  }
+  function glassMaxRadius(g, px, py, th) {
+    var cxx = Math.cos(th), syy = Math.sin(th), d = 0, lim = Math.hypot(g.w, g.h);
+    while (d < lim && inGlass(g, px + cxx * (d + 0.8), py + syy * (d + 0.8))) d += 0.8;
+    return Math.max(2, d);
+  }
+  function polyStroke(c, pts, lw, col) {
+    c.beginPath(); c.moveTo(pts[0][0], pts[0][1]);
+    for (var i = 1; i < pts.length; i++) c.lineTo(pts[i][0], pts[i][1]);
+    c.lineWidth = lw; c.strokeStyle = col; c.stroke();
+  }
+
+  /* ---- 깨짐 무늬: 충격점에서 부챗살처럼 퍼지는 방사형 균열 + 고리 균열 → 조각(셀) ---- */
+  function makeFracture(g) {
+    var W_ = g.x1 - g.x0, H_ = g.y1 - g.y0;
+    var px = g.cxA + rnd(-0.10, 0.10) * W_;
+    var py = g.y0 + H_ * rnd(0.48, 0.60);
+    var N = 10, k, j;
+    var rays = [], rad = [], a0 = rnd(0, TAU);
+    for (k = 0; k < N; k++) { rays.push(a0 + k * TAU / N + rnd(-0.15, 0.15)); rad.push(0); }
+    var F = [0.22, 0.50, 0.76, 0.90], pl = [];
+    for (k = 0; k < N; k++) {
+      var Rk = glassMaxRadius(g, px, py, rays[k]); rad[k] = Rk;
+      var arr = [];
+      for (j = 0; j < 4; j++) {
+        var f = F[j] * (0.9 + 0.2 * Math.random());
+        if (j > 0 && f < arr[j - 1].f + 0.11) f = arr[j - 1].f + 0.12;
+        if (f > 0.94) f = 0.94;
+        arr.push({ f: f, x: px + Math.cos(rays[k]) * Rk * f, y: py + Math.sin(rays[k]) * Rk * f });
+      }
+      pl.push(arr);
+    }
+    var cells = [], center = [];
+    for (k = 0; k < N; k++) center.push([pl[k][0].x, pl[k][0].y]);
+    cells.push(center);
+    for (j = 0; j < 3; j++) {
+      for (k = 0; k < N; k++) {
+        var k2 = (k + 1) % N;
+        cells.push([[pl[k][j].x, pl[k][j].y], [pl[k][j + 1].x, pl[k][j + 1].y], [pl[k2][j + 1].x, pl[k2][j + 1].y], [pl[k2][j].x, pl[k2][j].y]]);
+      }
+    }
+    var rim = [];
+    for (k = 0; k < N; k++) {
+      var k2b = (k + 1) % N;
+      rim.push([[pl[k][3].x, pl[k][3].y], [px + Math.cos(rays[k]) * rad[k] * 1.12, py + Math.sin(rays[k]) * rad[k] * 1.12],
+                [px + Math.cos(rays[k2b]) * rad[k2b] * 1.12, py + Math.sin(rays[k2b]) * rad[k2b] * 1.12], [pl[k2b][3].x, pl[k2b][3].y]]);
+    }
+    return { px: px, py: py, rays: rays, pl: pl, N: N, cells: cells, rim: rim };
+  }
+
+  function drawGlassCracks(c, g, pat, prog) {
+    var N = pat.N, k, j, F = [0.22, 0.50, 0.76, 0.90];
+    var e = Math.pow(clamp(prog, 0, 1), 0.72);
+    c.save(); c.lineCap = 'round'; c.lineJoin = 'round';
+    for (k = 0; k < N; k++) {
+      var pts = [[pat.px, pat.py]];
+      for (j = 0; j < 4; j++) pts.push([pat.pl[k][j].x, pat.pl[k][j].y]);
+      var total = e * 4, out = [pts[0]];
+      for (var s = 0; s < 4; s++) {
+        var f = clamp(total - s, 0, 1);
+        if (f <= 0) break;
+        out.push([pts[s][0] + (pts[s + 1][0] - pts[s][0]) * f, pts[s][1] + (pts[s + 1][1] - pts[s][1]) * f]);
+        if (f < 1) break;
+      }
+      if (out.length > 1) { polyStroke(c, out, 2.2, 'rgba(10,24,58,.5)'); polyStroke(c, out, 0.95, 'rgba(255,255,255,.97)'); }
+    }
+    for (j = 0; j < 4; j++) {
+      var rf = clamp((e - F[j]) / 0.20, 0, 1);
+      if (rf <= 0) continue;
+      for (k = 0; k < N; k++) {
+        var k2 = (k + 1) % N;
+        var ax = pat.pl[k][j].x, ay = pat.pl[k][j].y, bx = pat.pl[k2][j].x, by = pat.pl[k2][j].y;
+        var mx = (ax + bx) / 2, my = (ay + by) / 2, hf = clamp(rf * 2, 0, 1);
+        var ex = ax + (mx - ax) * hf, ey = ay + (my - ay) * hf, fx2 = bx + (mx - bx) * hf, fy2 = by + (my - by) * hf;
+        polyStroke(c, [[ax, ay], [ex, ey]], 1.8, 'rgba(10,24,58,.45)'); polyStroke(c, [[ax, ay], [ex, ey]], 0.8, 'rgba(255,255,255,.92)');
+        polyStroke(c, [[bx, by], [fx2, fy2]], 1.8, 'rgba(10,24,58,.45)'); polyStroke(c, [[bx, by], [fx2, fy2]], 0.8, 'rgba(255,255,255,.92)');
+      }
+    }
+    /* 충격점 백색 파쇄점 + 잔금 */
+    var r0 = Math.max(1.1, g.rA * 0.06) * (0.5 + 0.7 * clamp(prog, 0, 1));
+    c.fillStyle = 'rgba(255,255,255,.96)'; c.beginPath(); c.arc(pat.px, pat.py, r0, 0, TAU); c.fill();
+    c.strokeStyle = 'rgba(255,255,255,.85)'; c.lineWidth = 0.85;
+    for (k = 0; k < 7; k++) {
+      var a = k / 7 * TAU + 0.3;
+      c.beginPath(); c.moveTo(pat.px + Math.cos(a) * r0, pat.py + Math.sin(a) * r0);
+      c.lineTo(pat.px + Math.cos(a) * r0 * 2.5, pat.py + Math.sin(a) * r0 * 2.5); c.stroke();
+    }
+    c.restore();
+  }
+
+  /* ---- 창 한 장 그리기: 금색 아치 창틀 · 유리(반사·두께·하이라이트) · 균열 · 뚫린 창과 잔해 ---- */
+  function drawGlassCell(idx, prog) {
+    var cell = GW.cells[idx]; if (!cell || !cell.c || !cell.geo) return;
+    var c = cell.c, g = cell.geo, w = cell.w, h = cell.h, st = GW.state[idx];
+    c.setTransform(cell.dpr, 0, 0, cell.dpr, 0, 0);
+    c.clearRect(0, 0, w, h);
+    var cx = g.cxA;
+
+    /* 1) 금색 창대(아래 턱) */
+    var sg = c.createLinearGradient(0, g.oy1 - 1, 0, h - 1);
+    sg.addColorStop(0, '#f3e3b0'); sg.addColorStop(.5, '#d1b872'); sg.addColorStop(1, '#9b8342');
+    rr(c, g.ox0 - 1.2, g.oy1 - 1.6, (g.ox1 - g.ox0) + 2.4, h - g.oy1 + 0.3, 2);
+    c.fillStyle = sg; c.fill();
+    c.fillStyle = 'rgba(255,250,240,.55)'; c.fillRect(g.ox0 - 0.8, g.oy1 - 1.5, (g.ox1 - g.ox0) + 1.6, 0.8);
+
+    /* 2) 아치 창틀 */
+    glassOuterPath(c, g);
+    var fg = c.createLinearGradient(0, g.oy0, 0, g.oy1);
+    fg.addColorStop(0, '#f8ecc4'); fg.addColorStop(.42, '#dcc684'); fg.addColorStop(1, '#a28843');
+    c.fillStyle = fg; c.fill();
+    c.save(); glassOuterPath(c, g); c.clip();
+    c.lineWidth = Math.max(1.1, g.t * 0.62); c.strokeStyle = 'rgba(255,250,240,.72)';
+    glassOuterPath(c, g); c.stroke();
+    c.restore();
+    glassInnerPath(c, g); c.lineWidth = 1.1; c.strokeStyle = 'rgba(34,28,8,.55)'; c.stroke();
+
+    /* 3) 유리면 */
+    c.save(); glassInnerPath(c, g); c.clip();
+    if (st === 'broken') {
+      var hg = c.createLinearGradient(0, g.y0, 0, g.y1);
+      hg.addColorStop(0, '#060b1f'); hg.addColorStop(.55, '#0a112c'); hg.addColorStop(1, '#101a40');
+      c.fillStyle = hg; c.fillRect(0, 0, w, h);
+      c.fillStyle = 'rgba(169,179,221,.13)';
+      c.beginPath(); c.arc(cx - g.rA * 0.18, g.cyA * 0.92, g.rA * 0.5, 0, TAU); c.fill();
+      var pat = cell.pat;
+      if (pat) {
+        for (var k = 0; k < pat.rim.length; k++) {
+          var pl = pat.rim[k];
+          c.beginPath(); c.moveTo(pl[0][0], pl[0][1]);
+          for (var q = 1; q < pl.length; q++) c.lineTo(pl[q][0], pl[q][1]);
+          c.closePath();
+          var rg2 = c.createLinearGradient(0, g.y0, 0, g.y1);
+          rg2.addColorStop(0, 'rgba(214,236,255,.9)'); rg2.addColorStop(1, 'rgba(150,186,230,.82)');
+          c.fillStyle = rg2; c.fill();
+          c.lineWidth = 0.7; c.strokeStyle = 'rgba(255,255,255,.88)'; c.stroke();
+        }
+        /* 남은 유리 깨진 안쪽 가장자리 하이라이트 */
+        c.beginPath();
+        for (var r = 0; r < pat.N; r++) { var pp = pat.pl[r][3]; if (r === 0) c.moveTo(pp.x, pp.y); else c.lineTo(pp.x, pp.y); }
+        c.closePath();
+        c.lineWidth = 2.6; c.strokeStyle = 'rgba(120,160,220,.4)'; c.stroke();
+        c.lineWidth = 1.25; c.strokeStyle = 'rgba(242,249,255,.96)'; c.stroke();
+      }
+    } else {
+      var gg = c.createLinearGradient(g.x0, g.y0, g.x1 * 0.55, g.y1);
+      gg.addColorStop(0, '#e4f2ff'); gg.addColorStop(.34, '#bfdbf7'); gg.addColorStop(.68, '#9bc0e9'); gg.addColorStop(1, '#7fa8d6');
+      c.fillStyle = gg; c.fillRect(0, 0, w, h);
+      /* 위에서 내려오는 빛 */
+      var lg = c.createLinearGradient(0, g.y0, 0, g.y1);
+      lg.addColorStop(0, 'rgba(255,255,255,.6)'); lg.addColorStop(.4, 'rgba(255,255,255,.05)'); lg.addColorStop(1, 'rgba(255,255,255,.14)');
+      c.fillStyle = lg; c.fillRect(0, 0, w, h);
+      /* 대각선 유리 반사 띠 3겹 */
+      c.save(); c.translate(cx, (g.y0 + g.y1) / 2); c.rotate(-0.55);
+      var bh = g.y1 - g.y0 + g.rA * 2;
+      c.fillStyle = 'rgba(255,255,255,.36)'; c.fillRect(-g.rA * 0.62, -bh, g.rA * 0.2, bh * 2);
+      c.fillStyle = 'rgba(255,255,255,.17)'; c.fillRect(-g.rA * 0.24, -bh, g.rA * 0.085, bh * 2);
+      c.fillStyle = 'rgba(255,255,255,.1)'; c.fillRect(g.rA * 0.35, -bh, g.rA * 0.05, bh * 2);
+      c.restore();
+      /* 둥근 유리 반사(창 밖 하늘) */
+      c.save(); c.globalAlpha = .5;
+      var hlg = c.createRadialGradient(cx - g.rA * 0.3, g.cyA - g.rA * 0.15, 0, cx - g.rA * 0.3, g.cyA - g.rA * 0.15, g.rA * 0.7);
+      hlg.addColorStop(0, 'rgba(255,255,255,.75)'); hlg.addColorStop(1, 'rgba(255,255,255,0)');
+      c.fillStyle = hlg; c.fillRect(0, 0, w, h); c.restore();
+      /* 가장자리 두께 음영(안쪽 그림자) */
+      var ig = c.createRadialGradient(cx, (g.y0 + g.y1) / 2, g.rA * 0.25, cx, (g.y0 + g.y1) / 2, g.rA * 1.18);
+      ig.addColorStop(0, 'rgba(24,32,64,0)'); ig.addColorStop(.62, 'rgba(24,32,64,0)'); ig.addColorStop(1, 'rgba(24,32,64,.36)');
+      c.fillStyle = ig; c.fillRect(0, 0, w, h);
+      /* 유리 두께 흰 테두리 */
+      c.lineWidth = 1.2; c.strokeStyle = 'rgba(255,255,255,.78)'; glassPath(c, g.x0 + 0.7, g.x1 - 0.7, g.y0 + 0.7, g.y1 - 0.2); c.stroke();
+      /* 금 가기 */
+      if (st === 'crack' && cell.pat) drawGlassCracks(c, g, cell.pat, prog === undefined ? (cell.prog || 0) : prog);
+    }
+    c.restore();
+
+    /* 4) 라벨 */
+    c.textAlign = 'center'; c.textBaseline = 'middle';
+    if (st === 'broken') {
+      c.font = '800 ' + Math.max(8, Math.round(w * 0.155)) + 'px ' + MONO;
+      c.fillStyle = 'rgba(227,207,143,.8)';
+      c.fillText(cell.db + ' dB', cx, g.cyA + (g.y1 - g.cyA) * 0.46);
+    } else {
+      var big = Math.max(12, Math.round(w * 0.365));
+      var ly = g.cyA + (g.y1 - g.cyA) * 0.03;
+      c.font = '800 ' + big + 'px ' + MONO;
+      c.fillStyle = 'rgba(255,255,255,.7)'; c.fillText(String(cell.db), cx, ly + 1.1);
+      c.fillStyle = '#14234f'; c.fillText(String(cell.db), cx, ly);
+      c.font = '800 ' + Math.max(7.5, Math.round(w * 0.145)) + 'px ' + MONO;
+      c.fillStyle = 'rgba(20,35,79,.86)'; c.fillText('dB', cx, ly + big * 0.60);
+    }
+    c.textAlign = 'left'; c.textBaseline = 'alphabetic';
+  }
+
+  /* ---- 유리 파편 물리 (전체 화면 오버레이 캔버스) ---- */
+  function fxResize() {
+    if (!FX.cv) return;
+    FX.dpr = Math.min(2, window.devicePixelRatio || 1);
+    FX.w = window.innerWidth; FX.h = window.innerHeight;
+    FX.cv.width = Math.max(1, Math.round(FX.w * FX.dpr)); FX.cv.height = Math.max(1, Math.round(FX.h * FX.dpr));
+    FX.c.setTransform(FX.dpr, 0, 0, FX.dpr, 0, 0);
+  }
+  function fxStart() { if (FX.raf) return; FX.last = performance.now(); FX.raf = requestAnimationFrame(fxFrame); }
+  function drawShard(c, s) {
+    c.save(); c.globalAlpha = s.alpha; c.translate(s.x, s.y); c.rotate(s.rot);
+    c.beginPath();
+    for (var i = 0; i < s.pts.length; i++) { if (i === 0) c.moveTo(s.pts[i][0], s.pts[i][1]); else c.lineTo(s.pts[i][0], s.pts[i][1]); }
+    c.closePath();
+    c.fillStyle = s.col; c.fill();
+    c.lineWidth = 0.9; c.strokeStyle = 'rgba(255,255,255,.92)'; c.stroke();
+    c.beginPath(); c.moveTo(s.pts[0][0], s.pts[0][1]); c.lineTo(s.pts[1][0], s.pts[1][1]); c.lineTo(0, 0); c.closePath();
+    c.fillStyle = 'rgba(255,255,255,.34)'; c.fill();
+    c.restore();
+  }
+  function fxFrame(now) {
+    FX.raf = 0;
+    var dt = (now - FX.last) / 1000; FX.last = now;
+    if (!(dt > 0)) dt = 1 / 60; if (dt > 0.05) dt = 0.05;
+    var c = FX.c, i, floor = FX.h - 3;
+    c.clearRect(0, 0, FX.w, FX.h);
+    for (i = FX.shards.length - 1; i >= 0; i--) {
+      var s = FX.shards[i];
+      if (!s.frozen) {
+        s.vy += 1500 * dt; s.vx *= (1 - 0.35 * dt);
+        s.x += s.vx * dt; s.y += s.vy * dt; s.rot += s.vr * dt;
+        if (s.y >= floor - 3 && s.vy > 0) {
+          s.y = floor - 3;
+          if (Math.abs(s.vy) > 90 && s.bounce < 3) { s.vy = -s.vy * 0.36; s.vx *= 0.72; s.vr *= 0.65; s.bounce++; }
+          else { s.frozen = true; s.rest = 0; s.vy = 0; s.vx = 0; }
+        }
+      } else {
+        s.rest += dt; s.alpha = s.rest < 1.9 ? 1 : Math.max(0, 1 - (s.rest - 1.9) / 0.6);
+      }
+      if (s.x < -70 || s.x > FX.w + 70 || (s.frozen && s.alpha <= 0)) { FX.shards.splice(i, 1); continue; }
+      drawShard(c, s);
+    }
+    for (i = FX.flashes.length - 1; i >= 0; i--) {
+      var f = FX.flashes[i], u = (now - f.t0) / 300;
+      if (u < 0) continue;
+      if (u >= 1) { FX.flashes.splice(i, 1); continue; }
+      var rw = f.max * (0.35 + u * 0.9), a = (1 - u) * 0.62;
+      c.save(); c.globalCompositeOperation = 'lighter';
+      var fg2 = c.createRadialGradient(f.x, f.y, 0, f.x, f.y, rw);
+      fg2.addColorStop(0, 'rgba(255,255,255,' + (a * 0.9).toFixed(3) + ')'); fg2.addColorStop(0.5, 'rgba(190,225,255,' + (a * 0.45).toFixed(3) + ')'); fg2.addColorStop(1, 'rgba(190,225,255,0)');
+      c.fillStyle = fg2; c.beginPath(); c.arc(f.x, f.y, rw, 0, TAU); c.fill(); c.restore();
+    }
+    if (FX.shards.length || FX.flashes.length) FX.raf = requestAnimationFrame(fxFrame);
+    else c.clearRect(0, 0, FX.w, FX.h);
+  }
+  function spawnGlassShards(idx) {
+    var cell = GW.cells[idx], pat = cell.pat; if (!pat) return;
+    var r = cell.cv.getBoundingClientRect();
+    if (!FX.w || !FX.h) fxResize();
+    var cols = ['rgba(222,240,255,.9)', 'rgba(188,216,246,.88)', 'rgba(236,247,255,.86)', 'rgba(166,198,236,.86)'];
+    var n = pat.cells.length;
+    for (var i = 0; i < n; i++) {
+      var poly = pat.cells[i], m = poly.length, ccx = 0, ccy = 0, area = 0;
+      for (var k = 0; k < m; k++) { var p = poly[k], q = poly[(k + 1) % m]; ccx += p[0]; ccy += p[1]; area += p[0] * q[1] - q[0] * p[1]; }
+      ccx /= m; ccy /= m; area = Math.abs(area) / 2;
+      if (area < 3) continue;
+      var dx = ccx - pat.px, dy = ccy - pat.py, dl = Math.hypot(dx, dy) || 1;
+      var distN = clamp(dl / (cell.geo.rA * 1.15), 0, 1);
+      var sp = REDUCED ? 70 : lerp(640, 180, distN) + rnd(0, 110);
+      var pts = [];
+      for (var k2 = 0; k2 < m; k2++) pts.push([poly[k2][0] - ccx, poly[k2][1] - ccy]);
+      FX.shards.push({
+        x: r.left + ccx, y: r.top + ccy,
+        vx: dx / dl * sp * rnd(0.8, 1.25) + rnd(-40, 40),
+        vy: dy / dl * sp * 0.55 - rnd(80, 250) - (1 - distN) * 170,
+        rot: REDUCED ? 0 : rnd(-0.5, 0.5), vr: REDUCED ? 0 : rnd(-13, 13),
+        pts: pts, col: cols[i % 4], bounce: 0, frozen: false, rest: 0, alpha: 1
+      });
+    }
+    if (!REDUCED) {
+      for (var gI = 0; gI < 4; gI++) FX.flashes.push({ x: r.left + pat.px + rnd(-8, 8), y: r.top + pat.py + rnd(-8, 8), t0: performance.now() + gI * 26, max: cell.w * (0.62 + gI * 0.24) });
+    } else {
+      FX.flashes.push({ x: r.left + pat.px, y: r.top + pat.py, t0: performance.now(), max: cell.w * 1.1 });
+    }
+    if (FX.shards.length > 300) FX.shards.splice(0, FX.shards.length - 300);
+    fxStart();
+  }
+  function glassShake(power) {
+    if (REDUCED || !el.wrap || !el.wrap.animate) return;
+    try {
+      if (FX.shake) FX.shake.cancel();
+      var amp = 4.2 * (power || 1), kf = [], i;
+      for (i = 0; i <= 6; i++) { var f = 1 - i / 6; kf.push({ transform: 'translate(' + (rnd(-1, 1) * amp * f).toFixed(2) + 'px,' + (rnd(-1, 1) * amp * f).toFixed(2) + 'px)' }); }
+      kf.push({ transform: 'translate(0,0)' });
+      FX.shake = el.wrap.animate(kf, { duration: 280, easing: 'ease-out' });
+    } catch (e) {}
+  }
+
+  function paintGlassHeader() {
+    var rem = GLASS_DB.length - GW.broken;
+    if (el.glassCount) {
+      el.glassCount.innerHTML = GW.allBroken ? '🎉 <b>완파!</b>' : '<b>' + rem + '</b>장 남음';
+      el.glassCount.classList.toggle('done', !!GW.allBroken);
+    }
+    if (el.glassNext) {
+      if (GW.allBroken) el.glassNext.innerHTML = '6장 모두 깼어요';
+      else el.glassNext.innerHTML = '다음 <b>' + GLASS_DB[GW.broken] + ' dB</b>' + (GW.broken === GLASS_DB.length - 1 ? ' · 최종' : '');
+    }
+    for (var i = 0; i < GW.cells.length; i++) GW.cells[i].el.setAttribute('data-next', (!GW.allBroken && i === GW.broken) ? 'true' : 'false');
+    if (el.glassWall) el.glassWall.classList.toggle('all-broken', !!GW.allBroken);
+  }
+
+  function startGlassCrack(idx, now) {
+    var cell = GW.cells[idx]; if (!cell) return;
+    GW.active = idx; GW.activeT0 = now; GW.state[idx] = 'crack';
+    cell.pat = makeFracture(cell.geo); cell.prog = 0;
+    cell.el.setAttribute('data-state', 'crack');
+    Snd.crack();
+    drawGlassCell(idx, 0);
+  }
+
+  function shatterGlass(idx, now) {
+    var cell = GW.cells[idx]; if (!cell) return;
+    GW.state[idx] = 'broken'; GW.active = -1;
+    cell.el.setAttribute('data-state', 'broken');
+    drawGlassCell(idx);
+    if (cell.pat) spawnGlassShards(idx);
+    GW.broken = idx + 1;
+    if (GW.broken >= GLASS_DB.length) GW.allBroken = true;
+    GW.guardUntil = now + GLASS_GUARD_MS;
+    paintGlassHeader();
+    if (el.glassCount) { el.glassCount.classList.remove('pop'); void el.glassCount.offsetWidth; el.glassCount.classList.add('pop'); }
+    Snd.glassBreak(1);
+    glassShake(1 + (GW.allBroken ? 0.45 : 0));
+    var rem = GLASS_DB.length - GW.broken;
+    toast(GW.allBroken ? cell.db + ' dB! 🎉 유리창 6장 완파!' : cell.db + ' dB! 유리창 한 장 깨짐 · ' + rem + '장 남음');
+  }
+
+  /* 매 프레임: 참가자 중 가장 큰 dB(로컬·방 모두)가 다음 임계값을 넘으면 한 장씩 균열 → 파쇄 */
+  function stepGlass(now, list) {
+    if (!GW.cells.length) return;
+    var i, mx = 0;
+    for (i = 0; i < list.length; i++) { var v = list[i].live || 0; if (v > mx) mx = v; }
+    if (S.phase === 'ready' || S.phase === 'live') {
+      /* 화면에 표시되는 dB(소수 첫째 자리 반올림)가 기준 — 79.97 dB는 '80.0 dB'로 보이므로 80 임계를 넘은 것 */
+      var shown = Math.round(mx * 10) / 10;
+      if (now >= GW.guardUntil && shown > GW.maxDb) GW.maxDb = shown;
+      if (GW.active < 0 && GW.broken < GLASS_DB.length && GW.maxDb >= GLASS_DB[GW.broken]) startGlassCrack(GW.broken, now);
+    }
+    if (GW.active >= 0) {
+      var p = clamp((now - GW.activeT0) / (REDUCED ? 130 : GLASS_CRACK_MS), 0, 1);
+      var cell = GW.cells[GW.active];
+      if (p >= 1) shatterGlass(GW.active, now);
+      else if (p - (cell.prog || 0) >= 0.03) { cell.prog = p; drawGlassCell(GW.active, p); }
+    }
+  }
+
+  function resetGlass() {
+    if (!GW.cells.length) return;
+    GW.broken = 0; GW.active = -1; GW.maxDb = 0; GW.allBroken = false; GW.guardUntil = 0;
+    FX.shards.length = 0; FX.flashes.length = 0;
+    if (FX.c) FX.c.clearRect(0, 0, FX.w, FX.h);
+    for (var i = 0; i < GW.cells.length; i++) {
+      GW.state[i] = 'intact'; GW.cells[i].pat = null; GW.cells[i].prog = 0;
+      GW.cells[i].el.setAttribute('data-state', 'intact');
+      drawGlassCell(i, 0);
+    }
+    paintGlassHeader();
+  }
+
+  function layoutGlassWall() {
+    if (!GW.cells.length) return;
+    for (var i = 0; i < GW.cells.length; i++) {
+      var c = GW.cells[i], r = c.el.getBoundingClientRect();
+      var w = Math.round(r.width), h = Math.round(r.height);
+      if (w < 12 || h < 12) continue;
+      if (w !== c.w || h !== c.h) {
+        c.w = w; c.h = h; c.dpr = Math.min(3, window.devicePixelRatio || 1);
+        c.cv.width = Math.round(w * c.dpr); c.cv.height = Math.round(h * c.dpr);
+        c.geo = glassGeom(w, h);
+        if (GW.state[i] === 'broken') c.pat = makeFracture(c.geo);      /* 회전·확대해도 잔해가 창틀에 맞게 다시 그려짐 */
+        else if (GW.state[i] !== 'crack') c.pat = null;
+      }
+      drawGlassCell(i, c.prog || 0);
+    }
+  }
+
+  function buildGlassWall() {
+    if (!el.glassRow) return;
+    el.glassRow.innerHTML = '';
+    GW.cells = []; GW.state = [];
+    for (var i = 0; i < GLASS_DB.length; i++) {
+      (function (idx) {
+        var d = document.createElement('div');
+        d.className = 'gw-cell'; d.setAttribute('role', 'listitem');
+        d.setAttribute('data-i', String(idx)); d.setAttribute('data-state', 'intact');
+        d.setAttribute('aria-label', GLASS_DB[idx] + ' dB 유리창');
+        var cv = document.createElement('canvas'); d.appendChild(cv);
+        el.glassRow.appendChild(d);
+        var cell = { i: idx, db: GLASS_DB[idx], el: d, cv: cv, c: cv.getContext('2d'), w: 0, h: 0, dpr: 1, geo: null, pat: null, prog: 0 };
+        GW.cells.push(cell); GW.state.push('intact');
+        var r = d.getBoundingClientRect();
+        cell.w = Math.max(12, Math.round(r.width)); cell.h = Math.max(12, Math.round(r.height));
+        cell.dpr = Math.min(3, window.devicePixelRatio || 1);
+        cv.width = Math.round(cell.w * cell.dpr); cv.height = Math.round(cell.h * cell.dpr);
+        cell.geo = glassGeom(cell.w, cell.h);
+      })(i);
+    }
+    GW.broken = 0; GW.active = -1; GW.maxDb = 0; GW.allBroken = false;
+    paintGlassHeader();
+    for (var k = 0; k < GW.cells.length; k++) drawGlassCell(k, 0);
+    if (!FX.cv && el.glassFx) { FX.cv = el.glassFx; FX.c = el.glassFx.getContext('2d'); fxResize(); }
+  }
+
   /* ------------------------------------------------------- 10) dB · 리더 · 흐름 */
   function rawDb(now) {
     if (simDb !== null) return simDb;
@@ -2097,6 +2658,7 @@ body[data-phase="winner"] .mw-led{background:#e3cf8f; box-shadow:0 0 10px #e3cf8
     for (var i = 1; i < LOCAL.length; i++) { LOCAL[i].peak = 0; }
     el.winBanner.hidden = true; el.countWrap.hidden = true;
     S.leaderId = null; S.candId = null;
+    resetGlass();
     setPhase(S.micLive ? 'live' : 'ready');
     if (S.mode === 'room' && S.role === 'host') Room.putRound(S.round);
     if (S.mode === 'room' && S.role === 'player') { lastSentPeak = -1; lastSendT = 0; }
@@ -2130,6 +2692,7 @@ body[data-phase="winner"] .mw-led{background:#e3cf8f; box-shadow:0 0 10px #e3cf8
     var newRoundId = rr.roundId !== prev.roundId;
     if (newRoundId) {
       myPeak = 0; lastSentPeak = -1; lastSendT = 0;
+      resetGlass();
       if (S.phase === 'winner' || S.phase === 'countdown') {
         el.winBanner.hidden = true; el.countWrap.hidden = true;
         setPhase(hasSource ? 'live' : 'ready');
@@ -2213,6 +2776,7 @@ body[data-phase="winner"] .mw-led{background:#e3cf8f; box-shadow:0 0 10px #e3cf8
     Room.putRound(S.round);
     RM = {}; RM_ORDER = []; S.roomCount = 0;
     el.winBanner.hidden = true; el.countWrap.hidden = true;
+    resetGlass();
     setPhase('ready');
     updateModeUI(); updateRoomChip(); openRoomModal();
     Snd.boop();
@@ -2240,7 +2804,7 @@ body[data-phase="winner"] .mw-led{background:#e3cf8f; box-shadow:0 0 10px #e3cf8
     S.babyName = v;
     try { localStorage.setItem('eeun_baby_name', v); } catch (e) {}
     if (document.activeElement !== el.babyName || opts.force) el.babyName.value = v;
-    document.title = v + '아 부르기 360° · 아기 부르기 | STUDIO EDITION · eeunspeechLab';
+    document.title = v + ' 부르기 · 유리창 깨기 | STUDIO EDITION · eeunspeechLab';
     if (opts.push) {
       lastLocalNameEdit = Date.now();
       if (S.mode === 'room' && S.role === 'host' && Room.code) {
@@ -2256,7 +2820,7 @@ body[data-phase="winner"] .mw-led{background:#e3cf8f; box-shadow:0 0 10px #e3cf8
     for (i = 0; i < list.length; i++) if (list[i].id === S.leaderId) leader = list[i];
     if (S.phase === 'winner') { el.plTitle.innerHTML = '🏆 ' + escHtml(S.round.winnerName || '') + ' 당첨! <small>새 라운드 →</small>'; }
     else if (leader) { el.plTitle.innerHTML = '실시간 dB <small>현재 / 최고</small>'; }
-    else { el.plTitle.innerHTML = '“' + escHtml(S.babyName) + '” 불러줘! <small>현재 / 최고</small>'; }
+    else { el.plTitle.innerHTML = '“' + escHtml(S.babyName) + '” 불러 유리창 깨기! <small>현재 / 최고</small>'; }
   }
   /* 말을 부를 때 조사: 받침 있으면 '아', 없으면 '야' (우리아기 → 우리아기야~ / 민준 → 민준아~) */
   function callSuffix(name) {
@@ -2527,6 +3091,7 @@ body[data-phase="winner"] .mw-led{background:#e3cf8f; box-shadow:0 0 10px #e3cf8
     if (n === S.localCount) return;
     for (var i = 1; i < LOCAL.length; i++) { LOCAL[i].peak = 0; LOCAL[i].live = 0; LOCAL[i].burst = null; LOCAL[i].sim = null; }
     S.localCount = n; myPeak = 0;
+    resetGlass();
     if (S.leaderId && (S.leaderId === 'me' ? 0 : Number(S.leaderId.slice(1))) >= n) { S.leaderId = null; S.candId = null; }
     cardSig = '';
     updateModeUI();
@@ -2558,6 +3123,7 @@ body[data-phase="winner"] .mw-led{background:#e3cf8f; box-shadow:0 0 10px #e3cf8
     var list = currentList();
     frameList = list;
     assignSeats(list);
+    stepGlass(now, list);
 
     var prevLeader = S.leaderId;
     updateLeader(now);
@@ -2609,6 +3175,7 @@ body[data-phase="winner"] .mw-led{background:#e3cf8f; box-shadow:0 0 10px #e3cf8
     setHair(savedHair);
 
     buildLocalPlayers();
+    buildGlassWall();
     el.soundBtn.innerHTML = IC_ON + IC_OFF;
     paintSound();
     el.soundBtn.addEventListener('click', function () {
@@ -2666,6 +3233,8 @@ body[data-phase="winner"] .mw-led{background:#e3cf8f; box-shadow:0 0 10px #e3cf8
     if (window.ResizeObserver) {
       var ro = new ResizeObserver(function () { resizeCanvas(); });
       ro.observe(el.arenaZone);
+      var roGl = new ResizeObserver(function () { layoutGlassWall(); });
+      roGl.observe(el.glassRow);
     }
     window.addEventListener('resize', function () { resizeCanvas(); cardSig = ''; });
     window.addEventListener('pagehide', function () { if (S.role === 'player') Room.removeMe(); });
@@ -2709,6 +3278,12 @@ body[data-phase="winner"] .mw-led{background:#e3cf8f; box-shadow:0 0 10px #e3cf8
         winner: S.phase === 'winner' ? S.round.winnerId : null,
         winBanner: el.winBanner.hidden ? '' : el.wbTitle.textContent,
         countNum: el.countWrap.hidden ? '' : el.countNum.textContent,
+        glass: {
+          thresholds: GLASS_DB.slice(), states: GW.state.slice(), broken: GW.broken,
+          remaining: GLASS_DB.length - GW.broken, allBroken: !!GW.allBroken,
+          next: GW.broken < GLASS_DB.length ? GLASS_DB[GW.broken] : null,
+          maxDb: r1(GW.maxDb), active: GW.active, shards: FX.shards.length
+        },
         W: Math.round(W), H: Math.round(H), cx: Math.round(lay.cx), cy: Math.round(lay.cy), R: Math.round(lay.R), seatR: Math.round(lay.seatR), k: r2(lay.k),
         seatRX: r2(lay.seatR), seatRY: r2(lay.seatRY), seatFrac: r2(lay.seatFrac), tilt: r2(lay.tilt), spread: r2(lay.spread), bowl: r2(lay.bowl), RY: r2(lay.RY), matT: r2(lay.matT), avR: r2(lay.avR),
         persp25d: true,

@@ -43,7 +43,7 @@
     { no: 13, slug: 'hunter',        path: 'hunter/',        short: '원브레스 헌터',     label: '독침 쏘기 · 원브레스 헌터',     sub: '스마트폰 마이크에 “훗!” 불어 독침을 쏘아 표적을 맞히는 원브레스 호흡 게임', scoreLabel: '헌터 점수', suffix: '점' },
     { no: 14, slug: 'sail',          path: 'sail/',          short: '토끼와 거북이',     label: '토끼와 거북이',                 sub: '허밍 음높이로 토끼처럼 질주·거북이처럼 걷는 6레인 달리기 레이스 — 빨간·파란·노란 토끼와 거북이 6팀 · AI 대결·릴레이', scoreLabel: '진행', suffix: '%' },
     { no: 15, slug: 'db-call',       path: 'db-call/',       short: '보이스 dB',         label: '보이스 dB 스포트라이트',        sub: '실시간 dB 미터 창·3D 스포트라이트로 발성 세기를 측정 · 최고 피크 라운드 배틀', scoreLabel: '최고 dB', suffix: 'dB' },
-    { no: 16, slug: 'puppy-call',    path: 'puppy-call/',    short: '아기 부르기',       label: '아기 부르기 360°',              sub: '원형 경기장에서 가장 큰 목소리 쪽으로 기어오는 기저귀 아기 · 이름 편집·방 QR 실시간 멀티플레이', scoreLabel: '최고 dB', suffix: 'dB' }
+    { no: 16, slug: 'puppy-call',    path: 'puppy-call/',    short: '유리창 깨기',       label: '유리창 깨기',                   sub: '원형 경기장에서 dB 70·80·90·100·120·150을 넘을 때마다 유리창 6장이 한 장씩 깨지는 게임 · 방 QR 실시간 멀티플레이', scoreLabel: '최고 dB', suffix: 'dB' }
   ];
   var MODULE_BY_SLUG = {};
   (function () { for (var i = 0; i < MODULES.length; i++) MODULE_BY_SLUG[MODULES[i].slug] = MODULES[i]; })();
@@ -904,7 +904,7 @@
         return false;
       }
     },
-    /* ---- 16 아기 부르기 360° — 최고 dB·현재 선두·3·2·1 당첨 (자체 방 /puppy_rooms/는 그대로, 관제판 rooms/에도 보고) ---- */
+    /* ---- 16 유리창 깨기 — 최고 dB·유리창 6장(70·80·90·100·120·150 dB)·현재 선두·3·2·1 당첨 (자체 방 /puppy_rooms/는 그대로, 관제판 rooms/에도 보고) ---- */
     'puppy-call': {
       name: function () {
         var st = babyState();
@@ -914,7 +914,7 @@
       question: function () {
         var st = babyState();
         var c = (st && st.callText) ? st.callText : '아기야';
-        return '아기 부르기 360° — “' + c + '” 가장 큰 목소리 쪽으로 기어오는 아기';
+        return '유리창 깨기 — “' + c + '” dB 70·80·90·100·120·150을 넘을 때마다 유리창 6장이 한 장씩';
       },
       status: function () {
         var st = babyState();
@@ -932,11 +932,13 @@
       detail: function () {
         var st = babyState();
         if (!st) return '';
+        var gl = st.glass || null;
+        var gtxt = gl ? ('유리창 ' + gl.broken + '/6' + (gl.allBroken ? ' 완파' : '')) : '';
         if (st.phase === 'winner' && st.round) {
-          return '당첨 · ' + (st.round.winnerName || '') + ' ' + (Math.round((Number(st.round.winnerPeak) || 0) * 10) / 10) + ' dB';
+          return '당첨 · ' + (st.round.winnerName || '') + ' ' + (Math.round((Number(st.round.winnerPeak) || 0) * 10) / 10) + ' dB' + (gtxt ? ' · ' + gtxt : '');
         }
-        if (st.leaderName) return '현재 선두 · ' + st.leaderName + ' ' + (st.leaderDb !== null && st.leaderDb !== undefined ? (Math.round(Number(st.leaderDb) * 10) / 10) + ' dB' : '');
-        return '';
+        if (st.leaderName) return '현재 선두 · ' + st.leaderName + ' ' + (st.leaderDb !== null && st.leaderDb !== undefined ? (Math.round(Number(st.leaderDb) * 10) / 10) + ' dB' : '') + (gtxt ? ' · ' + gtxt : '');
+        return gtxt;
       },
       exec: function (cmd) {
         var st = babyState();
