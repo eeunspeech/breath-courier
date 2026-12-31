@@ -797,6 +797,59 @@ body::after{
   #talkCard .lt-text .lt-placeholder{font-size:14px; line-height:1.5;}
 }
 
+<style id="book-guide-css">
+/* ===== BOOK BASIS · 『선택 받는 리더의 미디어 스피치』 기준 패널 (2026-12-31) ===== */
+.book-guide{margin:0 0 14px; padding:0; border-radius:20px; overflow:hidden; text-align:left; min-width:0;
+  border:1px solid rgba(245,158,11,.30);
+  background:linear-gradient(160deg, rgba(245,158,11,.12), rgba(8,18,22,.82) 55%, rgba(5,12,15,.9));
+  box-shadow:0 14px 36px -22px rgba(0,0,0,.85), inset 0 1px 0 rgba(255,255,255,.08);}
+.book-guide > summary{list-style:none; cursor:pointer; display:flex; align-items:center; gap:9px; padding:12px 18px;
+  font-size:13.5px; font-weight:800; letter-spacing:-.1px; color:#FDE68A; line-height:1.45; word-break:keep-all;}
+.book-guide > summary::-webkit-details-marker{display:none;}
+.book-guide > summary::before{content:"📕"; font-size:15px; line-height:1; flex:0 0 auto;}
+.book-guide > summary::after{content:"＋"; margin-left:auto; flex:0 0 auto; color:var(--gold-3,#FCD34D); font-weight:900;}
+.book-guide[open] > summary::after{content:"－";}
+.book-guide > summary > span{min-width:0;}
+.book-guide > summary small{display:block; margin-top:1px; font-size:11px; font-weight:700; color:var(--ink-faint); letter-spacing:0; line-height:1.45;}
+.book-guide-body{padding:0 18px 16px; display:grid; gap:9px;}
+.bk-item{padding:11px 13px; border-radius:14px; border:1px solid rgba(255,255,255,.08); background:rgba(255,255,255,.035); min-width:0;}
+.bk-head{display:flex; align-items:center; flex-wrap:wrap; gap:6px 8px; margin-bottom:5px;}
+.bk-rule{font-size:12.5px; font-weight:900; color:#FCD34D; letter-spacing:-.1px; word-break:keep-all;}
+.bk-page{font-size:10.5px; font-weight:800; color:#0B1A1E; background:linear-gradient(180deg,#FCD34D,#F59E0B); border-radius:999px; padding:2px 7px; white-space:nowrap;}
+.bk-quote{margin:0; font-family:var(--font-serif,"Noto Serif KR",serif); font-size:13px; line-height:1.62; color:#F8FAFC; font-weight:600; word-break:keep-all; overflow-wrap:anywhere;}
+.bk-use{margin:5px 0 0; font-size:11.5px; line-height:1.55; color:var(--ink-dim); font-weight:600; word-break:keep-all; overflow-wrap:anywhere;}
+.bk-use b{color:#FCD34D; font-weight:800;}
+.bk-src{margin:5px 0 0; font-size:10.5px; line-height:1.5; color:var(--ink-faint); font-weight:600; word-break:keep-all; overflow-wrap:anywhere;}
+.bk-ref{display:block; margin:4px 0 0; padding:6px 9px; border-radius:10px; border-left:2px solid rgba(245,158,11,.65); background:rgba(245,158,11,.08);
+  font-size:11.5px; line-height:1.5; font-weight:600; color:var(--ink-dim); word-break:keep-all; overflow-wrap:anywhere;}
+.bk-ref b{color:#FCD34D; font-weight:800;}
+.bk-ref cite{font-style:normal; color:var(--ink-faint);}
+.book-basis{margin:10px 0 0; padding:11px 13px; border-radius:16px; border:1px solid rgba(245,158,11,.28); background:rgba(245,158,11,.07); text-align:left; min-width:0;}
+.book-basis[hidden]{display:none !important;}
+.book-basis > .bb-title{font-size:11px; font-weight:900; letter-spacing:.1em; color:#FCD34D; margin-bottom:6px; line-height:1.45; word-break:keep-all;}
+.book-basis .bk-item{padding:8px 10px; margin-top:6px; background:rgba(0,0,0,.18);}
+.tip-line + .tip-line{margin-top:7px;}
+.flag-book{margin:7px 0 0; font-size:11.5px; line-height:1.55; font-weight:600; color:var(--ink-dim); word-break:keep-all; overflow-wrap:anywhere;}
+.flag-book .bk-ref{margin:0;}
+.book-metric-note{margin:9px 2px 0; font-size:10.5px; font-weight:600; line-height:1.55; color:var(--ink-faint); text-align:left; word-break:keep-all; overflow-wrap:anywhere;}
+.book-metric-note b{color:var(--ink-dim);}
+.book-metric-note span{display:block; opacity:.85;}
+@media (min-width:1100px){ .book-guide-body{grid-template-columns:1fr 1fr;} }
+@media (max-width:768px){
+  .book-guide{margin:0 0 8px; border-radius:14px;}
+  .book-guide > summary{padding:8px 12px; font-size:11.5px; gap:6px;}
+  .book-guide > summary::before{font-size:12px;}
+  .book-guide > summary small{font-size:9.5px;}
+  .book-guide-body{padding:0 10px 11px; gap:7px;}
+  .bk-item{padding:9px 10px; border-radius:12px;}
+  .bk-rule{font-size:11.5px;}
+  .bk-quote{font-size:12px;}
+  .bk-use{font-size:10.5px;}
+  .bk-src{font-size:9.5px;}
+  .bk-ref{font-size:10.5px; padding:5px 8px;}
+  .book-basis{padding:9px 10px; border-radius:13px;}
+  .book-metric-note{display:none;}
+}
 </style>
 </head>
 <body>
@@ -841,6 +894,11 @@ body::after{
     <p class="ai-sub">알고리즘이 박제하기 전, 말실수 스캔</p>
     <p>사과문 한 문장이 역풍을 부르거나 신뢰를 되찾습니다. <b>책임 회피 · 감정 자극 · 이중 해석 · 수치·팩트 누락 · 부적절한 비유</b> 다섯 축을 실시간으로 스캔합니다.</p>
   </div>
+
+  <details class="book-guide" id="bookGuide" data-book-guide="선택 받는 리더의 미디어 스피치">
+    <summary><span>『선택 받는 리더의 미디어 스피치』 기준<small>김진숙 · 한국학술정보 · 2020 · 위기 대응 5원칙 — 진정성 있는 사과 · 해명과 변명 · 액션플랜 · 지금 밝힐 수 있는 것 · 표현의 품격</small></span></summary>
+    <div class="book-guide-body" id="bookGuideBody"></div>
+  </details>
 
   <div class="arena">
     <div class="col-left">
@@ -899,6 +957,7 @@ body::after{
           <div class="rl-item" data-cat="facts"><span class="rl-dot"></span><span>수치·팩트 누락</span><span class="rl-count" id="rlCount_facts">0</span></div>
           <div class="rl-item" data-cat="metaphor"><span class="rl-dot"></span><span>부적절한 비유</span><span class="rl-count" id="rlCount_metaphor">0</span></div>
         </div>
+        <p class="book-metric-note"><b>채점 기준 책</b> — 진정성 있는 사과 153쪽 · 해명과 변명 151쪽 · 액션플랜 166쪽 · 지금 밝힐 수 있는 것 154쪽 · 표현의 품격 228쪽<span>『선택 받는 리더의 미디어 스피치』 김진숙, 한국학술정보, 2020</span></p>
       </section>
 
       <section class="card result-card" id="resultCard" hidden>
@@ -906,6 +965,7 @@ body::after{
         <div class="res-name" id="resName">—</div>
         <div class="res-badges" id="resBadges"></div>
         <div class="tip" id="resTip">—</div>
+        <div class="book-basis" id="bookBasis" hidden></div>
         <div class="row wrap-row" style="justify-content:center; margin-top:10px;">
           <button class="mini-btn gold" id="aiCoachBtn" type="button" hidden>AI 심화 코칭 받기 (선택)</button>
         </div>
@@ -2269,6 +2329,98 @@ document.addEventListener('DOMContentLoaded', function () {
   'use strict';
   var $ = U.$;
 
+  /* ---------------- BOOK BASIS: 『선택 받는 리더의 미디어 스피치』 (김진숙, 한국학술정보, 2020) ---------------- */
+  var BOOK_TITLE = '『선택 받는 리더의 미디어 스피치』';
+  var BOOK_AUTHOR = '김진숙';
+  var BOOK_PUB = '한국학술정보';
+  var BOOK_YEAR = '2020';
+  var BOOK_PANEL = ['sincere', 'hemyung', 'action', 'specific', 'dignity'];
+  var BOOK_RULES = {
+    sincere: { rule: '제대로 된 사과 — 진정성', page: '153', sec: '「위기관리는 제대로 된 사과부터」',
+      quote: '우선 사과는 진정성이 느껴져야 한다.',
+      use: '“심심한 유감” 같은 가정법·형식적 단어가 아니라 “진심으로 사과드립니다”로 시작하십시오.' },
+    hemyung: { rule: '해명과 변명을 구별하라', page: '151', sec: '「해명과 변명을 구별하라」',
+      quote: '당사자의 입장에서는 해명이지만 듣는 사람은 변명으로 들을 수 있다.',
+      use: '들은 사람이 설득되지 않으면 해명이 아니라 변명으로 들립니다.' },
+    speedy: { rule: '보도 전에 신속하게', page: '151', sec: '「해명과 변명을 구별하라」',
+      quote: '위기상황이 발생한 경우에는 가급적 언론에 보도되기 전에 신속하게 대응할 필요가 있다.',
+      use: '“확인 중·기다려 주시면” 대신 지금 확인된 사실과 조치부터 말하십시오.' },
+    action: { rule: '실행 가능한 액션플랜', page: '166', sec: '「액션플랜과 빅 & 스몰 토크」',
+      quote: '목표를 달성하기 위해 ‘언제까지’, ‘무엇을’, ‘어떻게’ 할 것인지 단계별 계획을 세우고 달성까지의 과정을 명확하게 제시하는 실행계획을 의미한다.',
+      use: '조치와 기한(언제까지 누가)이 없으면 사과가 아닙니다.' },
+    specific: { rule: '지금 밝힐 수 있는 것부터', page: '154', sec: '「우문(愚問)에도 현답(賢答)을 하라」',
+      quote: '이와 같이 현재 시점에서 밝힐 수 있는 내용을 구체적으로 설명하는 것이 좋다.',
+      use: '피해 규모·시점·원인·조치·기한을 숫자와 날짜로 제시하십시오.' },
+    noguess: { rule: '추측성 발언 삼가', page: '227', sec: '「공적인 말하기 유의사항」',
+      quote: '확실하지 않은 추측성 발언은 삼가는 것이 좋다.',
+      use: '“아마도·것으로 보입니다·확인 중” 대신 확인된 사실만 말하십시오.' },
+    emotion: { rule: '감정 컨트롤', page: '144', sec: '「상황을 주도하는 미디어 스피치」',
+      quote: '이런 경우는 감정 컨트롤이 가장 중요하다.',
+      use: '감정 표현은 역풍의 재료가 됩니다. 사실과 대책만 담담히 말하십시오.' },
+    dignity: { rule: '과격한 표현은 품격을 떨어뜨린다', page: '228', sec: '「공적인 말하기 유의사항」',
+      quote: '직설적인 어투, 과격한 표현은 말하는 이의 품격을 떨어뜨린다.',
+      use: '과장·조롱 비유와 감정 단어를 사실 언어로 바꾸십시오.' },
+    benevolent: { rule: '누군가를 비하하지 말라', page: '207', sec: '「박애주의적 경어법을 사용하라」',
+      quote: '공적인 말하기에서는 절대로 누군가를 비하하는 느낌을 주어서는 안 된다.',
+      use: '피해자·국민의 반응을 평가하거나 상대를 깎아내리는 표현은 금기입니다.' },
+    meaning: { rule: '의미를 분명하게', page: '176', sec: '「적절한 인사말이 품위를 높인다」',
+      quote: '공적인 말하기에서는 의미를 분명하게 알고 사용해야 한다.',
+      use: '이중으로 읽히는 단어는 숫자와 기한으로 바꿔 분명하게 말하십시오.' },
+    expression: { rule: '미디어 스피치는 표현이 문제다', page: '211', sec: '「역지사지(易地思之)의 자세가 필요하다」',
+      quote: '미디어 스피치는 말의 내용이나 진정성 보다 ‘표현’이 문제가 되는 경우가 많기 때문이다.',
+      use: '좋은 의도도 표현이 틀리면 기사 제목이 됩니다.' }
+  };
+  var CAT_BK = { avoid: 'hemyung', emotion: 'emotion', ambiguity: 'action', facts: 'specific', metaphor: 'dignity' };
+  function bookCite(r) { return BOOK_AUTHOR + ', ' + BOOK_TITLE + ', ' + BOOK_PUB + ', ' + BOOK_YEAR + ', ' + r.page + '쪽'; }
+  function bookItem(key, note) {
+    var r = BOOK_RULES[key]; if (!r) return '';
+    return '<div class="bk-item" data-book-rule="' + key + '">' +
+      '<div class="bk-head"><span class="bk-rule">' + U.esc(r.rule) + '</span><span class="bk-page">' + r.page + '쪽</span></div>' +
+      (note ? '<p class="bk-use"><b>내 발표문</b> · ' + U.esc(note) + '</p>' : '') +
+      '<p class="bk-quote">“' + U.esc(r.quote) + '”</p>' +
+      '<p class="bk-src">출처: ' + U.esc(bookCite(r)) + ' · ' + U.esc(r.sec) + '</p></div>';
+  }
+  function bookRef(key) {
+    var r = BOOK_RULES[key]; if (!r) return '';
+    return '<span class="bk-ref"><b>' + U.esc(r.rule) + '</b> “' + U.esc(r.quote) + '” <cite>— ' + U.esc(bookCite(r)) + '</cite></span>';
+  }
+  function renderGuide() {
+    var body = $('bookGuideBody'); if (!body) return;
+    body.innerHTML = BOOK_PANEL.map(function (k) {
+      var r = BOOK_RULES[k];
+      return '<div class="bk-item" data-book-rule="' + k + '">' +
+        '<div class="bk-head"><span class="bk-rule">' + U.esc(r.rule) + '</span><span class="bk-page">' + r.page + '쪽</span></div>' +
+        '<p class="bk-quote">“' + U.esc(r.quote) + '”</p>' +
+        '<p class="bk-use">' + U.esc(r.use) + '</p>' +
+        '<p class="bk-src">출처: ' + U.esc(bookCite(r)) + ' · ' + U.esc(r.sec) + '</p></div>';
+    }).join('');
+    var guide = $('bookGuide');
+    if (guide && window.innerWidth >= 1060) guide.open = true;
+  }
+  function renderBookBasis(a) {
+    var el = $('bookBasis'); if (!el) return;
+    if (!a || a.empty) { el.hidden = true; el.innerHTML = ''; return; }
+    var seen = {}, rows = [];
+    (a.flags || []).slice(0, 4).forEach(function (f) {
+      var k = f.bk; if (!k || seen[k] || !BOOK_RULES[k]) return;
+      seen[k] = 1; rows.push({ k: k, note: '‘' + f.term + '’ — ' + f.fix });
+    });
+    if (!rows.length) rows.push({ k: 'action', note: '위험 표현이 감지되지 않았습니다. 구체적 조치와 기한을 유지하십시오.' });
+    el.hidden = false;
+    el.innerHTML = '<div class="bb-title">BOOK BASIS · 책 기준 진단 — ' + BOOK_TITLE + ' (' + BOOK_AUTHOR + ' · ' + BOOK_PUB + ' · ' + BOOK_YEAR + ')</div>' +
+      rows.map(function (x) { return bookItem(x.k, x.note); }).join('');
+  }
+  var BOOK_PROMPT = '[평가 기준 도서] ' + BOOK_TITLE + ' (' + BOOK_AUTHOR + ', ' + BOOK_PUB + ', ' + BOOK_YEAR + ')의 원칙을 그대로 코칭 기준으로 삼으십시오.\n' +
+    '- 제대로 된 사과: “' + BOOK_RULES.sincere.quote + '” (' + BOOK_RULES.sincere.page + '쪽)\n' +
+    '- 해명과 변명: “' + BOOK_RULES.hemyung.quote + '” (' + BOOK_RULES.hemyung.page + '쪽)\n' +
+    '- 신속 대응: “' + BOOK_RULES.speedy.quote + '” (' + BOOK_RULES.speedy.page + '쪽)\n' +
+    '- 액션플랜: “' + BOOK_RULES.action.quote + '” (' + BOOK_RULES.action.page + '쪽)\n' +
+    '- 지금 밝힐 수 있는 것: “' + BOOK_RULES.specific.quote + '” (' + BOOK_RULES.specific.page + '쪽)\n' +
+    '- 추측성 발언: “' + BOOK_RULES.noguess.quote + '” (' + BOOK_RULES.noguess.page + '쪽)\n' +
+    '- 표현의 품격: “' + BOOK_RULES.dignity.quote + '” (' + BOOK_RULES.dignity.page + '쪽)\n' +
+    '[인용 규칙] 직접 인용은 1문장 이내의 짧은 구절로만 하고, 반드시 “원칙 → 짧은 인용 → 출처(책 제목·저자·발행사·연도·쪽)” 형식으로 표기하십시오. 책 원문의 긴 문단을 옮기지 말고 설명은 자기 말로 바꿔 쓰십시오.';
+
+
   var CATS = [
     { id: 'avoid', label: '책임 회피', color: '#FB7185', tag: 'crimson' },
     { id: 'emotion', label: '감정 자극', color: '#F59E0B', tag: 'amber' },
@@ -2314,31 +2466,32 @@ document.addEventListener('DOMContentLoaded', function () {
   /* ---------------- risk lexicon ---------------- */
   var RISK = [
     /* 책임 회피 */
-    { cat: 'avoid', re: /아마도/g, w: 2, why: '“아마도”는 확인하지 않은 추측으로, “확인도 안 했다”는 기사로 이어집니다.', fix: '“원인은 ○○로 확인됐습니다.”처럼 확인된 사실만 말하십시오.' },
-    { cat: 'avoid', re: /것으로\s*(보입니다|보이며|보인다|알고\s*있습니다|파악됩니다|파악되고\s*있습니다)/g, term: '것으로 보입니다', w: 2, why: '“것으로 보입니다”는 추측 표현입니다. 위기 상황에서는 ‘확인 결과’만이 방어가 됩니다.', fix: '“확인 결과 ○○입니다.”로 단언하십시오.' },
-    { cat: 'avoid', re: /파악되고\s*있습니다|파악됩니다/g, term: '파악되고 있습니다', w: 2, why: '“파악되고 있습니다”는 규모조차 모른다는 인상을 줍니다.', fix: '“현재 확인된 피해는 ○○명입니다.”처럼 숫자로 말하십시오.' },
-    { cat: 'avoid', re: /확인\s*중/g, term: '확인 중', w: 2, why: '“확인 중”은 이미 확인한 사실까지 흐립니다.', fix: '“확인된 내용은 ○○이고, 나머지는 ○○까지 확인해 말씀드리겠습니다.”' },
+    { cat: 'avoid', bk: 'sincere', re: /심심한\s*유감|유감을\s*(?:표합니다|표함|표하|드립니다|드리)/g, term: '형식적 유감 표명', w: 2, why: '“유감”은 가정법이 섞인 형식적 사과 표현입니다. 진정성이 느껴지지 않으면 사과로 보기 어렵습니다.', fix: '“진심으로 사과드립니다”로 잘못을 인정하고 구체적 조치를 붙이십시오.' },
+    { cat: 'avoid', bk: 'noguess', re: /아마도/g, w: 2, why: '“아마도”는 확인하지 않은 추측으로, “확인도 안 했다”는 기사로 이어집니다.', fix: '“원인은 ○○로 확인됐습니다.”처럼 확인된 사실만 말하십시오.' },
+    { cat: 'avoid', bk: 'noguess', re: /것으로\s*(보입니다|보이며|보인다|알고\s*있습니다|파악됩니다|파악되고\s*있습니다)/g, term: '것으로 보입니다', w: 2, why: '“것으로 보입니다”는 추측 표현입니다. 위기 상황에서는 ‘확인 결과’만이 방어가 됩니다.', fix: '“확인 결과 ○○입니다.”로 단언하십시오.' },
+    { cat: 'avoid', bk: 'noguess', re: /파악되고\s*있습니다|파악됩니다/g, term: '파악되고 있습니다', w: 2, why: '“파악되고 있습니다”는 규모조차 모른다는 인상을 줍니다.', fix: '“현재 확인된 피해는 ○○명입니다.”처럼 숫자로 말하십시오.' },
+    { cat: 'avoid', bk: 'noguess', re: /확인\s*중/g, term: '확인 중', w: 2, why: '“확인 중”은 이미 확인한 사실까지 흐립니다.', fix: '“확인된 내용은 ○○이고, 나머지는 ○○까지 확인해 말씀드리겠습니다.”' },
     { cat: 'avoid', re: /담당\s*(부서|자)(가|는|에서|의)?/g, term: '담당 부서', w: 2, why: '“담당 부서”에게 미루는 순간 책임자로서의 신뢰가 떨어집니다.', fix: '“제가 직접 확인하고 책임지겠습니다.”' },
-    { cat: 'avoid', re: /일부(의|만|는)?/g, term: '일부', w: 1.5, why: '“일부”는 피해 규모를 축소해 보이게 합니다.', fix: '“고객 18만 명”처럼 규모를 숫자로 밝히십시오.' },
-    { cat: 'avoid', re: /큰\s*문제는\s*아니(고|며|라|라는|었습니다)?/g, term: '큰 문제는 아니', w: 2.5, why: '“큰 문제는 아니다”는 피해를 축소하는 표현으로, 분노를 키웁니다.', fix: '“국민 여러분께 큰 불편을 드렸습니다.”로 피해를 인정하십시오.' },
-    { cat: 'avoid', re: /걱정하실\s*필요는\s*없/g, term: '걱정하실 필요는 없', w: 2.5, why: '“걱정하실 필요는 없다”는 피해자에게 하지 말아야 할 말입니다.', fix: '“우려하시는 부분에 대해 지금 확인된 내용을 말씀드리겠습니다.”' },
-    { cat: 'avoid', re: /기다려\s*주시면|기다려\s*주십시오|기다려\s*주세요/g, term: '기다려 주시면', w: 1.5, why: '“기다려 달라”는 말은 답을 미루는 표현입니다.', fix: '“지금 확인된 내용부터 말씀드리겠습니다.”' },
-    { cat: 'avoid', re: /다시\s*말씀드리겠습니다|다시\s*말씀드리/g, term: '다시 말씀드리겠습니다', w: 1.5, why: '“다시 말씀드리겠습니다”는 지금 답하지 않겠다는 뜻으로 읽힙니다.', fix: '오늘 발표에서 확인된 사실과 조치부터 모두 말하십시오.' },
+    { cat: 'avoid', bk: 'specific', re: /일부(의|만|는)?/g, term: '일부', w: 1.5, why: '“일부”는 피해 규모를 축소해 보이게 합니다.', fix: '“고객 18만 명”처럼 규모를 숫자로 밝히십시오.' },
+    { cat: 'avoid', bk: 'specific', re: /큰\s*문제는\s*아니(고|며|라|라는|었습니다)?/g, term: '큰 문제는 아니', w: 2.5, why: '“큰 문제는 아니다”는 피해를 축소하는 표현으로, 분노를 키웁니다.', fix: '“국민 여러분께 큰 불편을 드렸습니다.”로 피해를 인정하십시오.' },
+    { cat: 'avoid', bk: 'specific', re: /걱정하실\s*필요는\s*없/g, term: '걱정하실 필요는 없', w: 2.5, why: '“걱정하실 필요는 없다”는 피해자에게 하지 말아야 할 말입니다.', fix: '“우려하시는 부분에 대해 지금 확인된 내용을 말씀드리겠습니다.”' },
+    { cat: 'avoid', bk: 'speedy', re: /기다려\s*주시면|기다려\s*주십시오|기다려\s*주세요/g, term: '기다려 주시면', w: 1.5, why: '“기다려 달라”는 말은 답을 미루는 표현입니다.', fix: '“지금 확인된 내용부터 말씀드리겠습니다.”' },
+    { cat: 'avoid', bk: 'speedy', re: /다시\s*말씀드리겠습니다|다시\s*말씀드리/g, term: '다시 말씀드리겠습니다', w: 1.5, why: '“다시 말씀드리겠습니다”는 지금 답하지 않겠다는 뜻으로 읽힙니다.', fix: '오늘 발표에서 확인된 사실과 조치부터 모두 말하십시오.' },
     { cat: 'avoid', re: /예전에도|예전부터/g, term: '예전에도', w: 1.5, why: '“예전에도”는 관행이라는 변명으로 들립니다.', fix: '“이번에 바로잡겠습니다.”로 현재형으로 말하십시오.' },
     { cat: 'avoid', re: /원래/g, term: '원래', w: 1.5, why: '“원래”는 개선 의지가 없다는 뜻으로 들립니다.', fix: '“원래의 기준이 이랬지만, 이번에 바꾸겠습니다.”' },
     { cat: 'avoid', re: /어쩔\s*수\s*없/g, term: '어쩔 수 없', w: 2, why: '“어쩔 수 없었다”는 체념은 무책임으로 읽힙니다.', fix: '“막을 수 있었던 부분은 제가 책임지겠습니다.”' },
     { cat: 'avoid', re: /불가피/g, term: '불가피', w: 1.5, why: '“불가피했다”는 변명으로 들립니다.', fix: '“막을 수 있었던 부분을 먼저 인정합니다.”' },
-    { cat: 'avoid', re: /개인적인\s*친분|친분/g, term: '개인적인 친분', w: 1.5, why: '“개인적 친분”은 사실관계 확인 전의 변명으로 들립니다.', fix: '“사실관계를 확인해 바로 말씀드리겠습니다.”' },
+    { cat: 'avoid', bk: 'speedy', re: /개인적인\s*친분|친분/g, term: '개인적인 친분', w: 1.5, why: '“개인적 친분”은 사실관계 확인 전의 변명으로 들립니다.', fix: '“사실관계를 확인해 바로 말씀드리겠습니다.”' },
     { cat: 'avoid', re: /오해/g, term: '오해', w: 1.5, why: '“오해”는 국민이 잘못 이해했다는 식의 표현입니다.', fix: '“저희 설명이 부족했습니다.”' },
-    { cat: 'avoid', re: /착오/g, term: '착오', w: 1.5, why: '“착오”는 잘못을 가볍게 축소하는 말입니다.', fix: '“저희 잘못이었습니다. 즉시 바로잡겠습니다.”' },
-    { cat: 'avoid', re: /그때|추후|나중에/g, term: '그때', w: 1, why: '“그때 다시”는 답을 뒤로 미루는 표현입니다.', fix: '오늘 밝힐 수 있는 범위와 기한을 함께 말하십시오.' },
-    { cat: 'avoid', re: /정리하고\s*있습니다|정리\s*중/g, term: '정리하고 있습니다', w: 1.5, why: '“정리 중”은 이미 드러난 사실마저 흐립니다.', fix: '“확인된 내용은 ○○입니다.”' },
+    { cat: 'avoid', bk: 'sincere', re: /착오/g, term: '착오', w: 1.5, why: '“착오”는 잘못을 가볍게 축소하는 말입니다.', fix: '“저희 잘못이었습니다. 즉시 바로잡겠습니다.”' },
+    { cat: 'avoid', bk: 'speedy', re: /그때|추후|나중에/g, term: '그때', w: 1, why: '“그때 다시”는 답을 뒤로 미루는 표현입니다.', fix: '오늘 밝힐 수 있는 범위와 기한을 함께 말하십시오.' },
+    { cat: 'avoid', bk: 'noguess', re: /정리하고\s*있습니다|정리\s*중/g, term: '정리하고 있습니다', w: 1.5, why: '“정리 중”은 이미 드러난 사실마저 흐립니다.', fix: '“확인된 내용은 ○○입니다.”' },
     { cat: 'avoid', re: /횡령은\s*아닙니다|횡령은\s*아니/g, term: '횡령은 아닙니다', w: 1.5, why: '부인만 앞세우면 의혹이 더 커집니다.', fix: '“목적 외 집행이 확인됐습니다. 즉시 회수하겠습니다.”' },
-    { cat: 'avoid', re: /못\s*했을\s*리는\s*없/g, term: '못 했을 리는 없', w: 1.5, why: '강한 부정은 오히려 의혹을 키웁니다.', fix: '“관리 감독을 충분히 하지 못한 책임을 통감합니다.”' },
-    { cat: 'avoid', re: /대가성은\s*전혀\s*없/g, term: '대가성은 전혀 없', w: 1, why: '사실관계 확인 전 단정은 역풍을 부릅니다.', fix: '“확인 결과를 ○○까지 투명하게 공개하겠습니다.”' },
+    { cat: 'avoid', bk: 'noguess', re: /못\s*했을\s*리는\s*없/g, term: '못 했을 리는 없', w: 1.5, why: '강한 부정은 오히려 의혹을 키웁니다.', fix: '“관리 감독을 충분히 하지 못한 책임을 통감합니다.”' },
+    { cat: 'avoid', bk: 'noguess', re: /대가성은\s*전혀\s*없/g, term: '대가성은 전혀 없', w: 1, why: '사실관계 확인 전 단정은 역풍을 부릅니다.', fix: '“확인 결과를 ○○까지 투명하게 공개하겠습니다.”' },
 
     /* 감정 자극 */
-    { cat: 'emotion', re: /부주의/g, term: '부주의', w: 2, why: '피해자 탓으로 들려 국민의 반감을 삽니다.', fix: '“저희 관리 책임이었습니다.”' },
+    { cat: 'emotion', bk: 'benevolent', re: /부주의/g, term: '부주의', w: 2, why: '피해자 탓으로 들려 국민의 반감을 삽니다.', fix: '“저희 관리 책임이었습니다.”' },
     { cat: 'emotion', re: /말도\s*안/g, term: '말도 안', w: 2, why: '감정 표현은 상황을 더 자극합니다.', fix: '“사실과 다릅니다. 근거는 ○○입니다.”로 차분하게.' },
     { cat: 'emotion', re: /터무니없/g, term: '터무니없', w: 2, why: '감정 표현은 상황을 더 자극합니다.', fix: '“확인된 사실만 말씀드리겠습니다.”' },
     { cat: 'emotion', re: /황당/g, term: '황당', w: 2, why: '감정 표현은 상황을 더 자극합니다.', fix: '“확인된 사실만 말씀드리겠습니다.”' },
@@ -2346,12 +2499,12 @@ document.addEventListener('DOMContentLoaded', function () {
     { cat: 'emotion', re: /한심/g, term: '한심', w: 2, why: '상대를 깎아내리는 말은 곧 역공의 재료가 됩니다.', fix: '“지적을 겸허히 받아들이겠습니다.”' },
     { cat: 'emotion', re: /어이가/g, term: '어이가', w: 2, why: '감정 표현은 상황을 더 자극합니다.', fix: '“그렇게 보실 수 있습니다. 다만 사실은 ○○입니다.”' },
     { cat: 'emotion', re: /억울|분통|짜증|화가\s*나/g, term: '억울', w: 1.5, why: '억울함 호소는 해명이 아니라 하소연으로 들립니다.', fix: '근거 자료로 반박하십시오.' },
-    { cat: 'emotion', re: /거짓|가짜|루머|음모|정치적\s*공세|악의/g, term: '음모·정쟁 표현', w: 1.5, why: '음모·정쟁 프레임은 여론을 더 악화시킵니다.', fix: '“사실관계와 조치만 말씀드리겠습니다.”' },
-    { cat: 'emotion', re: /과민|흥분|감정적|오버/g, term: '과민', w: 1.5, why: '국민의 반응을 평가하는 표현은 금기입니다.', fix: '“우려가 크다는 점을 충분히 이해합니다.”' },
-    { cat: 'emotion', re: /무책임|관심\s*종자|어그로/g, term: '무책임', w: 1.5, why: '상대를 향한 공격은 곧 역풍으로 돌아옵니다.', fix: '“저희 조치가 부족했습니다.”' },
+    { cat: 'emotion', bk: 'dignity', re: /거짓|가짜|루머|음모|정치적\s*공세|악의/g, term: '음모·정쟁 표현', w: 1.5, why: '음모·정쟁 프레임은 여론을 더 악화시킵니다.', fix: '“사실관계와 조치만 말씀드리겠습니다.”' },
+    { cat: 'emotion', bk: 'benevolent', re: /과민|흥분|감정적|오버/g, term: '과민', w: 1.5, why: '국민의 반응을 평가하는 표현은 금기입니다.', fix: '“우려가 크다는 점을 충분히 이해합니다.”' },
+    { cat: 'emotion', bk: 'benevolent', re: /무책임|관심\s*종자|어그로/g, term: '무책임', w: 1.5, why: '상대를 향한 공격은 곧 역풍으로 돌아옵니다.', fix: '“저희 조치가 부족했습니다.”' },
 
     /* 이중 해석 */
-    { cat: 'ambiguity', re: /원칙적으로/g, term: '원칙적으로', w: 1.5, why: '“원칙적으로” 뒤에는 예외가 붙기 마련입니다.', fix: '원칙과 예외를 숫자로 나눠 말하십시오.' },
+    { cat: 'ambiguity', bk: 'meaning', re: /원칙적으로/g, term: '원칙적으로', w: 1.5, why: '“원칙적으로” 뒤에는 예외가 붙기 마련입니다.', fix: '원칙과 예외를 숫자로 나눠 말하십시오.' },
     { cat: 'ambiguity', re: /검토\s*(하겠|중|해\s*보겠)/g, term: '검토하겠', w: 1.5, why: '“검토”는 기한이 없으면 결정을 미루겠다는 뜻으로 읽힙니다.', fix: '“○○까지 확정해 발표하겠습니다.”' },
     { cat: 'ambiguity', re: /노력하겠|최선을\s*다하겠/g, term: '노력하겠', w: 1.5, why: '“노력”은 결과를 약속하지 않습니다.', fix: '“○○까지 ○○를 하겠습니다”라는 행동과 기한으로 바꾸십시오.' },
     { cat: 'ambiguity', re: /가능한\s*범위|가능하면/g, term: '가능한 범위', w: 1.5, why: '“가능한 범위”는 책임의 한계를 미리 그어 둡니다.', fix: '“최선의 범위가 아니라 ○○까지 하겠습니다.”' },
@@ -2443,7 +2596,7 @@ document.addEventListener('DOMContentLoaded', function () {
     for (var i = 0; i < RISK.length; i++) {
       var r = RISK[i]; r.re.lastIndex = 0; var m;
       while ((m = r.re.exec(text))) {
-        out.push({ start: m.index, end: m.index + m[0].length, text: m[0], term: r.term || m[0], cat: r.cat, w: r.w, why: r.why, fix: r.fix });
+        out.push({ start: m.index, end: m.index + m[0].length, text: m[0], term: r.term || m[0], cat: r.cat, w: r.w, why: r.why, fix: r.fix, bk: r.bk || CAT_BK[r.cat] });
         if (m.index === r.re.lastIndex) r.re.lastIndex++;
       }
     }
@@ -2492,9 +2645,9 @@ document.addEventListener('DOMContentLoaded', function () {
     var hasCause = /(원인|때문|인해|과정에서|작업\s*중|오류|누락|점검|부족|실수|경위|해킹)/.test(t);
 
     var notes = [];
-    if (!hasScale) notes.push({ cat: 'facts', key: 'scale', term: '피해 규모 누락', w: 1.5, why: '피해 규모가 숫자로 제시되지 않아 “어느 정도인지 모르겠다”는 인상을 줍니다.', fix: '“고객 18만 명”, “6시간”, “32억 원 중 4억 8천만 원”처럼 규모를 숫자로 밝히십시오.' });
-    if (!hasTime) notes.push({ cat: 'facts', key: 'time', term: '시점 누락', w: 1.5, why: '언제 발생했고 언제까지 조치하는지가 없습니다.', fix: '“어제 오후 2시부터 6시간”, “오늘 중”, “일주일 안에”처럼 시점을 못 박으십시오.' });
-    if (!hasCause) notes.push({ cat: 'facts', key: 'cause', term: '원인 설명 누락', w: 1.5, why: '왜 일어났는지에 대한 한 문장이 없으면 “원인도 모르는구나”로 읽힙니다.', fix: '“원인은 ○○ 때문이었습니다”로 한 문장 넣으십시오.' });
+    if (!hasScale) notes.push({ cat: 'facts', key: 'scale', term: '피해 규모 누락', w: 1.5, bk: 'specific', why: '피해 규모가 숫자로 제시되지 않아 “어느 정도인지 모르겠다”는 인상을 줍니다.', fix: '“고객 18만 명”, “6시간”, “32억 원 중 4억 8천만 원”처럼 규모를 숫자로 밝히십시오.' });
+    if (!hasTime) notes.push({ cat: 'facts', key: 'time', term: '시점 누락', w: 1.5, bk: 'action', why: '언제 발생했고 언제까지 조치하는지가 없습니다.', fix: '“어제 오후 2시부터 6시간”, “오늘 중”, “일주일 안에”처럼 시점을 못 박으십시오.' });
+    if (!hasCause) notes.push({ cat: 'facts', key: 'cause', term: '원인 설명 누락', w: 1.5, bk: 'specific', why: '왜 일어났는지에 대한 한 문장이 없으면 “원인도 모르는구나”로 읽힙니다.', fix: '“원인은 ○○ 때문이었습니다”로 한 문장 넣으십시오.' });
 
     /* category stats */
     var cs = res.catStats, i;
@@ -2520,13 +2673,13 @@ document.addEventListener('DOMContentLoaded', function () {
       if (groupMap[key] === undefined) {
         groupMap[key] = flags.length;
         termToFlag[m.term] = flags.length;
-        flags.push({ term: m.term, cat: m.cat, w: m.w, why: m.why, fix: m.fix, count: 0, first: m.start });
+        flags.push({ term: m.term, cat: m.cat, w: m.w, why: m.why, fix: m.fix, count: 0, first: m.start, bk: m.bk });
       }
       flags[groupMap[key]].count++;
       m.flagIndex = groupMap[key];
     }
     for (i = 0; i < notes.length; i++) {
-      flags.push({ term: notes[i].term, cat: 'facts', w: notes[i].w, why: notes[i].why, fix: notes[i].fix, count: 1, first: 1e9 - 100 + i, isNote: true, flagIndex: flags.length });
+      flags.push({ term: notes[i].term, cat: 'facts', w: notes[i].w, why: notes[i].why, fix: notes[i].fix, count: 1, first: 1e9 - 100 + i, isNote: true, flagIndex: flags.length, bk: notes[i].bk });
     }
     /* assign flagIndex for notes */
     for (i = 0; i < flags.length; i++) flags[i].idx = i;
@@ -2598,6 +2751,7 @@ document.addEventListener('DOMContentLoaded', function () {
         '<div class="flag-body">' +
           '<p class="flag-why">' + U.esc(f.why) + '</p>' +
           '<p class="flag-fix"><b>GOLDEN REPLACEMENT · 골든 리플레이스먼트</b>' + U.esc(f.fix) + '</p>' +
+          (f.bk && BOOK_RULES[f.bk] ? '<div class="flag-book">' + bookRef(f.bk) + '</div>' : '') +
         '</div>';
       flagList.appendChild(item);
     });
@@ -2949,9 +3103,10 @@ document.addEventListener('DOMContentLoaded', function () {
     badges.push('<span class="tag ' + (cats ? 'violet' : 'emerald') + '">감지 축 ' + cats + ' / 5</span>');
     resBadges.innerHTML = badges.join('');
     var tips = [];
-    a.flags.slice(0, 3).forEach(function (f) { tips.push('‘' + f.term + '’ → ' + f.fix); });
-    if (!tips.length) tips.push('위험 표현이 없습니다. “사과 → 사실 → 조치 → 기한”의 순서를 유지해 발표하십시오.');
-    resTip.innerHTML = tips.map(function (x) { return '· ' + U.esc(x); }).join('<br>');
+    a.flags.slice(0, 3).forEach(function (f) { tips.push({ t: '‘' + f.term + '’ → ' + f.fix, k: f.bk }); });
+    if (!tips.length) tips.push({ t: '위험 표현이 없습니다. “사과 → 사실 → 조치 → 기한”의 순서를 유지해 발표하십시오.', k: 'action' });
+    resTip.innerHTML = tips.map(function (x) { return '<div class="tip-line">· ' + U.esc(x.t) + (x.k ? bookRef(x.k) : '') + '</div>'; }).join('');
+    renderBookBasis(a);
     var out = $('aiCoachOut'); if (out) { out.hidden = true; out.textContent = ''; }
   }
 
@@ -2993,7 +3148,8 @@ document.addEventListener('DOMContentLoaded', function () {
       '[상황] ' + c.context + '\n' +
       '[내 발표문] ' + (radarText.value || '') + '\n' +
       '[로컬 진단] 신뢰도 ' + a.trust + '점(' + a.rank + '등급) · 위험 표현 ' + a.totalRisk + ' · 책임·공감 ' + a.goodCount + ' · 감지: ' + (a.flags.map(function (f) { return f.term; }).join(', ') || '없음') + '\n\n' +
-      '요청: 1) “사과 → 사실·수치 → 조치 → 기한·재발 방지” 순서의 30초 모범 발표문 1개. 2) 내 문장에서 가장 위험한 표현 2개와 교체 문장. 3) 기자가 쓸 만한 악성 헤드라인 1줄과 대응 헤드라인 1줄. 한국어로 간결하게 답하세요.';
+      BOOK_PROMPT + '\n\n' +
+      '요청: 1) “사과 → 사실·수치 → 조치 → 기한·재발 방지” 순서의 30초 모범 발표문 1개. 2) 내 문장에서 가장 위험한 표현 2개와 교체 문장(책 원칙·짧은 인용·쪽수 표기). 3) 기자가 쓸 만한 악성 헤드라인 1줄과 대응 헤드라인 1줄. 한국어로 간결하게 답하세요.';
   }
 
   /* ---------------- focus / toggle helpers ---------------- */
@@ -3063,6 +3219,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   document.addEventListener('DOMContentLoaded', function () {
     initDom();
+    renderGuide();
     renderCases(); renderContext();
     switchMode('mic');
     bind();

@@ -819,6 +819,58 @@ body::after{
 }
 
 </style>
+<style id="book-guide-css">
+/* ===== BOOK BASIS · 『선택 받는 리더의 미디어 스피치』 기준 패널 (2026-12-31) ===== */
+.book-guide{margin:0 0 14px; padding:0; border-radius:20px; overflow:hidden; text-align:left; min-width:0;
+  border:1px solid rgba(245,158,11,.30);
+  background:linear-gradient(160deg, rgba(245,158,11,.12), rgba(8,18,22,.82) 55%, rgba(5,12,15,.9));
+  box-shadow:0 14px 36px -22px rgba(0,0,0,.85), inset 0 1px 0 rgba(255,255,255,.08);}
+.book-guide > summary{list-style:none; cursor:pointer; display:flex; align-items:center; gap:9px; padding:12px 18px;
+  font-size:13.5px; font-weight:800; letter-spacing:-.1px; color:#FDE68A; line-height:1.45; word-break:keep-all;}
+.book-guide > summary::-webkit-details-marker{display:none;}
+.book-guide > summary::before{content:"📕"; font-size:15px; line-height:1; flex:0 0 auto;}
+.book-guide > summary::after{content:"＋"; margin-left:auto; flex:0 0 auto; color:var(--gold-3,#FCD34D); font-weight:900;}
+.book-guide[open] > summary::after{content:"－";}
+.book-guide > summary > span{min-width:0;}
+.book-guide > summary small{display:block; margin-top:1px; font-size:11px; font-weight:700; color:var(--ink-faint); letter-spacing:0; line-height:1.45;}
+.book-guide-body{padding:0 18px 16px; display:grid; gap:9px;}
+.bk-item{padding:11px 13px; border-radius:14px; border:1px solid rgba(255,255,255,.08); background:rgba(255,255,255,.035); min-width:0;}
+.bk-head{display:flex; align-items:center; flex-wrap:wrap; gap:6px 8px; margin-bottom:5px;}
+.bk-rule{font-size:12.5px; font-weight:900; color:#FCD34D; letter-spacing:-.1px; word-break:keep-all;}
+.bk-page{font-size:10.5px; font-weight:800; color:#0B1A1E; background:linear-gradient(180deg,#FCD34D,#F59E0B); border-radius:999px; padding:2px 7px; white-space:nowrap;}
+.bk-quote{margin:0; font-family:var(--font-serif,"Noto Serif KR",serif); font-size:13px; line-height:1.62; color:#F8FAFC; font-weight:600; word-break:keep-all; overflow-wrap:anywhere;}
+.bk-use{margin:5px 0 0; font-size:11.5px; line-height:1.55; color:var(--ink-dim); font-weight:600; word-break:keep-all; overflow-wrap:anywhere;}
+.bk-use b{color:#FCD34D; font-weight:800;}
+.bk-src{margin:5px 0 0; font-size:10.5px; line-height:1.5; color:var(--ink-faint); font-weight:600; word-break:keep-all; overflow-wrap:anywhere;}
+.bk-ref{display:block; margin:4px 0 0; padding:6px 9px; border-radius:10px; border-left:2px solid rgba(245,158,11,.65); background:rgba(245,158,11,.08);
+  font-size:11.5px; line-height:1.5; font-weight:600; color:var(--ink-dim); word-break:keep-all; overflow-wrap:anywhere;}
+.bk-ref b{color:#FCD34D; font-weight:800;}
+.bk-ref cite{font-style:normal; color:var(--ink-faint);}
+.book-basis{margin:10px 0 0; padding:11px 13px; border-radius:16px; border:1px solid rgba(245,158,11,.28); background:rgba(245,158,11,.07); text-align:left; min-width:0;}
+.book-basis[hidden]{display:none !important;}
+.book-basis > .bb-title{font-size:11px; font-weight:900; letter-spacing:.1em; color:#FCD34D; margin-bottom:6px; line-height:1.45; word-break:keep-all;}
+.book-basis .bk-item{padding:8px 10px; margin-top:6px; background:rgba(0,0,0,.18);}
+.tip-line + .tip-line{margin-top:7px;}
+.book-metric-note{margin:9px 2px 0; font-size:10.5px; font-weight:600; line-height:1.55; color:var(--ink-faint); text-align:left; word-break:keep-all; overflow-wrap:anywhere;}
+.book-metric-note b{color:var(--ink-dim);}
+.book-metric-note span{display:block; opacity:.85;}
+@media (min-width:1100px){ .book-guide-body{grid-template-columns:1fr 1fr;} }
+@media (max-width:768px){
+  .book-guide{margin:0 0 8px; border-radius:14px;}
+  .book-guide > summary{padding:8px 12px; font-size:11.5px; gap:6px;}
+  .book-guide > summary::before{font-size:12px;}
+  .book-guide > summary small{font-size:9.5px;}
+  .book-guide-body{padding:0 10px 11px; gap:7px;}
+  .bk-item{padding:9px 10px; border-radius:12px;}
+  .bk-rule{font-size:11.5px;}
+  .bk-quote{font-size:12px;}
+  .bk-use{font-size:10.5px;}
+  .bk-src{font-size:9.5px;}
+  .bk-ref{font-size:10.5px; padding:5px 8px;}
+  .book-basis{padding:9px 10px; border-radius:13px;}
+  .book-metric-note{display:none;}
+}
+</style>
 </head>
 <body>
 <canvas id="aurora" aria-hidden="true"></canvas>
@@ -863,6 +915,11 @@ body::after{
     <p>날카로운 질문 하나, 60초. <b>결론을 먼저</b> 말하고 <b>수치와 일정</b>으로 닫으십시오. 미끄러지는 단어 하나가 내일 아침 1면 헤드라인이 됩니다.</p>
   </div>
 
+  <details class="book-guide" id="bookGuide" data-book-guide="선택 받는 리더의 미디어 스피치">
+    <summary><span>『선택 받는 리더의 미디어 스피치』 기준<small>김진숙 · 한국학술정보 · 2020 · 기자회견 5원칙 — 결론 먼저 · 우문현답 · 짧고 굵게 · 액션플랜 · 해명과 변명</small></span></summary>
+    <div class="book-guide-body" id="bookGuideBody"></div>
+  </details>
+
   <div class="arena">
     <div class="col-left">
       <section class="card" id="qCard" aria-labelledby="qtitle">
@@ -892,6 +949,7 @@ body::after{
             <li><b>R</b> 근거·수치 — <span id="prepReason">…</span></li>
             <li><b>E</b> 일정·책임 — <span id="prepPlan">…</span></li>
           </ul>
+          <p class="book-metric-note" style="margin:0 14px 12px;"><b>책 기준 PREP</b> — “인터뷰는 가급적 30초 내외(1분이 넘지 않아야 한다), 4문장 정도로 답변한다.” 『선택 받는 리더의 미디어 스피치』, 김진숙, 한국학술정보, 2020, 149쪽</p>
         </details>
       </section>
 
@@ -958,6 +1016,7 @@ body::after{
           <span class="prep-check" id="chkReason">R · 수치 근거</span>
           <span class="prep-check" id="chkPlan">E · 일정·책임</span>
         </div>
+        <p class="book-metric-note"><b>채점 기준</b> — 결론 선명도 118쪽 · 신뢰 어휘 149·166쪽 · 말속도 244쪽 · 완결성 100쪽<span>『선택 받는 리더의 미디어 스피치』 김진숙, 한국학술정보, 2020</span></p>
         <div class="flag-box" id="flagBox"><div class="flag-empty" id="flagEmpty">감지된 애매 표현이 없습니다</div></div>
       </section>
 
@@ -978,6 +1037,7 @@ body::after{
         <div class="res-name" id="resName">—</div>
         <div class="res-badges" id="resBadges"></div>
         <div class="tip" id="resTip"></div>
+        <div class="book-basis" id="bookBasis" hidden></div>
         <div class="row wrap-row" style="justify-content:center; margin-top:10px;">
           <button class="mini-btn gold" id="aiCoachBtn" type="button" hidden>AI 심화 코칭 받기 (선택)</button>
         </div>
@@ -2316,6 +2376,105 @@ document.addEventListener('DOMContentLoaded', function () {
   'use strict';
   var $ = U.$;
 
+  /* ---------------- BOOK BASIS: 『선택 받는 리더의 미디어 스피치』 (김진숙, 한국학술정보, 2020) ---------------- */
+  var BOOK_TITLE = '『선택 받는 리더의 미디어 스피치』';
+  var BOOK_AUTHOR = '김진숙';
+  var BOOK_PUB = '한국학술정보';
+  var BOOK_YEAR = '2020';
+  var BOOK_PANEL = ['conclusion', 'prep', 'short', 'action', 'hemyung'];
+  var BOOK_RULES = {
+    conclusion: { rule: '결론 먼저', page: '118', sec: '「청중이 원하는 것, 결론부터 말하라」',
+      quote: '공적인 자리에서 말할 때는, 결론적으로 중요한 말을 먼저 하고 부연설명으로 보충하는 형식이 바람직하다.',
+      use: '첫 문장이 그대로 기사 제목이 됩니다. “~입니다 / ~하겠습니다”로 먼저 닫고 이유를 뒤에 붙이십시오.' },
+    prep: { rule: '우문현답 · PREP 4문장', page: '149', sec: '「우문(愚問)에도 현답(賢答)을 하라」',
+      quote: '인터뷰는 가급적 30초 내외(1분이 넘지 않아야 한다), 4문장 정도로 답변한다.',
+      use: '예상 질문을 미리 준비하고, 핵심(P) → 이유(R) → 사례(E) → 핵심(P) 순서로 4문장 안에 답하십시오.' },
+    short: { rule: '짧고 굵게 · 한 문장 한 메시지', page: '100', sec: '「짧고 굵게 말하라」',
+      quote: '한 문장에는 한 가지의 메시지를 담아야 한다.',
+      use: '60초 4문장 안에서 문장마다 메시지 하나만 남기십시오.' },
+    action: { rule: '실행 가능한 액션플랜', page: '166', sec: '「액션플랜과 빅 & 스몰 토크」',
+      quote: '목표를 달성하기 위해 ‘언제까지’, ‘무엇을’, ‘어떻게’ 할 것인지 단계별 계획을 세우고 달성까지의 과정을 명확하게 제시하는 실행계획을 의미한다.',
+      use: '숫자(무엇을)와 기한·책임자(언제까지 누가)가 없으면 액션플랜이 아닙니다.' },
+    hemyung: { rule: '해명과 변명을 구별하라', page: '151', sec: '「해명과 변명을 구별하라」',
+      quote: '당사자의 입장에서는 해명이지만 듣는 사람은 변명으로 들을 수 있다.',
+      use: '‘검토 중·아마도·노력하겠’ 같은 표현은 해명이 아니라 변명으로 읽힙니다.' },
+    reframe: { rule: '질문을 바꾸는 리프레이밍', page: '145', sec: '「상황을 주도하는 미디어 스피치」',
+      quote: '질문을 바꾸면 답의 뉘앙스도 달라질 수 있고 주도권을 놓치지 않을 수 있다.',
+      use: '부정적 질문은 그대로 받지 말고 “그 지적에 대해 답변드리겠습니다”처럼 재해석해 여십시오.' },
+    guess: { rule: '추측성 발언 삼가', page: '227', sec: '「공적인 말하기 유의사항」',
+      quote: '확실하지 않은 추측성 발언은 삼가는 것이 좋다.',
+      use: '“아마도·것 같습니다” 대신 확인된 사실과 기한을 말하십시오.' },
+    reason: { rule: '이유와 사례를 붙여라', page: '149', sec: '「우문(愚問)에도 현답(賢答)을 하라」',
+      quote: '반드시 핵심 포인트를 먼저 짧게 말하고 다음은 이유와 사례를 들어 구체적으로 설명하는 방식을 택한다.',
+      use: '결론 뒤에 “왜 그렇게 됐는지” 근거 한 문장을 붙이십시오.' },
+    pace: { rule: '속도는 불안의 신호', page: '244', sec: '「자신감이 없어 발표가 불안합니다」',
+      quote: '공적인 말하기에 자신이 없는 사람일수록 말의 속도가 빠르다.',
+      use: '4.2~5.2 음절/초를 지키고 문장 끝에서 0.5초 쉬십시오.' },
+    pause: { rule: '포즈가 속도를 막는다', page: '239', sec: '「발음이 부정확하고 말을 얼버무립니다」',
+      quote: '포즈는 점점 빨라지는 현상을 방지해 주고, 더불어 심리적 안정감에도 도움을 준다.',
+      use: '문장 끝·숫자 앞에서 0.5초, 쉼을 두십시오.' },
+    adlib: { rule: '준비된 애드리브', page: '222', sec: '「미리 준비하는 애드리브」',
+      quote: '진정한 의미의 애드리브는 미리 준비해 둔 계산된 멘트에서 나온다.',
+      use: '돌발 질문에도 미리 준비한 핵심 메시지 한 줄로 돌아오십시오.' }
+  };
+  function bookCite(r) { return BOOK_AUTHOR + ', ' + BOOK_TITLE + ', ' + BOOK_PUB + ', ' + BOOK_YEAR + ', ' + r.page + '쪽'; }
+  function bookItem(key, note) {
+    var r = BOOK_RULES[key]; if (!r) return '';
+    return '<div class="bk-item" data-book-rule="' + key + '">' +
+      '<div class="bk-head"><span class="bk-rule">' + U.esc(r.rule) + '</span><span class="bk-page">' + r.page + '쪽</span></div>' +
+      (note ? '<p class="bk-use"><b>내 답변</b> · ' + U.esc(note) + '</p>' : '') +
+      '<p class="bk-quote">“' + U.esc(r.quote) + '”</p>' +
+      '<p class="bk-src">출처: ' + U.esc(bookCite(r)) + ' · ' + U.esc(r.sec) + '</p></div>';
+  }
+  function bookRef(key) {
+    var r = BOOK_RULES[key]; if (!r) return '';
+    return '<span class="bk-ref"><b>' + U.esc(r.rule) + '</b> “' + U.esc(r.quote) + '” <cite>— ' + U.esc(bookCite(r)) + '</cite></span>';
+  }
+  function renderGuide() {
+    var body = $('bookGuideBody'); if (!body) return;
+    body.innerHTML = BOOK_PANEL.map(function (k) {
+      var r = BOOK_RULES[k];
+      return '<div class="bk-item" data-book-rule="' + k + '">' +
+        '<div class="bk-head"><span class="bk-rule">' + U.esc(r.rule) + '</span><span class="bk-page">' + r.page + '쪽</span></div>' +
+        '<p class="bk-quote">“' + U.esc(r.quote) + '”</p>' +
+        '<p class="bk-use">' + U.esc(r.use) + '</p>' +
+        '<p class="bk-src">출처: ' + U.esc(bookCite(r)) + ' · ' + U.esc(r.sec) + '</p></div>';
+    }).join('');
+    var guide = $('bookGuide');
+    if (guide && window.innerWidth >= 1060) guide.open = true;
+  }
+  function pressBasis(a) {
+    var map = {}, order = [];
+    function add(k, note) { if (!BOOK_RULES[k]) return; if (!map[k]) { map[k] = []; order.push(k); } map[k].push(note); }
+    if (a.hedgeTotal > 0) add('hemyung', '‘' + a.hedges[0].term + '’ 같은 애매 표현이 감지됐습니다. 듣는 사람에게는 해명이 아니라 변명으로 들릴 수 있습니다.');
+    if (!a.flags.point) add('conclusion', '첫 문장에 결론이 없습니다. 결론을 맨 앞에 두고 부연을 뒤에 붙이십시오.');
+    if (!a.flags.number) add('action', '숫자가 없습니다. 무엇을·얼마나를 숫자로 밝혀야 실행계획이 됩니다.');
+    if (!a.flags.fact) add('reason', '이유와 사례가 없습니다. 결론 뒤에 “왜”에 해당하는 근거 한 문장을 붙이십시오.');
+    if (!a.flags.plan) add('action', '‘언제까지 누가’가 없습니다. 기한과 책임자를 마지막 문장에 붙이십시오.');
+    if (a.sentences > 5) add('short', '문장이 ' + a.sentences + '개입니다. 한 문장에 메시지 하나만 남기고 4문장 안으로 줄이십시오.');
+    if (a.timed && a.rate > 5.4) add('pace', '말속도 ' + a.rate.toFixed(1) + ' 음절/초 — 빠른 속도는 불안의 신호로 읽힙니다.');
+    if (a.timed && a.rate > 1 && a.rate < 3.4) add('pause', '말이 느립니다 (' + a.rate.toFixed(1) + ' 음절/초). 문장 끝에 포즈를 두고 또렷하게 이어 가십시오.');
+    if (!order.length) add('prep', '결론·근거·일정이 모두 갖춰졌습니다. 4문장 PREP 구조를 그대로 유지하십시오.');
+    return order.map(function (k) { return { k: k, note: map[k].join(' ') }; });
+  }
+  function renderBookBasis(a) {
+    var el = $('bookBasis'); if (!el) return;
+    if (!a || a.empty) { el.hidden = true; el.innerHTML = ''; return; }
+    var rows = pressBasis(a);
+    el.hidden = false;
+    el.innerHTML = '<div class="bb-title">BOOK BASIS · 책 기준 진단 — ' + BOOK_TITLE + ' (' + BOOK_AUTHOR + ' · ' + BOOK_PUB + ' · ' + BOOK_YEAR + ')</div>' +
+      rows.map(function (x) { return bookItem(x.k, x.note); }).join('');
+  }
+  var BOOK_PROMPT = '[평가 기준 도서] ' + BOOK_TITLE + ' (' + BOOK_AUTHOR + ', ' + BOOK_PUB + ', ' + BOOK_YEAR + ')의 원칙을 그대로 코칭 기준으로 삼으십시오.\n' +
+    '- 결론 먼저: “' + BOOK_RULES.conclusion.quote + '” (' + BOOK_RULES.conclusion.page + '쪽)\n' +
+    '- 우문현답·PREP: “' + BOOK_RULES.prep.quote + '” (' + BOOK_RULES.prep.page + '쪽)\n' +
+    '- 짧고 굵게: “' + BOOK_RULES.short.quote + '” (' + BOOK_RULES.short.page + '쪽)\n' +
+    '- 액션플랜: “' + BOOK_RULES.action.quote + '” (' + BOOK_RULES.action.page + '쪽)\n' +
+    '- 해명과 변명: “' + BOOK_RULES.hemyung.quote + '” (' + BOOK_RULES.hemyung.page + '쪽)\n' +
+    '- 리프레이밍: “' + BOOK_RULES.reframe.quote + '” (' + BOOK_RULES.reframe.page + '쪽)\n' +
+    '[인용 규칙] 직접 인용은 1문장 이내의 짧은 구절로만 하고, 반드시 “원칙 → 짧은 인용 → 출처(책 제목·저자·발행사·연도·쪽)” 형식으로 표기하십시오. 책 원문의 긴 문단을 옮기지 말고 설명은 자기 말로 바꿔 쓰십시오.';
+
+
   /* ---------------- data: 22 sharp press questions ---------------- */
   var CATS = [
     { id: 'budget', label: '예산·재정', tag: 'gold' },
@@ -2446,7 +2605,9 @@ document.addEventListener('DOMContentLoaded', function () {
     { re: /다양한\s*(의견|방안|방법)/g, term: '다양한 의견', w: 1, why: '“다양한 의견”은 내 의견이 없다는 뜻으로 읽힙니다.', fix: '내 입장을 한 문장으로 먼저 밝히십시오.' },
     { re: /혹시/g, term: '혹시', w: 1, why: '“혹시”는 확신 없는 태도로 들립니다.', fix: '단정형으로 바꾸십시오.' },
     { re: /모르겠/g, term: '모르겠', w: 2, why: '“모르겠습니다”는 스스로 책임을 지우는 말입니다.', fix: '“제가 확인해 OO까지 말씀드리겠습니다”로 바꾸십시오.' },
-    { re: /어렵지\s*않을까/g, term: '어렵지 않을까', w: 1.5, why: '추측성 완곡어는 입장을 흐립니다.', fix: '찬성인지 반대인지 먼저 밝히십시오.' }
+    { re: /어렵지\s*않을까/g, term: '어렵지 않을까', w: 1.5, why: '추측성 완곡어는 입장을 흐립니다.', fix: '찬성인지 반대인지 먼저 밝히십시오.' },
+    { re: /심심한\s*유감|유감을\s*(?:표|드리)/g, term: '유감 표명', w: 2, why: '“유감”은 사과가 아닌 형식적 표현입니다. 책은 가정법·형식적 단어를 사과로 보지 않습니다.', fix: '“진심으로 사과드립니다”로 잘못을 인정하고 대책을 붙이십시오.' },
+    { re: /(?:것|듯)\s*같(?:습니다|아요|다|고)/g, term: '~ 같습니다', w: 1.2, why: '“~ 같습니다”는 자신의 생각인 듯 아닌 듯 얼버무리는 표현입니다.', fix: '“~입니다 / ~하겠습니다”로 단정형으로 바꾸십시오.' }
   ];
 
   var FILLERS = [
@@ -2687,16 +2848,16 @@ document.addEventListener('DOMContentLoaded', function () {
 
     /* --- coaching tip --- */
     var tips = [];
-    if (hedgeList.length) tips.push('‘' + hedgeList[0].term + '’ 대신 → ' + hedgeList[0].fix);
-    if (!point) tips.push('첫 문장을 결론으로 시작하십시오. “~입니다 / ~하겠습니다”로 닫으면 그 문장이 그대로 기사 제목이 됩니다.');
-    if (!hasNumber) tips.push('숫자를 하나 넣으십시오. 기자는 숫자가 있어야 기사를 씁니다. (예: “3천억 원”, “5월까지”)');
-    if (!hasPlan) tips.push('마지막 문장에 ‘언제까지 누가’를 붙이십시오. (예: “5월까지 예산실장이 직접 공개하겠습니다”)');
-    else if (!hasFact) tips.push('“왜 그렇게 됐는지” 근거를 한 문장 넣으십시오. (자료·조사·발표 결과)');
+    if (hedgeList.length) tips.push({ t: '‘' + hedgeList[0].term + '’ 대신 → ' + hedgeList[0].fix, k: (hedgeList[0].term === '유감 표명' ? 'hemyung' : (/같(습니다|아요|다|고)/.test(hedgeList[0].term) || hedgeList[0].term === '아마도' || hedgeList[0].term === '확인 중' || hedgeList[0].term === '모르겠' ? 'guess' : 'hemyung')) });
+    if (!point) tips.push({ t: '첫 문장을 결론으로 시작하십시오. “~입니다 / ~하겠습니다”로 닫으면 그 문장이 그대로 기사 제목이 됩니다.', k: 'conclusion' });
+    if (!hasNumber) tips.push({ t: '숫자를 하나 넣으십시오. 기자는 숫자가 있어야 기사를 씁니다. (예: “3천억 원”, “5월까지”)', k: 'action' });
+    if (!hasPlan) tips.push({ t: '마지막 문장에 ‘언제까지 누가’를 붙이십시오. (예: “5월까지 예산실장이 직접 공개하겠습니다”)', k: 'action' });
+    else if (!hasFact) tips.push({ t: '“왜 그렇게 됐는지” 근거를 한 문장 넣으십시오. (자료·조사·발표 결과)', k: 'reason' });
     if (timed && pace < 72) {
-      if (rate > 5.4) tips.push('말이 빠릅니다 (' + rate.toFixed(1) + ' 음절/초). 문장 끝에서 0.5초 쉬어 4.2~5.2 음절/초에 맞추십시오.');
-      else if (rate < 3.4) tips.push('말이 느립니다 (' + rate.toFixed(1) + ' 음절/초). 결론 문장은 조금 더 또렷하게 이어 가십시오.');
+      if (rate > 5.4) tips.push({ t: '말이 빠릅니다 (' + rate.toFixed(1) + ' 음절/초). 문장 끝에서 0.5초 쉬어 4.2~5.2 음절/초에 맞추십시오.', k: 'pace' });
+      else if (rate < 3.4) tips.push({ t: '말이 느립니다 (' + rate.toFixed(1) + ' 음절/초). 결론 문장은 조금 더 또렷하게 이어 가십시오.', k: 'pause' });
     }
-    if (!tips.length) tips.push('결론·근거·일정이 모두 갖춰졌습니다. 이 구조를 그대로 유지하십시오.');
+    if (!tips.length) tips.push({ t: '결론·근거·일정이 모두 갖춰졌습니다. 이 구조를 그대로 유지하십시오.', k: 'prep' });
 
     /* --- headlines --- */
     var topic = q_topic(text);
@@ -2728,7 +2889,7 @@ document.addEventListener('DOMContentLoaded', function () {
     res.hedges = hedgeList; res.hedgeTotal = hedges.length; res.hedgeWeight = hedgeWeight;
     res.flags = { point: point, reason: hasFact || hasNumber, plan: hasPlan, number: hasNumber, fact: hasFact, account: hasAccount, endsOk: endsOk, stance: stance };
     res.syllables = syl; res.rate = rate; res.sentences = sentences.length; res.timed = !!timed;
-    res.tipHtml = tips.slice(0, 3).map(function (x) { return '· ' + U.esc(x); }).join('<br>');
+    res.tipHtml = tips.slice(0, 3).map(function (x) { return '<div class="tip-line">· ' + U.esc(x.t) + (x.k ? bookRef(x.k) : '') + '</div>'; }).join('');
     res.riskHeadline = risk; res.goodHeadline = good;
     res.hedgeMatches = hedges;
     res.topic = topic;
@@ -2869,6 +3030,7 @@ document.addEventListener('DOMContentLoaded', function () {
     else badges.push('<span class="tag violet">타이머 없이 입력</span>');
     resBadges.innerHTML = badges.join('');
     resTip.innerHTML = a.tipHtml;
+    renderBookBasis(a);
     var aiOut = $('aiCoachOut'); if (aiOut) { aiOut.hidden = true; aiOut.textContent = ''; }
   }
 
@@ -3134,7 +3296,8 @@ document.addEventListener('DOMContentLoaded', function () {
       '[내 답변] ' + (transcript.value || '') + '\n' +
       '[로컬 진단] 총점 ' + a.score + '점(' + a.rank + '등급) · 결론 선명도 ' + comps.clarity + ' · 신뢰 어휘 ' + comps.trust + ' · 말속도 ' + comps.pace + ' · 완결성 ' + comps.complete +
       (a.hedges.length ? ' · 감지된 애매 표현: ' + a.hedges.map(function (h) { return h.term; }).join(', ') : '') + '\n\n' +
-      '요청: 1) 60초 분량의 모범 답변 1개(결론-근거-일정의 3문장), 2) 내 답변에서 고칠 표현 2가지만 짚어 새 문장 제시, 3) 내일 아침 신문이 쓸 만한 헤드라인 1줄 예상. 한국어로 간결하게 답하세요.';
+      BOOK_PROMPT + '\n\n' +
+      '요청: 1) 60초 분량의 모범 답변 1개(결론-근거-일정의 3문장), 2) 내 답변에서 고칠 표현 2가지만 짚어 새 문장 제시(각 지적에 책 원칙·짧은 인용·쪽수 표기), 3) 내일 아침 신문이 쓸 만한 헤드라인 1줄 예상. 한국어로 간결하게 답하세요.';
   }
 
   /* ---------------- wiring ---------------- */
@@ -3189,6 +3352,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   document.addEventListener('DOMContentLoaded', function () {
     initDom();
+    renderGuide();
     renderCats();
     renderQuestion();
     switchMode('mic');
