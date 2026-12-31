@@ -522,11 +522,18 @@ input[type=range]{accent-color:var(--gold);}
 .scope-legend{display:flex; gap:14px; flex-wrap:wrap; font-size:12px; font-weight:800; color:var(--ink-dim);}
 .scope-legend .sl{display:inline-flex; align-items:center; gap:6px;}
 .scope-legend .sl i{width:18px; height:4px; border-radius:2px; display:inline-block;}
+.scope-legend .sl.gold{color:#f3e6b8;}
 .scope-legend .sl.gold i{background:linear-gradient(90deg,#efe2b6,#e3cf8f); box-shadow:0 0 10px rgba(227,207,143,.85);}
-.scope-legend .sl.cyan i{background:linear-gradient(90deg,#e3cf8f,#e3cf8f); box-shadow:0 0 10px rgba(227,207,143,.85);}
-.scope-stage{position:relative; width:100%; height:350px;}
-@media (max-width:640px){ .scope-stage{height:252px;} }
+.scope-legend .sl.cyan{color:#8fdcff;}
+.scope-legend .sl.cyan i{background:linear-gradient(90deg,#7dd3fc,#38bdf8); box-shadow:0 0 10px rgba(56,189,248,.9);}
+.scope-stage{position:relative; width:100%; height:440px;}
+@media (max-width:640px){ .scope-stage{height:280px;} }
 #scopeCanvas{width:100%; height:100%; display:block;}
+/* AI 앵커 음성 듣기 — 재생/정지 토글 */
+#demoBtn .ic-stop{display:none;}
+#demoBtn.playing .ic-play{display:none;}
+#demoBtn.playing .ic-stop{display:inline;}
+#demoBtn.playing{border-color:rgba(227,207,143,.85); background:linear-gradient(180deg, rgba(227,207,143,.26), rgba(227,207,143,.08)); box-shadow:0 0 0 1px rgba(227,207,143,.35), 0 0 24px -6px rgba(227,207,143,.7);}
 .scope-foot{display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:10px;}
 @media (max-width:520px){ .scope-foot{grid-template-columns:repeat(2,1fr);} }
 .sf-item{text-align:center; padding:9px 6px; border-radius:13px; background:rgba(255,250,240,.045); border:1px solid rgba(255,250,240,.08);}
@@ -602,8 +609,11 @@ input[type=range]{accent-color:var(--gold);}
   .scope-card{padding:8px 10px 8px; border-radius:16px; margin-bottom:8px;}
   .scope-card .card-title{margin-bottom:0; font-size:10px; letter-spacing:.1em;}
   .scope-card .card-title small{display:none;}
-  .scope-legend{display:none;}
-  .scope-stage{height:112px;}
+  .scope-head{gap:3px 8px; margin-bottom:4px;}
+  .scope-legend{display:flex; gap:10px; margin-left:auto; font-size:10px; letter-spacing:-.1px;}
+  .scope-legend .sl{gap:4px;}
+  .scope-legend .sl i{width:13px; height:3px;}
+  .scope-stage{height:210px;}
   .scope-foot{gap:5px; margin-top:5px;}
   .sf-item{padding:4px 4px; border-radius:10px;}
   .sf-item span{font-size:9px;}
@@ -748,8 +758,8 @@ body::after{
   #metricsCard .bar-val{font-size:12.5px; text-align:left;}
   #metricsCard .coach-list{display:none;}
 
-  /* 01 오실로스코프 — 파형은 유지, 하단 4칸 지표는 얇은 한 줄로 */
-  .scope-stage{height:96px;}
+  /* 01 오실로스코프 — 파형을 크게(96px→200px, 2.08배), 하단 4칸 지표는 얇은 한 줄로 */
+  .scope-stage{height:200px;}
   .scope-foot{display:flex; gap:4px; margin-top:5px;}
   .sf-item{flex:1; min-width:0; display:flex; flex-direction:column; align-items:center; padding:3px 2px; border-radius:9px; background:rgba(255,250,240,.03); border:0;}
   .sf-item span{font-size:8.5px; margin-bottom:0; letter-spacing:-.1px;}
@@ -810,9 +820,9 @@ body::after{
   <section class="card gold scope-card" aria-label="듀얼 트레이스 오실로스코프">
     <div class="scope-head">
       <div class="card-title"><span class="step-no">01</span>듀얼 트레이스 오실로스코프<small id="scopeMeta">—</small></div>
-      <div class="scope-legend">
-        <span class="sl gold"><i></i>AI 앵커 목표 엔벨로프</span>
-        <span class="sl cyan"><i></i>내 목소리 파형</span>
+      <div class="scope-legend" aria-label="파형 색상 범례">
+        <span class="sl gold"><i></i>AI 앵커 (목표)</span>
+        <span class="sl cyan"><i></i>내 목소리</span>
       </div>
     </div>
     <div class="scope-stage"><canvas id="scopeCanvas" aria-hidden="true"></canvas></div>
@@ -840,7 +850,7 @@ body::after{
         <div class="card-title"><span class="step-no">03</span>내 목소리로 낭독 비교<small id="recHint">마이크 권한 필요</small></div>
         <div class="rec-row">
           <button class="btn primary big" id="recBtn" type="button" title="마이크를 한 번 허용하면 이 페이지가 끝날 때까지 다시 묻지 않아요"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor" fill-opacity=".22"/><path d="M5.8 11.4a6.2 6.2 0 0 0 12.4 0M12 17.6V21M8.6 21h6.8"/></svg><span id="recBtnLabel">마이크로 낭독 비교</span></button>
-          <button class="btn ghost-gold" id="demoBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" fill-opacity=".25"/></svg><span id="demoBtnLabel">AI 앵커 시연 듣기</span></button>
+          <button class="btn ghost-gold" id="demoBtn" type="button" aria-pressed="false" title="브라우저의 한국어 AI 음성으로 앵커의 호흡·강세 리듬을 들려줍니다"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="ic-play" d="M8 5.5v13l10.5-6.5z" fill="currentColor" fill-opacity=".25"/><rect class="ic-stop" x="7" y="6.5" width="10" height="11" rx="2" fill="currentColor" fill-opacity=".28"/></svg><span id="demoBtnLabel">AI 앵커 음성 듣기</span></button>
         </div>
         <div class="rec-status" id="recStatus">대기 중 — ‘마이크로 낭독 비교’를 누르고 문장을 읽으십시오. 말이 1.7초 멈추면 자동으로 끝납니다.</div>
         <p class="mic-once"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor" fill-opacity=".2"/><path d="M5.8 11.4a6.2 6.2 0 0 0 12.4 0M12 17.6V21M8.6 21h6.8"/></svg><span>마이크를 한 번 허용하면 이 페이지가 끝날 때까지 다시 묻지 않아요</span></p>
@@ -849,7 +859,7 @@ body::after{
           <button class="mini-btn" id="replayBtn" type="button" disabled>파형 다시 훑어보기</button>
           <button class="mini-btn" id="resetBtn" type="button">초기화</button>
         </div>
-        <p class="hint">마이크 소리는 <b>이 기기 안에서만</b> 분석되고 저장되지 않습니다. 마이크 없이도 <b>AI 앵커 시연</b>으로 리듬을 먼저 들을 수 있습니다.</p>
+        <p class="hint">마이크 소리는 <b>이 기기 안에서만</b> 분석되고 저장되지 않습니다. 마이크 없이도 <b>AI 앵커 음성 듣기</b>로 앵커의 호흡·강세 리듬을 먼저 들을 수 있습니다.</p>
       </section>
     </div>
 
@@ -2247,7 +2257,7 @@ document.addEventListener('DOMContentLoaded', function () {
     passageIndex: 0, model: null, axisTotal: 0,
     recording: false, recStart: 0, recSamples: [], onset: 0, lastVoice: 0, recPeak: 0,
     user: null, result: null,
-    demo: { active: false, start: 0, dur: 0 },
+    demo: { active: false, mode: '', start: 0, dur: 0, token: 0, timers: [], utts: [], nodes: [], chunks: null, idx: -1, started: false },
     replay: { active: false, start: 0, dur: 2600 }
   };
 
@@ -2499,7 +2509,7 @@ document.addEventListener('DOMContentLoaded', function () {
     res.verdict = res.total >= 90 ? '앵커 리듬과 거의 겹칩니다 — 현장에서 그대로 쓰십시오.'
       : res.total >= 80 ? '거의 맞았습니다 — 한두 곳만 다듬으면 완벽합니다.'
       : res.total >= 68 ? '틀은 잡혔습니다 — 쉼과 강세를 조금 더 설계하십시오.'
-      : '파형이 어긋났습니다 — 먼저 ‘AI 앵커 시연’을 듣고 따라 해 보세요.';
+      : '파형이 어긋났습니다 — 먼저 ‘AI 앵커 음성 듣기’로 리듬을 들은 뒤 따라 해 보세요.';
 
     /* ---- coaching bullets ---- */
     var tips = [];
@@ -2573,7 +2583,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (state.recording) { stopRec(false); return; }
     hideNotice();
     /* a running demo is stopped; the mic-feedback guard is lifted so the mic hears the user at once */
-    if (state.demo.active) { state.demo.active = false; demoBtn.disabled = false; demoBtnLabel.textContent = 'AI 앵커 시연 듣기'; }
+    if (state.demo.active) stopDemo(true);
     try { StudioAudio.disarm(); } catch (e) {}
     state.recording = true;
     state.recSamples = []; state.recStart = U.nowMs(); state.onset = 0; state.lastVoice = 0; state.recPeak = 0;
@@ -2608,7 +2618,7 @@ document.addEventListener('DOMContentLoaded', function () {
       state.recording = false;
       recBtn.classList.remove('recording');
       recBtnLabel.textContent = '마이크로 낭독 비교';
-      showNotice('마이크를 열 수 없습니다' + (err && err.message ? ' (' + err.message + ')' : '') + '. 브라우저 주소창의 마이크 권한을 허용하거나, ‘AI 앵커 시연 듣기’로 리듬을 먼저 들어 보세요.');
+      showNotice('마이크를 열 수 없습니다' + (err && err.message ? ' (' + err.message + ')' : '') + '. 브라우저 주소창의 마이크 권한을 허용하거나, ‘AI 앵커 음성 듣기’로 리듬을 먼저 들어 보세요.');
       setRecStatus('마이크 대기 중', '');
       replayBtn.disabled = !state.result;
     });
@@ -2690,29 +2700,266 @@ document.addEventListener('DOMContentLoaded', function () {
     var out = $('aiCoachOut'); if (out) { out.hidden = true; out.textContent = ''; }
   }
 
-  /* ---------------- demo / replay ---------------- */
-  function playDemo() {
-    if (state.recording) return;
-    if (state.demo.active) return;
-    var m = state.model;
-    var ctx = null;
-    try { ctx = StudioAudio.ensure(); } catch (e) {}
-    var t0 = (ctx ? ctx.currentTime : 0) + 0.12;
-    state.demo = { active: true, start: U.nowMs() + 120, dur: m.total };
-    if (ctx) {
-      var base = 196; /* G3 */
-      for (var i = 0; i < m.syllables.length; i++) {
-        var s = m.syllables[i];
-        var f = base * Math.pow(2, (((i * 3) % 7) - 3) * 0.015);
-        try {
-          StudioAudio.tone(f, t0 + s.t, Math.max(0.1, s.dur * 0.85), s.emph ? 0.15 : 0.075, s.emph ? 'bell' : 'marimba', 0.16);
-        } catch (e) {}
-      }
-      StudioAudio.arm(m.total * 1000 + 500);
+  /* ---------------- demo (AI 앵커 음성 듣기) / replay ----------------
+     이전 구현은 Web Audio 마림바 음(196Hz·vol 0.075) 326개를 19.6초 치 앞서 한꺼번에 예약할 뿐
+     말소리가 아니었고, 모바일에서 녹음 중이면 아무 반응 없이 return했으며, AudioContext 생성이
+     실패해도(ensure가 조용히 null) 아무 안내가 없었다.
+     → 브라우저 내장 한국어 TTS(speechSynthesis)로 앵커 문장을 실제로 읽어 주고,
+       TTS가 없거나 음성이 시작되지 않으면 Web Audio 리듬 음으로 폴백한다. 둘 다 재생/정지 토글·커서 이동. */
+  var demoToken = 0;
+  var DEMO_LABEL = 'AI 앵커 음성 듣기';
+
+  /* 브라우저 내장 TTS 래퍼 — 외부 API·키 없음.
+     · getVoices()는 첫 호출에 빈 배열일 수 있어 voiceschanged를 함께 듣는다.
+     · 안드로이드 크롬: cancel() 직후 speak()가 무시되는 사례가 있어 재생 중일 때만 cancel하고 짧게 쉬었다 말한다.
+     · 발화 객체는 utts 배열에 붙잡아 GC로 onend가 끊기는 일을 막는다. */
+  var TTS = (function () {
+    var voices = [];
+    function synth() { return (window.speechSynthesis && typeof window.SpeechSynthesisUtterance === 'function') ? window.speechSynthesis : null; }
+    function loadVoices() {
+      var s = synth(); if (!s) { voices = []; return voices; }
+      try { voices = s.getVoices() || []; } catch (e) { voices = []; }
+      return voices;
     }
-    demoBtn.disabled = true;
-    demoBtnLabel.textContent = 'AI 앵커 시연 중…';
-    setRecStatus('AI 앵커의 리듬으로 시연 중 — 골드 커브의 높낮이와 쉼을 눈으로 따라가 보세요.', 'live');
+    function koVoice() {
+      var list = voices.length ? voices : loadVoices();
+      var best = null, score = -1;
+      for (var i = 0; i < list.length; i++) {
+        var v = list[i], lang = String(v.lang || '').toLowerCase().replace('_', '-');
+        if (lang.indexOf('ko') !== 0 && lang.indexOf('korean') < 0) continue;
+        var nm = String(v.name || ''), sc = 1;
+        if (/google/i.test(nm)) sc += 4;
+        if (/한국|korean/i.test(nm)) sc += 1;
+        if (v.localService) sc += 1;
+        if (v.default) sc += 1;
+        if (sc > score) { score = sc; best = v; }
+      }
+      return best;
+    }
+    function warm() {
+      var s = synth(); if (!s) return;
+      loadVoices();
+      try {
+        if (typeof s.addEventListener === 'function') s.addEventListener('voiceschanged', loadVoices);
+        s.onvoiceschanged = loadVoices;
+      } catch (e) {}
+    }
+    return { synth: synth, loadVoices: loadVoices, koVoice: koVoice, warm: warm, available: function () { return !!synth(); } };
+  })();
+
+  /* 연설문을 앵커 타임라인(쉼 포함) 그대로 문장 구간으로 나눈다 — 구간마다 따로 speak */
+  function buildChunks(p) {
+    var re = /\[(\d+(?:\.\d+)?)초\s*쉼\]/g;
+    var tokens = [], last = 0, m;
+    while ((m = re.exec(p.text))) {
+      if (m.index > last) tokens.push({ text: p.text.slice(last, m.index) });
+      tokens.push({ pause: parseFloat(m[1]) });
+      last = re.lastIndex;
+    }
+    if (last < p.text.length) tokens.push({ text: p.text.slice(last) });
+    var chunks = [], t = 0, rate = (p.rate || 4.2);
+    for (var i = 0; i < tokens.length; i++) {
+      var tk = tokens[i];
+      if (tk.pause != null) {
+        t += tk.pause;
+        if (chunks.length) chunks[chunks.length - 1].gapAfter = tk.pause;
+        continue;
+      }
+      var txt = String(tk.text).replace(/\s+/g, ' ').trim();
+      if (!txt) continue;
+      var n = countSyl(txt);
+      if (!n) continue;
+      var commas = (txt.match(/,/g) || []).length;
+      var dur = Math.max(0.3, n / rate + commas * 0.08);
+      chunks.push({ text: txt, t0: t, t1: t + dur, gapAfter: 0 });
+      t += dur;
+    }
+    return chunks;
+  }
+
+  function setDemoUI(active, mode) {
+    if (!demoBtn) return;
+    demoBtn.disabled = false;
+    demoBtn.classList.toggle('playing', !!active);
+    demoBtn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    demoBtnLabel.textContent = active ? (mode === 'tone' ? '리듬 음 재생 중 · 정지' : 'AI 음성 재생 중 · 정지') : DEMO_LABEL;
+  }
+
+  function clearDemoTimers() {
+    var d = state.demo;
+    if (d.timers && d.timers.length) { for (var i = 0; i < d.timers.length; i++) { try { clearTimeout(d.timers[i]); } catch (e) {} } }
+    d.timers = [];
+  }
+
+  function stopToneNodes() {
+    var d = state.demo;
+    if (d.nodes && d.nodes.length) { for (var i = 0; i < d.nodes.length; i++) { try { d.nodes[i].stop(); } catch (e) {} } }
+    d.nodes = [];
+  }
+
+  /* 시연을 멈추고 초기 상태로 — silent=true면 상태 문구는 건드리지 않는다 */
+  function stopDemo(silent) {
+    var d = state.demo;
+    var wasActive = !!d.active;
+    d.active = false; d.token = 0; demoToken++;
+    clearDemoTimers();
+    stopToneNodes();
+    try { var s = TTS.synth(); if (s && (s.speaking || s.pending)) s.cancel(); } catch (e) {}
+    d.utts = [];
+    setDemoUI(false);
+    if (wasActive && !silent) setRecStatus('시연을 멈췄습니다. 다시 들으려면 ‘AI 앵커 음성 듣기’를 누르세요.', '');
+  }
+
+  /* 한 음절=한 음 블립 — 폴백 리듬 합성용(작은 오실레이터 2개) */
+  function toneBlip(ctx, dest, freq, t, dur, vol, bucket) {
+    var o = ctx.createOscillator(); o.type = 'triangle';
+    o.frequency.setValueAtTime(freq, t);
+    var o2 = ctx.createOscillator(); o2.type = 'sine';
+    o2.frequency.setValueAtTime(freq * 2, t);
+    var g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(Math.max(0.0002, vol), t + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    var g2 = ctx.createGain(); g2.gain.value = 0.3;
+    o.connect(g); o2.connect(g2); g2.connect(g); g.connect(dest);
+    o.start(t); o2.start(t);
+    o.stop(t + dur + 0.06); o2.stop(t + dur + 0.06);
+    bucket.push(o); bucket.push(o2);
+  }
+
+  /* Web Audio 폴백 — 한국어 TTS가 없거나 음성이 시작되지 않을 때 앵커 리듬을 음으로 들려준다 */
+  function startToneDemo(tok, note) {
+    var ctx = null;
+    try { ctx = StudioAudio.ensure(); } catch (e) { ctx = null; }
+    var d = state.demo;
+    d.token = tok; d.mode = 'tone'; d.active = true; d.idx = -1; d.started = false;
+    if (!ctx) {
+      d.active = false; d.token = 0;
+      setDemoUI(false);
+      setRecStatus('이 브라우저에서는 소리를 재생할 수 없습니다. 미디어 볼륨을 확인하거나 크롬 브라우저에서 열어 주세요.', '');
+      U.showBanner('소리를 재생할 수 없습니다', 'warn');
+      return;
+    }
+    if (ctx.state === 'suspended') { try { ctx.resume(); } catch (e) {} }
+    var m = state.model;
+    d.start = U.nowMs() + 160; d.dur = m.total;
+    var t0 = ctx.currentTime + 0.16;
+    var bus = ctx.createGain(); bus.gain.value = 0.95; bus.connect(ctx.destination);
+    d.nodes = [];
+    var base = 261.63; /* C4 — 폰 스피커·블루투스 헤드셋에서도 잘 들리는 음역 */
+    for (var i = 0; i < m.syllables.length; i++) {
+      var sy = m.syllables[i];
+      var f = base * Math.pow(2, (((i * 5) % 7) - 3) * 0.035) * (sy.emph ? 1.22 : 1);
+      try { toneBlip(ctx, bus, f, t0 + sy.t, Math.max(0.09, sy.dur * 0.86), sy.emph ? 0.34 : 0.17, d.nodes); } catch (e) {}
+    }
+    setDemoUI(true, 'tone');
+    setRecStatus(note || '앵커의 리듬을 소리로 들려드립니다 — 골드 커브의 높낮이와 쉼을 눈으로 따라가 보세요.', 'live');
+  }
+
+  function finishDemo(tok) {
+    var d = state.demo;
+    if (!d.active || (tok && d.token !== tok)) return;
+    d.active = false; d.token = 0; demoToken++;
+    clearDemoTimers(); stopToneNodes();
+    d.utts = [];
+    setDemoUI(false);
+    setRecStatus('AI 앵커 음성이 끝났습니다. 이제 ‘마이크로 낭독 비교’로 같은 리듬을 따라 해 보세요.', 'done');
+  }
+
+  /* TTS가 시작되지 않았거나 오류 — 리듬 음으로 폴백 */
+  function failToTone(tok) {
+    var d = state.demo;
+    if (!d.active || d.token !== tok) return;
+    clearDemoTimers();
+    d.utts = [];
+    try { var s = TTS.synth(); if (s) s.cancel(); } catch (e) {}
+    var nt = ++demoToken;   /* 뒤늦게 도착할 TTS 이벤트(onend/onerror)를 무시하도록 토큰 교체 */
+    startToneDemo(nt, '이 기기에서는 AI 음성이 시작되지 않아 앵커 리듬을 음으로 대신 들려드립니다. (기기 설정의 TTS·한국어 음성을 확인해 보세요.)');
+  }
+
+  function speakChunk(i, tok) {
+    var d = state.demo;
+    if (!d.active || d.token !== tok) return;
+    var s = TTS.synth();
+    if (!s) { failToTone(tok); return; }
+    var ch = d.chunks && d.chunks[i];
+    if (!ch) { finishDemo(tok); return; }
+    d.idx = i;
+    var u = new SpeechSynthesisUtterance(ch.text);
+    u.lang = 'ko-KR';
+    var v = TTS.koVoice();
+    if (v) { try { u.voice = v; } catch (e) {} }
+    u.rate = Math.max(0.7, Math.min(1.3, state.model.rate / 4.9));
+    u.pitch = 0.92;
+    u.volume = 1;
+    d.utts.push(u);                        /* GC 방지 — 재생 중 참조 유지 */
+    var started = false, done = false, wStart = 0, wEnd = 0;
+    function next() {
+      if (done) return; done = true;
+      clearTimeout(wStart); clearTimeout(wEnd);
+      if (!d.active || d.token !== tok) return;
+      var nx = i + 1;
+      if (nx >= d.chunks.length) { finishDemo(tok); return; }
+      var gap = Math.max(0, Math.min(1.4, ch.gapAfter || 0));
+      d.timers.push(setTimeout(function () { speakChunk(nx, tok); }, Math.round(gap * 1000)));
+    }
+    u.onstart = function () {
+      if (!d.active || d.token !== tok || done) return;
+      started = true; d.started = true;
+      clearTimeout(wStart);
+      /* 커서를 이 구간의 앵커 타임라인 위치에 맞춘다 */
+      d.start = U.nowMs() - ch.t0 * 1000;
+      d.dur = Math.max(state.model.total, ch.t1 + 0.4);
+      /* 안드로이드 크롬은 onend가 누락되는 사례가 있어 워치독으로 다음 구간으로 넘긴다 */
+      wEnd = setTimeout(next, Math.max(2600, (ch.t1 - ch.t0) * 1000 * 1.8 + 1600));
+    };
+    u.onend = function () { if (!d.active || d.token !== tok) return; next(); };
+    u.onerror = function (ev) {
+      if (!d.active || d.token !== tok || done) return;
+      var e = ev && ev.error;
+      if (e === 'interrupted' || e === 'canceled') return;   /* stopDemo가 부른 cancel */
+      if (!started) { failToTone(tok); return; }
+      next();
+    };
+    wStart = setTimeout(function () {
+      if (d.active && d.token === tok && !started && !done) failToTone(tok);
+    }, 2000);
+    try { s.speak(u); } catch (e) { clearTimeout(wStart); failToTone(tok); }
+  }
+
+  function startTtsDemo(tok) {
+    var s = TTS.synth(); if (!s) return false;
+    var p = PASSAGES[state.passageIndex];
+    var chunks = buildChunks(p);
+    if (!chunks.length) return false;
+    var d = state.demo;
+    var busy = false;
+    try { busy = !!(s.speaking || s.pending); } catch (e) {}
+    d.active = true; d.mode = 'tts'; d.token = tok; d.idx = -1; d.started = false;
+    d.timers = []; d.utts = []; d.nodes = [];
+    d.chunks = chunks;
+    d.start = U.nowMs() - chunks[0].t0 * 1000;
+    d.dur = state.model.total;
+    setDemoUI(true, 'tts');
+    setRecStatus('AI 앵커 음성이 연설을 읽고 있습니다 — 오실로스코프의 골드 커브를 눈으로 따라가 보세요.', 'live');
+    if (busy) {
+      /* 재생 중이던 음성은 먼저 끊고, cancel 직후 speak가 무시되는 크롬 버그를 피해 짧게 쉬었다 말한다 */
+      try { s.cancel(); } catch (e) {}
+      d.timers.push(setTimeout(function () { speakChunk(0, tok); }, 120));
+    } else {
+      speakChunk(0, tok);   /* 사용자 제스처 안에서 바로 speak() */
+    }
+    return true;
+  }
+
+  function playDemo() {
+    if (state.demo.active) return;
+    if (state.recording) stopRec(false);      /* 녹음 중이면 먼저 끝내고 시연 */
+    var tok = ++demoToken;
+    state.replay.active = false;
+    if (!state.model) return;
+    if (TTS.available() && startTtsDemo(tok)) return;
+    startToneDemo(tok);
   }
 
   function replayWave() {
@@ -2757,35 +3004,43 @@ document.addEventListener('DOMContentLoaded', function () {
     c.clearRect(0, 0, w, h);
     var model = state.model; if (!model) return;
 
-    var padL = 42, padR = 14, padT = 50, padB = 34;
+    /* 반응형 여백 — 캔버스 높이의 약 80%를 플롯 영역으로 쓴다 (모바일 200px · 데스크톱 440px) */
+    var compact = w < 520;
+    var padL = compact ? 30 : 44, padR = compact ? 8 : 14;
+    var padT = Math.max(22, Math.round(h * 0.105));
+    var padB = Math.max(18, Math.round(h * 0.075));
     var pw = w - padL - padR, ph = h - padT - padB;
     var axis = state.axisTotal || model.total;
     if (state.recording && state.onset) { var ld = liveUserDur(); if (ld > axis) axis = ld * 1.04; }
+    var AMP = 0.96; /* 정규화된 엔벨로프(0~1)를 플롯 높이의 96%까지 — 캔버스 전체의 약 76~80% */
     function X(t) { return padL + (t / axis) * pw; }
-    function Y(v) { return padT + (1 - U.clamp(v, 0, 1)) * ph; }
+    function Y(v) { return padT + (1 - U.clamp(v, 0, 1) * AMP) * ph; }
 
     /* plot backdrop */
     c.fillStyle = 'rgba(17,24,48,.5)';
     c.fillRect(padL, padT, pw, ph);
+    c.strokeStyle = 'rgba(227,207,143,.16)'; c.lineWidth = 1;
+    c.strokeRect(padL + 0.5, padT + 0.5, pw - 1, ph - 1);
 
     /* horizontal grid */
     c.strokeStyle = 'rgba(255,250,240,.06)'; c.lineWidth = 1;
-    for (var g = 0; g <= 4; g++) {
+    for (var g = 1; g <= 3; g++) {
       var yy = padT + ph * (g / 4);
       c.beginPath(); c.moveTo(padL, yy); c.lineTo(padL + pw, yy); c.stroke();
     }
     /* time ticks */
     var stepSec = axis > 20 ? 4 : axis > 11 ? 2 : 1;
-    c.font = '700 10px Pretendard, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'top';
+    c.font = '700 ' + (compact ? 9.5 : 10) + 'px Pretendard, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'top';
     for (var s = 0; s <= axis + 0.001; s += stepSec) {
       var xx = X(s);
       c.fillStyle = 'rgba(195,203,236,.5)';
-      c.fillRect(xx - 0.5, padT + ph, 1, 5);
-      c.fillStyle = 'rgba(195,203,236,.55)';
-      c.fillText(s.toFixed(0) + 's', xx, padT + ph + 8);
+      c.fillRect(xx - 0.5, padT + ph, 1, 4);
+      c.fillStyle = 'rgba(195,203,236,.62)';
+      c.fillText(s.toFixed(0) + 's', xx, padT + ph + 6);
     }
 
     /* pause bands (target) */
+    var lblMin = compact ? 20 : 14;
     model.pauses.forEach(function (pz) {
       var x0 = X(pz.t0), x1 = X(pz.t1);
       c.fillStyle = 'rgba(227,207,143,.10)';
@@ -2793,10 +3048,10 @@ document.addEventListener('DOMContentLoaded', function () {
       c.strokeStyle = 'rgba(227,207,143,.36)'; c.setLineDash([3, 4]); c.lineWidth = 1;
       c.beginPath(); c.moveTo(x0, padT); c.lineTo(x0, padT + ph); c.moveTo(x1, padT); c.lineTo(x1, padT + ph); c.stroke();
       c.setLineDash([]);
-      if (x1 - x0 > 13) {
-        c.fillStyle = 'rgba(239,226,182,.82)'; c.font = '800 9.5px Pretendard, sans-serif';
+      if (x1 - x0 > lblMin) {
+        c.fillStyle = 'rgba(239,226,182,.85)'; c.font = '800 ' + (compact ? 9.5 : 10) + 'px Pretendard, sans-serif';
         c.textAlign = 'center'; c.textBaseline = 'bottom';
-        c.fillText(pz.dur.toFixed(1) + 's', (x0 + x1) / 2, padT - 22);
+        c.fillText(pz.dur.toFixed(1) + 's', (x0 + x1) / 2, padT - 5);
       }
     });
 
@@ -2807,28 +3062,28 @@ document.addEventListener('DOMContentLoaded', function () {
       c.strokeStyle = 'rgba(227,207,143,.55)'; c.lineWidth = 1;
       c.beginPath(); c.moveTo(xm, padT - 6); c.lineTo(xm, padT); c.stroke();
       if (showEmph) {
-        c.fillStyle = 'rgba(239,226,182,.62)'; c.font = '700 9.5px Pretendard, sans-serif';
+        c.fillStyle = 'rgba(239,226,182,.62)'; c.font = '700 10px Pretendard, sans-serif';
         c.textAlign = 'center'; c.textBaseline = 'bottom';
         var label = em.word.length > 8 ? em.word.slice(0, 7) + '…' : em.word;
-        c.fillText(label, xm, padT - 4);
+        c.fillText(label, xm, padT - 7);
       }
     });
 
-    /* target (gold) */
-    drawEnv(c, model.env, model.total, X, Y, { stroke: '#e3cf8f', glow: 'rgba(227,207,143,.8)', fill1: 'rgba(227,207,143,.22)', fill2: 'rgba(227,207,143,0)', lw: 2.4 });
+    /* target — AI 앵커(금색) */
+    drawEnv(c, model.env, model.total, X, Y, { stroke: '#e3cf8f', glow: 'rgba(227,207,143,.8)', fill1: 'rgba(227,207,143,.20)', fill2: 'rgba(227,207,143,0)', lw: compact ? 2.2 : 2.6 });
 
-    /* user (cyan) — captured result or live partial */
+    /* user — 내 목소리(시안 #38bdf8) — captured result or live partial */
     var uEnv = null, uDur = 0;
     if (state.recording) { var lu = liveUserEnv(); if (lu) { uEnv = lu.env; uDur = lu.dur; } }
     else if (state.user) { uEnv = state.user.env; uDur = state.user.dur; }
-    if (uEnv) drawEnv(c, uEnv, uDur, X, Y, { stroke: '#e3cf8f', glow: 'rgba(227,207,143,.9)', fill1: 'rgba(217,194,122,.18)', fill2: 'rgba(217,194,122,0)', lw: 2.4 });
+    if (uEnv) drawEnv(c, uEnv, uDur, X, Y, { stroke: '#38bdf8', glow: 'rgba(56,189,248,.9)', fill1: 'rgba(56,189,248,.26)', fill2: 'rgba(56,189,248,0)', lw: compact ? 2.4 : 2.8 });
 
     /* markers: captured user pauses (small cyan ticks at bottom) */
     if (state.user && state.user.pauses) {
       state.user.pauses.forEach(function (up) {
-        c.fillStyle = 'rgba(227,207,143,.75)';
+        c.fillStyle = 'rgba(125,211,252,.95)';
         var ux = X(up.center);
-        c.fillRect(ux - 1, padT + ph - 8, 2, 8);
+        c.fillRect(ux - 1, padT + ph - 10, 2, 10);
       });
     }
 
@@ -2860,12 +3115,11 @@ document.addEventListener('DOMContentLoaded', function () {
     state.axisTotal = 0;
     state.user = null; state.result = null;
     state.recording = false;
-    state.demo.active = false; state.replay.active = false;
+    state.replay.active = false;
+    stopDemo(true);
     try { MicLevel.stop(); } catch (e) {}
     recBtn.classList.remove('recording');
     recBtnLabel.textContent = '마이크로 낭독 비교';
-    demoBtn.disabled = false;
-    demoBtnLabel.textContent = 'AI 앵커 시연 듣기';
     replayBtn.disabled = true;
     recTime.textContent = '0.0초';
     hideNotice();
@@ -2881,11 +3135,8 @@ document.addEventListener('DOMContentLoaded', function () {
     requestAnimationFrame(loop);
     drawScope();
     var now = U.nowMs();
-    if (state.demo.active && now >= state.demo.start + state.demo.dur * 1000 + 200) {
-      state.demo.active = false;
-      demoBtn.disabled = false;
-      demoBtnLabel.textContent = 'AI 앵커 시연 듣기';
-      setRecStatus('시연이 끝났습니다. 이제 ‘마이크로 낭독 비교’로 같은 리듬을 따라 해 보세요.', 'done');
+    if (state.demo.active && state.demo.mode === 'tone' && now >= state.demo.start + state.demo.dur * 1000 + 260) {
+      finishDemo(state.demo.token);
     }
     if (state.replay.active && now >= state.replay.start + state.replay.dur) state.replay.active = false;
   }
@@ -2912,7 +3163,10 @@ document.addEventListener('DOMContentLoaded', function () {
       selectPassage(parseInt(b.getAttribute('data-pi'), 10) || 0);
     });
     recBtn.addEventListener('click', function () { StudioAudio.tap(); startRec(); });
-    demoBtn.addEventListener('click', function () { StudioAudio.tap(); playDemo(); });
+    demoBtn.addEventListener('click', function () {
+      StudioAudio.tap();
+      if (state.demo.active) stopDemo(false); else playDemo();
+    });
     replayBtn.addEventListener('click', function () { replayWave(); });
     resetBtn.addEventListener('click', function () {
       StudioAudio.tap();
@@ -2931,6 +3185,7 @@ document.addEventListener('DOMContentLoaded', function () {
     initDom();
     bind();
     selectPassage(0);
+    TTS.warm();
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
       recHint.textContent = '이 브라우저는 마이크 입력을 지원하지 않습니다';
     }
