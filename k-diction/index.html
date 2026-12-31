@@ -769,13 +769,13 @@
             <div class="flex flex-wrap items-center gap-2">
               <span class="text-[11px] font-extrabold tracking-wide" style="color: var(--ink-muted)">발음 힌트</span>
               <div id="hintModeGroup" class="tb-subtle" role="group" aria-label="발음 힌트 방식 · Pronunciation hint mode">
-                <button type="button" class="hint-chip" data-hint="roman" aria-pressed="true">로마자</button>
+                <button type="button" class="hint-chip" data-hint="roman" aria-pressed="false">로마자</button>
                 <button type="button" class="hint-chip" data-hint="eng" aria-pressed="false">쉬운 영어</button>
                 <button type="button" class="hint-chip" data-hint="kata" aria-pressed="false">カタカナ</button>
-                <button type="button" class="hint-chip" data-hint="off" aria-pressed="false">숨김</button>
+                <button type="button" class="hint-chip" data-hint="off" aria-pressed="true">숨김</button>
               </div>
-              <button id="togglePronHint" aria-pressed="true" class="px-3 py-1.5 rounded-full text-xs font-bold transition bg-[var(--brand-light-bg)] text-[var(--brand-light-text)] border border-blue-200 dark:bg-blue-500/20 dark:text-blue-300 dark:border-blue-500/30">
-                ✓ 표준 발음 힌트 <span class="bi-en">· Pron. hint</span>
+              <button id="togglePronHint" aria-pressed="false" class="px-3 py-1.5 rounded-full text-xs font-bold transition tb-subtle" style="color: var(--ink-secondary)">
+                표준 발음 힌트 <span class="bi-en">· Pron. hint</span>
               </button>
               <button id="ttsBtn" type="button" aria-pressed="false" title="현재 문장을 표준 발음으로 듣기 · Browser TTS (ko-KR)">🔊 표준발음 듣기</button>
             </div>
@@ -1431,8 +1431,8 @@
       const state = {
         cat: 'battle',
         idx: 0,
-        showPronHint: true,
-        hintMode: 'roman',      // 'roman' (로마자) | 'eng' (쉬운 영어) | 'kata' (カタカナ) | 'off' (숨김)
+        showPronHint: false,
+        hintMode: 'off',        // 'roman' (로마자) | 'eng' (쉬운 영어) | 'kata' (カタカナ) | 'off' (숨김) — 초기값은 숨김
         darkMode: true,
         ytMode: false,
         soundEnabled: true,
