@@ -1,11 +1,16 @@
 /* ==========================================================================
-   eeunspeechLab · 말로 첨삭 + 프롬프터 (공용)   v1.0 · 2026-12-31
+   eeunspeechLab · 말로 첨삭 + 프롬프터 (공용)   v2.0 · 2026-12-31
    --------------------------------------------------------------------------
-   말로 답하는(스피치 훈련) 8종 도구에 공용으로 붙는 플로팅 버튼 「🎤 말로 첨삭」.
+   말로 답하는(스피치 훈련) 8종 도구에 공용으로 붙는 「첨삭」 동그란 버튼.
+     · 화면 맨 아래 오른쪽, 공용 하단 모서리 도크(#eeunCornerDock) 안에서
+       shared/text-size.js 의 돋보기 버튼과 나란히(간격 8px) 선다.
      ① 말하기  Web Speech API(ko-KR, 연속 인식) 받아쓰기 — 중간 결과 회색, 확정문 누적
-     ② 첨삭    400자 · 무료 3회(localStorage eeun_speak_edit_quota) · 3회 후 잠금
+     ② 첨삭    도구별 한도 — 기본 400자 · 무료 3회(localStorage eeun_speak_edit_quota),
+               18번 스피치 진단(diagnose)은 200자 · 무료 1회(eeun_speak_edit_quota_diagnose)
      ③ 결과    워커 POST /api/edit {text, tone, tier:"basic", stage:1}
                → 실전 리딩 마킹본(구간 헤더 · 지시 박스 · ∨ · / · 곡선 · 장음 · 강조 · 음영)
+               → 연필 첨삭 양식: 강조어는 연한 회색 반투명 연필 동그라미(fill:none, 글자 뒤),
+                  곡선·∨·/·장음은 연필 회색, 음영은 옅은 형광펜 — 본문 가독성 최우선
      ④ 프롬프터 전체화면 다크 스테이지 · 자동 스크롤(0.5~3.0×, 기본 0.8×) · 글자 크기 · ESC
    - AI 실패(429·502·네트워크) 시 서버 문구 + 받아쓴 원문 .txt 다운로드
    - 색·글꼴은 19번 아나운서 대본 첨삭(script-edit) 토큰 그대로
@@ -19,9 +24,11 @@
 
   /* ─── 설정 ─────────────────────────────────────────────────────────── */
   var API_BASE = window.__API_BASE__ || 'https://eeun-script-edit-api.eeunspeech.workers.dev';
-  var MAX_CHARS = 400;
-  var FREE_TRIALS = 3;
-  var QUOTA_KEY = 'eeun_speak_edit_quota';
+  /* 도구별 무료 체험 한도 — 기본 400자·3회, 18번 스피치 진단(diagnose)은 200자·1회(별도 저장 키) */
+  var LIMITS_DEFAULT = { maxChars: 400, maxFree: 3, quotaKey: 'eeun_speak_edit_quota' };
+  var LIMITS_BY_TOOL = {
+    'diagnose': { maxChars: 200, maxFree: 1, quotaKey: 'eeun_speak_edit_quota_diagnose' }
+  };
   var UNLOCK_KEY = 'eeun_speak_edit_unlock';
   var API_TIMEOUT_MS = 45000;
   var TONES = ['뉴스', '발표·강의', '설명', '유튜브·쇼츠', '행사 사회'];
@@ -50,6 +57,15 @@
   }
   var TOOL = detectTool();
   var DEFAULT_TONE = TONE_BY_TOOL[TOOL] || '뉴스';
+  var LIMITS = LIMITS_BY_TOOL[TOOL] || LIMITS_DEFAULT;
+  var MAX_CHARS = LIMITS.maxChars;
+  var FREE_TRIALS = LIMITS.maxFree;
+  var QUOTA_KEY = LIMITS.quotaKey;
+  function volumeBase() {
+    if (MAX_CHARS === 400) return '약 400자 · A4 반 장 · 약 1분 분량';
+    return '약 ' + MAX_CHARS + '자 · ' + (MAX_CHARS <= 200 ? 'A4 1/4장' : 'A4 ' + Math.ceil(MAX_CHARS / 400 * 2) + '/4장') +
+      ' · 약 ' + fmtDur(readingSeconds(MAX_CHARS)) + ' 분량';
+  }
 
   /* ─── 작은 도우미 ─────────────────────────────────────────────────── */
   function byId(id) { return document.getElementById(id); }
@@ -202,7 +218,11 @@
         · 종이 #fdf8ec · 잉크 #1c1e33
      ========================================================================== */
   var CSS = `
-.eeun-se-fab{position:fixed; right:10px; top:96px; z-index:95; display:inline-flex; align-items:center; justify-content:center; gap:5px; height:40px; min-height:40px; padding:0 13px 0 11px; margin:0; border-radius:999px; cursor:pointer; -webkit-appearance:none; appearance:none; background:linear-gradient(180deg, rgba(21,29,61,.96), rgba(17,24,48,.96)); border:1.5px solid rgba(217,194,122,.85); color:#e3cf8f; font:800 13px/1 "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif; letter-spacing:-.02em; white-space:nowrap; box-shadow:0 12px 26px -10px rgba(0,0,0,.85), inset 0 1px 0 rgba(255,255,255,.08); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); -webkit-tap-highlight-color:transparent; transition:transform .12s ease, border-color .15s ease;}
+.eeun-corner{position:fixed; right:12px; bottom:calc(16px + env(safe-area-inset-bottom,0px) + var(--eeun-corner-lift,0px)); z-index:45; display:flex; align-items:center; gap:8px; pointer-events:none; box-sizing:border-box;}
+.eeun-corner>*{pointer-events:auto;}
+.eeun-se-fab{position:relative; width:54px; height:54px; min-height:54px; padding:0; margin:0; display:inline-flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; border-radius:50%; cursor:pointer; -webkit-appearance:none; appearance:none; background:linear-gradient(180deg, rgba(27,37,80,.98), rgba(17,24,48,.98)); border:1.5px solid rgba(217,194,122,.9); color:#e3cf8f; font:800 13.5px/1 "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif; letter-spacing:-.02em; white-space:nowrap; box-shadow:0 12px 26px -10px rgba(0,0,0,.85), inset 0 1px 0 rgba(255,255,255,.10); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); -webkit-tap-highlight-color:transparent; transition:transform .12s ease, border-color .15s ease;}
+.eeun-se-fab svg{display:block; width:15px; height:15px; pointer-events:none;}
+.eeun-se-fab .eeun-se-fab-tx{display:block; font-size:13.5px; font-weight:800; line-height:1; letter-spacing:-.02em;}
 .eeun-se-fab:hover{border-color:#e3cf8f;}
 .eeun-se-fab:active{transform:scale(.95);}
 .eeun-se-fab:focus-visible{outline:2px solid #d9c27a; outline-offset:2px;}
@@ -272,16 +292,17 @@
 #eeunSeRoot .eeun-se-paper .cue{font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif; font-size:.72em; color:#8a8f9c; border:1px dashed #cfc7ad; border-radius:8px; padding:4px 11px; margin:0 0 10px; display:inline-block; line-height:1.5;}
 #eeunSeRoot .eeun-se-paper p{margin:0 0 8px;}
 #eeunSeRoot .eeun-se-paper p:last-child{margin-bottom:0;}
-#eeunSeRoot .eeun-se-paper strong{font-weight:900; text-decoration:underline wavy rgba(214,120,90,.75) 1.6px; text-underline-offset:5px;}
-#eeunSeRoot .eeun-se-paper .shade{background:rgba(232,170,150,.24); border-radius:8px; padding:2px 6px; -webkit-box-decoration-break:clone; box-decoration-break:clone;}
-#eeunSeRoot .eeun-se-paper .breath{color:#d2691e; font-weight:700;}
-#eeunSeRoot .eeun-se-paper .pause{display:inline-block; position:relative; top:-1.02em; color:#d2691e; font-size:.68em; line-height:1; font-weight:900; margin:0 .1em;}
+#eeunSeRoot .eeun-se-paper strong{font-weight:900; position:relative; z-index:0; display:inline-block; line-height:1.22; padding:0 .04em; margin:0 .04em; isolation:isolate; text-decoration:none;}
+#eeunSeRoot .eeun-se-paper strong::before{content:""; position:absolute; z-index:-1; left:-.26em; right:-.26em; top:-.24em; bottom:-.22em; pointer-events:none; background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 44' preserveAspectRatio='none'><ellipse cx='60' cy='22' rx='55' ry='19.5' fill='none' stroke='%23545A68' stroke-opacity='.38' stroke-width='2.4' stroke-linecap='round' transform='rotate(-2.5 60 22)' stroke-dasharray='230 16' stroke-dashoffset='-30'/></svg>") center/100% 100% no-repeat;}
+#eeunSeRoot .eeun-se-paper .shade{background:rgba(255,214,102,.26); border-radius:8px; padding:2px 6px; -webkit-box-decoration-break:clone; box-decoration-break:clone;}
+#eeunSeRoot .eeun-se-paper .breath{color:rgba(84,90,104,.55); font-weight:700;}
+#eeunSeRoot .eeun-se-paper .pause{display:inline-block; position:relative; top:-1.02em; color:rgba(84,90,104,.55); font-size:.68em; line-height:1; font-weight:900; margin:0 .1em;}
 #eeunSeRoot .eeun-se-paper .longv{position:relative;}
-#eeunSeRoot .eeun-se-paper .longv::after{content:"''"; position:absolute; top:-.78em; left:50%; transform:translateX(-50%); font-size:.6em; color:#d2691e; font-weight:900; letter-spacing:-2px; font-family:"Pretendard Variable",sans-serif;}
+#eeunSeRoot .eeun-se-paper .longv::after{content:"''"; position:absolute; top:-.78em; left:50%; transform:translateX(-50%); font-size:.6em; color:rgba(84,90,104,.55); font-weight:900; letter-spacing:-2px; font-family:"Pretendard Variable",sans-serif;}
 #eeunSeRoot .eeun-se-paper .longv:empty::after{content:none;}
 #eeunSeRoot .eeun-se-paper .swoosh{position:relative; white-space:nowrap;}
 #eeunSeRoot .eeun-se-paper .swoosh svg{position:absolute; left:-2%; top:8%; width:104%; height:96%; overflow:visible; pointer-events:none;}
-#eeunSeRoot .eeun-se-paper .swoosh path{fill:none; stroke:#d99a8c; stroke-width:2.6; stroke-linecap:round; opacity:.8;}
+#eeunSeRoot .eeun-se-paper .swoosh path{fill:none; stroke:rgba(84,90,104,.42); stroke-width:2.2; stroke-linecap:round; opacity:1;}
 #eeunSeRoot .eeun-se-paper .speaker{font-weight:900;}
 
 /* ── 전체화면 프롬프터 (script-edit .prompter 이식) ── */
@@ -307,8 +328,9 @@
 .eeun-se-prompter .scroll .guide{display:none;}
 .eeun-se-prompter .scroll .cue{display:none;}
 .eeun-se-prompter .scroll p{margin:0;}
-.eeun-se-prompter .scroll .shade{background:rgba(232,170,150,.22); border-radius:8px; padding:2px 6px;}
-.eeun-se-prompter .scroll strong{font-weight:900; text-decoration:underline wavy rgba(214,120,90,.8) 1.6px; text-underline-offset:5px;}
+.eeun-se-prompter .scroll .shade{background:rgba(255,214,102,.22); border-radius:8px; padding:2px 6px;}
+.eeun-se-prompter .scroll strong{font-weight:900; position:relative; z-index:0; display:inline-block; line-height:1.22; padding:0 .04em; margin:0 .04em; isolation:isolate; text-decoration:none;}
+.eeun-se-prompter .scroll strong::before{content:""; position:absolute; z-index:-1; left:-.26em; right:-.26em; top:-.24em; bottom:-.22em; pointer-events:none; background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 44' preserveAspectRatio='none'><ellipse cx='60' cy='22' rx='55' ry='19.5' fill='none' stroke='%23ffffff' stroke-opacity='.34' stroke-width='2.4' stroke-linecap='round' transform='rotate(-2.5 60 22)' stroke-dasharray='230 16' stroke-dashoffset='-30'/></svg>") center/100% 100% no-repeat;}
 .eeun-se-prompter .scroll .breath{color:var(--gold); font-weight:700;}
 .eeun-se-prompter .scroll .pause{color:var(--gold); font-size:.68em; font-weight:900; display:inline-block; position:relative; top:-1.02em; line-height:1; margin:0 .1em;}
 .eeun-se-prompter .scroll .longv{position:relative;}
@@ -333,7 +355,10 @@
   /* ─── 마크업 ──────────────────────────────────────────────────────────── */
   function buildHtml() {
     return '' +
-    '<button class="eeun-se-fab" id="eeunSpeakEditFab" type="button" aria-haspopup="dialog" aria-controls="eeunSeRoot" aria-label="말로 첨삭 — 말하면 받아쓰기, 아나운서 대본 첨삭, 프롬프터로 읽기">🎤 말로 첨삭</button>' +
+    '<button class="eeun-se-fab" id="eeunSpeakEditFab" type="button" aria-haspopup="dialog" aria-controls="eeunSeRoot" aria-label="말로 첨삭" title="말로 첨삭">' +
+      '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
+        '<rect x="9" y="2.5" width="6" height="11" rx="3"></rect><path d="M5.5 11a6.5 6.5 0 0 0 13 0"></path><line x1="12" y1="17.5" x2="12" y2="21"></line></svg>' +
+      '<span class="eeun-se-fab-tx">첨삭</span></button>' +
     '<div class="eeun-se-overlay" id="eeunSeRoot" hidden role="dialog" aria-modal="true" aria-labelledby="eeunSeTitle">' +
       '<div class="eeun-se-card" id="eeunSeCard" tabindex="-1">' +
         '<div class="eeun-se-head">' +
@@ -352,12 +377,12 @@
               '</div>' +
               '<div class="eeun-se-note" id="eeunSeMicNote" hidden></div>' +
               '<div class="eeun-se-interim" id="eeunSeInterim" aria-hidden="true"></div>' +
-              '<textarea class="eeun-se-ta" id="eeunSeText" maxlength="400" rows="5" placeholder="🎤 말 시작을 누르고 말하면 여기에 받아써집니다. 직접 입력해도 돼요." aria-label="받아쓴 원고 (편집 가능)"></textarea>' +
+              '<textarea class="eeun-se-ta" id="eeunSeText" maxlength="' + MAX_CHARS + '" rows="5" placeholder="🎤 말 시작을 누르고 말하면 여기에 받아써집니다. 직접 입력해도 돼요." aria-label="받아쓴 원고 (편집 가능)"></textarea>' +
               '<div class="eeun-se-meta">' +
-                '<span id="eeunSeCount">0 / 400자</span>' +
-                '<span id="eeunSeVolume">약 400자 · A4 반 장 · 약 1분 분량</span>' +
+                '<span id="eeunSeCount">0 / ' + MAX_CHARS + '자</span>' +
+                '<span id="eeunSeVolume">' + volumeBase() + '</span>' +
               '</div>' +
-              '<div class="eeun-se-quota" id="eeunSeQuota">무료 체험 남은 3회 · 400자까지</div>' +
+              '<div class="eeun-se-quota" id="eeunSeQuota">무료 체험 남은 ' + FREE_TRIALS + '회 · ' + MAX_CHARS + '자까지</div>' +
               '<div class="eeun-se-tone-row">' +
                 '<label for="eeunSeTone">톤</label>' +
                 '<select id="eeunSeTone" aria-label="첨삭 톤"></select>' +
@@ -367,7 +392,7 @@
             '</div>' +
             '<div class="eeun-se-lock" id="eeunSeLock" hidden>' +
               '<div class="eeun-se-lock-ic" aria-hidden="true">🔒</div>' +
-              '<p class="eeun-se-lock-title">무료 체험 3회를 모두 사용했어요.</p>' +
+              '<p class="eeun-se-lock-title">무료 체험 ' + FREE_TRIALS + '회를 모두 사용했어요.</p>' +
               '<p class="eeun-se-lock-sub">더 길게 쓰려면 대본 첨삭 도구를 이용해 주세요.</p>' +
               '<a class="eeun-se-btn link" id="eeunSeScriptLink" href="../script-edit/">아나운서 대본 첨삭으로 가기 →</a>' +
               '<details class="eeun-se-code">' +
@@ -460,8 +485,8 @@
   function refreshQuotaUI() {
     var unlocked = isUnlocked();
     var rem = remaining();
-    els.quota.textContent = unlocked ? '강사 코드 인증 · 횟수 제한 없음 · 400자까지'
-      : ('무료 체험 남은 ' + rem + '회 · 400자까지');
+    els.quota.textContent = unlocked ? '강사 코드 인증 · 횟수 제한 없음 · ' + MAX_CHARS + '자까지'
+      : ('무료 체험 남은 ' + rem + '회 · ' + MAX_CHARS + '자까지');
     var locked = !canEdit();
     els.inputCtl.hidden = locked;
     els.lock.hidden = !locked;
@@ -473,7 +498,7 @@
     var n = v.length;
     els.count.textContent = n + ' / ' + MAX_CHARS + '자';
     els.count.classList.toggle('full', n >= MAX_CHARS);
-    els.volume.textContent = '약 400자 · A4 반 장 · 약 1분 분량' + (n ? ' · 지금 약 ' + fmtDur(readingSeconds(n)) + ' 분량' : '');
+    els.volume.textContent = volumeBase() + (n ? ' · 지금 약 ' + fmtDur(readingSeconds(n)) + ' 분량' : '');
   }
 
   function showInputErr(msg) { els.inputErr.textContent = msg || ''; els.inputErr.hidden = !msg; }
@@ -509,7 +534,7 @@
     var next = cur + sep + add;
     if (next.length > MAX_CHARS) {
       next = next.slice(0, MAX_CHARS);
-      showMicNote('400자까지 받아쓸 수 있어요. 400자에서 받아쓰기를 멈췄어요.');
+      showMicNote(MAX_CHARS + '자까지 받아쓸 수 있어요. ' + MAX_CHARS + '자에서 받아쓰기를 멈췄어요.');
       stopListening();
     }
     els.ta.value = next;
@@ -626,7 +651,7 @@
     if (!canEdit()) { refreshQuotaUI(); return; }
     var text = els.ta.value.trim();
     if (!text) { showInputErr('원고를 입력해 주세요. 말하기를 눌러 받아쓰거나 직접 입력해 주세요.'); return; }
-    if (text.length > MAX_CHARS) { showInputErr('400자를 넘었어요. 400자까지 첨삭할 수 있어요.'); return; }
+    if (text.length > MAX_CHARS) { showInputErr(MAX_CHARS + '자를 넘었어요. ' + MAX_CHARS + '자까지 첨삭할 수 있어요.'); return; }
     hideInputErr();
     if (state.listening) stopListening();
     state.busy = true;
@@ -833,58 +858,143 @@
   }
 
   /* ==========================================================================
-     11) 플로팅 버튼 위치 — 헤더 바로 아래 오른쪽, 기존 버튼·[가]·하단 바와 겹침 회피
+     11) 공용 하단 모서리 도크(.eeun-corner) — 화면 맨 아래 오른쪽
+         글자 크기 돋보기 버튼(text-size.js)과 나란히(8px) 서고, 하단 막대가 있으면 그 위로,
+         화면을 꽉 덮는 모달·프롬프터(z 45 이상)가 뜨면 숨는다.
      ========================================================================== */
-  function rectsOverlap(a, b) {
-    return !(a.right <= b.left || a.left >= b.right || a.bottom <= b.top || a.top >= b.bottom);
-  }
-  function getZoom() {
+  var cornerRO = null;
+  function cornerZoom() {
     var z = parseFloat(getComputedStyle(document.documentElement).zoom);
     return (z && z > 0) ? z : 1;
   }
-  function fabObstacles() {
-    var sel = 'button,a,input,textarea,select,[role="button"],.chip,.mcs-chip,.nav-btn,#eeunTextSizeFab,.eeun-ts-fab,.eeun-ts-bar,#eeunTextSizeBar';
-    var nodes = document.querySelectorAll(sel);
-    var out = [];
-    for (var i = 0; i < nodes.length; i++) {
-      var e = nodes[i];
-      if (e === els.fab || e.contains(els.fab) || els.fab.contains(e)) continue;
-      if (els.root.contains(e) || els.prompter.contains(e)) continue;
+  function cornerBars() {
+    var vh = window.innerHeight, vw = window.innerWidth, out = [];
+    if (!document.body) return out;
+    var all = document.body.querySelectorAll('*');
+    for (var i = 0; i < all.length; i++) {
+      var e = all[i];
+      if (e.id === 'eeunCornerDock' || e.id === 'eeunCornerSpacer' || e.id === 'eeunTextSizePanel') continue;
+      var tag = e.tagName;
+      if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'LINK' || tag === 'META' || tag === 'CANVAS' || tag === 'BR' || tag === 'SVG' || tag === 'IMG' || tag === 'VIDEO') continue;
       var st = getComputedStyle(e);
-      if (st.display === 'none' || st.visibility === 'hidden' || st.pointerEvents === 'none' || st.opacity === '0') continue;
+      if (st.display === 'none' || st.visibility === 'hidden' || parseFloat(st.opacity) === 0) continue;
+      if (st.position !== 'fixed' && st.position !== 'absolute') continue;
       var r = e.getBoundingClientRect();
-      if (r.width < 2 || r.height < 2) continue;
-      out.push(r);
+      if (r.width < vw * 0.4 || r.height < 28 || r.height > vh * 0.4) continue;
+      if (r.bottom < vh - 48) continue;   /* 화면 맨 아래에 붙은 막대만 */
+      out.push(e);
     }
     return out;
   }
-  function positionFab() {
-    if (!els.fab) return;
-    var zoom = getZoom();
-    var vw = window.innerWidth;
-    var top = 60;
-    var hd = document.querySelector('header, .topbar, #topbar, .top-bar');
-    if (hd) {
-      var hr = hd.getBoundingClientRect();
-      if (hr.height > 0 && hr.bottom > 0 && hr.bottom < window.innerHeight * 0.35) top = hr.bottom / zoom + 8;
+  function cornerOverlayOnTop() {
+    var vw = window.innerWidth, vh = window.innerHeight;
+    if (!document.body) return false;
+    var all = document.body.querySelectorAll('*');
+    for (var i = 0; i < all.length; i++) {
+      var e = all[i];
+      if (e.id === 'eeunCornerDock' || e.id === 'eeunCornerSpacer') continue;
+      var st = getComputedStyle(e);
+      if (st.display === 'none' || st.visibility === 'hidden' || parseFloat(st.opacity) < 0.5) continue;
+      if (st.position !== 'fixed' && st.position !== 'absolute') continue;
+      var z = parseInt(st.zIndex, 10);
+      if (!(z >= 35)) continue;
+      var r = e.getBoundingClientRect();
+      if (r.width >= vw * 0.92 && r.height >= vh * 0.92) return true;
     }
-    els.fab.style.top = Math.max(10, Math.round(top)) + 'px';
-    var guard = 0;
-    while (guard++ < 12) {
-      var fr = els.fab.getBoundingClientRect();
-      var obs = fabObstacles();
-      var pushTo = null;
-      for (var i = 0; i < obs.length; i++) {
-        var r = obs[i];
-        if (r.left > vw) continue;
-        if (rectsOverlap(fr, r)) { if (pushTo === null || r.bottom > pushTo) pushTo = r.bottom; }
+    return false;
+  }
+  /* 도크가 덮은 자리에 보이는 버튼·입력·링크가 있으면 그 위로 비켜 선다
+     — 높이의 절반 넘게 가려진, 화면에 온전히 보이는 조작 요소만 */
+  function cornerHitTop(d) {
+    var dr = d.getBoundingClientRect();
+    if (dr.width < 4 || dr.height < 4) return null;
+    var vh = window.innerHeight;
+    var nodes = document.querySelectorAll('button,a[href],input,select,textarea,[role="button"],summary');
+    var top = null;
+    for (var i = 0; i < nodes.length; i++) {
+      var e = nodes[i];
+      if (d.contains(e)) continue;
+      if (e.closest && e.closest('#eeunSeRoot, .eeun-se-prompter, details:not([open])')) continue;
+      var st = getComputedStyle(e);
+      if (st.display === 'none' || st.visibility === 'hidden' || parseFloat(st.opacity) === 0 || st.pointerEvents === 'none') continue;
+      var r = e.getBoundingClientRect();
+      if (r.width < 4 || r.height < 4) continue;
+      if (r.top < 0 || r.bottom > vh - 2) continue;
+      if (r.right <= dr.left || r.left >= dr.right || r.bottom <= dr.top || r.top >= dr.bottom) continue;
+      var covered = Math.min(r.bottom, dr.bottom) - Math.max(r.top, dr.top);
+      if (covered < r.height * 0.5) continue;
+      if (top === null || r.top < top) top = r.top;
+    }
+    return top;
+  }
+  function ensureBottomSpace(barCount) {
+    if (document.getElementById('eeunCornerSpacer')) return;
+    if (!document.body) return;
+    var hs = getComputedStyle(document.documentElement), bs = getComputedStyle(document.body);
+    if (hs.overflowY === 'hidden' || bs.overflowY === 'hidden') return;   /* 한 화면 앱형 페이지 */
+    if (barCount > 0) return;                                            /* 하단 막대 위로 뜨므로 불필요 */
+    if (bs.display !== 'block') return;
+    var sp = document.createElement('div');
+    sp.id = 'eeunCornerSpacer';
+    sp.setAttribute('aria-hidden', 'true');
+    sp.style.cssText = 'display:block; width:100%; height:76px; pointer-events:none; flex:none;';
+    document.body.appendChild(sp);
+  }
+  function layoutCorner() {
+    var d = document.getElementById('eeunCornerDock');
+    if (!d) return;
+    var vh = window.innerHeight, z = cornerZoom();
+    var bars = cornerBars();
+    var lift = 0;
+    for (var i = 0; i < bars.length; i++) {
+      var top = bars[i].getBoundingClientRect().top;
+      if (top > 0 && vh - top > lift) lift = vh - top;
+    }
+    var covered = cornerOverlayOnTop();
+    d.style.visibility = covered ? 'hidden' : '';
+    if (!covered) {
+      var baseLift = lift, settled = false;
+      var maxLift = Math.round(vh * 0.45);
+      for (var t = 0; t < 5; t++) {
+        if (lift > 0) d.style.setProperty('--eeun-corner-lift', Math.round(lift / z) + 'px');
+        else d.style.removeProperty('--eeun-corner-lift');
+        var hitTop = cornerHitTop(d);
+        if (hitTop === null) { settled = true; break; }
+        var need = vh - hitTop + 8;
+        if (need <= lift) need = lift + 8;
+        if (need > maxLift) break;
+        lift = need;
       }
-      if (pushTo === null) break;
-      var nextTop = Math.ceil(pushTo / zoom) + 6;
-      var curTop = parseFloat(els.fab.style.top) || 0;
-      if (nextTop <= curTop) nextTop = curTop + 4;
-      els.fab.style.top = nextTop + 'px';
+      if (!settled) lift = baseLift;   /* 깔끔한 자리를 못 찾으면 하단 기준 위치 그대로 */
     }
+    if (lift > 0) d.style.setProperty('--eeun-corner-lift', Math.round(lift / z) + 'px');
+    else d.style.removeProperty('--eeun-corner-lift');
+    if (typeof ResizeObserver !== 'undefined') {
+      if (!cornerRO) cornerRO = new ResizeObserver(function () { layoutCorner(); });
+      cornerRO.disconnect();
+      for (var j = 0; j < bars.length; j++) cornerRO.observe(bars[j]);
+    }
+    ensureBottomSpace(bars.length);
+  }
+  var cornerSyncTimer = null;
+  function scheduleCornerLayout() {
+    if (cornerSyncTimer) return;
+    cornerSyncTimer = setTimeout(function () { cornerSyncTimer = null; layoutCorner(); }, 60);
+  }
+  /* 모달·시작 화면·드로어가 열리고 닫힐 때도 도크가 따라 숨/표시·자리 이동을 하도록 */
+  document.addEventListener('click', scheduleCornerLayout, true);
+  document.addEventListener('keydown', scheduleCornerLayout, true);
+  document.addEventListener('transitionend', scheduleCornerLayout, true);
+
+  function getCornerDock() {
+    var d = document.getElementById('eeunCornerDock');
+    if (d) return d;
+    d = document.createElement('div');
+    d.id = 'eeunCornerDock';
+    d.className = 'eeun-corner';
+    document.body.appendChild(d);
+    window.__eeunCorner = { el: d, layout: layoutCorner };
+    return d;
   }
 
   /* ==========================================================================
@@ -961,10 +1071,10 @@
     }, true);
 
     window.addEventListener('resize', function () {
-      positionFab();
+      layoutCorner();
       if (pr.open) pMetrics();
     });
-    window.addEventListener('orientationchange', function () { setTimeout(positionFab, 250); });
+    window.addEventListener('orientationchange', function () { setTimeout(layoutCorner, 250); });
   }
 
   function boot() {
@@ -976,6 +1086,8 @@
     while (wrap.firstChild) document.body.appendChild(wrap.firstChild);
     wrap.parentNode && wrap.parentNode.removeChild(wrap);
     cacheEls();
+    /* 「첨삭」 동그란 버튼은 공용 하단 모서리 도크로 옮긴다 — 돋보기 버튼과 나란히 */
+    try { getCornerDock().appendChild(els.fab); } catch (e) {}
 
     if (!SR) {
       els.mic.disabled = true;
@@ -985,16 +1097,18 @@
     wire();
     refreshQuotaUI();
     updateCount();
-    positionFab();
-    setTimeout(positionFab, 120);
-    setTimeout(positionFab, 500);
-    try { if (document.fonts && document.fonts.ready) document.fonts.ready.then(positionFab); } catch (e) {}
+    layoutCorner();
+    setTimeout(layoutCorner, 120);
+    setTimeout(layoutCorner, 500);
+    try { if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutCorner); } catch (e) {}
 
     /* 테스트·확인용 최소 인터페이스 */
     window.EeunSpeakEdit = {
       open: openModal, close: closeModal,
-      positionFab: positionFab,
-      quota: function () { return { used: readUsed(), remaining: remaining(), unlocked: isUnlocked(), maxChars: MAX_CHARS, freeTrials: FREE_TRIALS }; },
+      positionFab: layoutCorner,
+      layout: layoutCorner,
+      tool: TOOL,
+      quota: function () { return { used: readUsed(), remaining: remaining(), unlocked: isUnlocked(), maxChars: MAX_CHARS, freeTrials: FREE_TRIALS, quotaKey: QUOTA_KEY }; },
       resetQuota: function () { try { localStorage.removeItem(QUOTA_KEY); localStorage.removeItem(UNLOCK_KEY); } catch (e) {} refreshQuotaUI(); },
       openPrompter: openPrompter, closePrompter: closePrompter
     };

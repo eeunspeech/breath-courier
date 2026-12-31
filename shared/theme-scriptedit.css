@@ -93,14 +93,16 @@ input::placeholder, textarea::placeholder{color:#5f6ca3 !important;}
 select option{background:#0c173f; color:#fffaf0;}
 
 
-/* ---------- 글자 크기 [가] 버튼 위치 — 오른쪽 아래(엄지 닿는 곳), speak-edit(오른쪽 위)와 안 겹침 ---------- */
+/* ---------- 글자 크기 돋보기 버튼 — 공용 하단 모서리 도크(.eeun-corner) 안, 말로 첨삭 「첨삭」 버튼과 나란히 ---------- */
 .eeun-ts.eeun-ts-fab{
-  top:auto !important; bottom:calc(16px + env(safe-area-inset-bottom,0px)) !important;
-  transform:none !important; right:12px !important;
+  background:#0c173f !important; border:1.5px solid #d9c27a !important; color:#e3cf8f !important;
+  box-shadow:0 12px 28px -10px rgba(0,0,0,.75), inset 0 1px 0 rgba(255,255,255,.08) !important;
+  font-family:'Pretendard Variable',Pretendard,sans-serif !important;
 }
-.eeun-ts.eeun-ts-panel{
-  top:auto !important; bottom:calc(68px + env(safe-area-inset-bottom,0px)) !important;
-  right:12px !important;
+.eeun-corner .eeun-se-fab{
+  background:linear-gradient(180deg, #1b2550 0%, #111830 100%) !important; border:1.5px solid #d9c27a !important; color:#e3cf8f !important;
+  box-shadow:0 12px 28px -10px rgba(0,0,0,.75), inset 0 1px 0 rgba(255,255,255,.08) !important;
+  font-family:'Pretendard Variable',Pretendard,sans-serif !important;
 }
 
 /* ---------- 예시 문장은 모바일에서도 잘리지 않고 전부 보이게 ---------- */
