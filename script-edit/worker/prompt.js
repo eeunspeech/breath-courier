@@ -13,7 +13,7 @@
      · buildMessages({ text, tone, tier })
    ========================================================================== */
 
-export const PROMPT_VERSION = "esl-script-edit-v3.1-2026-12-31";
+export const PROMPT_VERSION = "esl-script-edit-v3.2-2026-12-31";
 
 export const TONES = ["뉴스", "발표·강의", "설명", "유튜브·쇼츠", "행사 사회"];
 
@@ -150,10 +150,41 @@ ${DIAGNOSIS_RUBRIC}
   score 는 0~10 정수, totalScore 는 9개 점수의 합. elementTable 행은 editedText 의 구간 헤더와 수·이름이 맞는다.
 · basic 응답에는 diagnosis·sticker·elementTable·reasons·questions·replacements 를 넣지 않는다.`;
 
-export function buildMessages({ text, tone, tier }) {
+/* 긴 원고는 구간으로 나눠 같은 SYSTEM_PROMPT 로 첨삭한다. part 가 없으면 기존과 똑같은 한 번의 요청.
+   part = { index(1부터), total, chars, totalChars, prevTail, nextHead } */
+export function buildMessages({ text, tone, tier, part, warn }) {
   const t = TONES.includes(tone) ? tone : "행사 사회";
   const k = tier === "premium" ? "premium" : "basic";
-  const user = `다음 원고를 상황 모드 "${t}" · 등급 ${k}로 첨삭해 JSON 하나만 출력하라.\n\n[원고 시작]\n<<<\n${text}\n>>>\n[원고 끝]`;
+  let guide = "";
+  if (part && part.total > 1) {
+    guide = `\n[긴 원고 분할 첨삭 — 이번 요청은 ${part.total}개 구간 중 ${part.index}번째 구간]\n` +
+      `· 원고 전체는 약 ${part.totalChars}자이며 ${part.total}개 구간으로 나눠 차례로 첨삭한다. 이번에 첨삭할 것은 ${part.index}번째 구간(${part.chars}자)이다.\n` +
+      `· 이번 구간의 원고는 처음부터 끝까지 한 글자도 줄이지 않고, 한 문장도 합치거나 빼지 않고 그대로 마킹해 editedText에 담는다. 요약·생략·"중략"·"이하 동일" 표기 금지.\n` +
+      `· 다른 구간의 내용은 넣지 않고, 이번 구간만 출력한다.\n` +
+      `· 위의 실전 리딩 마킹 문법(구간 헤더·지시 박스·화자 표기·**강조**·==음영==·∨·/·↗↘·''장음)을 이 구간의 모든 문장에 짧은 원고와 똑같이 적용한다(구간마다 곡선 최소 1문장, ∨ 최소 1곳).\n` +
+      (part.prevTail ? `· 앞 구간 마지막 문장(문맥 참고용 · 출력 금지): ${part.prevTail}\n` : "") +
+      (part.nextHead ? `· 뒤 구간 첫 문장(문맥 참고용 · 출력 금지): ${part.nextHead}\n` : "") +
+      (warn ? `· 다시 강조: ${warn}\n` : "");
+  }
+  const user = `다음 원고를 상황 모드 "${t}" · 등급 ${k}로 첨삭해 JSON 하나만 출력하라.${guide}\n\n[원고 시작]\n<<<\n${text}\n>>>\n[원고 끝]`;
+  return [
+    { role: "system", content: SYSTEM_PROMPT },
+    { role: "user", content: user }
+  ];
+}
+
+/* 긴 원고(premium) 종합 진단 — 구간별 첨삭을 이어 붙인 뒤 전체 기준으로 9기준 진단 필드만 받는다.
+   editedText 는 이미 있으므로 받지 않는다(출력이 짧아 잘리지 않는다). 시스템 프롬프트는 그대로 쓴다. */
+export function buildAnalysisMessages({ text, editedText, tone, parts }) {
+  const t = TONES.includes(tone) ? tone : "행사 사회";
+  const user = `아래 [원고]는 길어서 ${parts}개 구간으로 나눠 첨삭했고, [첨삭본]은 그 결과를 순서대로 이어 붙인 것이다(상황 모드 "${t}" · 등급 premium).\n` +
+    `이제 전체 원고와 전체 첨삭본을 기준으로 프리미엄 진단만 JSON 하나로 출력하라. editedText 는 넣지 않는다.\n` +
+    `{"diagnosis":[{"name":"OBC 구조","score":0,"comment":"…"}, … 9개를 1~9 순서와 이름 그대로 …],"totalScore":0,"maxScore":90,"sticker":"…","elementTable":[{"section":"구간명(시간 제외)","keyword":"감정어(내면 키워드)","tone":"어조(톤·높낮이)","tempo":"템포·전달 방식(시선·제스처·쉼 포함)"}, … 구간마다 1행 …],"reasons":"…","questions":["Q. 예상 질문 — A. 답변 힌트"],"replacements":[{"from":"바꾸기 전","to":"바꾼 말"}],"coachComment":"…"}\n` +
+    `· diagnosis 9개는 시스템 지시의 [프리미엄 9기준] 이름·순서 그대로, 점수는 0~10 정수, totalScore 는 9개 점수의 합이다.\n` +
+    `· 점수는 냉정하게 매기고, comment 는 이 원고의 실제 표현·숫자를 들어 한 문장으로 쓴다.\n` +
+    `· elementTable 은 [첨삭본]의 구간 헤더와 수·이름을 맞춰 구간마다 1행으로 쓴다.\n` +
+    `· replacements 는 [원고]에서 [첨삭본]으로 실제로 바꾼 말만 중복 없이 최대 20개.\n\n` +
+    `[원고]\n<<<\n${text}\n>>>\n[원고 끝]\n\n[첨삭본]\n<<<\n${editedText}\n>>>\n[첨삭본 끝]`;
   return [
     { role: "system", content: SYSTEM_PROMPT },
     { role: "user", content: user }

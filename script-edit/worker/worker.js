@@ -18,7 +18,7 @@
      · VOICE777 (비상용) · ESL1.<payload>.<서명> 라이선스 키(shared/trial-gate.js 와 같은 공개키)
    ========================================================================== */
 
-import { buildMessages, PROMPT_VERSION, TONES, CRITERIA } from "./prompt.js";
+import { buildMessages, buildAnalysisMessages, PROMPT_VERSION, TONES, CRITERIA } from "./prompt.js";
 
 const VERSION = "3.2.0";
 const INSTRUCTOR_CODE = "VOICE777";
@@ -270,7 +270,8 @@ function normalizeEditResult(parsed, tier) {
   const totalScore = diagnosis.reduce((n, x) => n + x.score, 0);
   const elementTable = (Array.isArray(parsed.elementTable) ? parsed.elementTable : [])
     .filter(r => r && typeof r === "object")
-    .map(r => ({ section: asText(r.section), keyword: asText(r.keyword), tone: asText(r.tone), tempo: asText(r.tempo) }));
+    .map(r => ({ section: asText(r.section), keyword: asText(r.keyword), tone: asText(r.tone), tempo: asText(r.tempo) }))
+    .slice(0, 40);
   const questions = (Array.isArray(parsed.questions) ? parsed.questions : []).map(asText).filter(Boolean).slice(0, 4);
   const seen = {};
   const replacements = (Array.isArray(parsed.replacements) ? parsed.replacements : [])
@@ -291,6 +292,256 @@ function normalizeEditResult(parsed, tier) {
     replacements,
     coachComment: asText(parsed.coachComment || "")
   };
+}
+
+/* ---------------- 긴 원고 분할 · 원문 보존 검증 ---------------- */
+/* 구간 헤더([...]) · 부 표기(1부 / 2부 / 클로징 …) · 화자 표기 줄 앞에서 자른다.
+   지시 박스([감정 / 어조 / 템포])는 '/'가 들어 있어 경계로 보지 않는다(헤더와 붙어 있게). */
+const HEADER_LINE_RE = /^\s*(?:\[[^\]\/\n]{1,60}\]|[\[【]?\s*(?:오프닝|클로징|마무리|인사말|개회|폐회|1부|2부|3부|4부|5부|제\s*\d+\s*부|PART\s*\d+)[^\]\n]{0,40}|(?:남|여|남자|여자|남\s*[,·]\s*[녀여]|MC|사회자|진행자|아나운서|해설)\s*[:：])/i;
+
+function sentenceRanges(str) {
+  const out = [];
+  let start = 0;
+  const re = /[.!?。？！…]+[\s\n]+/g;
+  let m;
+  while ((m = re.exec(str))) {
+    const end = m.index + m[0].length;
+    out.push([start, end]);
+    start = end;
+  }
+  if (start < str.length) out.push([start, str.length]);
+  return out;
+}
+
+/* 원문을 문단·헤더·화자 경계에서 maxLen 이하 구간으로 나눈다. 이어 붙이면 원문 그대로. */
+function splitIntoChunks(text, maxLen) {
+  const MAX = Math.max(300, Math.round(Number(maxLen) || 1600));
+  const src = String(text).replace(/\r\n?/g, "\n");
+  if (src.length <= MAX) return [src.trim()];
+  const lines = src.split("\n");
+  const bounds = [0];
+  let pos = 0;
+  for (let i = 0; i < lines.length; i++) {
+    const ln = lines[i];
+    if (i > 0 && ln.trim() && HEADER_LINE_RE.test(ln)) bounds.push(pos);
+    pos += ln.length + 1;
+  }
+  const ranges = [];
+  for (let k = 0; k < bounds.length; k++) {
+    const s = bounds[k], e = k + 1 < bounds.length ? bounds[k + 1] : src.length;
+    if (e > s) ranges.push([s, e]);
+  }
+  const units = [];
+  for (const [s, e] of ranges) {
+    if (e - s <= MAX) { units.push([s, e]); continue; }
+    const piece = src.slice(s, e);
+    for (const [a, b] of sentenceRanges(piece)) {
+      if (b - a <= MAX) { units.push([s + a, s + b]); continue; }
+      let cur = s + a;
+      while (cur < s + b) {
+        let cut = Math.min(cur + MAX, s + b);
+        if (cut < s + b) {
+          const at = Math.max(piece.lastIndexOf(" ", cut - s), piece.lastIndexOf("\n", cut - s));
+          if (at > (cur - s) + MAX * 0.5) cut = s + at + 1;
+        }
+        units.push([cur, cut]);
+        cur = cut;
+      }
+    }
+  }
+  const chunks = [];
+  let cur = null;
+  for (const [s, e] of units) {
+    if (cur && e - cur[0] <= MAX) cur[1] = e;
+    else { if (cur) chunks.push(cur); cur = [s, e]; }
+  }
+  if (cur) chunks.push(cur);
+  /* 마지막 구간이 너무 짧으면 앞 구간에 붙인다(합쳐도 MAX의 1.3배 이내일 때만) */
+  if (chunks.length > 1) {
+    const a = chunks[chunks.length - 2], b = chunks[chunks.length - 1];
+    if ((b[1] - b[0]) < MAX * 0.45 && (b[1] - a[0]) <= MAX * 1.3) { a[1] = b[1]; chunks.pop(); }
+  }
+  return chunks.map(r => src.slice(r[0], r[1]).trim()).filter(Boolean);
+}
+
+function coverageNorm(s) {
+  /* 마킹 기호·문장부호·괄호만 걷어 낸다 — 구간 헤더([1부 …]) · 지시 박스 · 표준발음 괄호의 글자는 남긴다 */
+  return String(s || "").replace(/[^0-9A-Za-z\uAC00-\uD7A3]/g, "").toLowerCase();
+}
+
+/* 첨삭본이 원문을 얼마나 그대로 담았는지 — 마킹만 빼고 4글자 조각 포함률(앞/중간/뒤 균등)과 길이 비율 */
+function checkCoverage(original, editedText) {
+  const o = coverageNorm(original), e = coverageNorm(editedText);
+  const ratio = e.length / Math.max(1, o.length);
+  if (o.length < 120) return { ok: true, recall: 1, minQuarter: 1, ratio: Math.round(ratio * 1000) / 1000, skipped: true };
+  if (!e.length) return { ok: false, recall: 0, minQuarter: 0, ratio: 0 };
+  const eg = new Set();
+  for (let i = 0; i + 4 <= e.length; i++) eg.add(e.slice(i, i + 4));
+  const g = [];
+  for (let i = 0; i + 4 <= o.length; i++) g.push(o.slice(i, i + 4));
+  const q = Math.max(1, Math.floor(g.length / 4));
+  const qN = [0, 0, 0, 0], qHit = [0, 0, 0, 0];
+  for (let i = 0; i < g.length; i++) {
+    const k = Math.min(3, Math.floor(i / q));
+    qN[k]++;
+    if (eg.has(g[i])) qHit[k]++;
+  }
+  let hit = 0; for (let k = 0; k < 4; k++) hit += qHit[k];
+  const recall = hit / g.length;
+  const minQuarter = Math.min.apply(null, [0, 1, 2, 3].map(k => qHit[k] / Math.max(1, qN[k])));
+  const OMIT = /(중략|생략|이하\s*동일|동일\s*패턴|반복\s*생략|반복됨|\.\.\.\s*반복|⋯)/;
+  const omitMarker = OMIT.test(String(editedText)) && !OMIT.test(String(original));
+  const ok = recall >= 0.88 && minQuarter >= 0.62 && ratio >= 0.82 && ratio <= 1.5 && !omitMarker;
+  return { ok, recall: Math.round(recall * 1000) / 1000, minQuarter: Math.round(minQuarter * 1000) / 1000, ratio: Math.round(ratio * 1000) / 1000, omitMarker };
+}
+
+function tailLines(chunk, n) {
+  const ls = String(chunk).split("\n").map(s => s.trim()).filter(Boolean);
+  return ls.slice(-n).join(" ").slice(-180);
+}
+function headLines(chunk, n) {
+  const ls = String(chunk).split("\n").map(s => s.trim()).filter(Boolean).filter(s => !/^\[[^\]\n]*\]$/.test(s));
+  return ls.slice(0, n).join(" ").slice(0, 180);
+}
+function mergeCoachComments(list) {
+  const seen = {}, lines = [];
+  for (const c of list) for (const ln of String(c || "").split("\n").map(s => s.trim()).filter(Boolean)) {
+    if (!seen[ln]) { seen[ln] = 1; lines.push(ln); }
+  }
+  let out = lines.join("\n");
+  if (out.length > 700) out = out.slice(0, 700).replace(/\s+\S*$/, "") + " …";
+  return out;
+}
+async function runPool(items, limit, fn) {
+  const out = new Array(items.length);
+  let next = 0, firstErr = null;
+  async function worker() {
+    while (next < items.length) {
+      const i = next++;
+      try { out[i] = await fn(items[i], i); }
+      catch (e) { if (!firstErr) firstErr = e; return; }
+    }
+  }
+  await Promise.all(Array.from({ length: Math.max(1, Math.min(limit, items.length)) }, () => worker()));
+  if (firstErr) throw firstErr;
+  return out;
+}
+
+/* 한 번에 처리하는 짧은 원고 — 응답 전체를 받고, 원문 포함률을 검사해 빠지면 재시도한다. */
+async function editWholeOneCall(env, text, tone, tier) {
+  const messages = buildMessages({ text, tone, tier });
+  const maxTokens = tier === "premium" ? Number(env.MAX_TOKENS_PREMIUM || 5000) : Number(env.MAX_TOKENS_BASIC || 2600);
+  let out = null, lastErr = null;
+  const attempts = clampInt(env.AI_RETRIES != null ? Number(env.AI_RETRIES) + 1 : 3, 1, 4);
+  for (let attempt = 0; attempt < attempts; attempt++) {
+    if (attempt > 0) await sleep(attempt === 1 ? 350 : 900);
+    try {
+      const raw = await callAI(env, messages, maxTokens);
+      const parsed = parseModelJson(raw);
+      out = normalizeEditResult(parsed, tier);
+      const cov = checkCoverage(text, out.editedText);
+      if (!cov.ok) {
+        lastErr = new ApiError(502, "원고 일부가 빠진 첨삭본이라 실패로 처리했습니다 (원문 포함률 " + Math.round(cov.recall * 100) + "%). 다시 시도해 주세요.");
+        out = null;
+        continue;
+      }
+      out.coverage = { recall: cov.recall, minQuarter: cov.minQuarter, ratio: cov.ratio };
+      break;
+    } catch (e) {
+      lastErr = e;
+      const st = (e instanceof ApiError) ? e.status : 502;
+      if (st !== 502) throw e;
+    }
+  }
+  if (!out) throw lastErr || new ApiError(502, "AI 서버가 응답하지 않았습니다. 잠시 후 다시 시도해 주세요.");
+  return out;
+}
+
+/* 긴 원고의 한 구간 — 공통 SYSTEM_PROMPT 그대로, 이 구간만 basic 출력(editedText·coachComment).
+   포함률·JSON 검사에 실패하면 그 구간만 다시 묻는다. */
+async function editChunkBasic(env, chunk, tone, part, maxTokens) {
+  let lastErr = null, warn = "", result = null;
+  const attempts = clampInt(env.AI_RETRIES != null ? Number(env.AI_RETRIES) + 1 : 3, 1, 4);
+  for (let attempt = 0; attempt < attempts; attempt++) {
+    if (attempt > 0) await sleep(attempt === 1 ? 350 : 900);
+    try {
+      const messages = buildMessages({ text: chunk, tone, tier: "basic", part, warn });
+      const raw = await callAI(env, messages, maxTokens);
+      const parsed = parseModelJson(raw);
+      const editedText = typeof parsed.editedText === "string" ? parsed.editedText.trim() : "";
+      if (!editedText) throw new ApiError(502, "AI 응답에 이 구간의 첨삭 대본(editedText)이 없습니다.");
+      const cov = checkCoverage(chunk, editedText);
+      if (!cov.ok) {
+        lastErr = new ApiError(502, "이 구간 원고 일부가 빠졌습니다 (원문 포함률 " + Math.round(cov.recall * 100) + "%).");
+        warn = "지난 시도에서 이 구간 원고의 포함률이 " + Math.round(cov.recall * 100) + "%였습니다. 구간의 모든 문장을 합치거나 빼지 말고 그대로 마킹하라. 요약·중략 금지.";
+        continue;
+      }
+      result = { editedText, coachComment: asText(parsed.coachComment || ""), coverage: cov };
+      break;
+    } catch (e) {
+      lastErr = e;
+      const st = (e instanceof ApiError) ? e.status : 502;
+      if (st !== 502) throw e;
+    }
+  }
+  if (!result) throw lastErr || new ApiError(502, "구간 첨삭에 실패했습니다.");
+  return result;
+}
+
+/* 긴 원고(premium) 종합 진단 — 구간별 첨삭본을 이어 붙인 전체를 보고 9기준 진단 필드만 받는다. */
+async function analyzeWhole(env, text, editedText, tone, parts) {
+  const messages = buildAnalysisMessages({ text, editedText, tone, parts });
+  const maxTokens = Number(env.MAX_TOKENS_PREMIUM || 5000);
+  let lastErr = null;
+  const attempts = clampInt(env.AI_RETRIES != null ? Number(env.AI_RETRIES) + 1 : 3, 1, 4);
+  for (let attempt = 0; attempt < attempts; attempt++) {
+    if (attempt > 0) await sleep(attempt === 1 ? 350 : 900);
+    try {
+      const raw = await callAI(env, messages, maxTokens);
+      const parsed = parseModelJson(raw);
+      if (!parsed || typeof parsed !== "object" || !Array.isArray(parsed.diagnosis)) throw new ApiError(502, "긴 원고 종합 진단 응답 형식이 올바르지 않습니다.");
+      return parsed;
+    } catch (e) {
+      lastErr = e;
+      const st = (e instanceof ApiError) ? e.status : 502;
+      if (st !== 502) throw e;
+    }
+  }
+  throw lastErr || new ApiError(502, "긴 원고 종합 진단에 실패했습니다.");
+}
+
+async function editInChunks(env, text, chunks, tone, tier) {
+  const total = chunks.length;
+  const chunkMaxTokens = Number(env.MAX_TOKENS_CHUNK || 4000);
+  const concurrency = clampInt(env.CHUNK_CONCURRENCY != null ? Number(env.CHUNK_CONCURRENCY) : 5, 1, 6);
+  const results = await runPool(chunks, concurrency, async (chunk, i) => {
+    const part = {
+      index: i + 1, total, chars: chunk.length, totalChars: text.length,
+      prevTail: i > 0 ? tailLines(chunks[i - 1], 1) : "",
+      nextHead: i < total - 1 ? headLines(chunks[i + 1], 1) : ""
+    };
+    try {
+      return await editChunkBasic(env, chunk, tone, part, chunkMaxTokens);
+    } catch (e) {
+      if (e instanceof ApiError && e.status === 429) throw e;
+      const why = e && e.message ? e.message : "알 수 없는 오류";
+      throw new ApiError(502, "긴 원고 " + (i + 1) + "/" + total + "구간(" + chunk.length + "자) 첨삭이 누락되어 완료하지 못했습니다. " + why);
+    }
+  });
+  const editedText = results.map(r => r.editedText).join("\n");
+  let out;
+  if (tier === "premium") {
+    const analysis = await analyzeWhole(env, text, editedText, tone, total);
+    out = normalizeEditResult(Object.assign({}, analysis, { editedText }), "premium");
+  } else {
+    out = { ok: true, editedText, coachComment: mergeCoachComments(results.map(r => r.coachComment)) };
+  }
+  out.parts = total;
+  out.coverage = {
+    recall: Math.min.apply(null, results.map(r => r.coverage.recall)),
+    minQuarter: Math.min.apply(null, results.map(r => r.coverage.minQuarter))
+  };
+  return out;
 }
 
 /* ---------------- 라우트 ---------------- */
@@ -321,25 +572,13 @@ async function handleEdit(request, env) {
     const c = await checkCode(code);
     if (!c.ok) throw new ApiError(403, "전체 리딩 마킹·설득 구조화는 강사 코드가 필요합니다. " + (c.message || ""));
   }
-  const messages = buildMessages({ text, tone, tier });
-  const maxTokens = tier === "premium" ? Number(env.MAX_TOKENS_PREMIUM || 5000) : Number(env.MAX_TOKENS_BASIC || 2600);
-  /* 일시적 실패(AI 응답 깨짐·서버 502)는 짧게 쉬었다가 1~2회 다시 묻는다. 429(무료 한도)·코드 오류는 재시도하지 않는다. */
-  let out = null, lastErr = null;
-  const attempts = clampInt(env.AI_RETRIES != null ? Number(env.AI_RETRIES) + 1 : 3, 1, 4);
-  for (let attempt = 0; attempt < attempts; attempt++) {
-    if (attempt > 0) await sleep(attempt === 1 ? 350 : 900);
-    try {
-      const raw = await callAI(env, messages, maxTokens);
-      const parsed = parseModelJson(raw);
-      out = normalizeEditResult(parsed, tier);
-      break;
-    } catch (e) {
-      lastErr = e;
-      const st = (e instanceof ApiError) ? e.status : 502;
-      if (st !== 502) throw e;
-    }
-  }
-  if (!out) throw lastErr || new ApiError(502, "AI 서버가 응답하지 않았습니다. 잠시 후 다시 시도해 주세요.");
+  /* 긴 원고는 한 번에 묻지 않는다 — 모델이 출력 한도 안에 맞추려고 중간을 요약·중략한다.
+     구간(기본 1,600자, 문단·헤더·화자 경계)으로 나눠 같은 프롬프트로 각각 첨삭하고 순서대로 이어 붙인다. */
+  const chunkMax = clampInt(env.CHUNK_MAX != null ? Number(env.CHUNK_MAX) : 1800, 300, 6000);
+  const chunks = splitIntoChunks(text, chunkMax);
+  const out = chunks.length === 1
+    ? await editWholeOneCall(env, text, tone, tier)
+    : await editInChunks(env, text, chunks, tone, tier);
   out.provider = pickProvider(env);
   out.promptVersion = PROMPT_VERSION;
   return out;

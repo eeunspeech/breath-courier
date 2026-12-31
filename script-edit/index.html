@@ -731,6 +731,7 @@ function renderExtras(d) {
     const cl = cs === 1 ? "무료 미리보기 분량" : (cs + "단계 입력 분량");
     m += '<div class="metric"><div class="v">' + esc(fmtNum(d.limit || FREE_CHAR_LIMIT)) + '자</div><div class="k">' + esc(cl) + '</div></div>';
   }
+  if (d.parts && d.parts > 1) m += '<div class="metric"><div class="v">' + esc(d.parts) + ' / ' + esc(d.parts) + ' 구간</div><div class="k">긴 원고 구간 첨삭 · 전체 반영</div></div>';
   $("metrics").innerHTML = m;
 
   let html = "";
