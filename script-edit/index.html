@@ -1297,9 +1297,13 @@ function localEdit(req) {
    6) API 호출
    ========================================================================== */
 const sleepMs = ms => new Promise(r => setTimeout(r, ms));
-function apiTimeoutMs() {
+function apiTimeoutMs(textLen) {
   const v = Number(window.__API_TIMEOUT_MS__);
-  return v > 0 ? v : API_TIMEOUT_MS;
+  if (v > 0) return v;
+  /* 긴 원고는 서버가 1,800자 안팎 구간으로 나눠 차례로 AI에 묻는다 — 구간 수만큼 시간을 더 준다 */
+  const len = Number(textLen) || 0;
+  if (len <= 2200) return API_TIMEOUT_MS;
+  return API_TIMEOUT_MS + Math.ceil((len - 2200) / 1800) * 25000;
 }
 async function callEdit(req) {
   if (!apiReady()) { const e = new Error("offline"); e.offline = true; throw e; }
@@ -1309,7 +1313,7 @@ async function callEdit(req) {
     if (t > 0) await sleepMs(t === 1 ? 450 : 1100);
     /* 응답이 오래 걸릴 때 무한 로딩이 되지 않도록 시도마다 타임아웃 */
     const ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
-    const timer = ctrl ? setTimeout(() => ctrl.abort(), apiTimeoutMs()) : null;
+    const timer = ctrl ? setTimeout(() => ctrl.abort(), apiTimeoutMs(req.text ? req.text.length : 0)) : null;
     let r;
     try {
       r = await fetch(API_BASE + "/api/edit", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(req), signal: ctrl ? ctrl.signal : undefined });
@@ -1442,7 +1446,7 @@ $("runBtn").addEventListener("click", async () => {
   if (clipped) text = clipToLimit(text, limit).text;
   const req = { text, tone: currentTone, tier, stage, code: store.code };
 
-  busy = true; $("runBtn").disabled = true; $("runBtn").textContent = "첨삭 중입니다…";
+  busy = true; $("runBtn").disabled = true; $("runBtn").textContent = text.length > 2200 ? "긴 원고 구간 첨삭 중… (1~2분)" : "첨삭 중입니다…";
   $("resultCard").classList.add("hidden");   /* 이전 결과는 새 요청이 끝나면 교체된다 */
   let d = null, viaFallback = false, note = "";
   try {

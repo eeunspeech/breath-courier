@@ -20,7 +20,7 @@
 
 import { buildMessages, buildAnalysisMessages, PROMPT_VERSION, TONES, CRITERIA } from "./prompt.js";
 
-const VERSION = "3.2.0";
+const VERSION = "3.3.0";
 const INSTRUCTOR_CODE = "VOICE777";
 const LICENSE_PREFIX = "ESL1";
 /* shared/trial-gate.js 의 LICENSE_PUB_JWK 와 같은 공개키 (서명 검증 전용) */
@@ -573,7 +573,8 @@ async function handleEdit(request, env) {
     if (!c.ok) throw new ApiError(403, "전체 리딩 마킹·설득 구조화는 강사 코드가 필요합니다. " + (c.message || ""));
   }
   /* 긴 원고는 한 번에 묻지 않는다 — 모델이 출력 한도 안에 맞추려고 중간을 요약·중략한다.
-     구간(기본 1,600자, 문단·헤더·화자 경계)으로 나눠 같은 프롬프트로 각각 첨삭하고 순서대로 이어 붙인다. */
+     구간(기본 1,800자, 문단·헤더·화자 경계)으로 나눠 같은 프롬프트로 각각 첨삭하고 순서대로 이어 붙인다.
+     구간마다 원문 포함률(4글자 조각)을 검사해 빠지면 그 구간을 재시도하고, 끝내 빠지면 502 로 실패시킨다. */
   const chunkMax = clampInt(env.CHUNK_MAX != null ? Number(env.CHUNK_MAX) : 1800, 300, 6000);
   const chunks = splitIntoChunks(text, chunkMax);
   const out = chunks.length === 1
