@@ -147,7 +147,7 @@ input{user-select:text;}
 /* ---------- 대형 실시간 dB 미터 창 ---------- */
 .meter-window{
   --tier:#c3cbec; --tier-rgb:159,180,194;
-  position:relative; border-radius:20px; padding:6px 11px 6px;
+  position:relative; flex:0 0 auto; border-radius:20px; padding:6px 11px 6px;
   background:linear-gradient(180deg,#182040 0%, #182040 55%, #151d3d 100%);
   border:1px solid rgba(255,250,240,.14);
   box-shadow:0 16px 30px -18px rgba(24,32,64,.65), inset 0 1px 0 rgba(255,250,240,.12), inset 0 0 54px -28px rgba(var(--tier-rgb),.9);
@@ -207,7 +207,7 @@ body[data-phase="winner"] .mw-led{background:#e3cf8f; box-shadow:0 0 10px #e3cf8
 
 /* ---------- 데시벨 유리창 6장 (70·80·90·100·120·150 dB) ---------- */
 .glass-wall{
-  position:relative; z-index:3; border-radius:16px; padding:5px 9px 7px;
+  position:relative; z-index:3; flex:0 0 auto; border-radius:16px; padding:5px 9px 7px;
   background:linear-gradient(180deg,#182040 0%, #151d3d 55%, #111a39 100%);
   border:1px solid rgba(255,250,240,.14);
   box-shadow:0 14px 26px -18px rgba(24,32,64,.65), inset 0 1px 0 rgba(255,250,240,.12), inset 0 0 30px -14px rgba(169,179,221,.55);
@@ -294,7 +294,7 @@ body[data-phase="winner"] .mw-led{background:#e3cf8f; box-shadow:0 0 10px #e3cf8
 .wb-sub{margin-top:1px; font-size:10.5px; font-weight:700; color:#5f6ca3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
 
 /* ---------- 하단 컴팩트 실시간 dB 리스트 ---------- */
-.players{display:flex; flex-direction:column; gap:4px; min-width:0;}
+.players{display:flex; flex-direction:column; gap:4px; min-width:0; flex:0 0 auto;}
 .pl-head{display:flex; align-items:center; gap:6px; min-width:0;}
 .pl-title{flex:0 1 auto; min-width:0; font-size:11px; font-weight:800; color:#9c8645; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
 .pl-title small{font-weight:700; color:#a9b3dd; font-size:9.5px; margin-left:3px;}
@@ -432,6 +432,12 @@ body[data-phase="winner"] .mw-led{background:#e3cf8f; box-shadow:0 0 10px #e3cf8
 @media (max-width:340px){
   .head h1{font-size:19px;}
   .ghost-btn{padding:0 8px; font-size:11px;}
+}
+@media (max-width: 919px) and (max-height: 780px){
+  .glass-wall{padding:4px 9px 6px;}
+  .gw-head{height:12.5px; margin-bottom:3px;}
+  .gw-cell{height:44px;}
+  .arena-zone{min-height:210px;}
 }
 @media (prefers-reduced-motion: reduce){
   .count-num.go,.leader-chip.pop,.win-banner,.toast.show{animation:none;}
