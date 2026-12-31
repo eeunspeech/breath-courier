@@ -1,0 +1,259 @@
+/* ==========================================================================
+   이은스피치랩 · SCRIPT-EDIT THEME (2026-12-31)
+   19번 「아나운서 대본 첨삭」(script-edit)의 남색·금색 디자인을 18종 도구에 적용하는 공용 테마.
+   토큰: navy #111830 · navy2 #182040 · card #151d3d · line #2c3763
+         gold #d9c27a · gold2 #e3cf8f · cream #fffaf0 · paper #fdf8ec · ink #1c1e33
+         muted #a9b3dd · muted2 #8b96c4 · plum #9a63b8 · err #ff9d9d · ok #9fe8b1
+   ※ 페이지 기능·문항·문구·로직은 건드리지 않고 겉면(색·글꼴·표면)만 덮는다.
+   ========================================================================== */
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700;900&display=swap');
+
+:root{
+  --se-navy:#111830; --se-navy2:#182040; --se-card:#151d3d; --se-line:#2c3763;
+  --se-gold:#d9c27a; --se-gold2:#e3cf8f; --se-cream:#fffaf0; --se-paper:#fdf8ec;
+  --se-ink:#1c1e33; --se-muted:#a9b3dd; --se-muted2:#8b96c4; --se-plum:#9a63b8;
+  --se-err:#ff9d9d; --se-ok:#9fe8b1;
+
+  /* 구 스튜디오 토큰 → 남색·금색 */
+  --bg-obsidian:#111830; --bg-studio:#111830; --bg-0:#111830; --bg-1:#151d3d; --bg-2:#111830;
+  --ink:#fffaf0; --ink-dim:#a9b3dd; --ink-faint:#8b96c4;
+  --sapphire:#d9c27a; --sapphire-deep:#b79c4f; --sapphire-royal:#2c3763;
+  --champagne:#d9c27a; --champagne-light:#e3cf8f; --champagne-dim:#b79c4f;
+  --platinum:#fffaf0;
+  --gold:#d9c27a; --gold-2:#e3cf8f; --gold-3:#e3cf8f; --gold-deep:#b79c4f;
+  --blue:#d9c27a; --blue-soft:#e3cf8f; --cyan:#e3cf8f; --cyan-soft:#efe2b6;
+  --emerald:#d9c27a; --crimson:#ff9d9d; --amber:#d9c27a; --violet:#c39bdc;
+  --brass:#d9c27a; --brass-2:#b79c4f; --mahogany:#151d3d;
+  --glass-hi:rgba(217,194,122,.16); --glass-bd:rgba(217,194,122,.26);
+  --glass-1:rgba(21,29,61,.86); --glass-2:rgba(17,24,48,.92);
+  --shadow-deep:0 20px 50px -18px rgba(0,0,0,.62), 0 14px 30px -18px rgba(0,0,0,.5);
+  --font-serif:'Noto Serif KR','Nanum Myeongjo',Georgia,serif;
+}
+
+html{background:#111830;}
+
+body{
+  background-color:#111830 !important;
+  background-image:radial-gradient(1100px 640px at 50% -80px,#1c2749 0%,#111830 62%) !important;
+  background-attachment:fixed !important;
+  background-repeat:no-repeat !important;
+  color:#fffaf0;
+  font-family:'Pretendard Variable','Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif !important;
+}
+body::before, body::after{display:none !important;}
+canvas#aurora{display:none !important;}
+
+::selection{background:rgba(217,194,122,.35) !important; color:#fffaf0 !important;}
+:focus-visible{outline:2px solid #e3cf8f !important; outline-offset:2px;}
+
+/* ---------- 제목·인용·대본 글꼴 ---------- */
+h1, .head h1, .cover-title{
+  font-family:'Noto Serif KR','Nanum Myeongjo',Georgia,serif !important;
+  letter-spacing:-.02em;
+}
+.head h1, .cover-title{
+  background:none !important;
+  -webkit-background-clip:border-box !important; background-clip:border-box !important;
+  -webkit-text-fill-color:#fffaf0 !important; color:#fffaf0 !important;
+  filter:none !important;
+  text-shadow:none !important;
+}
+.cover-title .grad, .head h1 .gold, .head h1 .hl, .head h1 em{
+  background:none !important;
+  -webkit-background-clip:border-box !important; background-clip:border-box !important;
+  -webkit-text-fill-color:#e3cf8f !important; color:#e3cf8f !important;
+  filter:none !important;
+}
+.ai-sub{font-family:'Noto Serif KR','Nanum Myeongjo',Georgia,serif !important; color:#e3cf8f !important;}
+
+/* ---------- 카드 표면 ---------- */
+.card{
+  background:#151d3d !important;
+  border:1px solid #2c3763 !important;
+  border-radius:18px !important;
+  box-shadow:0 18px 44px -24px rgba(0,0,0,.55) !important;
+}
+.card.gold{border-color:rgba(217,194,122,.5) !important;}
+.card::before{background:linear-gradient(90deg, rgba(217,194,122,0), rgba(217,194,122,.55) 50%, rgba(217,194,122,0)) !important;}
+.card::after{display:none !important;}
+.card-title{color:#d9c27a !important;}
+.card-title .step-no{background:rgba(217,194,122,.16) !important; color:#e3cf8f !important; border-color:rgba(217,194,122,.4) !important;}
+
+/* ---------- 입력 ---------- */
+.select, .text-input, .name-input, .io-text, .custom-input,
+input[type=text], input[type=search], input[type=number], input[type=password], input[type=email], input[type=tel],
+textarea, select{
+  background:#0c173f !important;
+  border:1px solid #2c3763 !important;
+  color:#fffaf0 !important;
+  border-radius:12px !important;
+}
+input::placeholder, textarea::placeholder{color:#5f6ca3 !important;}
+select option{background:#0c173f; color:#fffaf0;}
+
+
+/* ---------- 글자 크기 [가] 버튼 위치 — 오른쪽 아래(엄지 닿는 곳), speak-edit(오른쪽 위)와 안 겹침 ---------- */
+.eeun-ts.eeun-ts-fab{
+  top:auto !important; bottom:calc(16px + env(safe-area-inset-bottom,0px)) !important;
+  transform:none !important; right:12px !important;
+}
+.eeun-ts.eeun-ts-panel{
+  top:auto !important; bottom:calc(68px + env(safe-area-inset-bottom,0px)) !important;
+  right:12px !important;
+}
+
+/* ---------- 예시 문장은 모바일에서도 잘리지 않고 전부 보이게 ---------- */
+.context-box p, .dense-text, .brief-desc{max-height:none !important; overflow:visible !important;}
+
+/* ---------- 예시 문장·대본·인용 (세리프) ---------- */
+.script-box, .script-text, .topic-text, #topicText, .passage-text, #passageText,
+.q-text, #qText, .brief-desc, #briefDesc, .dense-text, #denseText,
+#caseContext, .context-box p, .brief-text, #briefText,
+#dicSentence, .crisis-q, #crisisQ, .agl-word, #aglWord,
+.tp-words, .bk-quote, #modelBody, #mineBody{
+  font-family:'Noto Serif KR','Nanum Myeongjo',Georgia,serif !important;
+  letter-spacing:-.01em;
+}
+
+/* ---------- 결과·공지 카드 ---------- */
+.result-card{border-color:rgba(217,194,122,.5) !important;}
+.tip, .honest-note{background:rgba(217,194,122,.08) !important; border-color:rgba(217,194,122,.3) !important; color:#e9e2c8 !important;}
+.share-cue{color:#e3cf8f !important; background:rgba(217,194,122,.1) !important; border-color:rgba(217,194,122,.35) !important;}
+
+/* ---------- 모달 ---------- */
+.modal{background:rgba(8,12,28,.72) !important;}
+.modal-card{background:#151d3d !important; border:1px solid #3a4680 !important;}
+
+/* ---------- 글자 크기 옵션(shared/text-size.js) — 남색·금색 패널 ---------- */
+.eeun-ts.eeun-ts-fab{
+  background:#0c173f !important; border:1.5px solid #d9c27a !important; color:#e3cf8f !important;
+  box-shadow:0 12px 28px -10px rgba(0,0,0,.75), inset 0 1px 0 rgba(255,255,255,.08) !important;
+  font-family:'Pretendard Variable',Pretendard,sans-serif !important;
+}
+.eeun-ts.eeun-ts-panel{
+  background:#111830 !important; border:1px solid #2c3763 !important;
+  box-shadow:0 18px 44px rgba(0,0,0,.6) !important; border-radius:16px !important; padding:8px !important; gap:6px !important;
+  min-width:132px !important;
+}
+.eeun-ts.eeun-ts-opt{
+  background:#151d3d !important; color:#a9b3dd !important; border:1px solid #2c3763 !important;
+  border-radius:10px !important; font-family:'Pretendard Variable',Pretendard,sans-serif !important; font-weight:700 !important;
+}
+.eeun-ts.eeun-ts-opt:hover{border-color:#d9c27a !important;}
+.eeun-ts.eeun-ts-opt[aria-pressed="true"]{
+  background:#d9c27a !important; color:#231a00 !important; border-color:#d9c27a !important; font-weight:800 !important;
+}
+.eeun-ts.eeun-ts-bar{
+  background:rgba(12,23,63,.96) !important; border:1px solid #2c3763 !important; color:#fffaf0 !important;
+}
+.eeun-ts .eeun-ts-label{color:#e3cf8f !important;}
+.eeun-ts .eeun-ts-btn{background:#151d3d !important; border:1px solid #2c3763 !important; color:#fffaf0 !important;}
+.eeun-ts .eeun-ts-btn:hover{border-color:#d9c27a !important; background:rgba(217,194,122,.16) !important;}
+.eeun-ts .eeun-ts-state{color:#fffaf0 !important;}
+
+/* ---------- 마이크 선택기(shared/mic-select.js) — 남색·금색 ---------- */
+.mcs-chip{background:#151d3d !important; border-color:#2c3763 !important; color:#a9b3dd !important;}
+.mcs-chip:hover{border-color:#d9c27a !important;}
+.mcs-chip-v{color:#fffaf0 !important;}
+.mcs-chip-k{color:#8b96c4 !important;}
+.mcs-chip.is-ext{border-color:rgba(217,194,122,.6) !important;}
+.mcs-chip.is-ext .mcs-chip-v{color:#e3cf8f !important;}
+.mcs-badge{color:#8b96c4 !important;}
+.mcs-badge.ext{color:#e3cf8f !important;}
+.mcs-badge.bt{color:#a9b3dd !important;}
+.mcs-badge.det{color:#d9c27a !important;}
+.mcs-drawer{background:#111830 !important; border-color:#2c3763 !important; color:#fffaf0 !important;}
+.mcs-close{color:#a9b3dd !important; border-color:#2c3763 !important; background:#151d3d !important;}
+.mcs-switch-row, .mcs-gain{background:#151d3d !important; border-color:#2c3763 !important;}
+.mcs-switch input:checked + .mcs-slider{background:#d9c27a !important;}
+.mcs-opt{background:#151d3d !important; border-color:#2c3763 !important; color:#fffaf0 !important;}
+.mcs-opt[aria-checked="true"]{border-color:#d9c27a !important; background:rgba(217,194,122,.14) !important;}
+.mcs-opt[aria-checked="true"] .mcs-radio{border-color:#e3cf8f !important;}
+.mcs-opt[aria-checked="true"] .mcs-radio::after{background:#e3cf8f !important;}
+.mcs-tag{color:#e3cf8f !important; border-color:rgba(217,194,122,.45) !important; background:rgba(217,194,122,.12) !important;}
+.mcs-tag.bt{color:#a9b3dd !important; border-color:rgba(169,179,221,.4) !important; background:rgba(169,179,221,.12) !important;}
+.mcs-tag.builtin{color:#8b96c4 !important; border-color:#2c3763 !important; background:transparent !important;}
+.mcs-mini, .mcs-gainbadge{color:#e3cf8f !important; border-color:rgba(217,194,122,.5) !important; background:rgba(217,194,122,.1) !important;}
+.mcs-gain-reset{color:#a9b3dd !important; border-color:#2c3763 !important;}
+.mcs-gain-val{color:#fffaf0 !important;}
+.mcs-status{color:#a9b3dd !important;}
+.mcs-status.ext{color:#e3cf8f !important;}
+.mcs-status.det{color:#d9c27a !important;}
+.mcs-note, .mcs-empty, .mcs-sw-txt small, .mcs-opt-sub{color:#8b96c4 !important;}
+.mcs-toast{background:#0c173f !important; border-color:rgba(217,194,122,.55) !important; color:#fffaf0 !important;}
+
+/* ---------- 체험 3회 잠금(shared/trial-gate.js) — 남색·금색 ---------- */
+#tgRoot{
+  background:radial-gradient(1100px 640px at 50% -80px,#1c2749 0%,#111830 62%) !important;
+  color:#fffaf0 !important;
+  font-family:'Pretendard Variable','Pretendard',-apple-system,sans-serif !important;
+}
+#tgRoot::before{display:none !important;}
+#tgRoot .tg-card{background:#151d3d !important; border:1px solid #2c3763 !important; box-shadow:0 30px 80px -28px rgba(0,0,0,.75) !important;}
+#tgRoot .tg-card::after{background:linear-gradient(90deg, transparent, rgba(217,194,122,.7), transparent) !important;}
+#tgRoot .tg-kicker{color:#d9c27a !important; font-family:'Pretendard Variable',Pretendard,sans-serif !important; letter-spacing:.24em !important;}
+#tgRoot .tg-seal{border-color:rgba(217,194,122,.45) !important; color:#e3cf8f !important; background:radial-gradient(circle at 32% 26%, rgba(255,255,255,.10), #111830 66%) !important; box-shadow:0 12px 30px -12px rgba(217,194,122,.35) !important;}
+#tgRoot .tg-title{font-family:'Noto Serif KR',serif !important; color:#fffaf0 !important;}
+#tgRoot .tg-sub{color:#a9b3dd !important;}
+#tgRoot .tg-input{background:#0c173f !important; border-color:#2c3763 !important; color:#fffaf0 !important; caret-color:#d9c27a !important;}
+#tgRoot .tg-input::placeholder{color:#5f6ca3 !important;}
+#tgRoot .tg-btn{background:#d9c27a !important; color:#231a00 !important; box-shadow:0 12px 30px -14px rgba(217,194,122,.55) !important;}
+#tgRoot .tg-msg{color:#ff9d9d !important;}
+#tgRoot .tg-msg.tg-ok{color:#9fe8b1 !important;}
+#tgRoot .tg-msg.tg-note{color:#e3cf8f !important;}
+#tgRoot .tg-foot{color:#8b96c4 !important; border-top-color:#2c3763 !important; font-family:'Pretendard Variable',Pretendard,sans-serif !important; letter-spacing:.18em !important;}
+
+/* ---------- 05 발음게임(diction) — 라이트 전용 표면도 남색으로 ---------- */
+.teleprompter{
+  background:linear-gradient(180deg,#182040 0%,#182040 55%,#151d3d 100%) !important;
+  border-color:#2c3763 !important;
+  box-shadow:inset 0 1px 0 rgba(255,250,240,.12), inset 0 -2px 0 rgba(0,0,0,.55), 0 12px 26px -12px rgba(0,0,0,.7) !important;
+}
+.teleprompter::before{background:linear-gradient(90deg, rgba(227,207,143,0), rgba(227,207,143,.32) 22%, rgba(227,207,143,.32) 78%, rgba(227,207,143,0)) !important;}
+.tp-words, .eojeol-item{text-shadow:none !important;}
+.all-done{background:rgba(217,194,122,.18) !important; color:#e3cf8f !important; border-color:rgba(217,194,122,.42) !important; box-shadow:inset 0 1px 0 rgba(255,250,240,.06) !important;}
+.tier-badge.t-high{background:rgba(217,194,122,.18) !important; color:#e3cf8f !important; border-color:rgba(217,194,122,.4) !important; box-shadow:none !important;}
+.board-row.first{background:rgba(183,156,79,.14) !important; border-color:rgba(183,156,79,.32) !important;}
+
+/* ---------- 대비 보정 ---------- */
+.btn.sapphire{color:#231a00 !important;}
+.cta-btn, .cta-btn-primary, .tab-btn.active{color:#231a00 !important;}
+
+/* ---------- 읽기 라벨 최소 13px 보강 ---------- */
+.ai-sub{font-size:13px !important; line-height:1.5 !important;}
+.card-title{font-size:13px !important;}
+.card-title small{font-size:12px !important;}
+.step-no, .card-title .step-no{font-size:12px !important;}
+.eyebrow{font-size:12px !important; letter-spacing:.2em !important;}
+.chip, .tag, .mini-btn, .seg-btn{font-size:13px !important;}
+.bk-quote{font-size:13px !important;}
+.bk-use, .bk-rule{font-size:13px !important;}
+.bk-src, .bk-page{font-size:12px !important;}
+.bar-name{font-size:12px !important;}
+.bar-val{font-size:13px !important;}
+.p-no, .g-no{font-size:12px !important;}
+.foot{font-size:13px !important;}
+.ai-hook-desc, .ai-hook-status, .cover-note{font-size:13px !important;}
+.rl-count, .c-title, .lg{font-size:13px !important;}
+.lt-guide, .lt-pill-text, .lt-chip{font-size:12px !important;}
+.onair-pill{font-size:12px !important;}
+.metric-label{font-size:12px !important;}
+.t-chip{font-size:11px !important; color:rgba(255,250,240,.6) !important;}
+.tier-box{font-size:12px !important;}
+.studio-tag{font-size:10px !important;}
+.brand-name{font-size:12px !important;}
+.hub-link{font-size:13px !important;}
+.pc-call{font-size:11px !important;}
+.pc-db{font-size:13px !important;}
+.dur-btn, .mode-tab{font-size:13px !important;}
+.pause{font-size:12px !important;}
+.mcs-chip-v, .mcs-chip-k{font-size:12.5px !important;}
+.mcs-badge{font-size:12px !important;}
+.pc-self{color:#231a00 !important;}
+
+/* ---------- 애드리브 보드 키워드(예시 문장 틀) ---------- */
+.kw-text{font-family:'Noto Serif KR','Nanum Myeongjo',Georgia,serif !important;}
+
+.elev-readout small{font-size:13px !important; color:#a9b3dd !important;}
+.scenario-btn .sc-desc{color:#a9b3dd !important;}

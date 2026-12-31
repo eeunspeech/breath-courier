@@ -8,21 +8,21 @@
   <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
   <style>
     :root {
-      --bg-obsidian: #05080f;
-      --bg-deep: #09181a;
-      --accent: #10b981;
-      --accent-bright: #34d399;
-      --accent-glow: rgba(16, 185, 129, 0.42);
-      --cyan: #22d3ee;
-      --violet: #a78bfa;
-      --gold: #fbbf24;
-      --gold-bright: #fef08a;
-      --glass-bg: rgba(9, 17, 24, 0.56);
-      --glass-bg-strong: rgba(8, 15, 22, 0.78);
-      --glass-border: rgba(255, 255, 255, 0.11);
-      --glass-specular: rgba(255, 255, 255, 0.26);
-      --text-main: #f8fafc;
-      --text-sub: rgba(226, 232, 240, 0.72);
+      --bg-obsidian: #080d20;
+      --bg-deep: #151d3d;
+      --accent: #d9c27a;
+      --accent-bright: #e3cf8f;
+      --accent-glow: rgba(217,194,122, 0.42);
+      --cyan: #e3cf8f;
+      --violet: #a9b3dd;
+      --gold: #e3cf8f;
+      --gold-bright: #f6ecd0;
+      --glass-bg: rgba(17,24,48, 0.56);
+      --glass-bg-strong: rgba(17,24,48, 0.78);
+      --glass-border: rgba(255,250,240, 0.11);
+      --glass-specular: rgba(255,250,240, 0.26);
+      --text-main: #fffaf0;
+      --text-sub: rgba(246,242,232, 0.72);
     }
 
     * {
@@ -50,7 +50,7 @@
       width: 100vw;
       height: 100dvh;
       overflow: hidden;
-      background: radial-gradient(circle at 50% 18%, #0c2224 0%, #05080f 72%);
+      background: radial-gradient(circle at 50% 18%, #182040 0%, #080d20 72%);
     }
 
     #game-canvas {
@@ -92,7 +92,7 @@
       -webkit-backdrop-filter: blur(22px) saturate(160%);
       border: 1px solid var(--glass-border);
       border-top: 1px solid var(--glass-specular);
-      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      box-shadow: 0 12px 34px rgba(0,0,0, 0.45), inset 0 1px 0 rgba(255,250,240, 0.08);
     }
 
     #top-hud {
@@ -145,7 +145,7 @@
       letter-spacing: 0.08em;
       padding: 2px 6px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.09);
+      background: rgba(255,250,240, 0.09);
       color: var(--gold-bright);
     }
 
@@ -172,7 +172,7 @@
 
     .mode-btn.active {
       background: linear-gradient(135deg, var(--accent-bright), var(--accent));
-      color: #021a14;
+      color: #151d3d;
       box-shadow: 0 2px 12px var(--accent-glow);
     }
 
@@ -196,8 +196,8 @@
     }
 
     .icon-pill.active {
-      border-color: rgba(52, 211, 153, 0.45);
-      background: rgba(16, 185, 129, 0.2);
+      border-color: rgba(227,207,143, 0.45);
+      background: rgba(217,194,122, 0.2);
     }
 
     .icon-pill.off {
@@ -235,7 +235,7 @@
       font-size: 17px;
       font-weight: 900;
       line-height: 1.15;
-      color: #ffffff;
+      color: #fffaf0;
     }
 
     .metric-val.emerald { color: var(--accent-bright); }
@@ -271,38 +271,38 @@
       border-radius: 7px;
       font-size: 10px;
       font-weight: 800;
-      background: rgba(255, 255, 255, 0.05);
-      color: rgba(255, 255, 255, 0.36);
-      border: 1px solid rgba(255, 255, 255, 0.05);
+      background: rgba(255,250,240, 0.05);
+      color: rgba(255,250,240, 0.36);
+      border: 1px solid rgba(255,250,240, 0.05);
       transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .t-chip.on {
-      background: rgba(16, 185, 129, 0.26);
+      background: rgba(217,194,122, 0.26);
       color: var(--accent-bright);
-      border-color: rgba(52, 211, 153, 0.55);
+      border-color: rgba(227,207,143, 0.55);
       transform: scale(1.04);
     }
 
     .t-chip.c-cyan.on {
-      background: rgba(34, 211, 238, 0.26);
+      background: rgba(227,207,143, 0.26);
       color: var(--cyan);
-      border-color: rgba(34, 211, 238, 0.65);
-      box-shadow: 0 0 12px rgba(34, 211, 238, 0.35);
+      border-color: rgba(227,207,143, 0.65);
+      box-shadow: 0 0 12px rgba(227,207,143, 0.35);
     }
 
     .t-chip.c-violet.on {
-      background: rgba(167, 139, 250, 0.28);
-      color: #ddd6fe;
-      border-color: rgba(167, 139, 250, 0.7);
-      box-shadow: 0 0 12px rgba(167, 139, 250, 0.4);
+      background: rgba(169,179,221, 0.28);
+      color: #dfe5fa;
+      border-color: rgba(169,179,221, 0.7);
+      box-shadow: 0 0 12px rgba(169,179,221, 0.4);
     }
 
     .t-chip.c-gold.on {
-      background: linear-gradient(135deg, rgba(251, 191, 36, 0.44), rgba(245, 158, 11, 0.34));
+      background: linear-gradient(135deg, rgba(227,207,143, 0.44), rgba(227,207,143, 0.34));
       color: var(--gold-bright);
       border-color: var(--gold);
-      box-shadow: 0 0 16px rgba(251, 191, 36, 0.55);
+      box-shadow: 0 0 16px rgba(227,207,143, 0.55);
       transform: scale(1.07);
     }
 
@@ -317,11 +317,11 @@
       border-radius: 999px;
       font-size: 13.5px;
       font-weight: 800;
-      color: #fff;
+      color: #fffaf0;
       white-space: nowrap;
       pointer-events: none;
       opacity: 0;
-      border-color: rgba(251, 191, 36, 0.45);
+      border-color: rgba(227,207,143, 0.45);
       transition: all 0.32s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -360,8 +360,8 @@
       gap: 6px;
       padding: 7px 12px;
       border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255,250,240, 0.14);
+      background: rgba(255,250,240, 0.07);
       color: var(--text-main);
       font-family: inherit;
       font-size: 12px;
@@ -372,22 +372,22 @@
     }
 
     .mic-pill.live {
-      background: rgba(16, 185, 129, 0.24);
-      border-color: rgba(52, 211, 153, 0.65);
+      background: rgba(217,194,122, 0.24);
+      border-color: rgba(227,207,143, 0.65);
       color: var(--accent-bright);
-      box-shadow: 0 0 16px rgba(16, 185, 129, 0.28);
+      box-shadow: 0 0 16px rgba(217,194,122, 0.28);
     }
 
     .mic-led {
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: #64748b;
+      background: #8b96c4;
     }
 
     .mic-pill.live .mic-led {
-      background: #34d399;
-      box-shadow: 0 0 9px #34d399;
+      background: #e3cf8f;
+      box-shadow: 0 0 9px #e3cf8f;
       animation: ledBlink 1.3s infinite ease-in-out;
     }
 
@@ -401,8 +401,8 @@
       position: relative;
       height: 22px;
       border-radius: 10px;
-      background: rgba(2, 6, 12, 0.58);
-      border: 1px solid rgba(255, 255, 255, 0.09);
+      background: rgba(8,13,32, 0.58);
+      border: 1px solid rgba(255,250,240, 0.09);
       overflow: hidden;
     }
 
@@ -439,15 +439,15 @@
     .btn-fire {
       padding: 9px 16px;
       border-radius: 13px;
-      border: 1px solid rgba(52, 211, 153, 0.55);
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.34), rgba(6, 182, 212, 0.34));
-      color: #f0fdf4;
+      border: 1px solid rgba(227,207,143, 0.55);
+      background: linear-gradient(135deg, rgba(217,194,122, 0.34), rgba(217,194,122, 0.34));
+      color: #fffaf0;
       font-family: inherit;
       font-size: 12.5px;
       font-weight: 800;
       cursor: pointer;
       white-space: nowrap;
-      box-shadow: 0 4px 16px rgba(16, 185, 129, 0.25);
+      box-shadow: 0 4px 16px rgba(217,194,122, 0.25);
       transition: transform 0.1s ease, filter 0.15s ease;
     }
 
@@ -459,8 +459,8 @@
     .btn-reset {
       padding: 9px 11px;
       border-radius: 13px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255,250,240, 0.12);
+      background: rgba(255,250,240, 0.06);
       color: var(--text-sub);
       font-family: inherit;
       font-size: 11.5px;
@@ -471,8 +471,8 @@
     }
 
     .btn-reset:hover {
-      background: rgba(255, 255, 255, 0.12);
-      color: #fff;
+      background: rgba(255,250,240, 0.12);
+      color: #fffaf0;
     }
 
     /* =========================================
@@ -486,7 +486,7 @@
       align-items: center;
       justify-content: center;
       padding: 20px;
-      background: radial-gradient(circle at 50% 32%, rgba(9, 28, 30, 0.84) 0%, rgba(4, 7, 13, 0.94) 84%);
+      background: radial-gradient(circle at 50% 32%, rgba(21,29,61, 0.84) 0%, rgba(8,13,32, 0.94) 84%);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
       transition: opacity 0.38s ease, visibility 0.38s ease;
@@ -504,9 +504,9 @@
       padding: 28px 24px;
       border-radius: 28px;
       background: var(--glass-bg-strong);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-top: 1px solid rgba(255, 255, 255, 0.3);
-      box-shadow: 0 32px 84px rgba(0, 0, 0, 0.72);
+      border: 1px solid rgba(255,250,240, 0.14);
+      border-top: 1px solid rgba(255,250,240, 0.3);
+      box-shadow: 0 32px 84px rgba(0,0,0, 0.72);
       text-align: center;
       display: flex;
       flex-direction: column;
@@ -522,7 +522,7 @@
     }
 
     .modal-title .grad {
-      background: linear-gradient(135deg, #34d399 0%, #22d3ee 50%, #fbbf24 100%);
+      background: linear-gradient(135deg, #e3cf8f 0%, #e3cf8f 50%, #e3cf8f 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
@@ -545,8 +545,8 @@
     .tier-box {
       padding: 9px 11px;
       border-radius: 13px;
-      background: rgba(255, 255, 255, 0.045);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255,250,240, 0.045);
+      border: 1px solid rgba(255,250,240, 0.08);
       font-size: 11.5px;
       line-height: 1.38;
       color: var(--text-sub);
@@ -563,27 +563,27 @@
       padding: 14px 20px;
       border-radius: 15px;
       border: none;
-      background: linear-gradient(135deg, #34d399 0%, #10b981 55%, #059669 100%);
-      color: #022018;
+      background: linear-gradient(135deg, #e3cf8f 0%, #d9c27a 55%, #b79c4f 100%);
+      color: #151d3d;
       font-family: inherit;
       font-size: 15px;
       font-weight: 900;
       cursor: pointer;
-      box-shadow: 0 10px 30px rgba(16, 185, 129, 0.42);
+      box-shadow: 0 10px 30px rgba(217,194,122, 0.42);
       transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
 
     .cta-main:hover {
       transform: translateY(-2px);
-      box-shadow: 0 14px 36px rgba(16, 185, 129, 0.55);
+      box-shadow: 0 14px 36px rgba(217,194,122, 0.55);
     }
 
     .cta-ghost {
       width: 100%;
       padding: 11px 16px;
       border-radius: 14px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255,250,240, 0.16);
+      background: rgba(255,250,240, 0.04);
       color: var(--text-sub);
       font-family: inherit;
       font-size: 13px;
@@ -593,19 +593,19 @@
     }
 
     .cta-ghost:hover {
-      background: rgba(255, 255, 255, 0.1);
-      color: #fff;
+      background: rgba(255,250,240, 0.1);
+      color: #fffaf0;
     }
 
     .rank-display {
       font-size: 56px;
       font-weight: 900;
       line-height: 1;
-      background: linear-gradient(135deg, #fef08a 0%, #fbbf24 55%, #f59e0b 100%);
+      background: linear-gradient(135deg, #f6ecd0 0%, #e3cf8f 55%, #e3cf8f 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      filter: drop-shadow(0 6px 22px rgba(251, 191, 36, 0.48));
+      filter: drop-shadow(0 6px 22px rgba(227,207,143, 0.48));
     }
 
     .summary-grid {
@@ -618,8 +618,8 @@
     .sum-cell {
       padding: 10px 6px;
       border-radius: 13px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255,250,240, 0.05);
+      border: 1px solid rgba(255,250,240, 0.08);
     }
 
     .sum-cell small {
@@ -631,7 +631,7 @@
 
     .sum-cell b {
       font-size: 17px;
-      color: #fff;
+      color: #fffaf0;
     }
 
     @media (max-width: 560px) {
@@ -663,7 +663,7 @@
 
     .hub-link:hover {
       opacity: 1;
-      color: #fff;
+      color: #fffaf0;
     }
 
     .sens-control { min-width: 0; }
@@ -726,6 +726,12 @@
       overflow-y: auto;
     }
   </style>
+<link rel="stylesheet" href="../shared/theme-scriptedit.css">
+<style id="theme-scriptedit-page">
+/* 하단 도크가 있는 게임 페이지 — 글자 크기 [가] 버튼은 오른쪽 가운데로(도크 버튼과 겹침 방지) */
+.eeun-ts.eeun-ts-fab{top:50% !important; bottom:auto !important; transform:translateY(-50%) !important;}
+.eeun-ts.eeun-ts-panel{top:calc(50% + 32px) !important; bottom:auto !important;}
+</style>
 </head>
 <body>
   <div id="studio-root">
@@ -1490,12 +1496,12 @@ function pr(wx, wy, wz) {
    4. TIER PALETTES (smoothly interpolated live) + BUG TYPES
    ========================================================================= */
 const TIER_PAL = [
-  { key: 'emerald', name: '에메랄드', primary: [16, 185, 129], bright: [52, 211, 153], deep: [4, 24, 24], sky: [7, 38, 36], fog: [10, 26, 28], gridA: 0.37, speed: 0.0, beam: 0.16 },
-  { key: 'cyan', name: '시안 오버드라이브', primary: [34, 211, 238], bright: [165, 243, 252], deep: [4, 20, 42], sky: [5, 42, 62], fog: [8, 26, 44], gridA: 0.46, speed: 0.45, beam: 0.24 },
-  { key: 'violet', name: '관통 독침', primary: [167, 139, 250], bright: [221, 214, 254], deep: [14, 10, 44], sky: [24, 16, 60], fog: [16, 14, 46], gridA: 0.52, speed: 0.72, beam: 0.30 },
+  { key: 'emerald', name: '에메랄드', primary: [217, 194, 122], bright: [227, 207, 143], deep: [21, 29, 61], sky: [24, 32, 64], fog: [17, 24, 48], gridA: 0.37, speed: 0.0, beam: 0.16 },
+  { key: 'cyan', name: '시안 오버드라이브', primary: [227, 207, 143], bright: [246, 236, 208], deep: [21, 29, 61], sky: [28, 38, 74], fog: [17, 24, 48], gridA: 0.46, speed: 0.45, beam: 0.24 },
+  { key: 'violet', name: '관통 독침', primary: [154, 99, 184], bright: [195, 155, 220], deep: [28, 22, 52], sky: [34, 26, 64], fog: [24, 20, 48], gridA: 0.52, speed: 0.72, beam: 0.30 },
   { key: 'gold', name: '황금 피버', primary: [251, 191, 36], bright: [254, 240, 138], deep: [36, 24, 4], sky: [52, 34, 6], fog: [34, 24, 10], gridA: 0.62, speed: 1.0, beam: 0.38 }
 ];
-const curPal = { primary: [16, 185, 129], bright: [52, 211, 153], deep: [4, 24, 24], sky: [7, 38, 36], fog: [10, 26, 28], gridA: 0.37, speed: 0, beam: 0.16 };
+const curPal = { primary: [217, 194, 122], bright: [227, 207, 143], deep: [21, 29, 61], sky: [24, 32, 64], fog: [17, 24, 48], gridA: 0.37, speed: 0, beam: 0.16 };
 function lerpPal(k) {
   const t = TIER_PAL[tierIdxNow];
   curPal.primary = mixc(curPal.primary, t.primary, k);
@@ -1509,10 +1515,10 @@ function lerpPal(k) {
 }
 
 const BUG_TYPES = [
-  { id: 'gnat', name: '에메랄드 반딧불', wr: 0.165, speed: 1.55, points: 100, color: [52, 211, 153], bright: [209, 250, 229] },
-  { id: 'moth', name: '사파이어 나방', wr: 0.205, speed: 1.35, points: 150, color: [56, 189, 248], bright: [224, 242, 254] },
-  { id: 'hornet', name: '루비 말벌', wr: 0.19, speed: 2.35, points: 250, color: [251, 113, 133], bright: [255, 228, 230] },
-  { id: 'scarab', name: '황금 풍뎅이', wr: 0.215, speed: 1.75, points: 300, color: [251, 191, 36], bright: [254, 249, 195] }
+  { id: 'gnat', name: '에메랄드 반딧불', wr: 0.165, speed: 1.55, points: 100, color: [227, 207, 143], bright: [246, 236, 208] },
+  { id: 'moth', name: '사파이어 나방', wr: 0.205, speed: 1.35, points: 150, color: [169, 179, 221], bright: [210, 217, 240] },
+  { id: 'hornet', name: '루비 말벌', wr: 0.19, speed: 2.35, points: 250, color: [255, 157, 157], bright: [255, 226, 226] },
+  { id: 'scarab', name: '황금 풍뎅이', wr: 0.215, speed: 1.75, points: 300, color: [217, 194, 122], bright: [246, 236, 208] }
 ];
 
 /* =========================================================================
@@ -1529,7 +1535,7 @@ function makeCanvas(w, h) {
 function buildGlow(color) {
   const c = makeCanvas(96, 96), g = c.getContext('2d');
   const gr = g.createRadialGradient(48, 48, 0, 48, 48, 48);
-  gr.addColorStop(0, 'rgba(255,255,255,0.95)');
+  gr.addColorStop(0, 'rgba(255,250,240,0.95)');
   gr.addColorStop(0.16, rgba(lighten(color, 0.55), 0.9));
   gr.addColorStop(0.4, rgba(color, 0.42));
   gr.addColorStop(0.72, rgba(color, 0.12));
@@ -1566,7 +1572,7 @@ function buildBugBody(t, fogCol) {
 
   // abdomen — metallic sphere
   let gr = g.createRadialGradient(-9, 2, 1, 0, 16, 38);
-  gr.addColorStop(0, 'rgba(255,255,255,0.96)');
+  gr.addColorStop(0, 'rgba(255,250,240,0.96)');
   gr.addColorStop(0.14, rgba(bri, 0.97));
   gr.addColorStop(0.38, rgba(col, 1));
   gr.addColorStop(0.74, rgba(darken(col, 0.42), 1));
@@ -1587,13 +1593,13 @@ function buildBugBody(t, fogCol) {
   g.strokeStyle = rgba(bri, 0.55); g.lineWidth = 2.4;
   g.beginPath(); g.ellipse(0, 16, 20.5, 27.5, 0, Math.PI * 0.12, Math.PI * 0.55); g.stroke();
   // gloss
-  g.fillStyle = 'rgba(255,255,255,0.42)';
+  g.fillStyle = 'rgba(255,250,240,0.42)';
   g.beginPath(); g.ellipse(-9, 2, 4.6, 8, -0.5, 0, 6.2832); g.fill();
   g.restore();
 
   // thorax
   gr = g.createRadialGradient(-6, -13, 1, 0, -8, 20);
-  gr.addColorStop(0, 'rgba(255,255,255,0.95)');
+  gr.addColorStop(0, 'rgba(255,250,240,0.95)');
   gr.addColorStop(0.3, rgba(bri, 0.95));
   gr.addColorStop(0.7, rgba(col, 1));
   gr.addColorStop(1, rgba(darken(col, 0.55), 1));
@@ -1602,7 +1608,7 @@ function buildBugBody(t, fogCol) {
 
   // head
   gr = g.createRadialGradient(-4, -30, 1, 0, -26, 14);
-  gr.addColorStop(0, 'rgba(255,255,255,0.95)');
+  gr.addColorStop(0, 'rgba(255,250,240,0.95)');
   gr.addColorStop(0.35, rgba(bri, 0.9));
   gr.addColorStop(0.8, rgba(darken(col, 0.75), 1));
   gr.addColorStop(1, rgba(darken(col, 0.45), 1));
@@ -1611,7 +1617,7 @@ function buildBugBody(t, fogCol) {
 
   // glowing compound eyes
   g.shadowColor = rgba(bri, 1); g.shadowBlur = 7;
-  g.fillStyle = '#ffffff';
+  g.fillStyle = '#fffaf0';
   g.beginPath(); g.arc(-6.2, -28.5, 3.4, 0, 6.2832); g.fill();
   g.beginPath(); g.arc(6.2, -28.5, 3.4, 0, 6.2832); g.fill();
   g.shadowBlur = 0;
@@ -1631,7 +1637,7 @@ function buildBugBody(t, fogCol) {
 function buildWing(t) {
   const c = makeCanvas(100, 64), g = c.getContext('2d');
   const gr = g.createLinearGradient(4, 32, 94, 18);
-  gr.addColorStop(0, 'rgba(255,255,255,0.85)');
+  gr.addColorStop(0, 'rgba(255,250,240,0.85)');
   gr.addColorStop(0.35, rgba(t.bright, 0.55));
   gr.addColorStop(1, rgba(t.color, 0.16));
   g.fillStyle = gr;
@@ -1640,7 +1646,7 @@ function buildWing(t) {
   g.bezierCurveTo(22, 2, 68, -4, 94, 16);
   g.bezierCurveTo(80, 42, 36, 58, 4, 32);
   g.closePath(); g.fill();
-  g.strokeStyle = 'rgba(255,255,255,0.5)'; g.lineWidth = 1.3;
+  g.strokeStyle = 'rgba(255,250,240,0.5)'; g.lineWidth = 1.3;
   g.beginPath(); g.moveTo(4, 32); g.quadraticCurveTo(46, 20, 90, 16); g.stroke();
   g.beginPath(); g.moveTo(4, 32); g.quadraticCurveTo(40, 30, 76, 34); g.stroke();
   g.beginPath(); g.moveTo(4, 32); g.quadraticCurveTo(30, 42, 52, 46); g.stroke();
@@ -1654,7 +1660,7 @@ function buildNeedle(p) {
   gr.addColorStop(0, rgba(p.primary, 0));
   gr.addColorStop(0.4, rgba(p.primary, 0.55));
   gr.addColorStop(0.72, rgba(p.bright, 0.95));
-  gr.addColorStop(1, 'rgba(255,255,255,1)');
+  gr.addColorStop(1, 'rgba(255,250,240,1)');
   g.shadowColor = rgba(p.primary, 1); g.shadowBlur = 12;
   g.fillStyle = gr;
   g.beginPath();
@@ -1666,7 +1672,7 @@ function buildNeedle(p) {
   g.quadraticCurveTo(104, 28 + 10, 138, 28);
   g.closePath(); g.fill();
   g.shadowBlur = 0;
-  g.strokeStyle = 'rgba(255,255,255,0.9)'; g.lineWidth = 2;
+  g.strokeStyle = 'rgba(255,250,240,0.9)'; g.lineWidth = 2;
   g.beginPath(); g.moveTo(52, 28); g.lineTo(134, 28); g.stroke();
   return c;
 }
@@ -1975,21 +1981,21 @@ function fireBreathPuff(intensity = 1) {
 
   if (breathPuffs === 5) {
     sound.playMilestoneChord(5);
-    sound.haptic([20, 20, 25, 20, 40], 'rgba(34, 211, 238, 0.62)');
+    sound.haptic([20, 20, 25, 20, 40], 'rgba(227,207,143, 0.62)');
     triggerBanner('⚡ OVERDRIVE!', '훗×5 · 시안 오버드라이브 — 음속 충격파', 1);
     hitFlash = Math.max(hitFlash, 0.14); flashCol = TIER_PAL[1].primary;
     screenBurst(1);
     cameraShake = Math.max(cameraShake, 7);
   } else if (breathPuffs === 8) {
     sound.playMilestoneChord(8);
-    sound.haptic([20, 20, 25, 20, 45], 'rgba(167, 139, 250, 0.68)');
+    sound.haptic([20, 20, 25, 20, 45], 'rgba(169,179,221, 0.68)');
     triggerBanner('💠 PIERCE!', '훗×8 · 관통 독침 활성화 — 일렬 관통', 2);
     hitFlash = Math.max(hitFlash, 0.16); flashCol = TIER_PAL[2].primary;
     screenBurst(2);
     cameraShake = Math.max(cameraShake, 8);
   } else if (breathPuffs === 10) {
     sound.playMilestoneChord(10);
-    sound.haptic([25, 25, 35, 25, 70], 'rgba(251, 191, 36, 0.78)');
+    sound.haptic([25, 25, 35, 25, 70], 'rgba(227,207,143, 0.78)');
     triggerBanner('🔥 GOLD FEVER!', '훗×10+ · 황금 관통 + 광역 충격파', 3);
     hitFlash = Math.max(hitFlash, 0.18); flashCol = TIER_PAL[3].primary;
     screenBurst(3);
@@ -2059,7 +2065,7 @@ function spawnBurst(bug, bz, ti, chain) {
       x: bug.wx, y: bug.wy, z: bz,
       vx: Math.cos(a) * sp, vy: sp * (Math.random() * 1.1 - 0.2), vz: Math.sin(a) * sp * 0.8,
       r: 0.03, g: 0.004, alpha: 1, decay: 0.93, spr: SPR.glowWhite,
-      css: 'rgba(255,255,255,1)', streak: true
+      css: 'rgba(255,250,240,1)', streak: true
     });
   }
   if (particles.length > 340) particles.splice(0, particles.length - 340);
@@ -2261,7 +2267,7 @@ function finishHunt60() {
   document.getElementById('sum-acc').textContent = `${acc}%`;
   summaryModal.classList.remove('hidden');
   sound.playMilestoneChord(10);
-  sound.haptic([25, 25, 35, 25, 70], 'rgba(251, 191, 36, 0.7)');
+  sound.haptic([25, 25, 35, 25, 70], 'rgba(227,207,143, 0.7)');
 }
 
 /* =========================================================================
@@ -2311,7 +2317,7 @@ function drawLiveMeter() {
   mCtx.fillRect(0, 0, levelW, mh);
 
   const thX = Math.min(mw - 4, Math.max(6, mic.getThreshold() * 4.0 * mw));
-  mCtx.fillStyle = '#ffffff';
+  mCtx.fillStyle = '#fffaf0';
   mCtx.fillRect(thX, 0, 2, mh);
 }
 
@@ -2713,7 +2719,7 @@ function drawDarts(now) {
       }
     }
     // white-hot core
-    ctx.strokeStyle = 'rgba(255,255,255,0.85)';
+    ctx.strokeStyle = 'rgba(255,250,240,0.85)';
     ctx.lineWidth = 1.4;
     ctx.beginPath(); ctx.moveTo(pts[0].x, pts[0].y);
     for (let i = 1; i < n; i++) ctx.lineTo(pts[i].x, pts[i].y);
@@ -2860,14 +2866,14 @@ function drawBlowpipe(now) {
     const p0 = tube(i / SEG);
     const p1 = tube(Math.min(1.002, (i + 1) / SEG + 0.004));
     const g = ctx.createLinearGradient(p0.x + nx * p0.r, p0.y + ny * p0.r, p0.x - nx * p0.r, p0.y - ny * p0.r);
-    g.addColorStop(0.0, '#03060c');
-    g.addColorStop(0.1, '#0a1526');
-    g.addColorStop(0.24, '#6f93c8');
-    g.addColorStop(0.31, '#35527f');
-    g.addColorStop(0.55, '#142236');
-    g.addColorStop(0.8, '#091120');
+    g.addColorStop(0.0, '#080d20');
+    g.addColorStop(0.1, '#151d3d');
+    g.addColorStop(0.24, '#a9b3dd');
+    g.addColorStop(0.31, '#5f6ca3');
+    g.addColorStop(0.55, '#182040');
+    g.addColorStop(0.8, '#111830');
     g.addColorStop(0.93, rgba(P.bright, 0.7));
-    g.addColorStop(1.0, '#03060c');
+    g.addColorStop(1.0, '#080d20');
     ctx.fillStyle = g;
     ctx.beginPath();
     ctx.moveTo(p0.x + nx * p0.r, p0.y + ny * p0.r);
@@ -2912,11 +2918,11 @@ function drawBlowpipe(now) {
   ctx.translate(mx, my);
   ctx.rotate(a);
   const bh = rM * 1.02, bw2 = rM * 0.4;
-  ctx.fillStyle = '#050a14';
+  ctx.fillStyle = '#111830';
   ctx.beginPath(); ctx.ellipse(0, 0, bw2, bh, 0, 0, 6.2832); ctx.fill();
   const charge = breathPuffs > 0 ? 1 : 0.45;
   const bg = ctx.createRadialGradient(0, 0, 0, 0, 0, bh);
-  bg.addColorStop(0, `rgba(255,255,255,${0.92 * charge})`);
+  bg.addColorStop(0, `rgba(255,250,240,${0.92 * charge})`);
   bg.addColorStop(0.4, rgba(P.bright, 0.8 * charge));
   bg.addColorStop(0.8, rgba(P.primary, 0.4 * charge));
   bg.addColorStop(1, rgba(P.primary, 0.05));
@@ -2952,7 +2958,7 @@ function drawBlowpipe(now) {
     ctx.globalCompositeOperation = 'lighter';
     const fr = (20 + rec * 2.6) * (1 + P.speed * 0.3);
     const fg2 = ctx.createRadialGradient(fx, fy, 0, fx, fy, fr);
-    fg2.addColorStop(0, 'rgba(255,255,255,0.9)');
+    fg2.addColorStop(0, 'rgba(255,250,240,0.9)');
     fg2.addColorStop(0.28, rgba(P.bright, 0.7));
     fg2.addColorStop(0.62, rgba(P.primary, 0.24));
     fg2.addColorStop(1, rgba(P.primary, 0));
@@ -3003,11 +3009,11 @@ function drawCallouts() {
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.lineJoin = 'round';
-    ctx.strokeStyle = 'rgba(2,6,14,0.92)';
+    ctx.strokeStyle = 'rgba(8,13,32,0.92)';
     ctx.lineWidth = Math.max(3.5, c.size * 0.3);
     ctx.strokeText(c.text, 0, 0);
     const g = ctx.createLinearGradient(0, -c.size * 0.6, 0, c.size * 0.6);
-    g.addColorStop(0, 'rgba(255,255,255,0.98)');
+    g.addColorStop(0, 'rgba(255,250,240,0.98)');
     g.addColorStop(0.45, c.color);
     g.addColorStop(1, c.color);
     ctx.shadowColor = c.color;
@@ -3048,11 +3054,11 @@ function drawBanner(now) {
   ctx.restore();
   ctx.lineJoin = 'round';
   ctx.font = `900 ${big}px 'Pretendard', 'Noto Sans KR', sans-serif`;
-  ctx.strokeStyle = 'rgba(2,4,10,0.92)';
+  ctx.strokeStyle = 'rgba(8,13,32,0.92)';
   ctx.lineWidth = big * 0.22;
   ctx.strokeText(banner.main, 0, 0);
   const mg = ctx.createLinearGradient(0, -big * 0.55, 0, big * 0.55);
-  mg.addColorStop(0, '#ffffff');
+  mg.addColorStop(0, '#fffaf0');
   mg.addColorStop(0.5, rgb(banner.rgb));
   mg.addColorStop(1, rgb(banner.rgb));
   ctx.shadowColor = rgba(banner.rgb, 1);
@@ -3061,10 +3067,10 @@ function drawBanner(now) {
   ctx.fillText(banner.main, 0, 0);
   ctx.shadowBlur = 0;
   ctx.font = `800 ${sub}px 'Pretendard', 'Noto Sans KR', sans-serif`;
-  ctx.strokeStyle = 'rgba(2,4,10,0.9)';
+  ctx.strokeStyle = 'rgba(8,13,32,0.9)';
   ctx.lineWidth = sub * 0.32;
   ctx.strokeText(banner.sub, 0, big * 0.82);
-  ctx.fillStyle = 'rgba(255,255,255,0.96)';
+  ctx.fillStyle = 'rgba(255,250,240,0.96)';
   ctx.fillText(banner.sub, 0, big * 0.82);
   ctx.restore();
 }
@@ -3389,7 +3395,7 @@ btnHaptic.addEventListener('click', () => {
   sound.hapticEnabled = !sound.hapticEnabled;
   btnHaptic.classList.toggle('active', sound.hapticEnabled);
   btnHaptic.classList.toggle('off', !sound.hapticEnabled);
-  if (sound.hapticEnabled) sound.haptic(18, 'rgba(52, 211, 153, 0.45)');
+  if (sound.hapticEnabled) sound.haptic(18, 'rgba(227,207,143, 0.45)');
 });
 
 btnFire.addEventListener('pointerdown', (e) => {
