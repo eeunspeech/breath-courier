@@ -369,8 +369,20 @@ function coverageNorm(s) {
   return String(s || "").replace(/[^0-9A-Za-z\uAC00-\uD7A3]/g, "").toLowerCase();
 }
 
+/* 포함률 기준 — 환경 변수로 조정 가능(기본: 전체 0.86 · 4분위 0.62 · 길이 비율 0.82~1.5) */
+function covLimits(env) {
+  const num = (v, d) => (v != null && v !== "" && isFinite(Number(v)) ? Number(v) : d);
+  return {
+    minRecall: num(env && env.COV_RECALL, 0.86),
+    minQuarter: num(env && env.COV_QUARTER, 0.62),
+    minRatio: num(env && env.COV_MIN_RATIO, 0.82),
+    maxRatio: num(env && env.COV_MAX_RATIO, 1.5)
+  };
+}
+
 /* 첨삭본이 원문을 얼마나 그대로 담았는지 — 마킹만 빼고 4글자 조각 포함률(앞/중간/뒤 균등)과 길이 비율 */
-function checkCoverage(original, editedText) {
+function checkCoverage(original, editedText, lim) {
+  const L = lim || { minRecall: 0.86, minQuarter: 0.62, minRatio: 0.82, maxRatio: 1.5 };
   const o = coverageNorm(original), e = coverageNorm(editedText);
   const ratio = e.length / Math.max(1, o.length);
   if (o.length < 120) return { ok: true, recall: 1, minQuarter: 1, ratio: Math.round(ratio * 1000) / 1000, skipped: true };
@@ -391,7 +403,12 @@ function checkCoverage(original, editedText) {
   const minQuarter = Math.min.apply(null, [0, 1, 2, 3].map(k => qHit[k] / Math.max(1, qN[k])));
   const OMIT = /(중략|생략|이하\s*동일|동일\s*패턴|반복\s*생략|반복됨|\.\.\.\s*반복|⋯)/;
   const omitMarker = OMIT.test(String(editedText)) && !OMIT.test(String(original));
-  const ok = recall >= 0.88 && minQuarter >= 0.62 && ratio >= 0.82 && ratio <= 1.5 && !omitMarker;
+  /* 짧은 원고일수록 구어체 다듬기가 차지하는 비율이 커서 포함률이 조금 낮게 나온다(실측 400자 0.84~0.90 · 760자 0.88 · 1,800자 구간 0.95~0.98).
+     그래서 기준을 길이에 따라 낮춘다: 1,200자 이상 100% · 600~1,199자 95% · 600자 미만 87% */
+  const scale = o.length >= 1200 ? 1 : (o.length >= 600 ? 0.95 : 0.87);
+  const needRecall = L.minRecall <= 0 ? 0 : L.minRecall * scale;
+  const needQ = L.minQuarter <= 0 ? 0 : L.minQuarter * (o.length >= 1200 ? 1 : 0.8);
+  const ok = recall >= needRecall && minQuarter >= needQ && ratio >= L.minRatio && ratio <= L.maxRatio && !omitMarker;
   return { ok, recall: Math.round(recall * 1000) / 1000, minQuarter: Math.round(minQuarter * 1000) / 1000, ratio: Math.round(ratio * 1000) / 1000, omitMarker };
 }
 
@@ -439,7 +456,7 @@ async function editWholeOneCall(env, text, tone, tier) {
       const raw = await callAI(env, messages, maxTokens);
       const parsed = parseModelJson(raw);
       out = normalizeEditResult(parsed, tier);
-      const cov = checkCoverage(text, out.editedText);
+      const cov = checkCoverage(text, out.editedText, covLimits(env));
       if (!cov.ok) {
         lastErr = new ApiError(502, "원고 일부가 빠진 첨삭본이라 실패로 처리했습니다 (원문 포함률 " + Math.round(cov.recall * 100) + "%). 다시 시도해 주세요.");
         out = null;
@@ -470,7 +487,7 @@ async function editChunkBasic(env, chunk, tone, part, maxTokens) {
       const parsed = parseModelJson(raw);
       const editedText = typeof parsed.editedText === "string" ? parsed.editedText.trim() : "";
       if (!editedText) throw new ApiError(502, "AI 응답에 이 구간의 첨삭 대본(editedText)이 없습니다.");
-      const cov = checkCoverage(chunk, editedText);
+      const cov = checkCoverage(chunk, editedText, covLimits(env));
       if (!cov.ok) {
         lastErr = new ApiError(502, "이 구간 원고 일부가 빠졌습니다 (원문 포함률 " + Math.round(cov.recall * 100) + "%).");
         warn = "지난 시도에서 이 구간 원고의 포함률이 " + Math.round(cov.recall * 100) + "%였습니다. 구간의 모든 문장을 합치거나 빼지 말고 그대로 마킹하라. 요약·중략 금지.";
@@ -539,7 +556,8 @@ async function editInChunks(env, text, chunks, tone, tier) {
   out.parts = total;
   out.coverage = {
     recall: Math.min.apply(null, results.map(r => r.coverage.recall)),
-    minQuarter: Math.min.apply(null, results.map(r => r.coverage.minQuarter))
+    minQuarter: Math.min.apply(null, results.map(r => r.coverage.minQuarter)),
+    ratio: results[0].coverage.ratio
   };
   return out;
 }
