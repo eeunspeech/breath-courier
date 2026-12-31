@@ -1604,6 +1604,14 @@ body::after{
 .dx-fb-say:active{transform:scale(.96);}
 .dx-fb-allok{margin-top:12px; padding:10px 12px; border-radius:14px; font-size:13px; font-weight:800; color:#efe2b6; border:1px solid rgba(227,207,143,.4); background:rgba(227,207,143,.08);}
 @media (max-width:420px){ .dx-fb-row{grid-template-columns:74px 1fr; gap:6px;} .dx-fb-v{font-size:12.5px;} }
+
+/* ---------- 18번 진단 전용: 플로팅 「첨삭」 원형 버튼 숨김 (2026-12-31 지시 #79842) ----------
+   · 첫 화면~STEP 05 진단 진행 중에는 어떤 「첨삭」 버튼/옵션도 보이지 않는다.
+   · 첨삭 옵션은 결과 화면 성적표 하단의 「무료 첨삭 1회 이용권」·「이은스피치랩 프로그램」 카드에서만 등장.
+   · shared/speak-edit.js 의 모달 기능(EeunSpeakEdit.open · 200자 · 1회 · 429 안내)은 그대로 두고,
+     버튼(공용 하단 모서리 도크 #eeunCornerDock 안 #eeunSpeakEditFab)만 CSS 로 항상 숨긴다.
+     같은 도크의 글자 크기 돋보기(#eeunTextSizeFab)는 그대로 유지한다. */
+#eeunSpeakEditFab, .eeun-se-fab { display: none !important; }
 </style>
 <link rel="stylesheet" href="../shared/theme-scriptedit.css">
 </head>
