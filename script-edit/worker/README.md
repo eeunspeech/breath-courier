@@ -8,7 +8,7 @@ script-edit/
   terms.html            이용약관 · 개인정보처리방침 (앵커 #terms, #privacy)
   legacy-engine.js      AI 서버가 없을 때의 로컬 규칙 엔진(6264ce7 이식) · hwp/hwpx/docx 파서
   worker/
-    worker.js           라우트 · AI 어댑터 2개 · 코드 검증 · 신청 저장 (v3.1)
+    worker.js           라우트 · AI 어댑터 2개 · 코드 검증 · 신청 저장 (v3.2)
     prompt.js           프롬프트 (v3.0, 2026-12-31 · 이은스피치랩 자체 기준)
     wrangler.toml       배포 설정
     .dev.vars.example   로컬 Gemini 키 예시
@@ -19,15 +19,17 @@ script-edit/
 
 | 메서드 · 경로 | 요청 | 응답 |
 |---|---|---|
-| `POST /api/edit` | `{text, tone, tier, code}` | basic: `{ok, editedText, coachComment}` · premium: `+ diagnosis[9]({name,score,comment}), totalScore, maxScore:90, sticker, elementTable[{section,keyword,tone,tempo}], reasons, questions[], replacements[{from,to}]` |
+| `POST /api/edit` | `{text, tone, tier, stage, code}` | basic: `{ok, editedText, coachComment}` · premium: `+ diagnosis[9]({name,score,comment}), totalScore, maxScore:90, sticker, elementTable[{section,keyword,tone,tempo}], reasons, questions[], replacements[{from,to}]` |
 | `POST /api/verify-code` | `{code}` | `{ok:true,type,exp?}` / `{ok:false,message}` (HTTP 403) |
 | `POST /api/apply` | `{name, contact, kind, memo}` | `{ok:true}` (KV 저장) / `{ok:false, fallbackMailto:"contact@eeunspeechlab.com"}` (KV 없음) |
 | `GET /` | — | 상태·버전·모델 |
 
 - `tone` 5종: `뉴스` · `발표·강의` · `설명` · `유튜브·쇼츠` · `행사 사회`
 - `tier`: `basic` | `premium` (premium 은 유효한 강사 코드 필요 — 없으면 403)
+- `stage`: `1`(무료 체험 · 400자 · basic) | `2`(전체 리딩 마킹 · 1,000자 · premium) | `3`(설득 구조화 · 3,000자 · premium) | `4`(마스터 코칭 VIP · 글자 수 제한 없음(안전 상한 20,000자) · premium). 넘으면 413
+- `stage` 없이 옛 호출이 오면 `basic→1단계`, `premium→3단계` 한도를 적용한다. 강사 코드가 있어도 2·3단계는 그 단계 한도를 따르고, 4단계 VIP 만 자유 길이다.
 - 강사 코드: `VOICE777`(비상용) 또는 `ESL1.…` 라이선스 키(`shared/trial-gate.js` 와 같은 공개키로 서명·만료 검증)
-- 오류: 400 원고/모드 오류 · 403 강사 코드 · 413 길이 초과 · 429 무료 AI 한도 · 502/503 AI 서버
+- 오류: 400 원고/모드/단계 오류 · 403 강사 코드("전체 리딩 마킹·설득 구조화는 강사 코드가 필요합니다.") · 413 단계별 글자 수 초과 · 429 무료 AI 한도 · 502/503 AI 서버
 - 무료 체험: 프론트에서 앞 400자·3회 제한 (worker 는 받은 원고를 그대로 처리)
 - 안정화(v3.1): 모델이 문자열 안에 그대로 넣은 줄바꿈·잘못된 이스케이프(\')는 JSON.parse 전에 보정하고,
   그래도 깨지거나 일시적 502 면 350ms→900ms 쉬었다가 최대 3회까지 다시 묻는다(429·403 은 재시도 안 함).

@@ -20,7 +20,7 @@
 
 import { buildMessages, PROMPT_VERSION, TONES, CRITERIA } from "./prompt.js";
 
-const VERSION = "3.1.0";
+const VERSION = "3.2.0";
 const INSTRUCTOR_CODE = "VOICE777";
 const LICENSE_PREFIX = "ESL1";
 /* shared/trial-gate.js 의 LICENSE_PUB_JWK 와 같은 공개키 (서명 검증 전용) */
@@ -32,6 +32,9 @@ const LICENSE_PUB_JWK = {
 const DEFAULT_MODEL_WORKERS_AI = "@cf/google/gemma-4-26b-a4b-it";
 const DEFAULT_MODEL_GEMINI = "gemini-2.5-flash-lite";
 const DEFAULT_ORIGINS = "https://eeunspeech.github.io,http://localhost:8000,http://127.0.0.1:8000";
+/* 단계별 원고 글자 수 상한 — 4단계 VIP 는 글자 수 제한 없음(안전 상한 20,000자). */
+const STAGE_LIMITS = { 1: 400, 2: 1000, 3: 3000, 4: 20000 };
+const STAGE_LIMIT_LABELS = { 1: "400", 2: "1,000", 3: "3,000" };
 
 class ApiError extends Error {
   constructor(status, message) { super(message); this.status = status; }
@@ -299,12 +302,24 @@ async function handleEdit(request, env) {
   const tier = String((body && body.tier) || "basic").trim();
   const code = body && body.code ? String(body.code) : "";
   if (!text) throw new ApiError(400, "원고를 입력해 주세요.");
-  if (text.length > 20000) throw new ApiError(413, "원고가 너무 깁니다 (최대 10,000자).");
   if (TONES.indexOf(tone) < 0) throw new ApiError(400, "상황 모드 값이 올바르지 않습니다: " + tone);
   if (tier !== "basic" && tier !== "premium") throw new ApiError(400, "첨삭 단계 값이 올바르지 않습니다: " + tier);
+  /* stage(1~4) 가 있으면 그 단계 한도로 검증한다. 없으면 옛 호출 호환: basic→1단계, premium→3단계. */
+  let stage;
+  if (body && body.stage !== undefined && body.stage !== null && body.stage !== "") {
+    stage = Number(body.stage);
+    const expectedTier = stage === 1 ? "basic" : "premium";
+    if (!STAGE_LIMITS[stage] || tier !== expectedTier) throw new ApiError(400, "첨삭 단계 값이 올바르지 않습니다: " + body.stage);
+  } else {
+    stage = tier === "premium" ? 3 : 1;
+  }
+  if (text.length > STAGE_LIMITS[stage]) {
+    if (stage === 4) throw new ApiError(413, "원고가 너무 깁니다 (최대 20,000자).");
+    throw new ApiError(413, stage + "단계는 " + STAGE_LIMIT_LABELS[stage] + "자까지입니다. 긴 원고는 상담 후 범위를 조정해 드립니다.");
+  }
   if (tier === "premium") {
     const c = await checkCode(code);
-    if (!c.ok) throw new ApiError(403, "프리미엄 첨삭은 강사 코드가 필요합니다. " + (c.message || ""));
+    if (!c.ok) throw new ApiError(403, "전체 리딩 마킹·설득 구조화는 강사 코드가 필요합니다. " + (c.message || ""));
   }
   const messages = buildMessages({ text, tone, tier });
   const maxTokens = tier === "premium" ? Number(env.MAX_TOKENS_PREMIUM || 5000) : Number(env.MAX_TOKENS_BASIC || 2600);
@@ -339,7 +354,7 @@ export default {
     try {
       if (path === "/" || path === "/api") {
         if (request.method !== "GET") throw new ApiError(405, "GET 만 지원합니다.");
-        return json({ ok: true, name: "eeun-script-edit-api", version: VERSION, promptVersion: PROMPT_VERSION, tones: TONES, criteria: CRITERIA, provider: pickProvider(env), model: env.MODEL || (pickProvider(env) === "gemini" ? DEFAULT_MODEL_GEMINI : DEFAULT_MODEL_WORKERS_AI) }, 200, origin);
+        return json({ ok: true, name: "eeun-script-edit-api", version: VERSION, promptVersion: PROMPT_VERSION, tones: TONES, criteria: CRITERIA, stageLimits: STAGE_LIMITS, provider: pickProvider(env), model: env.MODEL || (pickProvider(env) === "gemini" ? DEFAULT_MODEL_GEMINI : DEFAULT_MODEL_WORKERS_AI) }, 200, origin);
       }
       if (path === "/api/edit") {
         if (request.method !== "POST") throw new ApiError(405, "POST 만 지원합니다.");

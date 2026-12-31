@@ -100,6 +100,9 @@ button{cursor:pointer;border:none;border-radius:12px;padding:15px 20px;font-size
 .plan h3{color:var(--gold);margin-bottom:8px;font-size:16px}
 .plan p{color:var(--muted);font-size:14px;line-height:1.7}
 .plan .price{font-size:21px;font-weight:900;color:#fff;margin:10px 0}
+.plan .plan-vol{margin:0 0 2px;color:var(--gold2);font-size:13px;font-weight:800;line-height:1.55;word-break:keep-all}
+.plan .plan-vol small{display:block;font-weight:600;color:var(--muted2);font-size:11.5px;margin-top:2px}
+.plan-foot{margin-top:12px;color:var(--muted2);font-size:12.5px;line-height:1.65;word-break:keep-all}
 .plan ul{margin:6px 0 14px 0;padding-left:18px;color:var(--muted);font-size:13.5px;line-height:1.75}
 .plan li{margin:4px 0}
 .plan .rec{display:inline-block;font-size:11.5px;font-weight:900;color:#231a00;background:var(--gold);border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:2px}
@@ -156,13 +159,21 @@ table.elem th,table.elem td{border:1px solid var(--line);padding:10px 12px;text-
 table.elem th{color:var(--gold);background:rgba(245,211,78,.06)}
 table.elem td.kw{color:#cfa6e8;font-weight:800}
 .sec-title{margin-top:22px;font-size:16px;font-weight:900;color:#fff}
-.prompter{position:fixed;inset:0;background:#070d28;z-index:50;display:flex;flex-direction:column}
-.prompter .bar2{display:flex;gap:10px;align-items:center;padding:14px 16px;flex-wrap:wrap}
-.prompter .bar2 button{padding:10px 16px;font-size:14px}
-.prompter .bar2 label{margin:0;color:var(--muted);font-size:13px;display:flex;align-items:center;gap:6px}
-.prompter .bar2 input[type=range]{width:110px;padding:0}
-.prompter .stage{flex:1;overflow:hidden;position:relative}
-.prompter .scroll{position:absolute;left:0;right:0;padding:40vh 8vw;font-family:'Noto Serif KR',serif;line-height:2.05;color:#fff;word-break:keep-all}
+.prompter{position:fixed;inset:0;background:#070d28;z-index:50;display:flex;flex-direction:column;--rd-line:78px;--rd-base:36%}
+.prompter .stage{flex:1;min-height:0;overflow:hidden;position:relative;touch-action:none}
+.prompter .scroll{position:absolute;left:0;right:0;top:0;padding:36vh 8vw 44vh;font-family:'Noto Serif KR',serif;line-height:2.05;color:#fff;word-break:keep-all;will-change:transform}
+/* 컨트롤은 한 손 엄지가 닿는 하단 바 — 단계(.stage)와 겹치지 않는 flex 형제라 본문·기준선을 가리지 않는다 */
+.prompter .bar2{flex:none;display:flex;flex-direction:column;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(7,13,40,.97);border-top:1px solid rgba(217,194,122,.24);box-shadow:0 -10px 26px rgba(0,0,0,.4);z-index:2}
+.prompter .bar2 .prow{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:nowrap;width:100%;max-width:620px;margin:0 auto}
+.prompter .bar2 button{padding:11px 12px;font-size:14px;white-space:nowrap}
+.prompter .bar2 .pplay{min-width:96px;background:var(--gold);color:#231a00;border-color:var(--gold);font-weight:900}
+.prompter .bar2 .pnav{flex:1;min-width:0}
+.prompter .bar2 .psm{font-size:12.5px;padding:8px 10px}
+.prompter .bar2 .ppage{font-size:12.5px;color:var(--gold2);font-weight:800;min-width:54px;text-align:center;font-variant-numeric:tabular-nums}
+.prompter .bar2 label{margin:0;color:var(--muted);font-size:12.5px;display:flex;align-items:center;gap:6px;flex:1;min-width:0}
+.prompter .bar2 input[type=range]{width:100%;min-width:0;flex:1;padding:0}
+.prompter .bar2 button:disabled{opacity:.32;cursor:not-allowed}
+@media(max-width:420px){.prompter .bar2{padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));gap:6px}.prompter .bar2 button{padding:10px 8px;font-size:13px}.prompter .bar2 .pplay{min-width:82px}.prompter .bar2 label{font-size:11.5px;gap:4px}}
 .prompter .scroll .sec{margin-top:26px;font-weight:800}
 .prompter .scroll>:first-child{margin-top:0}
 .prompter .scroll .guide{display:none}
@@ -177,12 +188,11 @@ table.elem td.kw{color:#cfa6e8;font-weight:800}
 .prompter .scroll .swoosh{position:relative;white-space:nowrap}
 .prompter .scroll .swoosh svg{position:absolute;left:-2%;top:8%;width:104%;height:96%;overflow:visible;pointer-events:none}
 .prompter .scroll .swoosh path{fill:none;stroke:var(--gold);stroke-width:2.6;stroke-linecap:round;opacity:.85}
-.prompter .guide-line{position:absolute;left:0;right:0;top:42%;height:1px;background:rgba(245,211,78,.35)}
+.prompter .guide-line{position:absolute;left:0;right:0;top:var(--rd-base);height:1px;background:rgba(245,211,78,.35)}
 /* 읽기 진행 톤 — 기준선을 지난 줄은 가라앉고, 기준선 부근 지금 줄은 은은한 음영 밴드로 살짝 들뜨고, 앞줄은 또렷하게 */
-.prompter{--rd-line:78px}
-.prompter .read-veil{position:absolute;left:0;right:0;top:0;height:calc(42% - var(--rd-line)/2);pointer-events:none;
+.prompter .read-veil{position:absolute;left:0;right:0;top:0;height:calc(var(--rd-base) - var(--rd-line)/2);pointer-events:none;
   background:linear-gradient(180deg,rgba(7,13,40,.97) 0%,rgba(7,13,40,.90) 42%,rgba(7,13,40,.74) 76%,rgba(7,13,40,.52) 100%)}
-.prompter .read-band{position:absolute;left:5vw;right:5vw;top:calc(42% - var(--rd-line)/2);height:var(--rd-line);pointer-events:none;
+.prompter .read-band{position:absolute;left:5vw;right:5vw;top:calc(var(--rd-base) - var(--rd-line)/2);height:var(--rd-line);pointer-events:none;
   border-radius:18px;mix-blend-mode:screen;
   background:linear-gradient(90deg,rgba(217,194,122,0) 0%,rgba(217,194,122,.17) 9%,rgba(217,194,122,.17) 91%,rgba(217,194,122,0) 100%);
   box-shadow:0 0 28px rgba(217,194,122,.10),inset 0 1px 0 rgba(255,244,210,.10),inset 0 -1px 0 rgba(255,244,210,.06)}
@@ -198,6 +208,14 @@ table.cmp.prem td:nth-child(2){white-space:nowrap}
 table.cmp.steps4 th:not(:first-child),table.cmp.steps4 td:not(:first-child){text-align:center}
 table.cmp.steps4 th{white-space:nowrap}
 table.cmp.steps4 td:first-child{width:36%}
+/* 요금제 아래 작은 분량 안내 표 */
+table.cmp.vol{margin-top:8px;font-size:13px;table-layout:fixed}
+table.cmp.vol th,table.cmp.vol td{padding:9px 8px;text-align:center;line-height:1.55;word-break:keep-all}
+table.cmp.vol td:first-child{width:30%;text-align:left}
+table.cmp.vol th:nth-child(2),table.cmp.vol td:nth-child(2){width:23%}
+table.cmp.vol th:nth-child(3),table.cmp.vol td:nth-child(3){width:17%}
+table.cmp.vol td:first-child{font-weight:700}
+.vol-notes{margin-top:8px;color:var(--muted2);font-size:12.5px;line-height:1.7;word-break:keep-all}
 /* 첨삭 가이드 */
 .glist{margin:10px 0 0 0;padding-left:18px;color:var(--muted);font-size:14.5px;line-height:1.9}
 .glist li{margin:8px 0}
@@ -216,7 +234,10 @@ table.cmp.steps4 td:first-child{width:36%}
   table.elem,table.cmp{font-size:12.5px}table.elem th,table.elem td,table.cmp th,table.cmp td{padding:8px 8px}
   table.cmp.prem td:first-child{width:26%}
   table.cmp.steps4{font-size:11.5px}table.cmp.steps4 th,table.cmp.steps4 td{padding:7px 5px}
-  table.cmp.steps4 td:first-child{width:38%}}
+  table.cmp.steps4 td:first-child{width:38%}
+  table.cmp.vol{font-size:11px}table.cmp.vol th,table.cmp.vol td{padding:6px 4px}
+  table.cmp.vol td:first-child{width:27%}table.cmp.vol th:nth-child(2),table.cmp.vol td:nth-child(2){width:25%}
+  table.cmp.vol th:nth-child(3),table.cmp.vol td:nth-child(3){width:16%}}
 .agree{display:flex;align-items:flex-start;gap:9px;margin-top:14px;color:var(--muted);font-size:13.5px;line-height:1.6;cursor:pointer;font-weight:600}
 .agree input[type=checkbox]{width:18px;height:18px;min-width:18px;margin:1px 0 0;accent-color:var(--gold);flex:none}
 .agree a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
@@ -266,12 +287,15 @@ table.cmp.steps4 td:first-child{width:36%}
     </div>
     <label for="tier">첨삭 단계</label>
     <select id="tier">
-      <option value="basic">1단계 · 체험 리딩 마킹 (무료 체험 · 400자 미리보기)</option>
-      <option value="premium">전체 리딩 마킹 · 설득 구조화 (강사 코드 · 9기준 진단)</option>
+      <option value="1">1단계 · 체험 리딩 마킹 (무료 체험 · 400자 미리보기)</option>
+      <option value="2">2단계 · 전체 리딩 마킹 (강사 코드 · 1,000자)</option>
+      <option value="3">3단계 · 설득 구조화 (강사 코드 · 3,000자)</option>
+      <option value="4">4단계 · 마스터 코칭 VIP (강사 코드 · 글자 수 제한 없음)</option>
     </select>
     <label for="src">원고 입력</label>
-    <textarea id="src" placeholder="AI가 써준 원고, 행사 대본, 발표 원고를 붙여넣으세요. 무료 체험은 앞부분 약 400자까지 첨삭합니다."></textarea>
-    <div class="meta"><span id="charCount">0자 (공백 제외) · 최대 10,000자</span><span id="trialInfo"></span></div>
+    <textarea id="src" placeholder="AI가 써준 원고, 행사 대본, 발표 원고를 붙여넣으세요. 단계별 글자 수 한도를 넘으면 그만큼만 잘립니다."></textarea>
+    <div class="meta"><span id="charCount">0 / 400자</span><span id="trialInfo"></span></div>
+    <p class="notice hidden" id="limitNote" role="status"></p>
     <div class="row" style="margin-top:12px">
       <label class="btn-ghost" style="text-align:center;padding:14px;border-radius:12px;cursor:pointer;margin:0">파일 불러오기
         <input type="file" id="file" accept=".txt,.md,.markdown,.docx,.hwp,.hwpx" class="hidden"></label>
@@ -283,7 +307,7 @@ table.cmp.steps4 td:first-child{width:36%}
     <p class="legend"><b>굵은 단어</b> 강조(고유명사·숫자·이름) · <b>/</b> 끊어읽기 · <b>∨</b> 쉬어가기 ·
       글자 위 <b>''</b> 장음(한 문장 2개 이하) · 파스텔 곡선 어미 상승/하강 ·
       <span class="shade">음영 문장</span> 특히 강조</p>
-    <p class="legend" style="margin-top:6px">무료 체험은 앞부분 약 400자까지 첨삭 미리보기를 제공합니다. 원고 길이에 따라 10초~1분 정도 걸립니다.</p>
+    <p class="legend" style="margin-top:6px">1단계 무료 체험은 400자, 2단계는 1,000자, 3단계는 3,000자까지 입력할 수 있으며, 4단계 마스터 코칭 VIP는 글자 수 제한이 없습니다(분량 상담). 한도를 넘는 원고는 그 단계 분량만큼 잘려 들어가며, 긴 원고는 상담 후 범위를 조정해 드립니다.</p>
     <p class="legend" style="margin-top:6px">원고는 첨삭을 위해서만 이은스피치랩 AI 서버로 전송되며, 서버에 저장하지 않습니다.</p>
   </section>
 
@@ -330,6 +354,7 @@ table.cmp.steps4 td:first-child{width:36%}
         <div class="step-row"><span class="step-label">1단계</span><span class="plan-free">무료 체험</span></div>
         <h3>체험 리딩 마킹</h3>
         <div class="price">무료</div>
+        <p class="plan-vol">예: 400자 · A4 반 장 · 약 1분 분량</p>
         <p class="plan-info"><b>대상</b>내 대본의 첫인상과 기본 점검이 필요한 분</p>
         <p class="plan-info body"><b>내용</b>400자 무료 체험 리딩 마킹 및 객관적 진단</p>
         <button class="planbtn" type="button" data-goto="input">무료 체험 신청하기</button>
@@ -338,6 +363,7 @@ table.cmp.steps4 td:first-child{width:36%}
         <div class="step-row"><span class="step-label">2단계</span></div>
         <h3>전체 리딩 마킹</h3>
         <div class="price">별도 협의</div>
+        <p class="plan-vol">예: 1,000자 · A4 1장(11pt) · 약 3분 분량</p>
         <p class="plan-info"><b>대상</b>원고 내용은 유지하되, 말하듯 자연스럽게 읽고 싶은 분</p>
         <p class="plan-info body"><b>내용</b>원고 전체 실전 리딩 마킹 (끊어읽기·강조·호흡·장음/음영)</p>
         <button class="planbtn" type="button" data-goto="apply" data-kind="2단계 전체 리딩 마킹">전체 리딩 마킹 신청하기</button>
@@ -346,6 +372,7 @@ table.cmp.steps4 td:first-child{width:36%}
         <div class="step-row"><span class="step-label">3단계</span><span class="rec">추천</span></div>
         <h3>설득 구조화</h3>
         <div class="price">별도 협의</div>
+        <p class="plan-vol">예: 3,000자 · A4 3~4장 · 약 9분 분량</p>
         <p class="plan-info"><b>대상</b>중요한 발표를 앞두고 논리와 설득력을 극대화해야 하는 분</p>
         <p class="plan-info body"><b>내용</b>OBC 구조 재설계, 기준별 진단 점수(90점 만점), 구간별 4대 전달 요소 코칭</p>
         <button class="planbtn" type="button" data-goto="apply" data-kind="3단계 설득 구조화">설득 구조화 신청하기</button>
@@ -354,11 +381,24 @@ table.cmp.steps4 td:first-child{width:36%}
         <div class="step-row"><span class="step-label">4단계</span><span class="top-badge">최고 프리미엄</span></div>
         <h3>마스터 코칭 VIP</h3>
         <div class="price">별도 협의</div>
+        <p class="plan-vol">예: 3,000자 · A4 3~4장 · 약 9분 분량 · 가이드 오디오 MP3 포함<small>VIP는 글자 수 제한 없음 (분량 상담)</small></p>
         <p class="plan-info"><b>대상</b>1:1 밀착 코칭과 아나운서의 직접 낭독 가이드가 필요한 분</p>
         <p class="plan-info body"><b>내용</b>설득 구조화 전체 포함, 아나운서 1:1 직강, 가이드 오디오(MP3) 기본 제공 (시연 영상 추가 옵션)</p>
         <button class="planbtn" type="button" data-goto="apply" data-kind="4단계 마스터 코칭 VIP">마스터 코칭 신청하기</button>
       </div>
     </div>
+    <p class="plan-foot">분량 기준: A4 · 함초롬바탕 11pt · 줄간격 160% · 자간 0 · 장평 100% 기준, 분당 약 330자(낭독). 실제 페이지 수는 글꼴·여백·문단 설정에 따라 달라질 수 있습니다.</p>
+    <div class="sec-title" style="margin-top:22px">분량 안내</div>
+    <table class="cmp vol">
+      <thead><tr><th>단계</th><th>원고 분량</th><th>A4 분량</th><th>낭독 시간(분량)</th></tr></thead>
+      <tbody>
+        <tr><td>1단계 체험 리딩 마킹 (무료)</td><td>400자</td><td>A4 반 장</td><td>약 1분 분량</td></tr>
+        <tr><td>2단계 전체 리딩 마킹</td><td>1,000자</td><td>A4 1장</td><td>약 3분 분량</td></tr>
+        <tr><td>3단계 설득 구조화</td><td>3,000자 (예시 기준)</td><td>A4 3~4장</td><td>약 9분 분량</td></tr>
+        <tr><td>4단계 마스터 코칭 VIP</td><td>글자 수 제한 없음 (분량 상담)</td><td>3,000자 예시 기준 A4 3~4장</td><td>약 9분 분량 (+ 1:1 직강·가이드 오디오 MP3)</td></tr>
+      </tbody>
+    </table>
+    <p class="vol-notes">분량 기준: A4 · 함초롬바탕 11pt · 줄간격 160% · 자간 0 · 장평 100% 기준, 분당 약 330자(낭독). 실제 페이지 수는 글꼴·여백·문단 설정에 따라 조금 달라질 수 있습니다. 분량은 각 단계의 예시 기준이며, 원고가 길면 상담 뒤 범위를 조정해 진행합니다.</p>
   </section>
 
   <!-- 신청 폼 -->
@@ -472,14 +512,23 @@ table.cmp.steps4 td:first-child{width:36%}
   </section>
 
   <div class="prompter hidden" id="prompter">
-    <div class="bar2">
-      <button class="btn-ghost" id="prompterPlay" type="button">재생</button>
-      <button class="btn-ghost" id="prompterReset" type="button">처음부터</button>
-      <label>속도 <input type="range" id="prompterSpeed" min="10" max="90" value="34"></label>
-      <label>글자 크기 <input type="range" id="prompterFont" min="24" max="56" value="38"></label>
-      <button class="btn-ghost" id="prompterClose" type="button">닫기</button>
-    </div>
     <div class="stage"><div class="guide-line"></div><div class="scroll" id="prompterScroll"></div><div class="read-veil" aria-hidden="true"></div><div class="read-band" aria-hidden="true"></div></div>
+    <div class="bar2" id="prompterBar">
+      <div class="prow">
+        <button class="btn-ghost pnav" id="prompterPrev" type="button" aria-label="이전 페이지">◀ 이전</button>
+        <button class="btn-ghost pplay" id="prompterPlay" type="button">재생</button>
+        <button class="btn-ghost pnav" id="prompterNext" type="button" aria-label="다음 페이지">다음 ▶</button>
+      </div>
+      <div class="prow">
+        <span class="ppage" id="prompterPage" aria-live="polite">1 / 1</span>
+        <button class="btn-ghost psm" id="prompterReset" type="button">처음부터</button>
+        <button class="btn-ghost psm" id="prompterClose" type="button">닫기</button>
+      </div>
+      <div class="prow">
+        <label>속도 <input type="range" id="prompterSpeed" min="10" max="90" value="34"></label>
+        <label>글자 크기 <input type="range" id="prompterFont" min="24" max="56" value="38"></label>
+      </div>
+    </div>
   </div>
 
   <footer>이은스피치랩<br>김진숙 30년 · 박진우 25년 아나운서의 실전첨삭.<br>설계 이은스피치랩 김진숙 대표원장 · 박진우 원장
@@ -498,10 +547,14 @@ table.cmp.steps4 td:first-child{width:36%}
 
 /* ▼▼ 배포 후 이 한 줄만 바꾸세요 (Cloudflare Worker 주소) ▼▼ */
 const API_BASE = (window.__API_BASE__) || "https://eeun-script-edit-api.eeunspeech.workers.dev";
-const FREE_CHAR_LIMIT = 400;   /* 무료 체험 미리보기 글자 수 */
+const FREE_CHAR_LIMIT = 400;   /* 1단계 무료 체험 미리보기 글자 수 */
 const FREE_TRIAL_LIMIT = 3;    /* 무료 체험 횟수 */
 const INSTRUCTOR_CODE = "VOICE777"; /* 비상용 강사 코드(오프라인에서도 잠금 해제) */
-const MAX_PASTE_CHARS = 10000;
+/* 단계별 원고 글자 수 상한 — 4단계 VIP 는 글자 수 제한 없음(안전 상한 20,000자) */
+const STAGE_LIMITS = { 1: 400, 2: 1000, 3: 3000, 4: 20000 };
+const STAGE_LIMIT_LABELS = { 1: "400", 2: "1,000", 3: "3,000", 4: "20,000" };
+const MAX_PASTE_CHARS = 20000;
+const API_TIMEOUT_MS = 45000;   /* 응답이 없을 때 무한 로딩 방지 */
 
 const $ = id => document.getElementById(id);
 /* 주의: 작은따옴표(')는 이스케이프하지 않는다 — 장음 '' 표시(글자'')가 마킹 문자라서 */
@@ -518,6 +571,7 @@ let lastPlain = "";
 let currentTone = "행사 사회";
 let lastOriginal = "";
 let lastTier = "basic";
+let lastClip = false, lastClipStage = 1;   /* 입력이 단계 글자 수 한도로 잘렸는지 */
 
 /* ==========================================================================
    1) 마킹 문법 → HTML  (실전 리딩 마킹본 렌더러)
@@ -672,7 +726,11 @@ function renderExtras(d) {
   let m = '<div class="metric"><div class="v">' + esc(fmtTime(readingSeconds(edited))) + '</div><div class="k">예상 낭독 시간</div></div>' +
     '<div class="metric"><div class="v">' + sentences + '문장</div><div class="k">첨삭 문장 수</div></div>';
   if (d.totalScore != null) m += '<div class="metric"><div class="v">' + esc(d.totalScore) + " / " + esc(d.maxScore != null ? d.maxScore : 90) + '</div><div class="k">9기준 진단 총점</div></div>';
-  if (d.clipped) m += '<div class="metric"><div class="v">' + esc(d.limit || FREE_CHAR_LIMIT) + '자</div><div class="k">무료 미리보기 분량</div></div>';
+  if (d.clipped) {
+    const cs = Number(d.clipStage || 1);
+    const cl = cs === 1 ? "무료 미리보기 분량" : (cs + "단계 입력 분량");
+    m += '<div class="metric"><div class="v">' + esc(fmtNum(d.limit || FREE_CHAR_LIMIT)) + '자</div><div class="k">' + esc(cl) + '</div></div>';
+  }
   $("metrics").innerHTML = m;
 
   let html = "";
@@ -715,17 +773,23 @@ function renderExtras(d) {
 /* ==========================================================================
    4) 체험 횟수 · 강사 코드
    ========================================================================== */
+function currentStage() {
+  const v = $("tier").value;
+  return STAGE_LIMITS[v] ? Number(v) : 1;
+}
+function apiTier(stage) { return stage === 1 ? "basic" : "premium"; }
+function fmtNum(n) { return Number(n).toLocaleString("ko-KR"); }
 function refreshTrial() {
   const left = Math.max(0, FREE_TRIAL_LIMIT - store.trials);
   $("trialInfo").textContent = store.code ? "강사 코드 적용 중" : "무료 체험 남은 횟수 " + left + " / " + FREE_TRIAL_LIMIT;
-  const wantPremium = $("tier").value === "premium";
+  const wantPremium = currentStage() !== 1;
   const exhausted = !store.code && left <= 0;
   const locked = !store.code && (exhausted || wantPremium);
   $("lockCard").classList.toggle("hidden", !locked);
   if (locked) $("lockTitle").textContent = exhausted ? "무료 체험을 모두 사용했습니다" : "전체 리딩 마킹·설득 구조화는 강사 코드가 필요합니다";
   $("runBtn").disabled = locked;
 }
-$("tier").addEventListener("change", refreshTrial);
+$("tier").addEventListener("change", () => { applyStageLimit("stage"); refreshTrial(); });
 function cleanCode(c) { return String(c || "").replace(/\s+/g, "").toUpperCase(); }
 function apiReady() { return API_BASE && !/YOUR-SUBDOMAIN/.test(API_BASE); }
 
@@ -1216,7 +1280,7 @@ function localEdit(req) {
   const modeKey = TONE_MODE[req.tone] || "mc";
   const a = L.analyze(req.text, { mode: modeKey, premium: true, dict: true });
   const built = buildMarkup(a, req.tone);
-  const d = { editedText: built.editedText, coachComment: "", clipped: !!req.clipped, limit: req.clipped ? FREE_CHAR_LIMIT : null };
+  const d = { editedText: built.editedText, coachComment: "", clipped: !!req.clipped, limit: req.clipped ? (req.limit || STAGE_LIMITS[req.stage || 1] || FREE_CHAR_LIMIT) : null, clipStage: req.clipped ? (req.stage || 1) : null };
   if (req.tier === "premium") {
     const pr = localPremium(a, req.tone, built.editedText);
     Object.assign(d, pr, { elementTable: built.elementTable });
@@ -1232,23 +1296,35 @@ function localEdit(req) {
    6) API 호출
    ========================================================================== */
 const sleepMs = ms => new Promise(r => setTimeout(r, ms));
+function apiTimeoutMs() {
+  const v = Number(window.__API_TIMEOUT_MS__);
+  return v > 0 ? v : API_TIMEOUT_MS;
+}
 async function callEdit(req) {
   if (!apiReady()) { const e = new Error("offline"); e.offline = true; throw e; }
   const TRIES = 3;   /* 502·503·504(일시적 오류)는 짧게 쉬었다가 다시 묻는다 */
   let lastErr = null;
   for (let t = 0; t < TRIES; t++) {
     if (t > 0) await sleepMs(t === 1 ? 450 : 1100);
+    /* 응답이 오래 걸릴 때 무한 로딩이 되지 않도록 시도마다 타임아웃 */
+    const ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(() => ctrl.abort(), apiTimeoutMs()) : null;
     let r;
     try {
-      r = await fetch(API_BASE + "/api/edit", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(req) });
+      r = await fetch(API_BASE + "/api/edit", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(req), signal: ctrl ? ctrl.signal : undefined });
     } catch (e) {
+      if (timer) clearTimeout(timer);
+      if ((e && e.name === "AbortError") || (ctrl && ctrl.signal.aborted)) {
+        const terr = new Error("응답 시간이 초과되었습니다. 잠시 후 다시 시도해 주세요."); terr.timeout = true; lastErr = terr; throw terr;
+      }
       const err = new Error("offline"); err.offline = true; lastErr = err;
       if (t === 0) continue;      /* 네트워크 끊김은 한 번만 더 시도 */
       throw err;
     }
+    if (timer) clearTimeout(timer);
     let d = null; try { d = await r.json(); } catch (e) {}
     if (r.ok && d && typeof d.editedText === "string") return d;
-    const messages = { 400: "원고를 확인해 주세요.", 403: d && d.message ? d.message : "전체 리딩 마킹·설득 구조화는 강사 코드가 필요합니다.", 413: "원고가 너무 깁니다 (최대 10,000자).", 429: d && d.message ? d.message : "오늘 무료 AI 한도를 넘었습니다. 잠시 후 다시 시도해 주세요.", 502: d && d.message ? d.message : "AI 첨삭 서버가 응답하지 않았습니다." };
+    const messages = { 400: "원고를 확인해 주세요.", 403: d && d.message ? d.message : "전체 리딩 마킹·설득 구조화는 강사 코드가 필요합니다.", 413: d && d.message ? d.message : "원고가 단계별 글자 수 한도를 넘었습니다.", 429: d && d.message ? d.message : "오늘 무료 AI 한도를 넘었습니다. 잠시 후 다시 시도해 주세요.", 502: d && d.message ? d.message : "AI 첨삭 서버가 응답하지 않았습니다." };
     const err = new Error((d && d.message) || messages[r.status] || "첨삭에 실패했습니다. 잠시 후 다시 시도해 주세요.");
     err.status = r.status; lastErr = err;
     if ((r.status === 502 || r.status === 503 || r.status === 504) && t < TRIES - 1) continue;
@@ -1265,15 +1341,38 @@ $("toneChips").addEventListener("click", e => {
   document.querySelectorAll("#toneChips .chip").forEach(c => { c.classList.remove("on"); c.setAttribute("aria-checked", "false"); });
   btn.classList.add("on"); btn.setAttribute("aria-checked", "true"); currentTone = btn.dataset.tone;
 });
-$("charCount").textContent;
 function updateCount() {
   const v = $("src").value;
-  const noSpace = v.replace(/\s/g, "").length;
-  let t = noSpace + "자 (공백 제외) · 최대 10,000자";
-  if (!store.code && v.length > FREE_CHAR_LIMIT) t += " · 무료는 앞 " + FREE_CHAR_LIMIT + "자만 첨삭";
-  $("charCount").textContent = t;
+  const stage = currentStage();
+  if (stage === 4) { $("charCount").textContent = v.length + "자 · 글자 수 제한 없음"; return; }
+  $("charCount").textContent = v.length + " / " + STAGE_LIMIT_LABELS[stage] + "자";
 }
-$("src").addEventListener("input", updateCount);
+function showLimitNote(msg) { $("limitNote").textContent = msg; $("limitNote").classList.remove("hidden"); }
+function hideLimitNote() { $("limitNote").textContent = ""; $("limitNote").classList.add("hidden"); }
+function clipToLimit(text, limit) {
+  if (text.length <= limit) return { text, clipped: false };
+  let cut = text.slice(0, limit);
+  const lastStop = Math.max(cut.lastIndexOf("."), cut.lastIndexOf("?"), cut.lastIndexOf("!"), cut.lastIndexOf("다 "), cut.lastIndexOf("요 "));
+  if (lastStop > limit * 0.6) cut = cut.slice(0, lastStop + 1);
+  return { text: cut.trim(), clipped: true };
+}
+/* 선택한 단계의 글자 수 상한을 입력·붙여넣기·파일 불러오기에 적용한다. 넘으면 그 단계 한도까지만 남기고 안내한다. */
+function applyStageLimit(source) {
+  const ta = $("src"), stage = currentStage(), limit = STAGE_LIMITS[stage];
+  const val = ta.value;
+  if (val.length > limit) {
+    const origLen = val.length;
+    ta.value = clipToLimit(val, limit).text;
+    lastClip = true; lastClipStage = stage;
+    if (stage === 4) showLimitNote("원고는 최대 " + fmtNum(limit) + "자까지 입력할 수 있습니다.");
+    else if (source === "file") showLimitNote("이 단계는 " + fmtNum(limit) + "자까지입니다 — 원고 " + fmtNum(origLen) + "자는 상위 단계 상담으로 안내합니다.");
+    else showLimitNote(stage + "단계는 " + fmtNum(limit) + "자까지입니다. 긴 원고는 상담 후 범위를 조정해 드립니다.");
+  } else {
+    lastClip = false; hideLimitNote();
+  }
+  updateCount();
+}
+$("src").addEventListener("input", () => applyStageLimit("input"));
 
 /* 파일 → 텍스트 (브라우저 안에서만 · hwp/hwpx/docx 로컬 파서) */
 async function readFileAsText(f) {
@@ -1295,7 +1394,7 @@ $("file").addEventListener("change", async e => {
   $("err").classList.add("hidden");
   try {
     $("src").value = await readFileAsText(f);
-    updateCount();
+    applyStageLimit("file");
   } catch (err) {
     $("err").textContent = "파일을 읽지 못했습니다 — " + (err && err.message ? err.message : "알 수 없는 오류") + ". 텍스트를 붙여넣어 주세요.";
     $("err").classList.remove("hidden");
@@ -1304,7 +1403,7 @@ $("file").addEventListener("change", async e => {
 });
 $("sampleBtn").addEventListener("click", () => {
   $("src").value = "안녕하십니까. 오늘 이 자리에 참석해 주신 모든 분들께 진심으로 감사의 말씀을 드립니다. 이번 행사는 지역 경제를 살리고 청년 창업가들의 성장을 돕기 위해 마련했습니다. 특히 올해는 창업 지원 예산을 전년보다 30퍼센트 확대합니다. 여러분의 많은 관심과 참여를 부탁드립니다.";
-  updateCount();
+  applyStageLimit("sample");
 });
 
 $("codeBtn").addEventListener("click", async () => {
@@ -1326,20 +1425,21 @@ $("codeBtn").addEventListener("click", async () => {
 let busy = false;
 $("runBtn").addEventListener("click", async () => {
   if (busy) return;
-  const full = $("src").value.trim();
   $("err").classList.add("hidden"); $("aiNote").classList.add("hidden");
+  const full = $("src").value.trim();
   if (!full) { $("err").textContent = "원고를 입력해 주세요."; $("err").classList.remove("hidden"); return; }
-  if (full.replace(/\s/g, "").length > MAX_PASTE_CHARS) { $("err").textContent = "원고는 최대 10,000자(공백 제외)까지 넣을 수 있습니다."; $("err").classList.remove("hidden"); return; }
-  const tier = $("tier").value;
-  let text = full, clipped = false;
-  if (!store.code && text.length > FREE_CHAR_LIMIT) {
-    /* 문장 경계에 가깝게 400자 자름 */
-    let cut = text.slice(0, FREE_CHAR_LIMIT);
-    const lastStop = Math.max(cut.lastIndexOf("."), cut.lastIndexOf("?"), cut.lastIndexOf("!"), cut.lastIndexOf("다 "), cut.lastIndexOf("요 "));
-    if (lastStop > FREE_CHAR_LIMIT * 0.6) cut = cut.slice(0, lastStop + 1);
-    text = cut.trim(); clipped = true;
+  const stage = currentStage(), limit = STAGE_LIMITS[stage];
+  /* 클릭 시점 길이 검사 — 요청을 보내거나 '첨삭 중입니다'로 바꾸기 전에 즉시 한도 안내 */
+  if (full.length > limit) {
+    $("err").textContent = stage === 4 ? "원고가 너무 깁니다 (최대 " + fmtNum(limit) + "자)." : (stage + "단계는 " + STAGE_LIMIT_LABELS[stage] + "자까지입니다. 긴 원고는 상담 후 범위를 조정해 드립니다.");
+    $("err").classList.remove("hidden");
+    $("inputCard").scrollIntoView({ behavior: "smooth", block: "start" });
+    return;
   }
-  const req = { text, tone: currentTone, tier, code: store.code };
+  const tier = apiTier(stage);
+  let text = full, clipped = lastClip && lastClipStage === stage;
+  if (clipped) text = clipToLimit(text, limit).text;
+  const req = { text, tone: currentTone, tier, stage, code: store.code };
 
   busy = true; $("runBtn").disabled = true; $("runBtn").textContent = "첨삭 중입니다…";
   $("resultCard").classList.add("hidden");   /* 이전 결과는 새 요청이 끝나면 교체된다 */
@@ -1351,21 +1451,21 @@ $("runBtn").addEventListener("click", async () => {
       if (e1.offline) {
         viaFallback = true;
         note = "AI 서버 준비 중 — 이 기기의 규칙 엔진으로 먼저 첨삭했습니다. 서버가 연결되면 AI가 더 깊게 다듬습니다.";
-        d = localEdit({ text, tone: currentTone, tier, code: store.code, clipped });
+        d = localEdit({ text, tone: currentTone, tier, code: store.code, stage, limit, clipped });
       } else if (e1.status && (e1.status === 403 || e1.status === 400 || e1.status === 413)) {
         throw e1;
       } else if (e1.status === 429) {
         /* 무료 AI 한도 — 일반 폴백과 구분되는 안내 */
         viaFallback = true;
         note = (e1.message || "오늘 무료 AI 한도를 넘었습니다.") + " 지금은 이 기기의 규칙 엔진으로 첨삭했습니다. 한도가 풀리면 AI가 더 깊게 다듬습니다.";
-        d = localEdit({ text, tone: currentTone, tier, code: store.code, clipped });
+        d = localEdit({ text, tone: currentTone, tier, code: store.code, stage, limit, clipped });
       } else {
         viaFallback = true;
         note = "AI 서버에 연결하지 못해 이 기기의 규칙 엔진으로 첨삭했습니다." + (e1 && e1.message ? " (사유: " + e1.message + ")" : "");
-        d = localEdit({ text, tone: currentTone, tier, code: store.code, clipped });
+        d = localEdit({ text, tone: currentTone, tier, code: store.code, stage, limit, clipped });
       }
     }
-    if (clipped) { d.clipped = true; d.limit = FREE_CHAR_LIMIT; }
+    if (clipped) { d.clipped = true; d.limit = limit; d.clipStage = stage; }
     lastPlain = d.editedText; lastOriginal = full; lastTier = tier;
     $("paper").innerHTML = renderEdited(d.editedText);
     $("paper2").innerHTML = renderEdited(d.editedText);
@@ -1443,20 +1543,69 @@ $("applyBtn").addEventListener("click", async () => {
 /* ==========================================================================
    10) 스크롤 프롬프터
    ========================================================================== */
-let prompterTimer = null, prompterY = 0;
-function prompterStop() { if (prompterTimer) { cancelAnimationFrame(prompterTimer); prompterTimer = null; } $("prompterPlay").textContent = "재생"; }
-/* 줄 높이(글자 크기 × 2.05)에 맞춰 읽기 밴드 높이를 잡고, 첫 줄이 기준선 밴드 한가운데 오도록 위 여백을 맞춘다 */
+let prompterTimer = null, prompterY = 0, prompterDragging = null;
+const PROMPTER_BASE = 0.36;   /* 기준선 비율 — CSS --rd-base:36% 와 같은 값 */
+function prompterStage() { return document.querySelector(".prompter .stage"); }
+function prompterMaxOffset() {
+  const sc = $("prompterScroll"), st = prompterStage();
+  if (!sc || !st) return 0;
+  return Math.max(0, sc.scrollHeight - st.clientHeight);
+}
+function prompterPageStep() {
+  const st = prompterStage();
+  const fs = Number($("prompterFont").value) || 38, lineH = fs * 2.05;
+  return Math.max(lineH * 2, st.clientHeight * 0.9);
+}
+function prompterPageInfo() {
+  const max = prompterMaxOffset(), step = prompterPageStep();
+  const total = Math.max(1, Math.ceil(max / step) + 1);
+  const cur = Math.min(total, Math.max(1, Math.round(-prompterY / step) + 1));
+  return { cur, total, step, max };
+}
+function prompterPaint() {
+  const max = prompterMaxOffset();
+  if (prompterY > 0) prompterY = 0;
+  if (prompterY < -max) prompterY = -max;
+  $("prompterScroll").style.transform = "translateY(" + prompterY + "px)";
+  const pi = prompterPageInfo();
+  $("prompterPage").textContent = pi.cur + " / " + pi.total;
+}
+function prompterUpdateControls() {
+  const playing = !!prompterTimer;
+  $("prompter").classList.toggle("paused", !playing);
+  const pi = prompterPageInfo();
+  $("prompterPrev").disabled = playing || prompterY >= 0;
+  $("prompterNext").disabled = playing || -prompterY >= pi.max - 1;
+  $("prompterPage").textContent = pi.cur + " / " + pi.total;
+}
+function prompterStop() {
+  if (prompterTimer) { cancelAnimationFrame(prompterTimer); prompterTimer = null; }
+  $("prompterPlay").textContent = "재생";
+  prompterUpdateControls();
+}
+/* 줄 높이(글자 크기 × 2.05)에 맞춰 읽기 밴드 높이를 잡고, 첫 줄이 기준선 밴드 한가운데 오도록
+   위·아래 여백을 맞춘다. 하단 컨트롤 바는 .stage 와 겹치지 않으므로 그 높이만큼 아래 여백을
+   따로 확보하고, 기준선을 36% 로 올려 본문이 바 위에 가리지 않게 한다. */
 function prompterMetrics() {
-  const sc = $("prompterScroll"), st = document.querySelector(".prompter .stage"), pr = $("prompter");
+  const sc = $("prompterScroll"), st = prompterStage(), pr = $("prompter");
   if (!sc || !st || !pr) return;
   const fs = Number($("prompterFont").value) || 38;
   const lineH = fs * 2.05;
   pr.style.setProperty("--rd-line", lineH.toFixed(1) + "px");
-  const padTop = Math.max(0, st.clientHeight * 0.42 - lineH / 2);
+  const padTop = Math.max(0, st.clientHeight * PROMPTER_BASE - lineH / 2);
+  const padBottom = Math.max(24, st.clientHeight * (1 - PROMPTER_BASE) - lineH / 2);
   sc.style.paddingTop = padTop.toFixed(1) + "px";
+  sc.style.paddingBottom = padBottom.toFixed(1) + "px";
+  prompterPaint(); prompterUpdateControls();
+}
+function prompterGo(delta) {
+  if (prompterTimer) return;   /* 일시정지 중에만 페이지 이동 */
+  prompterY += delta;
+  prompterPaint(); prompterUpdateControls();
 }
 $("prompterBtn").addEventListener("click", () => {
   if (!lastPlain) return;
+  prompterStop();
   $("prompterScroll").innerHTML = renderEdited(lastPlain);
   $("prompterScroll").style.fontSize = $("prompterFont").value + "px";
   prompterY = 0; $("prompterScroll").style.transform = "translateY(0)";
@@ -1465,10 +1614,42 @@ $("prompterBtn").addEventListener("click", () => {
   prompterMetrics();
 });
 $("prompterClose").addEventListener("click", () => { prompterStop(); $("prompter").classList.add("hidden"); document.body.style.overflow = ""; });
-$("prompterReset").addEventListener("click", () => { prompterY = 0; $("prompterScroll").style.transform = "translateY(0)"; });
+$("prompterReset").addEventListener("click", () => { prompterY = 0; prompterPaint(); prompterUpdateControls(); });
+$("prompterPrev").addEventListener("click", () => prompterGo(prompterPageStep()));
+$("prompterNext").addEventListener("click", () => prompterGo(-prompterPageStep()));
 $("prompterFont").addEventListener("input", e => { $("prompterScroll").style.fontSize = e.target.value + "px"; prompterMetrics(); });
 window.addEventListener("resize", () => { if (!$("prompter").classList.contains("hidden")) prompterMetrics(); });
 try { if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (!$("prompter").classList.contains("hidden")) prompterMetrics(); }); } catch (e) {}
+/* 일시정지 중 화면을 직접 끌어(터치·마우스·휠) 옮길 수 있다. 재생을 다시 누르면 그 위치에서 이어진다. */
+function prompterDragStart(e) {
+  if (prompterTimer) return;
+  prompterDragging = { y: e.clientY, start: prompterY, id: e.pointerId };
+  try { e.currentTarget.setPointerCapture(e.pointerId); } catch (err) {}
+}
+function prompterDragMove(e) {
+  if (!prompterDragging || prompterTimer) return;
+  prompterY = prompterDragging.start + (e.clientY - prompterDragging.y);
+  prompterPaint(); prompterUpdateControls();
+}
+function prompterDragEnd() {
+  if (!prompterDragging) return;
+  prompterDragging = null;
+  prompterPaint(); prompterUpdateControls();
+}
+(function () {
+  const st = prompterStage();
+  if (!st) return;
+  st.addEventListener("pointerdown", prompterDragStart);
+  st.addEventListener("pointermove", prompterDragMove);
+  st.addEventListener("pointerup", prompterDragEnd);
+  st.addEventListener("pointercancel", prompterDragEnd);
+  st.addEventListener("wheel", e => {
+    if (prompterTimer) return;
+    e.preventDefault();
+    prompterY -= e.deltaY;
+    prompterPaint(); prompterUpdateControls();
+  }, { passive: false });
+})();
 $("prompterPlay").addEventListener("click", () => {
   if (prompterTimer) { prompterStop(); return; }
   $("prompterPlay").textContent = "일시정지";
@@ -1476,12 +1657,13 @@ $("prompterPlay").addEventListener("click", () => {
   const step = now => {
     const dt = (now - last) / 1000; last = now;
     prompterY -= Number($("prompterSpeed").value) * dt;
+    const limit = prompterMaxOffset();
+    if (-prompterY >= limit) { prompterY = -limit; $("prompterScroll").style.transform = "translateY(" + prompterY + "px)"; prompterStop(); return; }
     $("prompterScroll").style.transform = "translateY(" + prompterY + "px)";
-    const limit = $("prompterScroll").scrollHeight + window.innerHeight * 0.4;
-    if (-prompterY > limit) { prompterStop(); return; }
     prompterTimer = requestAnimationFrame(step);
   };
   prompterTimer = requestAnimationFrame(step);
+  prompterUpdateControls();
 });
 
 /* 이니셜 */
