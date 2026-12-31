@@ -1319,6 +1319,32 @@ body::after{
 .ad-actions{position:relative; display:flex; flex-direction:column; gap:8px; margin-top:18px;}
 .ad-actions .btn{width:100%; min-height:52px; font-size:16px; border-radius:16px;}
 
+/* ---------- 하루 무료 한도 선착순 종료 안내 팝업 (첫 화면 광고 팝업과 같은 남색·금색) ---------- */
+.modal.dl-modal{z-index:1400;}
+.dl-card{position:relative; width:100%; max-width:410px; padding:30px 22px 20px; border-radius:26px; text-align:center; overflow:hidden;
+  background:linear-gradient(165deg,#1b2550 0%,#151d3d 44%,#111830 100%);
+  border:1px solid rgba(227,207,143,.62);
+  box-shadow:0 30px 80px -22px rgba(0,0,0,.95), 0 0 0 1px rgba(227,207,143,.18), inset 0 1px 0 rgba(255,250,240,.12);
+  animation:popIn .34s var(--ease-spring);}
+.dl-card::before{content:""; position:absolute; left:50%; top:-96px; width:360px; height:240px; transform:translateX(-50%); pointer-events:none;
+  background:radial-gradient(50% 50% at 50% 50%, rgba(227,207,143,.34) 0%, rgba(217,194,122,.09) 55%, rgba(0,0,0,0) 78%);}
+.dl-card::after{content:""; position:absolute; left:26px; right:26px; top:0; height:1px; pointer-events:none;
+  background:linear-gradient(90deg, transparent, rgba(239,226,182,.8), transparent);}
+.dl-emblem{position:relative; width:60px; height:60px; margin:0 auto 12px; display:grid; place-items:center; border-radius:50%;
+  border:1px solid rgba(227,207,143,.62);
+  background:radial-gradient(circle at 50% 32%, rgba(227,207,143,.28), rgba(227,207,143,.05) 72%);
+  box-shadow:0 0 0 5px rgba(227,207,143,.07), inset 0 1px 0 rgba(255,250,240,.35), 0 12px 26px -14px rgba(227,207,143,.55);}
+.dl-emblem svg{width:28px; height:28px; display:block;}
+.dl-card .dl-badge{position:relative; letter-spacing:.08em; font-family:"Pretendard Variable",Pretendard,sans-serif; font-size:11.5px;}
+.dl-card h2{margin:12px 0 10px; font-family:'Noto Serif KR',serif; font-size:clamp(22px,6.6vw,27px); font-weight:900; letter-spacing:-.02em; line-height:1.32; color:#fffaf0; word-break:keep-all; text-wrap:balance;}
+.dl-desc{position:relative; margin:0 auto; max-width:336px; font-size:15.5px; line-height:1.68; font-weight:700; color:#f6ecd0; word-break:keep-all; letter-spacing:-.01em; text-wrap:balance;}
+.dl-note{position:relative; display:inline-flex; align-items:center; justify-content:center; gap:7px; margin:14px auto 0; padding:7px 14px; border-radius:999px;
+  font-size:12.5px; font-weight:800; letter-spacing:-.01em; color:#efe2b6; border:1px solid rgba(227,207,143,.4); background:rgba(227,207,143,.1); white-space:nowrap;}
+.dl-note i{width:6px; height:6px; border-radius:50%; background:#e3cf8f; box-shadow:0 0 8px #e3cf8f; flex:0 0 auto;}
+.dl-actions{position:relative; display:flex; flex-direction:column; gap:8px; margin-top:18px;}
+.dl-actions .btn{width:100%; min-height:52px; font-size:16px; border-radius:16px;}
+.dl-actions .dl-ext{font-size:15px; font-weight:900; line-height:1; transform:translateY(-1px);}
+
 /* ---------- 첫 화면 현재 1등 요약 ---------- */
 .cover-lb{display:inline-flex; align-items:center; justify-content:center; gap:7px; flex-wrap:wrap; margin:12px auto 0; padding:9px 15px; border-radius:16px; max-width:100%;
   font-size:12.5px; font-weight:700; color:#e6eaff; border:1px solid rgba(255,250,240,.13); background:rgba(21,29,61,.62); word-break:keep-all;}
@@ -1980,6 +2006,29 @@ body::after{
     <div class="ad-actions">
       <button class="btn primary" id="adStart" type="button">닫고 진단 시작</button>
       <button class="btn ghost" id="adConfirm" type="button">확인</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 하루 무료 한도 선착순 종료 안내 팝업 (무료 첨삭이 서버 일일 무료 한도에 걸릴 때) ============ -->
+<div class="modal dl-modal" id="dailyLimitModal" hidden role="dialog" aria-modal="true" aria-labelledby="dlTitle" aria-describedby="dlDesc">
+  <div class="dl-card" role="document">
+    <button class="ad-x" id="dlClose" type="button" aria-label="닫기">✕</button>
+    <div class="dl-emblem" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#efe2b6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5.5 3.5h13M5.5 20.5h13"/>
+        <path d="M7.2 3.5c0 4.3 3 5.8 4.8 8.5M16.8 3.5c0 4.3-3 5.8-4.8 8.5"/>
+        <path d="M7.2 20.5c0-4.3 3-5.8 4.8-8.5M16.8 20.5c0-4.3-3-5.8-4.8-8.5"/>
+        <path d="M9.3 20.5c.6-2 1.6-3.4 2.7-4.4 1.1 1 2.1 2.4 2.7 4.4z" fill="#e3cf8f" stroke="none" opacity=".9"/>
+      </svg>
+    </div>
+    <div class="ad-badge dl-badge">성원에 감사드립니다</div>
+    <h2 id="dlTitle">오늘 무료사용은 선착순 종료되었습니다.</h2>
+    <p class="dl-desc" id="dlDesc">여러분의 큰 관심과 이용자 폭주로 오늘 준비된 무료 이용이 조기 마감되었습니다. 내일 다시 이용해 주시기 바랍니다.</p>
+    <p class="dl-note"><i aria-hidden="true"></i>매일 오전 9시(KST)에 다시 열립니다.</p>
+    <div class="dl-actions">
+      <a class="btn primary" id="dlProgram" href="https://eeunspeechlab.com/inc_html/sub3_2.html" target="_blank" rel="noopener noreferrer">이은스피치랩 프로그램 보기 <span class="dl-ext" aria-hidden="true">↗</span></a>
+      <button class="btn ghost" id="dlOk" type="button">확인</button>
     </div>
   </div>
 </div>
@@ -4002,7 +4051,7 @@ document.addEventListener('DOMContentLoaded', function () {
      'ckVerdict', 'ckDesc', 'ckExtremes', 'ckStamp', 'ckStampGrade', 'ckStampWord',
      'ckRadar', 'ckBars', 'ckItems', 'ckWeakName', 'ckWeakRx', 'ckGuideTotal', 'ckGuideAxis',
      'ckCopyBtn', 'ckSaveBtn', 'ckRetryBtn',
-     'adModal', 'adClose', 'adStart', 'adConfirm',
+     'adModal', 'adClose', 'adStart', 'adConfirm', 'dailyLimitModal', 'dlClose', 'dlOk', 'dlProgram',
      'coverName', 'coverCountry', 'coverLb', 'lbChamp', 'lbCats', 'lbList', 'lbCompare', 'lbStatus', 'lbNameInput', 'lbCountry', 'lbSaveBtn', 'lbNote'
     ].forEach(function (id) { el[id] = $(id); });
   }
@@ -7120,6 +7169,80 @@ document.addEventListener('DOMContentLoaded', function () {
   function openAdPopup() { if (el.adModal) el.adModal.hidden = false; }
   function closeAdPopup() { if (el.adModal) el.adModal.hidden = true; }
 
+  /* ==========================================================================
+     7-E) 하루 무료 한도 선착순 종료 안내 팝업
+     · 1~5단계 진단은 이 기기 안에서 채점하므로 서버 한도와 무관하게 그대로 진행된다.
+     · 무료 첨삭 1회 이용권(shared/speak-edit.js → POST /api/edit)이 서버의 하루 무료 한도
+       (Workers AI 일일 무료량 소진 = HTTP 429)에 걸리는 순간을 fetch 응답 감시로 잡아
+       친절한 안내 팝업(#dailyLimitModal)을 띄운다.
+     · 429 응답 본문은 같은 안내 문구로 바꿔 돌려주어 첨삭 모달에도 기술 용어(429·뉴런 등)가
+       드러나지 않게 한다.
+     ========================================================================== */
+  var DAILY_LIMIT_TITLE = '오늘 무료사용은 선착순 종료되었습니다.';
+  var DAILY_LIMIT_BODY = '여러분의 큰 관심과 이용자 폭주로 오늘 준비된 무료 이용이 조기 마감되었습니다. 내일 다시 이용해 주시기 바랍니다.';
+  var DAILY_LIMIT_FRIENDLY_MSG = DAILY_LIMIT_TITLE + ' ' + DAILY_LIMIT_BODY;
+  var dlPrevFocus = null;
+
+  function isEditApiUrl(url) {
+    return /\/api\/edit(\?|#|$)/.test(String(url || ''));
+  }
+  function isQuotaErrorBody(d) {
+    if (!d) return false;
+    var msg = String(d.message || d.error || d.code || '');
+    return /(하루|일일|오늘)[^.!?]{0,14}(한도|무료)|한도[^.!?]{0,8}(초과|소진|마감)|quota|daily[\s_-]*limit|neurons?\b|429/i.test(msg);
+  }
+  function showDailyLimitPopup() {
+    var m = document.getElementById('dailyLimitModal');
+    if (!m) return;
+    if (m.hidden) {
+      dlPrevFocus = document.activeElement;
+      m.hidden = false;
+      try { StudioAudio.tap(); } catch (e) {}
+      var ok = document.getElementById('dlOk');
+      setTimeout(function () { try { (ok || m).focus({ preventScroll: true }); } catch (e) {} }, 40);
+    }
+  }
+  function closeDailyLimitPopup() {
+    var m = document.getElementById('dailyLimitModal');
+    if (!m || m.hidden) return;
+    m.hidden = true;
+    try { if (dlPrevFocus && typeof dlPrevFocus.focus === 'function') dlPrevFocus.focus({ preventScroll: true }); } catch (e) {}
+    dlPrevFocus = null;
+  }
+  function dailyLimitFriendlyResponse() {
+    try {
+      return new Response(JSON.stringify({ ok: false, message: DAILY_LIMIT_FRIENDLY_MSG }), {
+        status: 429, statusText: 'Too Many Requests', headers: { 'Content-Type': 'application/json; charset=utf-8' }
+      });
+    } catch (e) { return null; }
+  }
+  function installDailyLimitGuard() {
+    if (typeof window.fetch !== 'function' || window.__dailyLimitGuardInstalled) return;
+    window.__dailyLimitGuardInstalled = true;
+    var origFetch = window.fetch;
+    window.fetch = function (input, init) {
+      var url = '';
+      try { url = (typeof input === 'string') ? input : ((input && input.url) || ''); } catch (e) {}
+      var p = origFetch.apply(this, arguments);
+      if (!isEditApiUrl(url)) return p;
+      return p.then(function (res) {
+        try {
+          if (res && res.status === 429) {
+            try { if (res.body && typeof res.body.cancel === 'function') res.body.cancel().catch(function () {}); } catch (e2) {}
+            showDailyLimitPopup();
+            var friendly = dailyLimitFriendlyResponse();
+            return friendly || res;
+          }
+          if (res && res.status >= 400 && res.status < 600 && typeof res.clone === 'function') {
+            res.clone().json().then(function (d) { if (isQuotaErrorBody(d)) showDailyLimitPopup(); }).catch(function () {});
+          }
+        } catch (e) {}
+        return res;
+      });
+    };
+  }
+  installDailyLimitGuard();
+
 
   /* ==========================================================================
      8) TTS · 이벤트 · 초기화
@@ -7210,6 +7333,15 @@ document.addEventListener('DOMContentLoaded', function () {
     if (el.adConfirm) el.adConfirm.addEventListener('click', function () { StudioAudio.tap(); closeAdPopup(); });
     if (el.adClose) el.adClose.addEventListener('click', function () { StudioAudio.tap(); closeAdPopup(); });
     if (el.adModal) el.adModal.addEventListener('click', function (e) { if (e.target === el.adModal) closeAdPopup(); });
+    /* 하루 무료 한도 선착순 종료 안내 팝업 — 확인 · 닫기(✕) · 바깥 클릭 · ESC */
+    if (el.dlOk) el.dlOk.addEventListener('click', function () { StudioAudio.tap(); closeDailyLimitPopup(); });
+    if (el.dlClose) el.dlClose.addEventListener('click', function () { StudioAudio.tap(); closeDailyLimitPopup(); });
+    if (el.dailyLimitModal) el.dailyLimitModal.addEventListener('click', function (e) { if (e.target === el.dailyLimitModal) closeDailyLimitPopup(); });
+    /* ESC — 첨삭 모달(#eeunSeRoot)의 document 캡처 ESC보다 먼저 이 팝업만 닫히도록 window 캡처 단계에서 받는다 */
+    window.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape' && e.key !== 'Esc') return;
+      if (el.dailyLimitModal && !el.dailyLimitModal.hidden) { e.preventDefault(); e.stopPropagation(); closeDailyLimitPopup(); }
+    }, true);
     window.addEventListener('resize', function () {
       try { if (state.step === 2) layoutGlassWall(); if (state.step === 1 && BGF && (BGF.phase === 'idle' || BGF.phase === 'done')) bgPreview(); } catch (e) {}
     });
@@ -7311,10 +7443,13 @@ document.addEventListener('DOMContentLoaded', function () {
     dicGameState: function () { return { on: DIC_GAME.on, total: DIC_GAME.total, ok: DIC_GAME.ok, bad: DIC_GAME.bad, rest: DIC_GAME.rest, combo: DIC_GAME.combo, score: DIC_GAME.score, status: (DIC_GAME.status || []).slice() }; },
     refreshFreeEditCard: refreshFreeEditCard, openFreeEdit: openFreeEdit,
     openAdPopup: openAdPopup, closeAdPopup: closeAdPopup,
+    showDailyLimitPopup: showDailyLimitPopup, closeDailyLimitPopup: closeDailyLimitPopup,
     buildAdlibBoard: buildAdlibBoard, spinAdlib: spinAdlib, pickAdlibWord: pickAdlibWord,
     bgState: function () { return BGF; }, gwState: function () { return GW; },
     LB: LB, lbLoad: lbLoad, lbRender: lbRender, lbSaveFromResult: lbSaveFromResult, lbOnResult: lbOnResult
   };
+  /* 검증·디버그용 — 하루 무료 한도 선착순 종료 안내 팝업 직접 호출 */
+  window.__showDailyLimitPopup = showDailyLimitPopup;
 })();
 
 </script>
