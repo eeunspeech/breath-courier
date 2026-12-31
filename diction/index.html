@@ -35,6 +35,17 @@
   --hover-soft: #F1F5F9;
   --blue-dot: #3182F6;
   --ink-future: #5F6B7A;
+  /* 읽기 진행 톤 — 읽은 어절(가라앉음) · 지금 어절(들뜸) · 다음(중간) · 앞으로(또렷) */
+  --rd-spoken: #A7B1BF;
+  --rd-next: #42516A;
+  --rd-future: #191F28;
+  --rd-active: #1B64DA;
+  --rd-active-bg: linear-gradient(180deg, rgba(49,130,246,.22) 0%, rgba(49,130,246,.09) 100%);
+  --rd-active-ring: inset 0 1px 0 rgba(255,255,255,.92), inset 0 -1px 0 rgba(49,130,246,.18), 0 9px 18px -8px rgba(27,100,218,.55);
+  --rd-next-bg: rgba(25,31,40,.05);
+  --rd-track: rgba(25,31,40,.08);
+  --rd-fill: linear-gradient(90deg, #3182F6, #60A5FA);
+  --rd-fill-glow: rgba(49,130,246,.5);
 }
 html.dark {
   --bg-canvas: #0B0F17;
@@ -61,6 +72,16 @@ html.dark {
   --hover-soft: #1E293B;
   --blue-dot: #60A5FA;
   --ink-future: #94A3B8;
+  --rd-spoken: rgba(148,163,184,.40);
+  --rd-next: #A9B6CC;
+  --rd-future: #F1F5F9;
+  --rd-active: #93C5FD;
+  --rd-active-bg: linear-gradient(180deg, rgba(59,130,246,.32) 0%, rgba(59,130,246,.12) 100%);
+  --rd-active-ring: inset 0 1px 0 rgba(255,255,255,.16), inset 0 -1px 0 rgba(59,130,246,.26), 0 10px 22px -8px rgba(0,0,0,.72);
+  --rd-next-bg: rgba(148,163,184,.08);
+  --rd-track: rgba(255,255,255,.08);
+  --rd-fill: linear-gradient(90deg, #3B82F6, #93C5FD);
+  --rd-fill-glow: rgba(96,165,250,.55);
 }
 
 * { box-sizing: border-box; }
@@ -313,6 +334,20 @@ html.dark .track-label { box-shadow: 0 1px 0 rgba(255,255,255,0.06); }
 .tp-legend { font-size: 11px; font-weight: 700; color: var(--ink-muted); margin-bottom: 8px; }
 .tp-legend .lg-ok { color: var(--ok); }
 .tp-legend .lg-bad { color: var(--bad); }
+/* 문장 진행 막대 — 지금 문장을 어디까지 읽었는지 얇게 */
+.tp-progress {
+  position: relative; height: 4px; max-width: 340px; margin: 4px auto 12px;
+  border-radius: 999px; background: var(--rd-track); overflow: hidden;
+  box-shadow: inset 0 1px 1px rgba(15,23,42,.10), 0 1px 0 rgba(255,255,255,.75);
+  transition: opacity .22s ease;
+}
+.tp-progress.off { display: none; }
+#tpProgressFill {
+  display: block; height: 100%; width: 0%; border-radius: 999px;
+  background: var(--rd-fill); box-shadow: 0 0 10px var(--rd-fill-glow);
+  transition: width .24s cubic-bezier(.22,1,.36,1);
+}
+html.dark .tp-progress { box-shadow: inset 0 1px 1px rgba(0,0,0,.6), 0 1px 0 rgba(255,255,255,.05); }
 .tp-words {
   display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start;
   font-size: 31px; line-height: 1.62; letter-spacing: -0.02em; min-height: 64px;
@@ -324,25 +359,41 @@ html.dark .tp-words { text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5); }
 .eojeol-item {
   display: inline-flex; flex-direction: column; align-items: center; vertical-align: top;
   margin: 3px 5px; padding: 3px 7px; border-radius: 12px;
-  font-weight: 700; color: var(--ink-future);
-  transition: color 0.22s cubic-bezier(.22,1,.36,1), background-color 0.22s cubic-bezier(.22,1,.36,1), font-weight 0.22s;
+  font-weight: 700; color: var(--rd-future);
+  text-shadow: 0 1px 0 rgba(255,255,255,0.9);
+  transition: color 0.24s cubic-bezier(.22,1,.36,1), background-color 0.24s ease, box-shadow 0.24s ease,
+    transform 0.24s cubic-bezier(.22,1,.36,1), opacity 0.24s ease, text-shadow 0.24s ease;
 }
-.eojeol-spoken { color: var(--ink-primary); font-weight: 800; }
+html.dark .eojeol-item { text-shadow: 0 1px 2px rgba(0,0,0,0.5); }
+/* 이미 읽은 어절 — 한 톤 가라앉힘: 뮤트 잉크·그림자 없음·살짝 내려앉음 */
+.eojeol-spoken {
+  color: var(--rd-spoken); font-weight: 600; opacity: 0.78;
+  text-shadow: none; background-color: transparent; box-shadow: none;
+  transform: translateY(1px);
+}
+html.dark .eojeol-spoken { text-shadow: none; }
+/* 지금 읽는 어절 — 부드러운 라운드 하이라이트 밴드로 살짝 들뜸 */
 .eojeol-active {
-  color: var(--brand-blue); font-weight: 900; position: relative;
-  text-shadow: 0 1px 0 rgba(255,255,255,0.8), 0 3px 9px rgba(49,130,246,0.26);
+  color: var(--rd-active); font-weight: 900; position: relative;
+  background: var(--rd-active-bg);
+  box-shadow: var(--rd-active-ring);
+  text-shadow: 0 1px 0 rgba(255,255,255,0.85), 0 4px 12px rgba(49,130,246,0.30);
+  transform: translateY(-2px);
 }
-html.dark .eojeol-active { text-shadow: 0 0 14px rgba(96,165,250,0.42), 0 2px 8px rgba(0,0,0,0.5); }
+html.dark .eojeol-active { text-shadow: 0 0 16px rgba(96,165,250,0.45), 0 2px 6px rgba(0,0,0,0.55); }
 .eojeol-active::after {
-  content: ''; position: absolute; left: 7px; right: 7px; bottom: 0; height: 3.5px;
+  content: ''; position: absolute; left: 7px; right: 7px; bottom: 1px; height: 3.5px;
   border-radius: 999px; background: var(--brand-blue);
+  box-shadow: 0 3px 8px rgba(49,130,246,0.45);
 }
+/* 다음 어절 — 중간 톤 */
 .eojeol-next {
-  background-color: var(--brand-light-bg); color: #2F73E0; font-weight: 800;
-  text-shadow: none; box-shadow: inset 0 1px 0 rgba(255,255,255,0.7);
+  background-color: var(--rd-next-bg); color: var(--rd-next); font-weight: 800;
+  text-shadow: none; box-shadow: inset 0 1px 0 rgba(255,255,255,0.55);
 }
-html.dark .eojeol-next { color: #93C5FD; box-shadow: inset 0 1px 0 rgba(255,255,255,0.08); }
-.eojeol-future { color: var(--ink-future); font-weight: 700; }
+html.dark .eojeol-next { box-shadow: inset 0 1px 0 rgba(255,255,255,0.06); }
+/* 앞으로 읽을 어절 — 기본 잉크로 또렷하게 */
+.eojeol-future { color: var(--rd-future); font-weight: 700; }
 .hint-pill {
   margin-top: 3px; padding: 2px 8px; border-radius: 999px;
   font-size: 11px; font-weight: 700; line-height: 1.35;
@@ -702,6 +753,7 @@ html.dark .ctl-select option { color: #191F28; }
   .teleprompter { padding: 14px 11px 12px; border-radius: 16px; }
   .teleprompter::before { left: 14px; right: 14px; }
   .track-label { font-size: 10px; padding: 2px 9px; margin-bottom: 6px; }
+  .tp-progress { height: 3px; max-width: 220px; margin: 2px auto 8px; }
   .tp-words { font-size: 21px; line-height: 1.5; min-height: 40px; }
   .tp-diff { font-size: 21px; line-height: 1.5; }
   .tier-badge { font-size: 12px; padding: 4px 11px; }
@@ -823,6 +875,7 @@ html.dark .ctl-select option { color: #191F28; }
         <div class="teleprompter">
           <div id="trackLabel" class="track-label" hidden></div>
           <div id="tpLegend" class="tp-legend" hidden><span class="lg-ok">초록</span> 패스 · <span class="lg-bad">빨강</span> 감점</div>
+          <div id="tpProgress" class="tp-progress" aria-hidden="true"><i id="tpProgressFill"></i></div>
           <div id="teleprompterWords" class="tp-words"></div>
         </div>
 
@@ -2133,6 +2186,7 @@ var StudioAudio = (function () {
   var micBadge = $('micBadge'), micDot = $('micDot'), micText = $('micText');
   var srNotice = $('srNotice');
   var tpLegend = $('tpLegend'), teleprompterWords = $('teleprompterWords'), trackLabel = $('trackLabel');
+  var tpProgress = $('tpProgress'), tpProgressFill = $('tpProgressFill');
   var listenInd = $('listenInd'), idleInd = $('idleInd'), doneInd = $('doneInd');
   var waveTime = $('waveTime'), timerReadout = $('timerReadout'), limitReadout = $('limitReadout');
   var waveCanvas = $('waveCanvas');
@@ -2196,7 +2250,7 @@ var StudioAudio = (function () {
   var autoNextTimer = null, autoNextLabelTimer = null;
   var AUTO_NEXT_MS = 2000;
 
-  var tpWordEls = [], tpWordNorms = [];
+  var tpWordEls = [], tpWordNorms = [], tpTotalNorm = 0;
 
   /* =========================================================
      6) Toasts · sound · theme · chips
@@ -2410,8 +2464,16 @@ var StudioAudio = (function () {
     trackLabel.appendChild(song);
   }
 
+  function paintProgress(spokenChars) {
+    if (!tpProgress || !tpProgressFill) return;
+    var total = tpTotalNorm || 0;
+    var ratio = total > 0 ? Math.max(0, Math.min(1, (spokenChars || 0) / total)) : 0;
+    tpProgressFill.style.width = (ratio * 100).toFixed(1) + '%';
+    tpProgress.classList.toggle('off', !highlightOn || sentenceGraded || total <= 0);
+  }
+
   function buildTeleprompter() {
-    tpWordEls = []; tpWordNorms = [];
+    tpWordEls = []; tpWordNorms = []; tpTotalNorm = 0;
     tpLegend.hidden = true;
     teleprompterWords.className = 'tp-words';
     teleprompterWords.textContent = '';
@@ -2422,6 +2484,7 @@ var StudioAudio = (function () {
       e.className = 'tp-empty';
       e.textContent = '이 단계에는 문장이 없어요 — 위 ‘편집’에서 문장을 추가해 보세요.';
       teleprompterWords.appendChild(e);
+      paintProgress(0);
       return;
     }
     var words = text.split(/\s+/).filter(Boolean);
@@ -2449,6 +2512,8 @@ var StudioAudio = (function () {
       tpWordNorms.push(normLengthOfRange(nmFull, wStart, wStart + w.length));
       teleprompterWords.appendChild(wrap);
     }
+    for (var ti = 0; ti < tpWordNorms.length; ti++) tpTotalNorm += tpWordNorms[ti];
+    paintProgress(0);
     applyWordStates(highlightOn ? 0 : -1);
   }
 
@@ -2483,6 +2548,7 @@ var StudioAudio = (function () {
   }
   function renderDiffTeleprompter(text, nm, al) {
     tpLegend.hidden = false;
+    paintProgress(0);
     teleprompterWords.className = 'tp-words tp-diff';
     teleprompterWords.textContent = '';
     var i = 0;
@@ -2548,7 +2614,10 @@ var StudioAudio = (function () {
     paintLive(finalNow, interNow, '듣고 있어요 — 문장을 또박또박 읽어 주세요');
     ltGuide.textContent = '인식 중';
     lastActivityAt = performance.now();
-    if (highlightOn) applyWordStates(wordIndexFromHeard(heard));
+    if (highlightOn) {
+      applyWordStates(wordIndexFromHeard(heard));
+      paintProgress(normalizeOnly(heard).length);
+    }
   }
 
   /* ---------- badges / indicators ---------- */
@@ -3413,9 +3482,13 @@ var StudioAudio = (function () {
     paintChips();
     sfxTap();
     if (!sentenceGraded) {
-      if (!highlightOn) applyWordStates(-1);
-      else if (listening) applyWordStates(wordIndexFromHeard(currentHeardText()));
-      else applyWordStates(0);
+      if (!highlightOn) { applyWordStates(-1); paintProgress(0); }
+      else if (listening) {
+        var heardNow = currentHeardText();
+        applyWordStates(wordIndexFromHeard(heardNow));
+        paintProgress(normalizeOnly(heardNow).length);
+      }
+      else { applyWordStates(0); paintProgress(0); }
     }
   });
 
