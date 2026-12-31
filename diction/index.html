@@ -46,6 +46,9 @@
   --rd-track: rgba(255,250,240,.08);
   --rd-fill: linear-gradient(90deg, #b79c4f, #e3cf8f);
   --rd-fill-glow: rgba(217,194,122,.5);
+  /* 실시간 틀린 글자 빨강 — 22번 K-딕션 기준(라이트 #F04452 · 다크 #ff8f97), 밑줄 병행 */
+  --live-bad: #F04452;
+  --live-bad-bg: rgba(240,68,82,.14);
 }
 html.dark {
   --bg-canvas: #0c1226;
@@ -82,6 +85,8 @@ html.dark {
   --rd-track: rgba(255,250,240,.08);
   --rd-fill: linear-gradient(90deg, #d9c27a, #efe2b6);
   --rd-fill-glow: rgba(227,207,143,.55);
+  --live-bad: #ff8f97;
+  --live-bad-bg: rgba(255,143,151,.16);
 }
 
 * { box-sizing: border-box; }
@@ -407,6 +412,136 @@ html.dark .eojeol-next { box-shadow: inset 0 1px 0 rgba(255,250,240,0.06); }
 .tp-diff { display: block; white-space: pre-wrap; font-size: 31px; line-height: 1.62; letter-spacing: -0.02em; }
 .tp-diff .d-ok, .tp-diff .d-bad, .tp-diff .d-plain { animation: diffIn 0.35s ease-out both; }
 @keyframes diffIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---------- 실시간 틀린 글자 빨강 (읽는 중) — 라이트 #F04452 · 다크 #ff8f97 · 밑줄 병행 · 색만으로 구분하지 않게 ---------- */
+.eojeol-item .tc.tc-bad {
+  color: var(--live-bad); font-weight: 800;
+  background: var(--live-bad-bg); border-radius: 4px;
+  text-decoration: underline; text-decoration-color: var(--live-bad);
+  text-decoration-thickness: 2px; text-underline-offset: 3px;
+}
+
+/* ---------- 스크롤 프롬프터로 읽기 진입 버튼 (19번 script-edit btn-ghost와 같은 금색 테두리) ---------- */
+.prompter-entry-row { display: flex; justify-content: center; }
+.prompter-entry {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  border: 1.5px solid var(--brand-blue); border-radius: 12px; padding: 10px 20px;
+  background: transparent; color: var(--brand-light-text);
+  font-size: 13.5px; font-weight: 800; letter-spacing: -.01em;
+  transition: background-color .2s ease, border-color .2s ease, transform .12s ease;
+}
+.prompter-entry:hover { background: var(--brand-light-bg); border-color: var(--brand-blue-hover); }
+.prompter-entry:active { transform: scale(.98); }
+
+/* ---------- 스크롤 프롬프터 — 19번 script-edit 이식 (남색 #070d28 · 금색 · 읽기 밴드 36%) ---------- */
+.prompter {
+  position: fixed; inset: 0; background: #070d28; z-index: 50; display: flex; flex-direction: column;
+  --rd-line: 78px; --rd-base: 36%; --p-gold: #d9c27a; --p-gold2: #e3cf8f; --p-muted: #a9b3dd;
+  --p-bad: #ff8f97; --p-bad-bg: rgba(255,143,151,.16);
+}
+.prompter.hidden { display: none !important; }
+.prompter .phead {
+  flex: none; display: flex; align-items: center; gap: 6px;
+  padding: calc(8px + env(safe-area-inset-top,0px)) 10px 8px;
+  background: rgba(7,13,40,.98); border-bottom: 1px solid rgba(217,194,122,.2); z-index: 2;
+}
+.prompter .pmic {
+  display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border-radius: 999px;
+  background: rgba(255,255,255,.06); border: 1px solid rgba(217,194,122,.24);
+  font-size: 11px; font-weight: 800; color: #c3cbec; white-space: nowrap;
+}
+.prompter .pmic i { width: 7px; height: 7px; border-radius: 999px; background: #d9c27a; display: inline-block; }
+.prompter .pmic.live { color: #ff9d9d; border-color: rgba(200,112,112,.5); background: rgba(200,112,112,.16); }
+.prompter .pmic.live i { background: #e07070; animation: pingDot 1.15s cubic-bezier(0,0,.2,1) infinite; }
+.prompter .pmic.done i { background: #9fe8b1; }
+.prompter .ptime { font-size: 12px; font-weight: 800; color: #a9b3dd; min-width: 36px; font-variant-numeric: tabular-nums; }
+.prompter .pgrow { flex: 1 1 auto; min-width: 0; }
+.prompter .ptog {
+  flex: 0 0 auto; border: 1px solid rgba(217,194,122,.32); background: transparent; color: #8b96c4;
+  border-radius: 999px; padding: 5px 8px; font-size: 11px; font-weight: 800; white-space: nowrap; line-height: 1.2;
+}
+.prompter .ptog.on { background: rgba(217,194,122,.18); color: #e3cf8f; border-color: rgba(217,194,122,.55); }
+.prompter .stage { flex: 1; min-height: 0; overflow: hidden; position: relative; touch-action: none; }
+.prompter .scroll {
+  position: absolute; left: 0; right: 0; top: 0; padding: 36vh 8vw 44vh;
+  font-family: 'Noto Serif KR', serif; line-height: 2.05; color: #fff; word-break: keep-all; will-change: transform;
+}
+.prompter .pempty { padding: 0 4px; font-size: .6em; color: #a9b3dd; font-family: 'Pretendard', 'Pretendard Variable', sans-serif; line-height: 1.7; }
+.prompter .pw {
+  display: inline-flex; flex-direction: column; align-items: center; vertical-align: top; position: relative;
+  margin: 0 .08em; padding: 0 .06em; border-radius: .2em; color: #fff; font-weight: 700;
+  transition: color .22s ease, background-color .22s ease, box-shadow .22s ease;
+}
+.prompter .pw .pchars { display: inline-block; white-space: nowrap; }
+.prompter .pw.future { color: #fff; font-weight: 700; }
+.prompter .pw.next { color: #fff; font-weight: 800; }
+.prompter .pw.spoken { color: rgba(255,255,255,.38); font-weight: 600; }
+.prompter .pw.active {
+  color: #f5dfa0; font-weight: 900;
+  background: linear-gradient(180deg, rgba(217,194,122,.24) 0%, rgba(217,194,122,.08) 100%);
+  box-shadow: inset 0 -.09em 0 rgba(217,194,122,.85);
+}
+.prompter .phint {
+  position: absolute; top: calc(100% - .18em); left: 50%; transform: translateX(-50%);
+  font-family: 'Pretendard', 'Pretendard Variable', sans-serif; font-size: .34em; line-height: 1.25; font-weight: 700;
+  padding: .18em .55em; border-radius: 999px; background: rgba(217,194,122,.2); color: #e3cf8f;
+  white-space: nowrap; letter-spacing: -.01em; pointer-events: none;
+}
+.prompter .pc { transition: color .12s ease, background-color .12s ease; }
+.prompter .pc.pc-bad {
+  color: var(--p-bad); background: var(--p-bad-bg); border-radius: .14em; font-weight: 900;
+  text-decoration: underline; text-decoration-color: var(--p-bad);
+  text-decoration-thickness: .06em; text-underline-offset: .12em;
+}
+.prompter .pc.pc-ok { color: #9fe8b1; }
+.prompter .guide-line { position: absolute; left: 0; right: 0; top: var(--rd-base); height: 1px; background: rgba(245,211,78,.35); }
+/* 읽기 진행 톤 — 기준선을 지난 줄은 가라앉고, 기준선 부근 지금 줄은 은은한 음영 밴드로 살짝 들뜨고, 앞줄은 또렷하게 */
+.prompter .read-veil {
+  position: absolute; left: 0; right: 0; top: 0; height: calc(var(--rd-base) - var(--rd-line)/2); pointer-events: none;
+  background: linear-gradient(180deg, rgba(7,13,40,.97) 0%, rgba(7,13,40,.90) 42%, rgba(7,13,40,.74) 76%, rgba(7,13,40,.52) 100%);
+}
+.prompter .read-band {
+  position: absolute; left: 5vw; right: 5vw; top: calc(var(--rd-base) - var(--rd-line)/2); height: var(--rd-line); pointer-events: none;
+  border-radius: 18px; mix-blend-mode: screen;
+  background: linear-gradient(90deg, rgba(217,194,122,0) 0%, rgba(217,194,122,.17) 9%, rgba(217,194,122,.17) 91%, rgba(217,194,122,0) 100%);
+  box-shadow: 0 0 28px rgba(217,194,122,.10), inset 0 1px 0 rgba(255,244,210,.10), inset 0 -1px 0 rgba(255,244,210,.06);
+}
+/* 컨트롤은 한 손 엄지가 닿는 하단 바 — 단계(.stage)와 겹치지 않는 flex 형제라 본문·기준선을 가리지 않는다 */
+.prompter .bar2 {
+  flex: none; display: flex; flex-direction: column; gap: 8px;
+  padding: 10px 12px calc(10px + env(safe-area-inset-bottom,0px));
+  background: rgba(7,13,40,.97); border-top: 1px solid rgba(217,194,122,.24);
+  box-shadow: 0 -10px 26px rgba(0,0,0,.4); z-index: 2;
+}
+.prompter .bar2 .prow { display: flex; gap: 8px; align-items: center; justify-content: center; flex-wrap: nowrap; width: 100%; max-width: 620px; margin: 0 auto; }
+.prompter .bar2 button {
+  padding: 11px 12px; font-size: 14px; font-weight: 800; white-space: nowrap;
+  background: transparent; color: var(--p-gold2); border: 1.5px solid var(--p-gold); border-radius: 12px;
+}
+.prompter .bar2 .pplay { min-width: 96px; background: var(--p-gold); color: #231a00; border-color: var(--p-gold); font-weight: 900; }
+.prompter .bar2 .pnav { flex: 1; min-width: 0; }
+.prompter .bar2 .psm { font-size: 12.5px; padding: 8px 10px; }
+.prompter .bar2 .ppage { font-size: 12.5px; color: var(--p-gold2); font-weight: 800; min-width: 54px; text-align: center; font-variant-numeric: tabular-nums; }
+.prompter .bar2 label { margin: 0; color: var(--p-muted); font-size: 12.5px; display: flex; align-items: center; gap: 6px; flex: 1; min-width: 0; }
+.prompter .bar2 input[type=range] { width: 100%; min-width: 0; flex: 1; padding: 0; }
+.prompter .bar2 button:disabled { opacity: .32; cursor: not-allowed; }
+.prompter .bar2 .pmeasure {
+  flex: 1 1 100%; width: 100%; padding: 12px 14px; font-size: 15px; font-weight: 900;
+  background: var(--p-gold); color: #231a00; border-color: var(--p-gold);
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+}
+.prompter .bar2 .pmeasure .pm-dot { width: 10px; height: 10px; border-radius: 999px; background: #231a00; display: inline-block; }
+.prompter .bar2 .pmeasure.listening { background: #c87070; border-color: #c87070; color: #fffaf0; animation: recPulse 1.5s cubic-bezier(.4,0,.6,1) infinite; }
+.prompter .bar2 .pmeasure.listening .pm-dot { border-radius: 3px; background: #fffaf0; }
+@media (max-width:420px) {
+  .prompter .phead { gap: 4px; padding-left: 8px; padding-right: 8px; }
+  .prompter .ptog { font-size: 10px; padding: 4px 6px; }
+  .prompter .bar2 { padding: 8px 8px calc(8px + env(safe-area-inset-bottom,0px)); gap: 6px; }
+  .prompter .bar2 button { padding: 10px 8px; font-size: 13px; }
+  .prompter .bar2 .pplay { min-width: 82px; }
+  .prompter .bar2 label { font-size: 11.5px; gap: 4px; }
+  .prompter .bar2 .pmeasure { font-size: 14px; padding: 11px 10px; }
+}
 
 /* ---------- waveform card ---------- */
 .wave-card { padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; border-radius: 18px; }
@@ -880,6 +1015,10 @@ html.dark .ctl-select option { color: #182040; }
           <div id="teleprompterWords" class="tp-words"></div>
         </div>
 
+        <div class="prompter-entry-row">
+          <button id="prompterBtn" class="prompter-entry" type="button">스크롤 프롬프터로 읽기</button>
+        </div>
+
         <div class="wave-card tb-subtle">
           <div class="wave-head">
             <div class="wave-status">
@@ -1004,6 +1143,37 @@ html.dark .ctl-select option { color: #182040; }
       <p id="legacyNote" class="legacy-note" hidden></p>
       <p class="board-foot">기록은 이 기기에만 저장돼요 · 여러 명이 각자 폰에서 동시에 사용할 수 있어요</p>
     </aside>
+  </div>
+</div>
+
+<!-- ======================= 스크롤 프롬프터 (19번 script-edit 이식) ======================= -->
+<div class="prompter hidden" id="prompter" role="dialog" aria-modal="true" aria-label="스크롤 프롬프터">
+  <div class="phead" id="prompterHead">
+    <span class="pmic" id="prompterMic"><i aria-hidden="true"></i><span id="prompterMicText">마이크 대기</span></span>
+    <span class="ptime tabular" id="prompterTimer">00:00</span>
+    <span class="pgrow"></span>
+    <button class="ptog on" id="prompterHint" type="button" aria-pressed="true">표준 발음 힌트</button>
+    <button class="ptog on" id="prompterHl" type="button" aria-pressed="true">읽기 진행 강조</button>
+  </div>
+  <div class="stage"><div class="guide-line"></div><div class="scroll" id="prompterScroll"></div><div class="read-veil" aria-hidden="true"></div><div class="read-band" aria-hidden="true"></div></div>
+  <div class="bar2" id="prompterBar">
+    <div class="prow">
+      <button class="pmeasure" id="prompterMeasure" type="button"><span class="pm-dot" aria-hidden="true"></span><span id="prompterMeasureText">측정 시작하기</span></button>
+    </div>
+    <div class="prow">
+      <button class="pnav" id="prompterPrev" type="button" aria-label="이전 페이지">◀ 이전</button>
+      <button class="pplay" id="prompterPlay" type="button">재생</button>
+      <button class="pnav" id="prompterNext" type="button" aria-label="다음 페이지">다음 ▶</button>
+    </div>
+    <div class="prow">
+      <span class="ppage" id="prompterPage" aria-live="polite">1 / 1</span>
+      <button class="psm" id="prompterReset" type="button">처음부터</button>
+      <button class="psm" id="prompterClose" type="button">닫기</button>
+    </div>
+    <div class="prow">
+      <label>속도 <input type="range" id="prompterSpeed" min="10" max="90" value="34"></label>
+      <label>글자 크기 <input type="range" id="prompterFont" min="24" max="56" value="38"></label>
+    </div>
   </div>
 </div>
 
@@ -2083,6 +2253,43 @@ var StudioAudio = (function () {
     return { status: status, matched: matched, total: n };
   }
 
+  /* 실시간(읽는 중) 정렬 — align 과 같은 편집거리 DP 이되, 들린 말(heard)이 원문의 어디까지인지(=접두)
+     를 먼저 정하고, 아직 말하지 않은 꼬리는 'bad' 가 아니라 'pending'(빨강 없음) 으로 둔다.
+     접두 끝 i* = min_j DP[i][heard] 을 이루는 가장 큰 i (동점이면 더 많이 말한 쪽 — ‘간장’을 ‘간자’로
+     들렸을 때 ‘장’을 빨강으로 잡기 위해). 'bad' 는 들어온 인식 결과와 어긋난 구간에만 생긴다. */
+  function alignLive(target, heard) {
+    var n = target.length, m = heard.length;
+    var dp = [], i, j;
+    for (i = 0; i <= n; i++) { dp.push(new Array(m + 1)); dp[i][0] = i; }
+    for (j = 0; j <= m; j++) dp[0][j] = j;
+    for (i = 1; i <= n; i++) {
+      for (j = 1; j <= m; j++) {
+        var cost = target.charAt(i - 1) === heard.charAt(j - 1) ? 0 : 1;
+        var a = dp[i - 1][j] + 1, b = dp[i][j - 1] + 1, c = dp[i - 1][j - 1] + cost;
+        dp[i][j] = Math.min(a, b, c);
+      }
+    }
+    var status = new Array(n);
+    for (i = 0; i < n; i++) status[i] = 'pending';
+    /* 접두 끝 정하기 */
+    var best = Infinity, bi = 0;
+    for (i = 0; i <= n; i++) {
+      var v = dp[i][m];
+      if (v < best || (v === best && i > bi)) { best = v; bi = i; }
+    }
+    i = bi; j = m;
+    while (i > 0 && j > 0) {
+      var same = target.charAt(i - 1) === heard.charAt(j - 1);
+      if (dp[i][j] === dp[i - 1][j - 1] + (same ? 0 : 1)) { status[i - 1] = same ? 'ok' : 'bad'; i--; j--; continue; }
+      if (dp[i][j] === dp[i - 1][j] + 1) { status[i - 1] = 'bad'; i--; continue; }
+      j--;   /* heard 쪽 군더더기 — 원문 손해 없음 */
+    }
+    var heardTo = bi;
+    var matched = 0;
+    for (i = 0; i < bi; i++) if (status[i] === 'ok') matched++;
+    return { status: status, matched: matched, total: n, heardTo: heardTo };
+  }
+
   function sentenceLimitFor(text) {
     var norm = normalizeOnly(text);
     return Math.max(5, Math.ceil(2.5 + norm.length / 5.0));
@@ -2220,6 +2427,16 @@ var StudioAudio = (function () {
   var ioText = $('ioText'), copyJsonBtn = $('copyJsonBtn'), copyTextBtn = $('copyTextBtn'), importJsonBtn = $('importJsonBtn'), importTextBtn = $('importTextBtn');
   var toastContainer = $('toastContainer');
 
+  /* 스크롤 프롬프터 (19번 script-edit 이식) */
+  var prompterEl = $('prompter'), prompterScrollEl = $('prompterScroll');
+  var prompterStageEl = prompterEl ? prompterEl.querySelector('.stage') : null;
+  var prompterPlayBtn = $('prompterPlay'), prompterPrevBtn = $('prompterPrev'), prompterNextBtn = $('prompterNext');
+  var prompterPageEl = $('prompterPage'), prompterResetBtn = $('prompterReset'), prompterCloseBtn = $('prompterClose');
+  var prompterSpeedEl = $('prompterSpeed'), prompterFontEl = $('prompterFont');
+  var prompterMeasureBtn = $('prompterMeasure'), prompterMeasureText = $('prompterMeasureText');
+  var prompterMicEl = $('prompterMic'), prompterMicText = $('prompterMicText'), prompterTimerEl = $('prompterTimer');
+  var prompterHintBtn = $('prompterHint'), prompterHlBtn = $('prompterHl'), prompterEntryBtn = $('prompterBtn');
+
   /* =========================================================
      5) App state
      ========================================================= */
@@ -2252,6 +2469,11 @@ var StudioAudio = (function () {
   var AUTO_NEXT_MS = 2000;
 
   var tpWordEls = [], tpWordNorms = [], tpTotalNorm = 0;
+  var tpCharEls = [];
+
+  var prompterTimer = null, prompterY = 0, prompterDragging = null;
+  var PROMPTER_BASE = 0.36;   /* 기준선 비율 — CSS --rd-base:36% 와 같은 값 */
+  var prompterCharEls = [], prompterWordEls = [];
 
   /* =========================================================
      6) Toasts · sound · theme · chips
@@ -2318,6 +2540,14 @@ var StudioAudio = (function () {
     hintToggle.setAttribute('aria-pressed', hintOn ? 'true' : 'false');
     hlToggle.classList.toggle('on', highlightOn);
     hlToggle.setAttribute('aria-pressed', highlightOn ? 'true' : 'false');
+    if (prompterHintBtn) {
+      prompterHintBtn.classList.toggle('on', hintOn);
+      prompterHintBtn.setAttribute('aria-pressed', hintOn ? 'true' : 'false');
+    }
+    if (prompterHlBtn) {
+      prompterHlBtn.classList.toggle('on', highlightOn);
+      prompterHlBtn.setAttribute('aria-pressed', highlightOn ? 'true' : 'false');
+    }
   }
 
   /* =========================================================
@@ -2450,6 +2680,7 @@ var StudioAudio = (function () {
       else cls += 'eojeol-future';
       tpWordEls[i].className = cls;
     }
+    prompterApplyWordStates(activeIdx);
   }
 
   function paintTrackLabel(text) {
@@ -2475,6 +2706,7 @@ var StudioAudio = (function () {
 
   function buildTeleprompter() {
     tpWordEls = []; tpWordNorms = []; tpTotalNorm = 0;
+    tpCharEls = [];
     tpLegend.hidden = true;
     teleprompterWords.className = 'tp-words';
     teleprompterWords.textContent = '';
@@ -2498,7 +2730,15 @@ var StudioAudio = (function () {
       var wrap = document.createElement('span');
       wrap.className = 'eojeol-item eojeol-future';
       var main = document.createElement('span');
-      main.textContent = w;
+      main.className = 'tp-word-main';
+      /* 글자 단위 span — 읽는 중 틀린 음절을 빨강으로 표시하기 위해 */
+      for (var ci = 0; ci < w.length; ci++) {
+        var tc = document.createElement('span');
+        tc.className = 'tc';
+        tc.textContent = w.charAt(ci);
+        main.appendChild(tc);
+        tpCharEls[wStart + ci] = tc;
+      }
       wrap.appendChild(main);
       if (hintOn) {
         var h = HINTS[stripPunct(w)];
@@ -2550,6 +2790,7 @@ var StudioAudio = (function () {
   function renderDiffTeleprompter(text, nm, al) {
     tpLegend.hidden = false;
     paintProgress(0);
+    tpCharEls = [];
     teleprompterWords.className = 'tp-words tp-diff';
     teleprompterWords.textContent = '';
     var i = 0;
@@ -2615,6 +2856,7 @@ var StudioAudio = (function () {
     paintLive(finalNow, interNow, '듣고 있어요 — 문장을 또박또박 읽어 주세요');
     ltGuide.textContent = '인식 중';
     lastActivityAt = performance.now();
+    paintLiveRed(heard);
     if (highlightOn) {
       applyWordStates(wordIndexFromHeard(heard));
       paintProgress(normalizeOnly(heard).length);
@@ -2628,6 +2870,7 @@ var StudioAudio = (function () {
     else if (manualMode) { micBadge.classList.add('manual'); micText.textContent = '수동 모드'; }
     else if (sentenceGraded) { micBadge.classList.add('done'); micText.textContent = '채점 완료'; }
     else { micText.textContent = '마이크 대기'; }
+    paintPrompterStatus();
   }
   function renderIndicators() {
     listenInd.hidden = !listening;
@@ -2639,6 +2882,7 @@ var StudioAudio = (function () {
     if (listening) measureText.textContent = '채점하고 종료';
     else if (manualMode) measureText.textContent = sentenceGraded ? '다시 측정하기' : '수동 통과로 채점';
     else measureText.textContent = sentenceGraded ? '다시 측정하기' : '측정 시작하기';
+    paintPrompterStatus();
   }
 
   /* ---------- 채점 후 CTA — 100점 미만 2버튼 · 100점 자동 넘김 카운트다운 ---------- */
@@ -2768,6 +3012,12 @@ var StudioAudio = (function () {
     renderMicBadge();
     updateMeasureBtn();
     renderIndicators();
+    if (prompterOpen()) {
+      prompterY = 0;
+      prompterBuild();
+      prompterPaint(); prompterUpdateControls();
+      paintPrompterStatus();
+    }
   }
 
   function renderAll() {
@@ -2945,6 +3195,7 @@ var StudioAudio = (function () {
     StudioAudio.tap();
     startRecognition();                       /* ★ synchronous inside the click handler */
     timerInterval = setInterval(tickTimer, 100);
+    if (prompterOpen()) prompterOnMeasureStart();   /* 프롬프터에서 시작 — 글 새로 그리고 흐르기 시작 */
   }
 
   function tickTimer() {
@@ -2952,6 +3203,7 @@ var StudioAudio = (function () {
     var elSec = (performance.now() - measureStartAt) / 1000;
     measureElapsedSec = Math.min(measureLimit, elSec);
     timerReadout.textContent = fmtClock(elSec);
+    if (prompterOpen()) prompterTimerEl.textContent = timerReadout.textContent;
     waveTime.classList.toggle('warn', (measureLimit - elSec) <= 3);
     if (elSec >= measureLimit) stopMeasurement('timeout');
   }
@@ -3057,6 +3309,7 @@ var StudioAudio = (function () {
     renderLeaderboard();
     reportSection.hidden = false;
     applyPostGradeCta(accPct === 100);
+    prompterGradeDone();   /* 프롬프터에서 채점됐으면 닫고 결과 화면으로 */
   }
 
   function buildSummary(r) {
@@ -3422,6 +3675,319 @@ var StudioAudio = (function () {
   function sfxTap() { StudioAudio.tap(); }
 
   /* =========================================================
+     11b) 스크롤 프롬프터 — 19번 script-edit 이식
+          · rAF 연속 부드러운 스크롤 · 일시정지 중 드래그/휠/페이지 이동
+          · 프롬프터 안에서 측정 시작 → 실시간 인식(틀린 음절 빨강) → 채점하면 닫고 결과 화면으로
+     ========================================================= */
+  function prompterOpen() { return !!(prompterEl && !prompterEl.classList.contains('hidden')); }
+  function prompterMaxOffset() {
+    if (!prompterScrollEl || !prompterStageEl) return 0;
+    return Math.max(0, prompterScrollEl.scrollHeight - prompterStageEl.clientHeight);
+  }
+  function prompterPageStep() {
+    if (!prompterStageEl) return 1;
+    var fs = Number(prompterFontEl.value) || 38, lineH = fs * 2.05;
+    return Math.max(lineH * 2, prompterStageEl.clientHeight * 0.9);
+  }
+  function prompterPageInfo() {
+    var max = prompterMaxOffset(), step = prompterPageStep();
+    var total = Math.max(1, Math.ceil(max / step) + 1);
+    var cur = Math.min(total, Math.max(1, Math.round(-prompterY / step) + 1));
+    return { cur: cur, total: total, step: step, max: max };
+  }
+  function prompterPaint() {
+    if (!prompterScrollEl) return;
+    var max = prompterMaxOffset();
+    if (prompterY > 0) prompterY = 0;
+    if (prompterY < -max) prompterY = -max;
+    prompterScrollEl.style.transform = 'translateY(' + prompterY + 'px)';
+    var pi = prompterPageInfo();
+    prompterPageEl.textContent = pi.cur + ' / ' + pi.total;
+  }
+  function prompterUpdateControls() {
+    if (!prompterEl || !prompterPageEl) return;
+    var playing = !!prompterTimer;
+    prompterEl.classList.toggle('paused', !playing);
+    var pi = prompterPageInfo();
+    prompterPrevBtn.disabled = playing || prompterY >= 0;
+    prompterNextBtn.disabled = playing || -prompterY >= pi.max - 1;
+    prompterPageEl.textContent = pi.cur + ' / ' + pi.total;
+  }
+  function prompterStop() {
+    if (prompterTimer) { cancelAnimationFrame(prompterTimer); prompterTimer = null; }
+    if (prompterPlayBtn) prompterPlayBtn.textContent = '재생';
+    prompterUpdateControls();
+  }
+  /* 19번과 같은 기준: 읽기 밴드 높이 = 글자 크기 × 2.05, 첫 줄이 기준선(36%) 밴드 한가운데 오도록
+     위·아래 여백을 잡는다. 하단 컨트롤 바는 .stage 와 겹치지 않는다. */
+  function prompterMetrics() {
+    if (!prompterScrollEl || !prompterStageEl || !prompterEl) return;
+    var fs = Number(prompterFontEl.value) || 38;
+    var lineH = fs * 2.05;
+    prompterEl.style.setProperty('--rd-line', lineH.toFixed(1) + 'px');
+    var padTop = Math.max(0, prompterStageEl.clientHeight * PROMPTER_BASE - lineH / 2);
+    var padBottom = Math.max(24, prompterStageEl.clientHeight * (1 - PROMPTER_BASE) - lineH / 2);
+    prompterScrollEl.style.paddingTop = padTop.toFixed(1) + 'px';
+    prompterScrollEl.style.paddingBottom = padBottom.toFixed(1) + 'px';
+    prompterPaint(); prompterUpdateControls();
+  }
+  function prompterGo(delta) {
+    if (prompterTimer) return;   /* 일시정지 중에만 페이지 이동 */
+    prompterY += delta;
+    prompterPaint(); prompterUpdateControls();
+  }
+  function prompterApplyWordStates(activeIdx) {
+    for (var i = 0; i < prompterWordEls.length; i++) {
+      var cls = 'pw';
+      if (activeIdx < 0) cls += ' future';
+      else if (i < activeIdx) cls += ' spoken';
+      else if (i === activeIdx) cls += ' active';
+      else if (i === activeIdx + 1) cls += ' next';
+      else cls += ' future';
+      prompterWordEls[i].className = cls;
+    }
+  }
+
+  /* ---------- 실시간 틀린 글자 (읽는 중) — 원문 글자별 ok/bad/pending ---------- */
+  function liveStatusFor(text, heard) {
+    var nm = normalizeWithMap(text);
+    var hNorm = normalizeOnly(heard || '');
+    var out = new Array(text.length), i, k;
+    for (i = 0; i < text.length; i++) out[i] = null;
+    if (!hNorm) return { nm: nm, al: null, status: out };
+    var al = alignLive(nm.norm, hNorm);
+    for (i = 0; i < text.length; i++) {
+      var sp = nm.span[i];
+      if (!sp) continue;
+      var s = nm.map[i], bad = false, pend = false;
+      for (k = s; k < s + sp; k++) {
+        var st = al.status[k];
+        if (st === 'bad') bad = true; else if (st !== 'ok') pend = true;
+      }
+      out[i] = bad ? 'bad' : (pend ? 'pending' : 'ok');
+    }
+    return { nm: nm, al: al, status: out };
+  }
+  function paintLiveRed(heard) {
+    var text = currentSentence();
+    if (!text) return null;
+    var ls = liveStatusFor(text, heard);
+    var i;
+    for (i = 0; i < tpCharEls.length; i++) {
+      var el = tpCharEls[i];
+      if (!el) continue;
+      if (ls.status[i] === 'bad') el.classList.add('tc-bad'); else el.classList.remove('tc-bad');
+    }
+    for (i = 0; i < prompterCharEls.length; i++) {
+      var pel = prompterCharEls[i];
+      if (!pel) continue;
+      if (ls.status[i] === 'bad') pel.classList.add('pc-bad'); else pel.classList.remove('pc-bad');
+    }
+    return ls;
+  }
+
+  /* ---------- 프롬프터 본문 그리기 ---------- */
+  function prompterBuild() {
+    if (!prompterScrollEl) return;
+    prompterCharEls = []; prompterWordEls = [];
+    prompterScrollEl.textContent = '';
+    var text = currentSentence();
+    if (!text) {
+      var e = document.createElement('div');
+      e.className = 'pempty';
+      e.textContent = '이 단계에는 문장이 없어요 — 위 ‘편집’에서 문장을 추가해 보세요.';
+      prompterScrollEl.appendChild(e);
+      return;
+    }
+    var wordRe = /\S+/g, wm;
+    while ((wm = wordRe.exec(text))) {
+      var w = wm[0], wStart = wm.index;
+      var wrap = document.createElement('span');
+      wrap.className = 'pw future';
+      var chars = document.createElement('span');
+      chars.className = 'pchars';
+      for (var k = 0; k < w.length; k++) {
+        var cs = document.createElement('span');
+        cs.className = 'pc';
+        cs.textContent = w.charAt(k);
+        chars.appendChild(cs);
+        prompterCharEls[wStart + k] = cs;
+      }
+      wrap.appendChild(chars);
+      if (hintOn) {
+        var h = HINTS[stripPunct(w)];
+        if (h) {
+          var hp = document.createElement('span');
+          hp.className = 'phint';
+          hp.textContent = h;
+          wrap.appendChild(hp);
+        }
+      }
+      prompterScrollEl.appendChild(wrap);
+      prompterWordEls.push(wrap);
+    }
+    if (sentenceGraded && lastResult && lastResult.text === text) {
+      prompterPaintGraded(text);
+    } else {
+      var idx = highlightOn ? (listening ? wordIndexFromHeard(currentHeardText()) : 0) : -1;
+      prompterApplyWordStates(idx);
+      if (listening) paintLiveRed(currentHeardText());
+    }
+    prompterMetrics();
+  }
+  /* 채점이 끝난 문장을 프롬프터에서 다시 열면 결과 색(초록/빨강)으로 보여 준다 */
+  function prompterPaintGraded(text) {
+    var nm = normalizeWithMap(text);
+    var al;
+    if (lastResult && lastResult.manual) {
+      al = { status: [] };
+      for (var q = 0; q < nm.norm.length; q++) al.status[q] = 'ok';
+    } else {
+      al = align(nm.norm, normalizeOnly(lastResult ? lastResult.heardRaw : ''));
+    }
+    for (var i = 0; i < text.length; i++) {
+      var el = prompterCharEls[i];
+      if (!el) continue;
+      var st = charStatusOf(nm, al, i);
+      el.className = 'pc' + (st === 'bad' ? ' pc-bad' : (st === 'ok' ? ' pc-ok' : ''));
+    }
+  }
+
+  /* ---------- 프롬프터 상태(마이크 배지·타이머·측정 버튼) 미러 ---------- */
+  function paintPrompterStatus() {
+    if (!prompterEl) return;
+    prompterMicEl.className = 'pmic';
+    if (listening) { prompterMicEl.classList.add('live'); prompterMicText.textContent = '인식 중'; }
+    else if (manualMode) { prompterMicText.textContent = '수동 모드'; }
+    else if (sentenceGraded) { prompterMicEl.classList.add('done'); prompterMicText.textContent = '채점 완료'; }
+    else { prompterMicText.textContent = '마이크 대기'; }
+    if (prompterTimerEl) prompterTimerEl.textContent = timerReadout.textContent;
+    if (prompterMeasureBtn) {
+      if (listening) prompterMeasureText.textContent = '채점하고 종료';
+      else if (manualMode) prompterMeasureText.textContent = sentenceGraded ? '다시 측정하기' : '수동 통과로 채점';
+      else prompterMeasureText.textContent = sentenceGraded ? '다시 측정하기' : '측정 시작하기';
+      prompterMeasureBtn.classList.toggle('listening', listening);
+    }
+  }
+
+  /* ---------- 열기 / 닫기 / 재생 ---------- */
+  function openPrompter() {
+    if (!prompterEl) return;
+    cancelAutoNext(true);
+    prompterStop();
+    prompterEl.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+    prompterY = 0;
+    prompterScrollEl.style.fontSize = (Number(prompterFontEl.value) || 38) + 'px';
+    prompterScrollEl.style.transform = 'translateY(0px)';
+    prompterBuild();
+    paintPrompterStatus();
+    if (listening && !sentenceGraded) prompterStartPlay();   /* 카드에서 측정 중 프롬프터를 열면 그대로 따라 흐른다 */
+  }
+  function closePrompter() {
+    if (!prompterEl) return;
+    prompterStop();
+    prompterDragging = null;
+    prompterEl.classList.add('hidden');
+    document.body.style.overflow = '';
+  }
+  function prompterStartPlay() {
+    if (prompterTimer || !prompterOpen()) return;
+    var max0 = prompterMaxOffset();
+    if (-prompterY >= max0 - 1) { prompterY = 0; prompterPaint(); }
+    prompterPlayBtn.textContent = '일시정지';
+    var last = performance.now();
+    var step = function (now) {
+      var dt = (now - last) / 1000; last = now;
+      if (dt < 0) dt = 0;
+      prompterY -= Number(prompterSpeedEl.value) * dt;
+      var limit = prompterMaxOffset();
+      if (-prompterY >= limit) {
+        prompterY = -limit;
+        prompterScrollEl.style.transform = 'translateY(' + prompterY + 'px)';
+        prompterStop();
+        return;
+      }
+      prompterScrollEl.style.transform = 'translateY(' + prompterY + 'px)';
+      var pi = prompterPageInfo();
+      prompterPageEl.textContent = pi.cur + ' / ' + pi.total;
+      prompterTimer = requestAnimationFrame(step);
+    };
+    prompterTimer = requestAnimationFrame(step);
+    prompterUpdateControls();
+  }
+  function prompterOnMeasureStart() {
+    if (!prompterOpen()) return;
+    prompterBuild();
+    var max = prompterMaxOffset();
+    if (-prompterY >= max - 1) { prompterY = 0; prompterPaint(); }
+    prompterStartPlay();
+    paintPrompterStatus();
+  }
+  /* 채점 완료 — 프롬프터에서 채점됐으면 닫고 결과 리포트로 */
+  function prompterGradeDone() {
+    if (!prompterOpen()) return;
+    closePrompter();
+    setTimeout(function () {
+      try { if (!reportSection.hidden) reportSection.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+    }, 60);
+  }
+
+  if (prompterEntryBtn) prompterEntryBtn.addEventListener('click', function () { sfxTap(); openPrompter(); });
+  if (prompterCloseBtn) prompterCloseBtn.addEventListener('click', function () { closePrompter(); });
+  if (prompterResetBtn) prompterResetBtn.addEventListener('click', function () { prompterY = 0; prompterPaint(); prompterUpdateControls(); });
+  if (prompterPrevBtn) prompterPrevBtn.addEventListener('click', function () { prompterGo(prompterPageStep()); });
+  if (prompterNextBtn) prompterNextBtn.addEventListener('click', function () { prompterGo(-prompterPageStep()); });
+  if (prompterFontEl) prompterFontEl.addEventListener('input', function (e) { prompterScrollEl.style.fontSize = e.target.value + 'px'; prompterMetrics(); });
+  if (prompterPlayBtn) prompterPlayBtn.addEventListener('click', function () { if (prompterTimer) prompterStop(); else prompterStartPlay(); });
+  if (prompterHintBtn) prompterHintBtn.addEventListener('click', toggleHint);
+  if (prompterHlBtn) prompterHlBtn.addEventListener('click', toggleHl);
+  if (prompterMeasureBtn) prompterMeasureBtn.addEventListener('click', function () {
+    if (listening) { sfxTap(); stopMeasurement('manual'); return; }
+    if (manualMode) {
+      if (sentenceGraded) { resetForSentence(); sfxTap(); return; }
+      sfxTap();
+      gradeCurrent('manual');
+      return;
+    }
+    sfxTap();
+    if (sentenceGraded) resetForSentence();
+    startMeasurement();
+  });
+  window.addEventListener('resize', function () { if (prompterOpen()) prompterMetrics(); });
+  try {
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (prompterOpen()) prompterMetrics(); });
+  } catch (e) {}
+  /* 일시정지 중 화면을 직접 끌어(터치·마우스·휠) 옮길 수 있다 — 19번과 같다 */
+  (function () {
+    var st = prompterStageEl;
+    if (!st) return;
+    st.addEventListener('pointerdown', function (e) {
+      if (prompterTimer) return;
+      prompterDragging = { y: e.clientY, start: prompterY, id: e.pointerId };
+      try { e.currentTarget.setPointerCapture(e.pointerId); } catch (err) {}
+    });
+    st.addEventListener('pointermove', function (e) {
+      if (!prompterDragging || prompterTimer) return;
+      prompterY = prompterDragging.start + (e.clientY - prompterDragging.y);
+      prompterPaint(); prompterUpdateControls();
+    });
+    var dragEnd = function () {
+      if (!prompterDragging) return;
+      prompterDragging = null;
+      prompterPaint(); prompterUpdateControls();
+    };
+    st.addEventListener('pointerup', dragEnd);
+    st.addEventListener('pointercancel', dragEnd);
+    st.addEventListener('wheel', function (e) {
+      if (prompterTimer) return;
+      e.preventDefault();
+      prompterY -= e.deltaY;
+      prompterPaint(); prompterUpdateControls();
+    }, { passive: false });
+  })();
+
+  /* =========================================================
      12) Events — studio
      ========================================================= */
   packSelect.addEventListener('change', function () {
@@ -3470,14 +4036,16 @@ var StudioAudio = (function () {
     resetForSentence();
   }
 
-  hintToggle.addEventListener('click', function () {
+  function toggleHint() {
     hintOn = !hintOn;
     try { localStorage.setItem(HINT_KEY, hintOn ? '1' : '0'); } catch (e) {}
     paintChips();
     sfxTap();
     if (!sentenceGraded) buildTeleprompter();
-  });
-  hlToggle.addEventListener('click', function () {
+    if (prompterOpen()) prompterBuild();
+    if (listening && !sentenceGraded) paintLiveRed(currentHeardText());
+  }
+  function toggleHl() {
     highlightOn = !highlightOn;
     try { localStorage.setItem(HL_KEY, highlightOn ? '1' : '0'); } catch (e) {}
     paintChips();
@@ -3491,7 +4059,9 @@ var StudioAudio = (function () {
       }
       else { applyWordStates(0); paintProgress(0); }
     }
-  });
+  }
+  hintToggle.addEventListener('click', toggleHint);
+  hlToggle.addEventListener('click', toggleHl);
 
   measureBtn.addEventListener('click', function () {
     if (listening) { stopMeasurement('manual'); return; }
@@ -3574,6 +4144,16 @@ var StudioAudio = (function () {
 
   /* keyboard: Space toggles measurement (not in inputs) */
   document.addEventListener('keydown', function (e) {
+    if (prompterOpen()) {
+      /* 프롬프터가 열려 있을 때: Space = 재생/일시정지 · Esc = 닫기 */
+      if (e.key === 'Escape' || e.key === 'Esc') { e.preventDefault(); closePrompter(); return; }
+      if (e.code === 'Space' || e.key === ' ') {
+        if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+        e.preventDefault();
+        if (prompterTimer) prompterStop(); else prompterStartPlay();
+      }
+      return;
+    }
     if (e.code !== 'Space' && e.key !== ' ') return;
     if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
     if (state !== 'studio') return;
@@ -3771,6 +4351,7 @@ var StudioAudio = (function () {
 
   /* verification hook (read-only helpers; no UI effect) */
   try { window.__dictionNorm = { normalize: normalizeOnly, map: normalizeWithMap, align: align }; } catch (e) {}
+  try { window.__dictionNorm.alignLive = alignLive; window.__dictionPrompter = { liveStatusFor: liveStatusFor }; } catch (e) {}
 
   /* =========================================================
      15) Init
