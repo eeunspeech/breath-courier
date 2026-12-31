@@ -6765,6 +6765,43 @@ document.addEventListener('DOMContentLoaded', function () {
     if (el.aloGrid) el.aloGrid.classList.toggle('locked', !!lock);
     if (el.aloChips) el.aloChips.classList.toggle('locked', !!lock);
   }
+  /* 주제 확정(랜덤 뽑기 완료·카드 직접 선택) 직후 — 선택된 단어와 [30초 스피치 시작] 버튼이
+     한 화면 안에, 하단 원형 버튼(돋보기·첨삭) 도크와 겹치지 않게 부드럽게 자동 스크롤 */
+  var adlibScrollT = 0, adlibDockT = 0;
+  function scrollAdlibPickIntoView() {
+    if (adlibScrollT) clearTimeout(adlibScrollT);
+    adlibScrollT = setTimeout(function () {
+      adlibScrollT = 0;
+      requestAnimationFrame(function () {
+        if (state.step !== 4 || !el.aglTalk || el.aglTalk.hidden) return;
+        var wordEl = el.agilityWord, btnEl = el.aglBtn;
+        if (!wordEl || !btnEl) return;
+        var vh = window.innerHeight || document.documentElement.clientHeight;
+        var wr = wordEl.getBoundingClientRect(), br = btnEl.getBoundingClientRect();
+        var top = Math.min(wr.top, br.top), bottom = Math.max(wr.bottom, br.bottom);
+        var dock = document.getElementById('eeunCornerDock');
+        var dockH = 0;
+        if (dock) { var dr = dock.getBoundingClientRect(); if (dr.height > 0) dockH = dr.height; }
+        var reserve = Math.max(80, dockH + 28);   /* 하단 도크 높이 + 여백 + 버튼과의 간격 */
+        var safeBottom = vh - reserve;
+        /* 이미 단어·버튼이 안전 영역 안에 나란히 들어와 있으면 스크롤하지 않는다 */
+        if (top >= 8 && bottom <= safeBottom - 4) return;
+        var curY = window.pageYOffset || document.documentElement.scrollTop || 0;
+        var target = Math.round(curY + (top + bottom) / 2 - safeBottom / 2);
+        var maxY = Math.max(0, document.documentElement.scrollHeight - vh);
+        target = Math.max(0, Math.min(maxY, target));
+        if (Math.abs(target - curY) < 4) return;
+        try { window.scrollTo({ top: target, behavior: 'smooth' }); }
+        catch (e) { window.scrollTo(0, target); }
+        /* 스크롤 뒤 도크가 버튼을 피해 떠 있던 자리에서 제자리(맨 아래)로 돌아오게 한다 */
+        if (adlibDockT) clearTimeout(adlibDockT);
+        adlibDockT = setTimeout(function () {
+          adlibDockT = 0;
+          try { if (window.__eeunCorner && typeof window.__eeunCorner.layout === 'function') window.__eeunCorner.layout(); } catch (e) {}
+        }, 520);
+      });
+    }, 90);
+  }
   function pickAdlibWord(word, cardEl, quiet) {
     if (!word) return;
     if (state.details.agility || state.spinning) return;
@@ -6778,6 +6815,7 @@ document.addEventListener('DOMContentLoaded', function () {
     setTalkIdle(T.agility);
     el.aglLabel.textContent = '이 단어로 30초 스피치';
     try { StudioAudio.reveal && StudioAudio.reveal(); } catch (e) {}
+    scrollAdlibPickIntoView();
   }
   function spinAdlib() {
     if (state.spinning || state.details.agility) return;
