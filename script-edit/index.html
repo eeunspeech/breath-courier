@@ -30,9 +30,19 @@ body{font-family:'Pretendard Variable','Pretendard',-apple-system,'Malgun Gothic
 .lab{color:var(--gold);font-weight:800;letter-spacing:.34em;font-size:13px;margin-bottom:18px}
 h1{font-size:clamp(30px,7.8vw,42px);line-height:1.3;font-weight:800;letter-spacing:-.02em;color:var(--cream)}
 h1 .gold{color:var(--gold)}
-.badge{display:inline-block;margin-top:20px;border:1px solid rgba(217,194,122,.65);color:var(--gold);
-  border-radius:999px;padding:9px 18px;font-size:clamp(12.5px,3.4vw,14.5px);font-weight:800;letter-spacing:-.01em}
+/* 아나운서 이력 배너 — 남색·금색 품격 유지, 눈에 띄되 과한 꾸밈 없이 */
+.hero-banner{margin-top:22px;padding:14px 18px 15px;border-radius:16px;display:flex;flex-direction:column;align-items:center;gap:9px;
+  border:1px solid rgba(217,194,122,.55);
+  background:linear-gradient(135deg,rgba(217,194,122,.17),rgba(217,194,122,.05) 55%,rgba(255,255,255,.03));
+  box-shadow:0 12px 30px rgba(217,194,122,.10)}
+.hb-kicker{display:inline-block;font-size:11.5px;font-weight:900;letter-spacing:.16em;color:#231a00;
+  background:linear-gradient(90deg,#ecdca3,#d9c27a);border-radius:999px;padding:3px 13px}
+.hb-line{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;column-gap:.9em;row-gap:2px;
+  font-size:clamp(16px,4.5vw,20px);font-weight:800;letter-spacing:-.01em;color:var(--cream);line-height:1.35;text-align:center}
+.hb-line b{color:var(--gold);font-weight:900}
+.hb-line em{font-style:normal;color:var(--gold);font-weight:900}
 .subtitle{margin-top:24px;font-size:clamp(19px,5vw,24px);font-weight:700;letter-spacing:-.02em;color:#fff;line-height:1.35}
+.subtitle .hl{color:var(--gold);font-weight:800}
 .intro{margin-top:16px;color:var(--muted);font-size:clamp(14.5px,3.9vw,16px);line-height:1.75;font-weight:500}
 
 /* ===== 원문 카드 ===== */
@@ -102,7 +112,23 @@ button{cursor:pointer;border:none;border-radius:12px;padding:15px 20px;font-size
 .legend{color:var(--muted);font-size:13.5px;line-height:2;margin-top:16px}.legend b{color:#fff}
 .legend .shade{background:var(--shade);border-radius:4px;padding:1px 6px;color:#fff}
 .coach{color:var(--muted);line-height:1.85;margin-top:18px;font-size:15px;white-space:pre-wrap}
-.lock{text-align:center;padding:6px 0}.lock p{color:var(--muted);line-height:1.75;margin:12px 0 16px}
+.lock{text-align:center;padding:6px 0}.lock p{color:var(--muted);line-height:1.75;margin:12px 0 16px;word-break:keep-all}.lock h2{word-break:keep-all}
+/* ===== 체험 완료 후 안내 — 수익화 링크(4단계 솔루션 · 강사 코드 발급 문의) ===== */
+.upsell{margin-top:18px;padding:18px 18px 16px;border-radius:16px;border:1.5px solid rgba(217,194,122,.62);
+  background:linear-gradient(135deg,rgba(217,194,122,.16),rgba(217,194,122,.05) 55%,rgba(255,255,255,.03));
+  box-shadow:0 12px 30px rgba(217,194,122,.10);text-align:center}
+.upsell .up-kicker{display:inline-block;font-size:11.5px;font-weight:900;letter-spacing:.14em;color:#231a00;background:linear-gradient(90deg,#ecdca3,#d9c27a);border-radius:999px;padding:3px 12px}
+.upsell .up-title{margin-top:10px;font-size:18px;font-weight:900;color:var(--cream);line-height:1.45;letter-spacing:-.01em;word-break:keep-all}
+.upsell .up-body{margin-top:6px;color:var(--muted);font-size:14px;line-height:1.7;word-break:keep-all}
+.upsell .up-body b{color:var(--gold2);font-weight:800}
+.upsell .up-actions{display:flex;flex-direction:column;gap:9px;margin-top:14px}
+.upsell .up-btn{display:block;text-align:center;text-decoration:none;padding:13px 16px;border-radius:12px;font-size:15px;font-weight:800;line-height:1.3;letter-spacing:-.01em}
+.upsell .up-btn.up-main{background:var(--gold);color:#231a00;border:1.5px solid var(--gold)}
+.upsell .up-btn.up-sub{background:transparent;color:var(--gold);border:1.5px solid var(--gold)}
+.lock .upsell{margin:16px 0 0}.lock .upsell .up-title{margin:0;font-size:16.5px}
+@media(min-width:560px){.upsell .up-actions{flex-direction:row;justify-content:center}.upsell .up-btn{flex:1}}
+/* 섹션 바로 위 빈 앵커(#plans) — 「4단계 솔루션 보기」 링크가 제목과 함께 보이도록 */
+#plans{display:block;height:0;scroll-margin-top:14px}
 .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:18px}
 .plan{border:1px solid var(--line);border-radius:16px;padding:20px;background:rgba(255,255,255,.03);display:flex;flex-direction:column}
 .plan h3{color:var(--gold);margin-bottom:8px;font-size:16px}
@@ -261,11 +287,14 @@ table.cmp.vol td:first-child{font-weight:700}
 <div class="wrap">
   <!-- 히어로 -->
   <div class="lab">이은스피치랩</div>
-  <h1>읽히는 원고에서,<br><span class="gold">들리는 대본</span>으로.</h1>
-  <span class="badge">김진숙 30년 · 박진우 25년 아나운서의 실전첨삭!</span>
-  <p class="subtitle">대본이 바뀌면 설득의 깊이가 달라집니다.</p>
+  <h1>읽히는 원고가<br><span class="gold">들리는 대본</span>으로</h1>
+  <p class="subtitle">대본이 바뀌면 <span class="hl">당신의 설득</span>이 달라집니다!</p>
+  <div class="hero-banner" role="note" aria-label="아나운서 이력 — 김진숙 30년 · 박진우 25년 아나운서 실전 첨삭">
+    <span class="hb-kicker">아나운서 이력</span>
+    <p class="hb-line"><span>김진숙 <b>30년</b> · 박진우 <b>25년</b></span><span>아나운서 <em>실전 첨삭</em></span></p>
+  </div>
   <p class="intro">AI가 써준 원고, 글은 그럴듯한데 막상 읽으면 숨이 차고 입에 붙지 않죠.
-    김진숙 30년·박진우 25년 아나운서의 첨삭 기준으로, 원고를 말하기 좋은 아나운서 대본으로 바꿔드립니다.</p>
+    김진숙 30년·박진우 25년 아나운서의 실전 첨삭으로, 원고를 말하기 좋은 아나운서 대본으로 바꿔드립니다.</p>
 
   <!-- 원문 예시 -->
   <div class="orig">
@@ -298,7 +327,7 @@ table.cmp.vol td:first-child{font-weight:700}
     </div>
     <label for="tier">첨삭 단계</label>
     <select id="tier">
-      <option value="1">1단계 · 체험 리딩 마킹 (무료 체험 · 400자 미리보기)</option>
+      <option value="1">1단계 · 체험 리딩 마킹 (무료 체험 400자 · 1회)</option>
       <option value="2">2단계 · 전체 리딩 마킹 (강사 코드 · 1,000자)</option>
       <option value="3">3단계 · 설득 구조화 (강사 코드 · 3,000자)</option>
       <option value="4">4단계 · 마스터 코칭 VIP (강사 코드 · 글자 수 제한 없음)</option>
@@ -318,19 +347,27 @@ table.cmp.vol td:first-child{font-weight:700}
     <p class="legend"><b>굵은 단어</b> 강조(고유명사·숫자·이름) · <b>/</b> 끊어읽기 · <b>∨</b> 쉬어가기 ·
       글자 위 <b>''</b> 장음(한 문장 2개 이하) · 연필 곡선 어미 상승/하강 ·
       <span class="shade">음영 문장</span> 특히 강조</p>
-    <p class="legend" style="margin-top:6px">1단계 무료 체험은 400자, 2단계는 1,000자, 3단계는 3,000자까지 입력할 수 있으며, 4단계 마스터 코칭 VIP는 글자 수 제한이 없습니다(분량 상담). 한도를 넘는 원고는 그 단계 분량만큼 잘려 들어가며, 긴 원고는 상담 후 범위를 조정해 드립니다.</p>
+    <p class="legend" style="margin-top:6px">1단계 무료 체험은 400자·1회, 2단계는 1,000자, 3단계는 3,000자까지 입력할 수 있으며, 4단계 마스터 코칭 VIP는 글자 수 제한이 없습니다(분량 상담). 한도를 넘는 원고는 그 단계 분량만큼 잘려 들어가며, 긴 원고는 상담 후 범위를 조정해 드립니다. 무료 체험 1회가 끝나면 전체 원고 첨삭은 강사 코드 또는 단계별 신청으로 이어가실 수 있습니다.</p>
     <p class="legend" style="margin-top:6px">원고는 첨삭을 위해서만 이은스피치랩 AI 서버로 전송되며, 서버에 저장하지 않습니다.</p>
   </section>
 
   <section class="card hidden" id="lockCard">
     <div class="lock">
-      <h2 id="lockTitle">무료 체험을 모두 사용했습니다</h2>
-      <p>강사 코드를 입력하면 다시 사용할 수 있습니다.<br>코드가 없으시면 아래 4단계 솔루션에서 신청해 주세요.</p>
+      <h2 id="lockTitle">무료 체험 1회를 모두 사용했습니다</h2>
+      <p>강사 코드를 입력하시면 전체 리딩 마킹·설득 구조화를 바로 이어갈 수 있습니다.<br>코드가 없으시면 <b>강사 코드 발급 문의</b>로 남겨 주세요.</p>
       <div class="row">
         <input id="codeInput" type="text" placeholder="강사 코드 입력" autocomplete="off">
         <button class="btn-ghost" id="codeBtn" type="button">잠금 해제</button>
       </div>
       <p class="err hidden" id="codeErr"></p>
+      <div class="upsell" id="upsellLock">
+        <p class="up-title">전체 원고 첨삭과 1:1 코칭은 아래 단계에서 이어가실 수 있습니다.</p>
+        <p class="up-body">무료 체험은 400자·1회까지 제공됩니다.<br>강사 코드 발급이 필요하시면 <b>강사 코드 발급 문의</b>로 신청해 주세요.</p>
+        <div class="up-actions">
+          <a class="up-btn up-main" href="#apply" data-goto="apply" data-kind="강사 코드 발급 문의">전체 첨삭 · 강사 코드 발급 문의</a>
+          <a class="up-btn up-sub" href="#plans">4단계 솔루션 보기</a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -354,20 +391,30 @@ table.cmp.vol td:first-child{font-weight:700}
       <button class="btn-ghost" id="copyBtn" type="button">대본 복사</button>
       <button class="btn-ghost" id="dlBtn" type="button">대본 다운로드 (.txt)</button>
     </div>
+    <div class="upsell hidden" id="upsellResult">
+      <div class="up-kicker">무료 체험 1회 완료</div>
+      <p class="up-title">무료 1회 체험이 완료되었습니다.</p>
+      <p class="up-body">전체 원고 첨삭과 1:1 코칭은 아래 단계에서 이어가실 수 있습니다.<br>강사 코드가 필요하시면 <b>강사 코드 발급 문의</b>로 남겨 주세요.</p>
+      <div class="up-actions">
+        <a class="up-btn up-main" href="#apply" data-goto="apply" data-kind="강사 코드 발급 문의">전체 첨삭 · 강사 코드 발급 문의</a>
+        <a class="up-btn up-sub" href="#plans">4단계 솔루션 보기</a>
+      </div>
+    </div>
   </section>
 
   <!-- 이은스피치랩 4단계 솔루션 -->
   <section class="card" id="pricing">
+    <span id="plans" aria-hidden="true"></span>
     <h2>이은스피치랩 <span class="gold">4단계 솔루션</span></h2>
-    <p class="lead">1단계 무료 체험으로 시작해, 필요에 따라 2~4단계로 이어갑니다. 2~4단계 가격은 원고 분량과 범위에 따라 신청 후 안내합니다.</p>
+    <p class="lead">1단계 무료 체험(400자·1회)으로 시작해, 필요에 따라 2~4단계로 이어갑니다. 2~4단계 가격은 원고 분량과 범위에 따라 신청 후 안내합니다.</p>
     <div class="plans">
       <div class="plan" id="plan-1">
-        <div class="step-row"><span class="step-label">1단계</span><span class="plan-free">무료 체험</span></div>
+        <div class="step-row"><span class="step-label">1단계</span><span class="plan-free">무료 체험 1회</span></div>
         <h3>체험 리딩 마킹</h3>
         <div class="price">무료</div>
-        <p class="plan-vol">예: 400자 · A4 반 장 · 약 1분 분량</p>
+        <p class="plan-vol">예: 400자 · 1회 · A4 반 장 · 약 1분 분량</p>
         <p class="plan-info"><b>대상</b>내 대본의 첫인상과 기본 점검이 필요한 분</p>
-        <p class="plan-info body"><b>내용</b>400자 무료 체험 리딩 마킹 및 객관적 진단</p>
+        <p class="plan-info body"><b>내용</b>400자 무료 체험 리딩 마킹 1회 및 객관적 진단</p>
         <button class="planbtn" type="button" data-goto="input">무료 체험 신청하기</button>
       </div>
       <div class="plan plan-main" id="plan-2">
@@ -403,7 +450,7 @@ table.cmp.vol td:first-child{font-weight:700}
     <table class="cmp vol">
       <thead><tr><th>단계</th><th>원고 분량</th><th>A4 분량</th><th>낭독 시간(분량)</th></tr></thead>
       <tbody>
-        <tr><td>1단계 체험 리딩 마킹 (무료)</td><td>400자</td><td>A4 반 장</td><td>약 1분 분량</td></tr>
+        <tr><td>1단계 체험 리딩 마킹 (무료 · 1회)</td><td>400자</td><td>A4 반 장</td><td>약 1분 분량</td></tr>
         <tr><td>2단계 전체 리딩 마킹</td><td>1,000자</td><td>A4 1장</td><td>약 3분 분량</td></tr>
         <tr><td>3단계 설득 구조화</td><td>3,000자 (예시 기준)</td><td>A4 3~4장</td><td>약 9분 분량</td></tr>
         <tr><td>4단계 마스터 코칭 VIP</td><td>글자 수 제한 없음 (분량 상담)</td><td>3,000자 예시 기준 A4 3~4장</td><td>약 9분 분량 (+ 1:1 직강·가이드 오디오 MP3)</td></tr>
@@ -415,7 +462,7 @@ table.cmp.vol td:first-child{font-weight:700}
   <!-- 신청 폼 -->
   <section class="card" id="apply">
     <h2>신청하기</h2>
-    <p class="lead">신청을 남기시면 강사가 확인 후 연락드립니다. 원고 파일은 상담 후 전달하시면 됩니다.</p>
+    <p class="lead">신청을 남기시면 강사가 확인 후 연락드립니다. 전체 첨삭 신청과 <b>강사 코드 발급 문의</b>를 이곳에서 받습니다. 원고 파일은 상담 후 전달하시면 됩니다.</p>
     <label for="applyName">이름</label><input id="applyName" type="text" placeholder="이름" autocomplete="name">
     <label for="applyContact">연락처</label><input id="applyContact" type="text" placeholder="휴대폰 또는 이메일">
     <div class="row">
@@ -426,6 +473,7 @@ table.cmp.vol td:first-child{font-weight:700}
           <option>2단계 전체 리딩 마킹</option>
           <option>3단계 설득 구조화</option>
           <option>4단계 마스터 코칭 VIP</option>
+          <option>강사 코드 발급 문의</option>
           <option>강의 문의</option>
         </select>
       </div>
@@ -463,6 +511,7 @@ table.cmp.vol td:first-child{font-weight:700}
       <thead><tr><th>항목</th><th>1단계</th><th>2단계</th><th>3단계</th><th>4단계</th></tr></thead>
       <tbody>
         <tr><td>첨삭 범위</td><td>앞부분<br>약 400자</td><td>원고<br>전체</td><td>원고<br>전체</td><td>원고<br>전체</td></tr>
+        <tr><td>무료 체험</td><td class="y">400자 · 1회</td><td>—</td><td>—</td><td>—</td></tr>
         <tr><td>끊어읽기·강조·대체어</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
         <tr><td>리딩 마킹본 양식 (구간 헤더·지시 박스·∨ 쉬어가기·/ 끊어읽기·곡선 어미·장음·음영 문장)</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
         <tr><td>구간별 4대 요소표</td><td>—</td><td>—</td><td class="y">✓</td><td class="y">✓</td></tr>
@@ -559,7 +608,7 @@ table.cmp.vol td:first-child{font-weight:700}
 /* ▼▼ 배포 후 이 한 줄만 바꾸세요 (Cloudflare Worker 주소) ▼▼ */
 const API_BASE = (window.__API_BASE__) || "https://eeun-script-edit-api.eeunspeech.workers.dev";
 const FREE_CHAR_LIMIT = 400;   /* 1단계 무료 체험 미리보기 글자 수 */
-const FREE_TRIAL_LIMIT = 3;    /* 무료 체험 횟수 */
+const FREE_TRIAL_LIMIT = 1;    /* 무료 체험 횟수 — 400자·1회 (이후 강사 코드 발급 문의) */
 const INSTRUCTOR_CODE = "VOICE777"; /* 비상용 강사 코드(오프라인에서도 잠금 해제) */
 /* 단계별 원고 글자 수 상한 — 4단계 VIP 는 글자 수 제한 없음(안전 상한 20,000자) */
 const STAGE_LIMITS = { 1: 400, 2: 1000, 3: 3000, 4: 20000 };
@@ -793,12 +842,14 @@ function apiTier(stage) { return stage === 1 ? "basic" : "premium"; }
 function fmtNum(n) { return Number(n).toLocaleString("ko-KR"); }
 function refreshTrial() {
   const left = Math.max(0, FREE_TRIAL_LIMIT - store.trials);
-  $("trialInfo").textContent = store.code ? "강사 코드 적용 중" : "무료 체험 남은 횟수 " + left + " / " + FREE_TRIAL_LIMIT;
+  $("trialInfo").textContent = store.code ? "강사 코드 적용 중" : "무료 체험 남은 횟수 " + left + " / " + FREE_TRIAL_LIMIT + " (400자 · " + FREE_TRIAL_LIMIT + "회)";
   const wantPremium = currentStage() !== 1;
   const exhausted = !store.code && left <= 0;
   const locked = !store.code && (exhausted || wantPremium);
   $("lockCard").classList.toggle("hidden", !locked);
-  if (locked) $("lockTitle").textContent = exhausted ? "무료 체험을 모두 사용했습니다" : "전체 리딩 마킹·설득 구조화는 강사 코드가 필요합니다";
+  if (locked) $("lockTitle").textContent = exhausted ? "무료 체험 1회를 모두 사용했습니다" : "전체 리딩 마킹·설득 구조화는 강사 코드가 필요합니다";
+  /* 체험 1회를 마친 뒤 결과 하단에 수익화 안내(4단계 솔루션 · 강사 코드 발급 문의) */
+  $("upsellResult").classList.toggle("hidden", !exhausted);
   $("runBtn").disabled = locked;
 }
 $("tier").addEventListener("change", () => { applyStageLimit("stage"); refreshTrial(); });
