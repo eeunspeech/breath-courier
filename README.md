@@ -33,6 +33,7 @@
 | 17 발표 점수 — 위기 관리·순발력 발표 점수 진단 | https://eeunspeech.github.io/breath-courier/score-sim/ |
 | 18 스피치 진단 — 무료 5단계 스피치 진단 | https://eeunspeech.github.io/breath-courier/diagnose/ |
 | 19 아나운서 대본 첨삭 — AI 원고를 아나운서 대본으로 | https://eeunspeech.github.io/breath-courier/script-edit/ |
+| 22 K-딕션 배틀 by eeun — 한국어 발음 정밀 측정 · 로마자 읽기 힌트 | https://eeunspeech.github.io/breath-courier/k-diction/ |
 | 강사 관제판 | https://eeunspeech.github.io/breath-courier/host/ |
 | 1인 스포트라이트 | https://eeunspeech.github.io/breath-courier/spotlight/ |
 
@@ -109,6 +110,7 @@
 
 ## 변경 기록
 
+- 2026-12-31: 허브 22종 — 22 **K-딕션 배틀 by eeun**(`k-diction/`) 카드 추가(발음·발성 6종). 제목 「K-딕션 배틀 by eeun · K-Diction Battle by eeun」. **Level 1~4 발음 문장 8개**(핵심 함정 태그 접이식 칩·AI 주요 오류 유형 표)가 첫 탭, 한글 어절 바로 아래 로마자 읽기 힌트(`.eojeol-rom` · 기본 ON·토글), 한국어→로마자 자동 음역(연음·비음화·유음화·구개음화·거센소리), 한/영 병기 라벨, 남색·금색 스튜디오 톤 기본(라이트 모드 전환), `shared/text-size.js` 연동.
 - 2026-12-31: 14 **윈드 레이스 → 토끼와 거북이**로 개조 — 돛단배 호흡(음량) 게임에서 **허밍 음높이(F0) 조종 달리기**로 메커니즘 교체. 캔버스 2D CG 렌더링으로 빨간·파란·노란 토끼와 거북이 6팀이 6개 레인에서 경주(내 팀 허밍 vs AI 5팀, 팀 릴레이 2·3·6팀), 음높이 게이지(거북이·걸음·토끼)·달릴 기운·낮잠·허브 카드·관제판(live-sync) 이름 갱신.
 - 2026-12-31: **16 아기 부르기 360° → 「유리창 깨기」로 개명·개편** (`puppy-call/`). 화면의 dB가 **70·80·90·100·120·150 dB**를 넘을 때마다 데시벨 유리창 6장이 한 장씩 떨림 → 부챗살 균열 → 파편 회전·비산·낙하·바닥 튕김·잔해로 깨집니다. 유리 반사·두께·하이라이트, 전용 버스(게인 1.0 + 리미터) 유리 파열음·잔향, 짧은 화면 흔들림, 남은 장수 표시, 새 라운드에 6장 복원. 허브 카드·관제판(live-sync)·등록 문서 이름 갱신.
 
