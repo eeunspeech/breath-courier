@@ -41,7 +41,7 @@
     { no: 11, slug: 'crisis-radar',  path: 'crisis-radar/',  short: '위기 레이더',       label: '위기 대응 말실수 레이더',       sub: '회전 스위프 5축 레이더로 책임 회피·감정 자극·수치 누락 포착 · 신뢰도 지수와 교체 문장', scoreLabel: '신뢰도', suffix: '점' },
     { no: 12, slug: 'anchor-match',  path: 'anchor-match/',  short: '앵커 파형',         label: 'AI 앵커 파형 매칭',             sub: 'AI 앵커 목표 파형 vs 내 목소리 실시간 파형 · 쉼 타이밍·강세 다이내믹·발화 시간 3지표', scoreLabel: '매칭', suffix: '점' },
     { no: 13, slug: 'hunter',        path: 'hunter/',        short: '원브레스 헌터',     label: '독침 쏘기 · 원브레스 헌터',     sub: '스마트폰 마이크에 “훗!” 불어 독침을 쏘아 표적을 맞히는 원브레스 호흡 게임', scoreLabel: '헌터 점수', suffix: '점' },
-    { no: 14, slug: 'sail',          path: 'sail/',          short: '윈드 레이스',       label: '윈드 레이스',                   sub: '‘후~’ 부는 바람으로 돛을 부풀려 달리는 돛단배 호흡 대결 · AI 대결·릴레이 팀 배틀', scoreLabel: '진행', suffix: '%' },
+    { no: 14, slug: 'sail',          path: 'sail/',          short: '토끼와 거북이',     label: '토끼와 거북이',                 sub: '허밍 음높이로 토끼처럼 질주·거북이처럼 걷는 6레인 달리기 레이스 — 빨간·파란·노란 토끼와 거북이 6팀 · AI 대결·릴레이', scoreLabel: '진행', suffix: '%' },
     { no: 15, slug: 'db-call',       path: 'db-call/',       short: '보이스 dB',         label: '보이스 dB 스포트라이트',        sub: '실시간 dB 미터 창·3D 스포트라이트로 발성 세기를 측정 · 최고 피크 라운드 배틀', scoreLabel: '최고 dB', suffix: 'dB' },
     { no: 16, slug: 'puppy-call',    path: 'puppy-call/',    short: '아기 부르기',       label: '아기 부르기 360°',              sub: '원형 경기장에서 가장 큰 목소리 쪽으로 기어오는 기저귀 아기 · 이름 편집·방 QR 실시간 멀티플레이', scoreLabel: '최고 dB', suffix: 'dB' }
   ];
@@ -794,13 +794,13 @@
         return false;
       }
     },
-    /* ---- 14 윈드 레이스 — 진행률(%) · 배 순위 · 남은 시간 ---- */
+    /* ---- 14 토끼와 거북이 — 진행률(%) · 6레인 순위 · 남은 시간 ---- */
     'sail': {
       question: function () {
         var st = sailState();
-        if (!st) return '윈드 레이스';
-        if (st.mode === 'relay') return '윈드 레이스 릴레이 — ' + (st.relay.activeIndex + 1) + ' / ' + st.relay.count + '번째 주자';
-        return '윈드 레이스 — ' + st.goal + 'm · ' + st.timeLimit + '초 제한 (AI 페이스 대결)';
+        if (!st) return '토끼와 거북이';
+        if (st.mode === 'relay') return '토끼와 거북이 릴레이 — ' + (st.relay.activeIndex + 1) + ' / ' + st.relay.count + '번째 주자';
+        return '토끼와 거북이 — ' + st.goal + 'm · ' + st.timeLimit + '초 제한 (6레인 · AI 5팀 대결)';
       },
       status: function () {
         var st = sailState();

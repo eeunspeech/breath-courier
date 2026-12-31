@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
 <meta name="theme-color" content="#111830" />
-<title>윈드 레이스 · 돛단배 호흡 대결 | STUDIO EDITION</title>
+<title>토끼와 거북이 · 허밍 음높이 달리기 | STUDIO EDITION</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <style>
@@ -25,7 +25,7 @@ button,input{font:inherit; color:inherit;}
 button{cursor:pointer;}
 [hidden]{display:none !important;}
 #studio-root{position:relative; width:100vw; height:100dvh; overflow:hidden; background:radial-gradient(circle at 50% 24%,#182040 0%,#111830 74%);}
-#sea-canvas{position:absolute; inset:0; width:100%; height:100%; display:block; z-index:1;}
+#race-canvas{position:absolute; inset:0; width:100%; height:100%; display:block; z-index:1;}
 #rim-pulse{position:absolute; inset:0; z-index:12; pointer-events:none; box-shadow:inset 0 0 0 0 transparent; transition:box-shadow .22s cubic-bezier(.22,1,.36,1);}
 #film-grain{position:absolute; inset:0; z-index:13; pointer-events:none; opacity:.035; mix-blend-mode:overlay; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
 
@@ -70,12 +70,29 @@ button{cursor:pointer;}
 .metric-val i{font-style:normal; font-size:10px; font-weight:700; color:var(--ink-faint);}
 .metric-val.emerald b{color:var(--emerald-bright);}
 .metric-val.cyan b{color:var(--cyan);}
-.wind-box{flex:1 1 auto; min-width:70px; display:flex; flex-direction:column; gap:5px;}
-.wind-meta{display:flex; align-items:center; justify-content:space-between; gap:6px; font-size:9.5px; font-weight:800; color:var(--ink-dim); white-space:nowrap;}
-.wind-meta b{font-size:10px; font-weight:900; color:var(--gold-bright);}
-.wind-track{height:8px; border-radius:999px; background:rgba(8,13,32,.72); border:1px solid rgba(246,242,232,.10); overflow:hidden; position:relative; box-shadow:inset 0 1px 3px rgba(0,0,0,.45);}
-.wind-fill{position:absolute; inset:0 auto 0 0; width:0%; border-radius:999px; background:linear-gradient(90deg,#b79c4f,#e3cf8f 55%,#e3cf8f); box-shadow:0 0 10px rgba(227,207,143,.45); transition:width .08s linear, background .2s ease;}
-.wind-fill.hot{background:linear-gradient(90deg,#e3cf8f,#e3cf8f 45%,#efe2b6); box-shadow:0 0 12px rgba(239,226,182,.55);}
+.gauge-box{flex:1 1 auto; min-width:70px; display:flex; flex-direction:column; gap:5px;}
+.gauge-meta{display:flex; align-items:center; justify-content:space-between; gap:6px; font-size:9.5px; font-weight:800; color:var(--ink-dim); white-space:nowrap;}
+.gauge-meta b{font-size:10px; font-weight:900; color:var(--gold-bright);}
+.gauge-track{height:8px; border-radius:999px; background:rgba(8,13,32,.72); border:1px solid rgba(246,242,232,.10); overflow:hidden; position:relative; box-shadow:inset 0 1px 3px rgba(0,0,0,.45);}
+.gauge-fill{position:absolute; inset:0 auto 0 0; width:100%; border-radius:999px; background:linear-gradient(90deg,#b79c4f,#e3cf8f 55%,#e3cf8f); box-shadow:0 0 10px rgba(227,207,143,.45); transition:width .08s linear, background .2s ease;}
+.gauge-fill.hot{background:linear-gradient(90deg,#e3cf8f,#f0a35a 60%,#ff8a7a); box-shadow:0 0 12px rgba(255,150,120,.55);}
+.gauge-fill.low{background:linear-gradient(90deg,#7a3b3b,#b85a5a); box-shadow:0 0 10px rgba(220,110,110,.45);}
+
+/* pitch gauge — 거북이 / 걸음 / 토끼 */
+.pitch-bar{width:calc(100% - 24px); max-width:860px; margin:0 auto; padding:5px 10px; border-radius:12px; display:flex; align-items:center; gap:8px;}
+.pitch-title{flex:0 0 auto; font-size:9.5px; font-weight:800; color:var(--ink-faint); letter-spacing:.01em; white-space:nowrap;}
+.pitch-track{position:relative; flex:1 1 auto; min-width:0; height:16px; border-radius:999px; display:flex; background:rgba(8,13,32,.72); border:1px solid rgba(246,242,232,.10);}
+.pitch-zone{display:flex; align-items:center; justify-content:center; font-size:8.5px; font-weight:800; letter-spacing:.02em; color:rgba(255,250,240,.78); white-space:nowrap; overflow:hidden;}
+.pz-turtle{width:39.6%; border-radius:999px 0 0 999px; background:linear-gradient(90deg,rgba(60,170,140,.42),rgba(64,130,190,.22));}
+.pz-walk{width:20.8%; background:rgba(140,160,220,.16); color:rgba(255,250,240,.6);}
+.pz-rabbit{width:39.6%; border-radius:0 999px 999px 0; background:linear-gradient(90deg,rgba(227,207,143,.22),rgba(255,120,105,.48));}
+.pitch-marker{position:absolute; top:-4px; bottom:-4px; left:50%; width:4px; margin-left:-2px; border-radius:3px; background:#fffaf0; box-shadow:0 0 9px rgba(255,250,240,.95), 0 0 2px rgba(0,0,0,.6); opacity:0; transition:left .05s linear, opacity .12s ease, background .15s ease;}
+.pitch-marker.on{opacity:1;}
+.pitch-marker.is-turtle{background:#7ff0cf;}
+.pitch-marker.is-walk{background:#fffaf0;}
+.pitch-marker.is-rabbit{background:#ffd27a;}
+.pitch-marker.is-nap{background:#ff9a90;}
+.pitch-base{flex:0 0 auto; font-size:9.5px; font-weight:800; color:var(--gold-bright); white-space:nowrap; min-width:44px; text-align:right;}
 
 /* ============================================================
    COUNTDOWN / TOAST
@@ -87,7 +104,7 @@ button{cursor:pointer;}
 @keyframes countPop{0%{transform:scale(1.42); opacity:0; filter:blur(6px) drop-shadow(0 8px 30px rgba(227,207,143,.45));} 55%{opacity:1; filter:blur(0);} 100%{transform:scale(1); opacity:1;}}
 .count-sub{padding:7px 14px; border-radius:999px; font-size:11.5px; font-weight:800; color:#fffaf0; background:rgba(17,24,48,.68); border:1px solid rgba(227,207,143,.28); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); text-align:center; max-width:calc(100vw - 28px);}
 
-#toast{position:absolute; top:172px; left:50%; transform:translate(-50%,-10px) scale(.96); z-index:28; padding:9px 16px; border-radius:999px; font-size:11.5px; font-weight:800; color:#fffaf0; background:rgba(17,24,48,.9); border:1px solid rgba(227,207,143,.36); box-shadow:0 12px 30px -10px rgba(0,0,0,.7); opacity:0; pointer-events:none; white-space:nowrap; max-width:calc(100vw - 28px); overflow:hidden; text-overflow:ellipsis; transition:opacity .22s ease, transform .22s ease;}
+#toast{position:absolute; top:196px; left:50%; transform:translate(-50%,-10px) scale(.96); z-index:28; padding:9px 16px; border-radius:999px; font-size:11.5px; font-weight:800; color:#fffaf0; background:rgba(17,24,48,.9); border:1px solid rgba(227,207,143,.36); box-shadow:0 12px 30px -10px rgba(0,0,0,.7); opacity:0; pointer-events:none; white-space:nowrap; max-width:calc(100vw - 28px); overflow:hidden; text-overflow:ellipsis; transition:opacity .22s ease, transform .22s ease;}
 #toast.show{opacity:1; transform:translate(-50%,0) scale(1);}
 
 /* ============================================================
@@ -104,14 +121,31 @@ button{cursor:pointer;}
 .btn-roster{height:28px; padding:0 9px; border-radius:9px; border:1px solid rgba(239,226,182,.28); background:rgba(239,226,182,.08); color:var(--gold-bright); font-size:10.5px; font-weight:800; white-space:nowrap; transition:all .18s ease;}
 .btn-roster:hover{background:rgba(239,226,182,.15);}
 .btn-roster:disabled{opacity:.45;}
+
+/* 내 팀 고르기 — 여섯 팀 칩 */
+.team-pick{display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:4px;}
+.tp-label{flex:0 0 auto; font-size:9.5px; font-weight:800; color:var(--ink-faint); margin-right:2px; white-space:nowrap;}
+.team-chip{flex:0 0 auto; display:inline-flex; align-items:center; gap:4px; height:26px; padding:0 7px 0 6px; border-radius:9px; border:1px solid rgba(246,242,232,.13); background:rgba(255,250,240,.045); color:var(--ink-dim); font-size:9.5px; font-weight:800; white-space:nowrap; transition:all .16s ease;}
+.team-chip .tc-dot{flex:0 0 auto; width:9px; height:9px; border-radius:50%; background:var(--tc); box-shadow:0 0 6px var(--tc);}
+.team-chip .tc-an{flex:0 0 auto; font-size:11px; line-height:1;}
+.team-chip.active{border-color:var(--tc); background:color-mix(in srgb, var(--tc) 24%, rgba(17,24,48,.55)); color:#fffaf0; box-shadow:0 0 0 1px var(--tc), 0 4px 14px -4px var(--tc);}
+.team-chip:disabled{opacity:.5; cursor:default;}
+
 #roster-sheet{border-radius:12px; background:rgba(17,24,48,.64); border:1px solid rgba(246,242,232,.10); padding:8px 10px 9px; display:flex; flex-direction:column; gap:7px;}
 .roster-head{display:flex; align-items:center; justify-content:space-between; font-size:10.5px; font-weight:800; color:var(--ink-dim);}
 .roster-close{border:0; background:transparent; color:var(--ink-faint); font-size:10.5px; font-weight:800; padding:2px 4px;}
 .roster-grid{display:grid; grid-template-columns:1fr 1fr; gap:6px;}
 .roster-field{display:flex; align-items:center; gap:6px; min-width:0;}
-.roster-field span{flex:0 0 auto; font-size:10px; font-weight:800; color:var(--gold-bright); min-width:24px;}
+.roster-field span{flex:0 0 auto; font-size:10px; font-weight:800; color:var(--gold-bright); min-width:24px; white-space:nowrap;}
 .roster-field input{width:100%; min-width:0; height:30px; padding:0 9px; border-radius:8px; border:1px solid rgba(246,242,232,.14); background:rgba(255,250,240,.055); color:var(--ink); font-size:12px; font-weight:700; outline:none;}
 .roster-field input:focus{border-color:rgba(227,207,143,.65); box-shadow:0 0 0 2px rgba(217,194,122,.16);}
+
+/* 터치 허밍 (마이크 없을 때) */
+.touch-hum{display:flex; align-items:center; gap:8px; padding:2px 2px 0;}
+.th-label{flex:0 0 auto; font-size:9.5px; font-weight:800; color:var(--ink-faint); white-space:nowrap;}
+#hum-slider{flex:1 1 auto; min-width:0; height:22px; accent-color:#e3cf8f;}
+.th-val{flex:0 0 auto; min-width:32px; text-align:right; font-size:10px; font-weight:900; color:var(--gold-bright); white-space:nowrap;}
+
 .dock-hint{font-size:10.5px; line-height:1.35; font-weight:700; color:var(--ink-faint); text-align:center; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-height:14px;}
 .dock-main{display:flex; align-items:stretch; gap:8px;}
 .cta-main{flex:1 1 auto; min-width:0; height:46px; border:0; border-radius:14px; background:linear-gradient(135deg,#e3cf8f 0%,#d9c27a 55%,#b79c4f 100%); color:#151d3d; font-size:15px; font-weight:900; letter-spacing:-.02em; display:flex; align-items:center; justify-content:center; gap:7px; box-shadow:0 10px 26px rgba(217,194,122,.36); transition:transform .14s ease, filter .16s ease, opacity .16s ease; white-space:nowrap;}
@@ -119,9 +153,9 @@ button{cursor:pointer;}
 .cta-main:active{transform:scale(.975);}
 .cta-main:disabled{opacity:.58; cursor:default; transform:none; filter:none; box-shadow:none;}
 .cta-ico{font-size:16px; line-height:1;}
-.btn-wind{flex:0 0 auto; height:46px; min-width:90px; padding:0 11px; border-radius:14px; border:1px solid rgba(227,207,143,.32); background:linear-gradient(135deg,rgba(227,207,143,.14),rgba(217,194,122,.11)); color:#fffaf0; font-size:11.5px; font-weight:800; display:flex; align-items:center; justify-content:center; gap:5px; white-space:nowrap; touch-action:none; user-select:none; -webkit-user-select:none; transition:all .12s ease;}
-.btn-wind em{font-style:normal; font-size:10px; font-weight:700; color:var(--ink-faint);}
-.btn-wind.holding, .btn-wind:active{border-color:rgba(227,207,143,.8); background:linear-gradient(135deg,rgba(227,207,143,.32),rgba(217,194,122,.24)); color:#fffaf0; box-shadow:0 0 20px rgba(227,207,143,.28);}
+.btn-hum{flex:0 0 auto; height:46px; min-width:84px; padding:0 11px; border-radius:14px; border:1px solid rgba(227,207,143,.32); background:linear-gradient(135deg,rgba(227,207,143,.14),rgba(217,194,122,.11)); color:#fffaf0; font-size:11.5px; font-weight:800; display:flex; align-items:center; justify-content:center; gap:5px; white-space:nowrap; touch-action:none; user-select:none; -webkit-user-select:none; transition:all .12s ease;}
+.btn-hum em{font-style:normal; font-size:10px; font-weight:700; color:var(--ink-faint);}
+.btn-hum.holding, .btn-hum:active{border-color:rgba(227,207,143,.8); background:linear-gradient(135deg,rgba(227,207,143,.32),rgba(217,194,122,.24)); color:#fffaf0; box-shadow:0 0 20px rgba(227,207,143,.28);}
 .btn-icon{flex:0 0 44px; width:44px; height:46px; border-radius:14px; border:1px solid rgba(255,250,240,.12); background:rgba(255,250,240,.05); color:var(--ink-dim); font-size:18px; font-weight:700; display:flex; align-items:center; justify-content:center; transition:all .18s ease;}
 .btn-icon:hover{background:rgba(255,250,240,.11); color:#fffaf0;}
 
@@ -129,10 +163,10 @@ button{cursor:pointer;}
 .leaderboard{border-radius:14px; background:rgba(17,24,48,.48); border:1px solid rgba(246,242,232,.09); padding:7px 9px 6px; display:flex; flex-direction:column; gap:3px;}
 .lb-head{display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:10.5px; font-weight:900; color:var(--ink-dim); letter-spacing:.01em; padding:0 2px 1px;}
 .lb-head b{color:var(--gold-bright); font-weight:900; font-size:10px;}
-.lb-cols{display:grid; grid-template-columns:22px minmax(0,1fr) 104px 54px; gap:4px; padding:0 2px; font-size:8.5px; font-weight:800; color:var(--ink-faint); letter-spacing:.02em;}
+.lb-cols{display:grid; grid-template-columns:22px minmax(0,1fr) 104px 58px; gap:4px; padding:0 2px; font-size:8.5px; font-weight:800; color:var(--ink-faint); letter-spacing:.02em;}
 .lb-cols span:nth-child(3), .lb-cols span:nth-child(4){text-align:right;}
 #lb-rows{display:flex; flex-direction:column; gap:2px;}
-.lb-row{display:grid; grid-template-columns:22px minmax(0,1fr) 104px 54px; gap:4px; align-items:center; padding:3px 2px; border-radius:7px; font-size:10.5px; color:var(--ink-dim); line-height:1.25;}
+.lb-row{display:grid; grid-template-columns:22px minmax(0,1fr) 104px 58px; gap:4px; align-items:center; padding:3px 2px; border-radius:7px; font-size:10.5px; color:var(--ink-dim); line-height:1.25;}
 .lb-row.is-first .lb-rank{color:var(--gold-bright);}
 .lb-row.is-live{background:linear-gradient(90deg,rgba(227,207,143,.15),rgba(227,207,143,.05)); box-shadow:inset 2px 0 0 var(--emerald-bright);}
 .lb-rank{font-weight:900; color:var(--ink-faint); text-align:center; font-size:10.5px;}
@@ -140,7 +174,7 @@ button{cursor:pointer;}
 .lb-dot{flex:0 0 auto; display:inline-block; width:6px; height:6px; border-radius:50%; margin-right:5px; box-shadow:0 0 6px currentColor;}
 .lb-dist{text-align:right; font-weight:800; color:var(--ink-dim); white-space:nowrap; font-variant-numeric:tabular-nums;}
 .lb-row.is-live .lb-dist{color:#fffaf0;}
-.lb-breath{text-align:right; font-weight:800; color:var(--cyan); white-space:nowrap; font-size:10px;}
+.lb-maxh{text-align:right; font-weight:800; color:var(--cyan); white-space:nowrap; font-size:10px;}
 
 /* ============================================================
    RESULT MODAL
@@ -159,11 +193,12 @@ button{cursor:pointer;}
 .sum-cell b{font-size:16px; font-weight:900; color:#fffaf0; white-space:nowrap;}
 .result-list{width:100%; display:flex; flex-direction:column; gap:4px; margin-top:1px;}
 .res-row{display:grid; grid-template-columns:22px minmax(0,1fr) auto; gap:6px; align-items:center; padding:5px 8px; border-radius:9px; background:rgba(255,250,240,.04); border:1px solid transparent; font-size:11px; color:var(--ink-dim); text-align:left;}
-.res-row.final{grid-template-columns:22px minmax(0,1fr) 88px 54px;}
+.res-row.final{grid-template-columns:22px minmax(0,1fr) 88px 58px;}
 .res-row.me{border-color:rgba(239,226,182,.28); background:rgba(239,226,182,.07);}
 .rr-rank{font-weight:900; color:var(--ink-faint); text-align:center;}
 .res-row.me .rr-rank{color:var(--gold-bright);}
-.rr-name{font-weight:800; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.rr-name{display:flex; align-items:center; min-width:0; font-weight:800; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.rr-dot{flex:0 0 auto; display:inline-block; width:7px; height:7px; border-radius:50%; margin-right:5px;}
 .rr-val{font-weight:900; color:#fffaf0; text-align:right; white-space:nowrap; font-size:10.5px;}
 .rr-breath{font-weight:800; color:var(--cyan); text-align:right; white-space:nowrap; font-size:10px;}
 .modal-actions{width:100%; display:flex; flex-direction:column; gap:7px; margin-top:4px;}
@@ -186,45 +221,54 @@ button{cursor:pointer;}
   .metric-label{font-size:9px;}
   .metric-val b{font-size:15px;}
   .metric-val i{font-size:9px;}
-  .wind-box{min-width:64px; gap:4px;}
-  .wind-meta{font-size:9px;}
-  .wind-meta b{font-size:9.5px;}
-  .wind-track{height:7px;}
+  .gauge-box{min-width:64px; gap:4px;}
+  .gauge-meta{font-size:9px;}
+  .gauge-meta b{font-size:9.5px;}
+  .gauge-track{height:7px;}
+  .pitch-bar{padding:4px 8px; gap:6px; border-radius:11px;}
+  .pitch-title, .pitch-base{font-size:9px;}
+  .pitch-base{min-width:38px;}
+  .pitch-track{height:14px;}
+  .pitch-zone{font-size:8px;}
   #ui-top .mcs-wrap{padding:0 12px;}
   #ui-top .mcs-bar{min-height:24px;}
   #ui-top .mcs-chip{height:24px; font-size:10.5px;}
   #ui-top .mcs-badge{font-size:10px; height:24px;}
-  #bottom-dock{padding:9px 10px 10px; border-radius:20px; gap:6px; left:10px; right:10px;}
+  #bottom-dock{padding:8px 10px 10px; border-radius:20px; gap:6px; left:10px; right:10px;}
   .seg button{font-size:10px; padding:5px 7px;}
   .btn-roster{font-size:10px; padding:0 7px;}
+  .team-chip{height:24px; padding:0 6px 0 5px; font-size:9px; gap:3px;}
+  .team-chip .tc-dot{width:8px; height:8px;}
+  .team-chip .tc-an{font-size:10px;}
   .dock-hint{font-size:10px;}
   .cta-main{height:44px; font-size:14.5px;}
-  .btn-wind{height:44px; min-width:78px; padding:0 9px; font-size:11px;}
-  .btn-wind em{display:none;}
+  .btn-hum{height:44px; min-width:72px; padding:0 9px; font-size:11px;}
+  .btn-hum em{display:none;}
   .btn-icon{height:44px; flex-basis:42px; width:42px;}
-  .lb-cols{grid-template-columns:20px minmax(0,1fr) 98px 50px;}
-  .lb-row{grid-template-columns:20px minmax(0,1fr) 98px 50px; font-size:10px; padding:2.5px 2px;}
-  .lb-breath{font-size:9.5px;}
+  .lb-cols{grid-template-columns:20px minmax(0,1fr) 98px 54px;}
+  .lb-row{grid-template-columns:20px minmax(0,1fr) 98px 54px; font-size:10px; padding:2.5px 2px;}
+  .lb-maxh{font-size:9.5px;}
   .modal-card{padding:18px 16px 16px; gap:8px;}
   .modal-title{font-size:19px;}
   .rank-display{font-size:50px;}
   .rank-display.small{font-size:38px;}
-  .res-row.final{grid-template-columns:20px minmax(0,1fr) 82px 50px; padding:4px 7px;}
-  #toast{top:166px; font-size:10.5px;}
+  .res-row.final{grid-template-columns:20px minmax(0,1fr) 82px 54px; padding:4px 7px;}
+  #toast{font-size:10.5px;}
 }
 @media (max-width:360px){
   .metric-item{min-width:43px;}
-  .wind-box{min-width:56px;}
+  .gauge-box{min-width:56px;}
   .brand-pill{font-size:10.5px; padding:0 8px;}
   .studio-tag{display:none;}
   .seg button{padding:5px 5px; font-size:9.5px;}
+  .team-chip{font-size:8.5px; padding:0 4px;}
 }
 </style>
 <link rel="stylesheet" href="../shared/theme-scriptedit.css">
 </head>
 <body>
 <div id="studio-root">
-  <canvas id="sea-canvas" aria-label="3D 돛단배 호흡 레이스 경기장"></canvas>
+  <canvas id="race-canvas" aria-label="토끼와 거북이 6레인 달리기 경기장 — 빨간·파란·노란 토끼와 거북이가 각자 레인에서 달립니다"></canvas>
   <div id="rim-pulse"></div>
   <div id="film-grain"></div>
 
@@ -234,8 +278,8 @@ button{cursor:pointer;}
       <div class="hud-row">
         <a class="glass-surface hub-link" href="../hub/" aria-label="스피치 도구 허브로 돌아가기">← 허브</a>
         <div class="brand-pill glass-surface">
-          <span class="brand-mark">⛵</span>
-          <span>윈드 레이스</span>
+          <span class="brand-mark">🐇</span>
+          <span>토끼와 거북이</span>
           <span class="studio-tag">STUDIO EDITION</span>
         </div>
         <div class="util-group">
@@ -244,14 +288,14 @@ button{cursor:pointer;}
       </div>
       <div class="mode-row">
         <div class="mode-pills glass-surface" role="tablist" aria-label="게임 모드">
-          <button class="mode-btn active" type="button" role="tab" aria-selected="true" data-mode="solo">개인 · AI 대결</button>
-          <button class="mode-btn" type="button" role="tab" aria-selected="false" data-mode="relay">릴레이 팀 배틀</button>
+          <button class="mode-btn active" type="button" role="tab" aria-selected="true" data-mode="solo">혼자 · 6팀 레이스</button>
+          <button class="mode-btn" type="button" role="tab" aria-selected="false" data-mode="relay">팀 릴레이</button>
         </div>
       </div>
     </header>
     <!-- ../shared/mic-select.js injects its compact mic row here -->
 
-    <div class="metrics-bar glass-surface" aria-label="레이스 계기판">
+    <div class="metrics-bar glass-surface" aria-label="경주 계기판">
       <div class="metric-item">
         <span class="metric-label">속도</span>
         <span class="metric-val emerald"><b id="hud-speed">0.0</b><i>m/s</i></span>
@@ -261,13 +305,24 @@ button{cursor:pointer;}
         <span class="metric-val"><b id="hud-dist">100</b><i>m</i></span>
       </div>
       <div class="metric-item">
-        <span class="metric-label">호흡 지속</span>
-        <span class="metric-val cyan"><b id="hud-breath">0.0</b><i>s</i></span>
+        <span class="metric-label">음높이</span>
+        <span class="metric-val cyan"><b id="hud-pitch">—</b><i>Hz</i></span>
       </div>
-      <div class="wind-box">
-        <div class="wind-meta"><span>바람 세기</span><b id="hud-timer">제한 45초</b></div>
-        <div class="wind-track" aria-hidden="true"><div class="wind-fill" id="hud-wind-fill"></div></div>
+      <div class="gauge-box">
+        <div class="gauge-meta"><span id="hud-stamina-label">달릴 기운</span><b id="hud-timer">제한 45초</b></div>
+        <div class="gauge-track" aria-hidden="true"><div class="gauge-fill" id="hud-stamina-fill"></div></div>
       </div>
+    </div>
+
+    <div class="pitch-bar glass-surface" id="pitch-bar" aria-label="음높이 게이지 — 낮은 음은 거북이 걸음, 높은 음은 토끼 질주">
+      <span class="pitch-title">음높이</span>
+      <div class="pitch-track" id="pitch-track" aria-hidden="true">
+        <span class="pitch-zone pz-turtle">거북이</span>
+        <span class="pitch-zone pz-walk">걸음</span>
+        <span class="pitch-zone pz-rabbit">토끼</span>
+        <span class="pitch-marker" id="pitch-marker"></span>
+      </div>
+      <span class="pitch-base" id="pitch-base">기준 —</span>
     </div>
   </div>
 
@@ -283,7 +338,7 @@ button{cursor:pointer;}
   <footer id="bottom-dock" class="glass-surface">
     <div class="leaderboard" id="leaderboard" hidden>
       <div class="lb-head"><span>실시간 순위표</span><b id="lb-round">1 / 3 차례</b></div>
-      <div class="lb-cols"><span>순위</span><span>참가자</span><span>거리 · 기록</span><span>최대 호흡</span></div>
+      <div class="lb-cols"><span>순위</span><span>참가자</span><span>거리 · 기록</span><span>최고 음높이</span></div>
       <div id="lb-rows"></div>
     </div>
 
@@ -292,24 +347,32 @@ button{cursor:pointer;}
         <button type="button" data-dist="100" class="active">100m · 기본</button>
         <button type="button" data-dist="200">200m · 마라톤</button>
       </div>
-      <div class="seg relay-only" id="team-seg" role="group" aria-label="팀 수" hidden>
+      <div class="seg relay-only" id="team-seg" role="group" aria-label="참가 팀 수" hidden>
         <button type="button" data-teams="2">2팀</button>
         <button type="button" data-teams="3" class="active">3팀</button>
-        <button type="button" data-teams="4">4팀</button>
+        <button type="button" data-teams="6">6팀</button>
       </div>
       <button type="button" class="btn-roster relay-only" id="btn-roster" aria-expanded="false" hidden>팀 명단 ✎</button>
     </div>
 
+    <div class="team-pick" id="team-pick" role="group" aria-label="내 팀 고르기 — 여섯 팀 중 내가 달릴 팀을 고릅니다"></div>
+
     <div id="roster-sheet" hidden>
-      <div class="roster-head"><span>참가자 이름 · 최대 10자</span><button type="button" class="roster-close" id="btn-roster-close">닫기 ✕</button></div>
+      <div class="roster-head"><span>참가 팀 이름 · 최대 10자</span><button type="button" class="roster-close" id="btn-roster-close">닫기 ✕</button></div>
       <div class="roster-grid" id="roster-grid"></div>
     </div>
 
-    <div class="dock-hint" id="dock-hint">🎙️ 출발 시 마이크 1회 허용 · AI 페이스 1.4 / 2.1 / 2.8 m/s</div>
+    <div class="touch-hum" id="touch-hum" hidden>
+      <span class="th-label">터치 허밍 높낮이</span>
+      <input type="range" id="hum-slider" min="-12" max="12" step="0.5" value="0" aria-label="허밍 높낮이 — 왼쪽 낮게(거북이), 오른쪽 높게(토끼)" />
+      <span class="th-val" id="hum-slider-val">0</span>
+    </div>
+
+    <div class="dock-hint" id="dock-hint">🎙️ 출발 시 마이크 1회 허용 · 높게 ‘으~’ 토끼 질주 / 낮게 ‘으~’ 거북이 걸음</div>
 
     <div class="dock-main">
-      <button type="button" class="cta-main" id="btn-start"><span class="cta-ico" id="btn-start-ico">⛵</span><span id="btn-start-label">출발하기</span></button>
-      <button type="button" class="btn-wind" id="btn-wind" aria-label="바람 테스트 — 길게 누르면 돛이 부풉니다"><span>💨</span><span>바람</span><em>길게</em></button>
+      <button type="button" class="cta-main" id="btn-start"><span class="cta-ico" id="btn-start-ico">🏁</span><span id="btn-start-label">출발하기</span></button>
+      <button type="button" class="btn-hum" id="btn-hum" aria-label="허밍 버튼 — 길게 누르면 허밍이 울립니다. 높낮이는 위 슬라이더로" hidden><span>🎵</span><span>허밍</span><em>길게</em></button>
       <button type="button" class="btn-icon" id="btn-reset" aria-label="처음으로 리셋" title="처음으로">↺</button>
     </div>
   </footer>
@@ -317,15 +380,15 @@ button{cursor:pointer;}
   <!-- RESULT MODAL -->
   <div class="modal-backdrop hidden" id="result-modal" role="dialog" aria-modal="true" aria-labelledby="res-title">
     <div class="modal-card glass-surface">
-      <div class="result-kicker" id="res-kicker">100m · 개인 · AI 대결</div>
+      <div class="result-kicker" id="res-kicker">100m · 6팀 레이스</div>
       <div class="rank-display" id="res-rank">1위</div>
-      <h2 class="modal-title" id="res-title">고급 AI까지 제쳤습니다</h2>
+      <h2 class="modal-title" id="res-title">우승!</h2>
       <p class="modal-sub" id="res-sub"></p>
       <div class="summary-grid" id="res-summary"></div>
       <div class="result-list" id="res-list"></div>
       <div class="modal-actions">
-        <button type="button" class="cta-main" id="btn-again"><span class="cta-ico">⛵</span><span id="btn-again-label">다시 도전</span></button>
-        <button type="button" class="cta-ghost" id="btn-other"><span id="btn-other-label">릴레이 팀 배틀에서 도전</span></button>
+        <button type="button" class="cta-main" id="btn-again"><span class="cta-ico">🏁</span><span id="btn-again-label">다시 도전</span></button>
+        <button type="button" class="cta-ghost" id="btn-other"><span id="btn-other-label">팀 릴레이로 전환</span></button>
       </div>
     </div>
   </div>
@@ -345,27 +408,51 @@ const $ = (id) => document.getElementById(id);
 const rgb = (c, a) => a === undefined ? `rgb(${c[0]|0},${c[1]|0},${c[2]|0})` : `rgba(${c[0]|0},${c[1]|0},${c[2]|0},${a})`;
 const rgba = (c, a) => rgb(c, a);
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-
-const COLORS = {
-  emerald: { main:[217,194,122], bright:[239,226,182], pale:[253,248,236] },
-  cyan:    { main:[183,156,79],  bright:[227,207,143], pale:[246,236,208] },
-  violet:  { main:[154,99,184], bright:[195,155,220], pale:[229,220,242] },
-  gold:    { main:[239,226,182], bright:[253,248,236], pale:[255,250,240] },
-  sky:     { main:[139,150,196], bright:[195,203,236], pale:[229,234,250] },
-  rose:    { main:[200,112,112], bright:[255,157,157], pale:[255,228,228] }
-};
-function palFor(key, accentKey) {
-  const base = COLORS[key] || COLORS.emerald;
-  const acc = COLORS[accentKey] || COLORS.gold;
-  return { main: base.main, bright: base.bright, pale: base.pale, accent: acc.bright, accentMain: acc.main };
+const FONT = "Pretendard, 'Pretendard Variable', -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif";
+function hexToRgb(hex) {
+  const h = String(hex || '#ffffff').replace('#', '');
+  return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
 }
+function rgbaHex(hex, a) { const c = hexToRgb(hex); return `rgba(${c[0]},${c[1]},${c[2]},${a})`; }
+function rrect(c, x, y, w, h, r) {
+  const rr = Math.min(r, Math.abs(w) / 2, Math.abs(h) / 2);
+  c.beginPath();
+  c.moveTo(x + rr, y);
+  c.lineTo(x + w - rr, y); c.quadraticCurveTo(x + w, y, x + w, y + rr);
+  c.lineTo(x + w, y + h - rr); c.quadraticCurveTo(x + w, y + h, x + w - rr, y + h);
+  c.lineTo(x + rr, y + h); c.quadraticCurveTo(x, y + h, x, y + h - rr);
+  c.lineTo(x, y + rr); c.quadraticCurveTo(x, y, x + rr, y);
+  c.closePath();
+}
+function ell(c, x, y, rx, ry, rot) { c.beginPath(); c.ellipse(x, y, rx, ry, rot || 0, 0, 6.2832); }
 
 /* =========================================================================
-   1. DOM REFS
+   1. TEAMS (6팀 · 6레인) + AI 페이스 + DOM REFS
    ========================================================================= */
-const canvas = $('sea-canvas');
+const N_LANES = 6;
+const TEAMS = [
+  { id: 'red-rabbit',    animal: 'rabbit', base: '빨간 토끼',   hex: '#ea554e', hi: '#ff9c94', dark: '#7e1f1b', pale: '#ffe3df' },
+  { id: 'blue-rabbit',   animal: 'rabbit', base: '파란 토끼',   hex: '#3f82ec', hi: '#93bcff', dark: '#173a80', pale: '#dbe8ff' },
+  { id: 'yellow-rabbit', animal: 'rabbit', base: '노란 토끼',   hex: '#f2c23a', hi: '#ffe99e', dark: '#7a5a0c', pale: '#fff4cc' },
+  { id: 'red-turtle',    animal: 'turtle', base: '빨간 거북이', hex: '#ea554e', hi: '#ff9c94', dark: '#7e1f1b', pale: '#ffe3df' },
+  { id: 'blue-turtle',   animal: 'turtle', base: '파란 거북이', hex: '#3f82ec', hi: '#93bcff', dark: '#173a80', pale: '#dbe8ff' },
+  { id: 'yellow-turtle', animal: 'turtle', base: '노란 거북이', hex: '#f2c23a', hi: '#ffe99e', dark: '#7a5a0c', pale: '#fff4cc' }
+];
+/* AI 상대 6팀의 페이스 — 토끼는 질주→낮잠 반복, 거북이는 일정한 걸음.
+   사람이 조종하지 않는 팀에만 쓰인다(혼자 모드의 5팀 / 릴레이의 대기 팀). */
+const AI_PROFILES = [
+  { kind: 'rabbit', sprint: 3.6, sprintSec: 2.4, napSec: 1.3, delay: 0.6 },  // 빨간 토끼  평균 ≈ 2.34 m/s
+  { kind: 'rabbit', sprint: 3.4, sprintSec: 2.6, napSec: 1.5, delay: 1.2 },  // 파란 토끼  평균 ≈ 2.16 m/s
+  { kind: 'rabbit', sprint: 3.9, sprintSec: 2.2, napSec: 1.2, delay: 0.2 },  // 노란 토끼  평균 ≈ 2.52 m/s
+  { kind: 'turtle', pace: 2.15 },                                            // 빨간 거북이
+  { kind: 'turtle', pace: 2.30 },                                            // 파란 거북이
+  { kind: 'turtle', pace: 2.00 }                                             // 노란 거북이
+];
+
+const canvas = $('race-canvas');
 const ctx = canvas.getContext('2d');
 const rimPulse = $('rim-pulse');
+const uiTopEl = $('ui-top');
 const bottomDock = $('bottom-dock');
 const leaderboardEl = $('leaderboard');
 const lbRows = $('lb-rows');
@@ -374,18 +461,25 @@ const rosterSheet = $('roster-sheet');
 const rosterGrid = $('roster-grid');
 const btnRoster = $('btn-roster');
 const btnRosterClose = $('btn-roster-close');
+const teamPickEl = $('team-pick');
+const touchHumEl = $('touch-hum');
+const humSlider = $('hum-slider');
+const humSliderVal = $('hum-slider-val');
 const btnSfx = $('btn-sfx');
 const btnStart = $('btn-start');
 const btnStartIco = $('btn-start-ico');
 const btnStartLabel = $('btn-start-label');
-const btnWind = $('btn-wind');
+const btnHum = $('btn-hum');
 const btnReset = $('btn-reset');
 const dockHint = $('dock-hint');
 const hudSpeed = $('hud-speed');
 const hudDist = $('hud-dist');
-const hudBreath = $('hud-breath');
+const hudPitch = $('hud-pitch');
 const hudTimer = $('hud-timer');
-const hudWindFill = $('hud-wind-fill');
+const hudStaminaFill = $('hud-stamina-fill');
+const hudStaminaLabel = $('hud-stamina-label');
+const pitchMarker = $('pitch-marker');
+const pitchBase = $('pitch-base');
 const countdownEl = $('countdown');
 const countNum = $('count-num');
 const countSub = $('count-sub');
@@ -405,20 +499,30 @@ const modeBtns = Array.from(document.querySelectorAll('.mode-btn'));
 const distBtns = Array.from(document.querySelectorAll('#dist-seg button'));
 const teamBtns = Array.from(document.querySelectorAll('#team-seg button'));
 const relayOnlyEls = Array.from(document.querySelectorAll('.relay-only'));
+let teamChips = [];
 
 /* =========================================================================
    2. STATE
    ========================================================================= */
 const state = {
-  mode: 'solo',
-  phase: 'idle',              // idle | requesting | countdown | racing | finished
+  mode: 'solo',                 // solo(혼자·6팀 레이스) | relay(팀 릴레이)
+  phase: 'idle',                // idle | requesting | countdown | racing | finished
   goal: 100,
   timeLimit: 45,
   raceTime: 0,
-  windLevel: 0,
+  myTeam: 0,                    // solo: 내가 조종하는 팀(레인) 인덱스
+  baselineHz: 0,                // 기준 음(편안한 허밍 F0)
+  pitchHz: 0,
+  sem: null,                    // 기준 음 기준 반음 차이
+  stamina: 100,                 // 달릴 기운 0~100
+  napping: false,               // 기운이 바닥나 낮잠(숨 고르기) 중
+  napCount: 0,
+  capBuf: [],                   // 기준 음 자동 캡처 버퍼
+  simPitch: null,               // 테스트 훅: Hz (null = 마이크 사용)
+  simLoud: 0,                   // 테스트 훅: 음량만 (속도에 영향 없음)
+  touchSem: 0,                  // 터치 허밍 슬라이더(반음 −12..+12)
   manualHold: false,
-  simWind: null,              // test hook only
-  timeScale: 1,               // test hook only
+  timeScale: 1,                 // 테스트 훅
   countdownStart: 0,
   countdownEnd: 0,
   countdownStep: 0,
@@ -426,79 +530,86 @@ const state = {
   token: 0,
   resultTimer: null,
   toastTimer: 0,
+  loudHintAt: 0,
   lastHudAt: 0,
   lastLbAt: 0,
   player: null,
   boats: [],
-  relay: { count: 3, names: ['팀 1', '팀 2', '팀 3'], activeIndex: 0 },
+  relay: { count: 3, names: TEAMS.map((t) => t.base), activeIndex: 0 },
   micTried: false,
-  micStatus: 'idle',          // idle | requesting | active | denied
+  micStatus: 'idle',            // idle | requesting | active | denied
   micStartCalls: 0,
   rosterOpen: false,
-  modalType: null             // solo | relay-team | relay-final | null
+  modalType: null               // solo | relay-team | relay-final | null
 };
-let camProg = 0;
 let boatSeq = 0;
+
+function teamName(i) {
+  if (state.mode === 'relay') return relayName(i);
+  return TEAMS[i].base;
+}
 
 function createBoat(o) {
   const base = {
-    id: ++boatSeq, lane: 0, name: '', shortName: '', tag: '', pal: palFor('emerald', 'gold'),
-    prog: 0, speed: 0, maxSpeed: 3.4, pace: 0,
-    finished: false, finishTime: null, runTime: 0, maxBreath: 0, currentBreath: 0, breathGap: 0,
-    attempted: false, isPlayer: false, sprayAcc: 0,
-    phase: Math.random() * Math.PI * 2,
-    sailSide: (o.lane < 2) ? -1 : 1
+    id: ++boatSeq, lane: 0, name: '', team: TEAMS[0],
+    prog: 0, speed: 0, maxSpeed: 3.9, topSpeed: 0,
+    finished: false, finishTime: null, runTime: 0,
+    maxHz: 0, maxSem: -99,
+    attempted: false, isPlayer: false, bench: false,
+    anim: Math.random() * 6.28, dustAcc: 0, napState: false
   };
-  const b = Object.assign(base, o);
-  if (!b.shortName) b.shortName = b.name;
-  return b;
+  return Object.assign(base, o);
 }
 
 function buildSoloBoats() {
-  // sails open outward (left lanes left, right lanes right) so all four silhouettes stay readable
-  const p = createBoat({ lane: 1, sailSide: -1, name: '나 · 에메랄드', shortName: '나', tag: 'ME', pal: palFor('emerald', 'gold'), isPlayer: true, maxSpeed: 3.4 });
-  const a1 = createBoat({ lane: 0, sailSide: -1, name: 'AI · 초급', shortName: 'AI 초급', tag: 'AI', pal: palFor('sky', 'sky'), pace: 1.35, maxSpeed: 1.35 });
-  const a2 = createBoat({ lane: 2, sailSide: 1, name: 'AI · 중급', shortName: 'AI 중급', tag: 'AI', pal: palFor('violet', 'violet'), pace: 2.10, maxSpeed: 2.10 });
-  const a3 = createBoat({ lane: 3, sailSide: 1, name: 'AI · 고급', shortName: 'AI 고급', tag: 'AI', pal: palFor('rose', 'rose'), pace: 2.75, maxSpeed: 2.75 });
-  state.boats = [a1, p, a2, a3].sort((a, b) => a.lane - b.lane);
-  state.player = p;
-}
-
-const TEAM_PAL_KEYS = ['emerald', 'cyan', 'violet', 'gold'];
-function buildRelayBoats() {
   state.boats = [];
-  ensureNames();
-  for (let i = 0; i < state.relay.count; i++) {
-    const key = TEAM_PAL_KEYS[i] || 'emerald';
-    const pal = palFor(key, 'gold');
-    state.boats.push(createBoat({ lane: i, sailSide: i < state.relay.count / 2 ? -1 : 1, name: relayName(i), shortName: relayName(i), tag: String(i + 1), pal, maxSpeed: 3.4, isPlayer: true }));
+  for (let i = 0; i < N_LANES; i++) {
+    state.boats.push(createBoat({
+      lane: i, team: TEAMS[i], name: TEAMS[i].base,
+      isPlayer: i === state.myTeam, maxSpeed: MAX_RUN_SPEED
+    }));
   }
-  state.player = null;
+  state.player = state.boats[state.myTeam];
 }
 function ensureNames() {
-  while (state.relay.names.length < 4) state.relay.names.push(`팀 ${state.relay.names.length + 1}`);
-  for (let i = 0; i < 4; i++) if (!state.relay.names[i] || !String(state.relay.names[i]).trim()) state.relay.names[i] = `팀 ${i + 1}`;
+  const d = TEAMS.map((t) => t.base);
+  while (state.relay.names.length < N_LANES) state.relay.names.push(d[state.relay.names.length] || ('팀 ' + (state.relay.names.length + 1)));
+  for (let i = 0; i < N_LANES; i++) {
+    if (!state.relay.names[i] || !String(state.relay.names[i]).trim()) state.relay.names[i] = d[i];
+  }
 }
 function relayName(i) {
   ensureNames();
-  return String(state.relay.names[i] || `팀 ${i + 1}`).trim() || `팀 ${i + 1}`;
+  return String(state.relay.names[i] || TEAMS[i].base).trim() || TEAMS[i].base;
+}
+function buildRelayBoats() {
+  ensureNames();
+  state.boats = [];
+  for (let i = 0; i < N_LANES; i++) {
+    const bench = i >= state.relay.count;
+    state.boats.push(createBoat({
+      lane: i, team: TEAMS[i], name: relayName(i),
+      isPlayer: !bench, bench: bench, maxSpeed: MAX_RUN_SPEED
+    }));
+  }
+  state.player = null;
 }
 function focusBoat() {
   if (state.mode === 'solo') return state.player;
-  return state.boats[state.relay.activeIndex] || state.boats[0] || null;
+  return state.boats[state.relay.activeIndex] || null;
 }
 
 /* =========================================================================
-   3. STUDIO SOUND ENGINE
+   3. STUDIO SOUND ENGINE (합성 효과음 · 달리기 바람 소리)
    ========================================================================= */
-class SailSoundEngine {
+class RaceSoundEngine {
   constructor() {
     this.ctx = null;
     this.master = null;
     this.enabled = true;
-    this.windSrc = null;
-    this.windGain = null;
-    this.windFilter = null;
+    this.airSrc = null;
+    this.airGain = null;
+    this.airFilter = null;
     this.lastClick = 0;
   }
   init() {
@@ -515,7 +626,7 @@ class SailSoundEngine {
       this.master = this.ctx.createGain();
       this.master.gain.value = this.enabled ? 0.74 : 0;
       this.master.connect(comp); comp.connect(this.ctx.destination);
-      // continuous low air ambience, driven by the player's wind level
+      // 달리기 바람 소리(속도에 따라 커짐) — 트랙을 달릴 때 나는 공기 소리
       const len = Math.floor(this.ctx.sampleRate * 2.2);
       const buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
       const d = buf.getChannelData(0);
@@ -525,13 +636,13 @@ class SailSoundEngine {
         last = last * 0.72 + white * 0.28;
         d[i] = last;
       }
-      this.windSrc = this.ctx.createBufferSource();
-      this.windSrc.buffer = buf; this.windSrc.loop = true;
-      this.windFilter = this.ctx.createBiquadFilter();
-      this.windFilter.type = 'bandpass'; this.windFilter.frequency.value = 720; this.windFilter.Q.value = 0.65;
-      this.windGain = this.ctx.createGain(); this.windGain.gain.value = 0;
-      this.windSrc.connect(this.windFilter); this.windFilter.connect(this.windGain); this.windGain.connect(this.master);
-      this.windSrc.start();
+      this.airSrc = this.ctx.createBufferSource();
+      this.airSrc.buffer = buf; this.airSrc.loop = true;
+      this.airFilter = this.ctx.createBiquadFilter();
+      this.airFilter.type = 'bandpass'; this.airFilter.frequency.value = 720; this.airFilter.Q.value = 0.65;
+      this.airGain = this.ctx.createGain(); this.airGain.gain.value = 0;
+      this.airSrc.connect(this.airFilter); this.airFilter.connect(this.airGain); this.airGain.connect(this.master);
+      this.airSrc.start();
     } catch (e) { console.warn('Audio init unavailable:', e); }
   }
   _ready() {
@@ -544,14 +655,14 @@ class SailSoundEngine {
   setEnabled(on) {
     this.enabled = !!on;
     if (this.ctx) this.master.gain.setTargetAtTime(this.enabled ? 0.74 : 0, this.ctx.currentTime, 0.04);
-    if (!this.enabled && this.windGain) this.windGain.gain.setTargetAtTime(0, this.ctx.currentTime, 0.05);
+    if (!this.enabled && this.airGain) this.airGain.gain.setTargetAtTime(0, this.ctx.currentTime, 0.05);
   }
-  setWindAmbience(level) {
-    if (!this.ctx || !this.windGain) return;
+  setRunAmbience(level) {
+    if (!this.ctx || !this.airGain) return;
     const t = clamp(level, 0, 1);
     const target = this.enabled ? t * 0.055 : 0;
-    this.windGain.gain.setTargetAtTime(target, this.ctx.currentTime, 0.09);
-    if (this.windFilter) this.windFilter.frequency.setTargetAtTime(540 + t * 760, this.ctx.currentTime, 0.1);
+    this.airGain.gain.setTargetAtTime(target, this.ctx.currentTime, 0.09);
+    if (this.airFilter) this.airFilter.frequency.setTargetAtTime(540 + t * 760, this.ctx.currentTime, 0.1);
   }
   _noiseBuffer(dur) {
     const len = Math.max(1, Math.floor(this.ctx.sampleRate * dur));
@@ -590,6 +701,17 @@ class SailSoundEngine {
     f.frequency.setValueAtTime(280, now); f.frequency.exponentialRampToValueAtTime(2600, now + dur * 0.55); f.frequency.exponentialRampToValueAtTime(520, now + dur);
     const g = this.ctx.createGain(); g.gain.setValueAtTime(0.0001, now); g.gain.linearRampToValueAtTime(0.15 * clamp(intensity, 0.2, 1.5), now + 0.09); g.gain.exponentialRampToValueAtTime(0.0005, now + dur);
     src.connect(f); f.connect(g); g.connect(this.master); src.start(now); src.stop(now + dur + 0.02);
+  }
+  nap() {
+    if (!this._ready()) return;
+    const now = this.ctx.currentTime;
+    [392, 330, 262, 196].forEach((freq, i) => {
+      const osc = this.ctx.createOscillator(); const g = this.ctx.createGain();
+      osc.type = 'sine'; const st = now + i * 0.14;
+      osc.frequency.setValueAtTime(freq, st); osc.frequency.exponentialRampToValueAtTime(freq * 0.82, st + 0.18);
+      g.gain.setValueAtTime(0.0001, st); g.gain.linearRampToValueAtTime(0.09, st + 0.02); g.gain.exponentialRampToValueAtTime(0.0004, st + 0.3);
+      osc.connect(g); g.connect(this.master); osc.start(st); osc.stop(st + 0.32);
+    });
   }
   fanfare() {
     if (!this._ready()) return;
@@ -630,25 +752,87 @@ class SailSoundEngine {
     osc.connect(g); g.connect(this.master); osc.start(now); osc.stop(now + 0.065);
   }
 }
-const sound = new SailSoundEngine();
+const sound = new RaceSoundEngine();
 
 /* =========================================================================
-   4. BREATH ANALYZER (EMA calibrated, low/mid/high band air turbulence)
+   4. PITCH ANALYZER — 허밍 음높이(F0) 검출
+      · 정규화 자기상관(NSDF, McLeod)으로 기본 주파수(F0)를 찾는다.
+      · 음량(RMS)은 "소리가 있는지" 게이트로만 쓴다 → 큰 소음(바람·박수)은
+        주기성이 없어 clarity가 낮으므로 음높이로 잡히지 않고, 속도도 오르지 않는다.
+      · 지원 범위 약 76~920Hz (휴대폰 마이크에서 안정적으로 잡히는 80~800Hz 포함)
    ========================================================================= */
-class BreathAnalyzer {
+const PITCH_MIN_HZ = 76, PITCH_MAX_HZ = 920, PITCH_CLARITY = 0.55;
+
+function pitchScratch(m) {
+  return { m: m, x: new Float32Array(m), pre: new Float64Array(m + 1), nsdf: new Float32Array(m + 2), pLag: new Int32Array(128), pVal: new Float32Array(128) };
+}
+function detectF0(buf, sampleRate, sc) {
+  const n = buf.length;
+  const m = n >> 1;                       // 2배 데시메이션(평균) → 24kHz · 1024샘플, 계산량 절반
+  if (m < 64) return { f0: 0, clarity: 0 };
+  if (!sc || sc.m !== m) sc = pitchScratch(m);
+  const x = sc.x, pre = sc.pre, nsdf = sc.nsdf;
+  let mean = 0;
+  for (let i = 0; i < n; i++) mean += buf[i];
+  mean /= n;
+  for (let i = 0; i < m; i++) x[i] = ((buf[2 * i] + buf[2 * i + 1]) * 0.5) - mean;
+  const sr = sampleRate / 2;
+  pre[0] = 0;
+  for (let i = 0; i < m; i++) pre[i + 1] = pre[i] + x[i] * x[i];
+  const total = pre[m];
+  if (total < 1e-7) return { f0: 0, clarity: 0 };
+  const lagMin = Math.max(2, Math.floor(sr / PITCH_MAX_HZ));
+  const lagMax = Math.min(m - 12, Math.ceil(sr / PITCH_MIN_HZ));
+  if (lagMax <= lagMin + 2) return { f0: 0, clarity: 0 };
+  for (let tau = Math.max(0, lagMin - 1); tau <= Math.min(m - 2, lagMax + 1); tau++) {
+    let dot = 0;
+    const lim = m - tau;
+    for (let i = 0; i < lim; i++) dot += x[i] * x[i + tau];
+    const e = pre[lim] + (total - pre[tau]);
+    nsdf[tau] = e > 1e-12 ? (2 * dot) / e : 0;
+  }
+  let np = 0, best = 0, bestLag = 0;
+  for (let tau = lagMin; tau <= lagMax; tau++) {
+    const v = nsdf[tau];
+    if (v > nsdf[tau - 1] && v >= nsdf[tau + 1] && v > 0.05) {
+      if (np < 128) { sc.pLag[np] = tau; sc.pVal[np] = v; np++; }
+      if (v > best) { best = v; bestLag = tau; }
+    }
+  }
+  if (best < 0.42) return { f0: 0, clarity: best };
+  // 옥타브 아래(주기의 2배)로 잡히지 않게 — 가장 작은 lag 쪽 강한 피크를 먼저 고른다
+  let pick = bestLag;
+  for (let i = 0; i < np; i++) { if (sc.pVal[i] >= 0.88 * best) { pick = sc.pLag[i]; break; } }
+  const a = nsdf[pick - 1], b = nsdf[pick], c = nsdf[pick + 1];
+  const den = a - 2 * b + c;
+  let shift = Math.abs(den) > 1e-9 ? 0.5 * (a - c) / den : 0;
+  shift = clamp(shift, -1, 1);
+  const f0 = sr / (pick + shift);
+  return { f0: f0, clarity: b };
+}
+
+class PitchAnalyzer {
   constructor() {
     this.active = false;
     this.stream = null;
     this.ctx = null;
     this.analyser = null;
     this.timeData = null;
-    this.freqData = null;
-    this.noiseFloor = 0.018;
+    this.scratch = null;
+    this.sampleRate = 48000;
+    this.noiseFloor = 0.01;
+    this.gate = 0.02;
     this.calibrating = false;
-    this.calibSamples = [];
-    this.score = 0;
-    this.wind = 0;
-    this.rawRms = 0;
+    this.calibStage = 'noise';      // noise(소음 보정) | baseline(기준 음 측정)
+    this.rmsSamples = [];
+    this.pitchSamples = [];
+    this.rms = 0;
+    this.pitchHz = 0;
+    this.pitchValid = false;
+    this.clarity = 0;
+    this.lastValidAt = 0;
+    this.logF = 0;
+    this.frameParity = 0;
     this.gainNode = null;
   }
   async start() {
@@ -665,31 +849,32 @@ class BreathAnalyzer {
       if (!AC) return false;
       this.ctx = new AC();
       if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
+      this.sampleRate = this.ctx.sampleRate || 48000;
       const src = this.ctx.createMediaStreamSource(this.stream);
       this.analyser = this.ctx.createAnalyser();
-      this.analyser.fftSize = 1024;
-      this.analyser.smoothingTimeConstant = 0.18;
-      // 입력 게인: source → GainNode(마이크 드로어 20~200%, 기본 100%) → analyser
+      this.analyser.fftSize = 2048;             // 42ms 창 — 낮은 허밍(80Hz)도 두 주기 이상 잡힘
+      this.analyser.smoothingTimeConstant = 0;
       this.gainNode = (window.MicSelect && typeof window.MicSelect.applyGain === 'function')
         ? window.MicSelect.applyGain(this.ctx, src, this.analyser)
         : null;
       if (!this.gainNode) src.connect(this.analyser);
       this.timeData = new Float32Array(this.analyser.fftSize);
-      this.freqData = new Uint8Array(this.analyser.frequencyBinCount);
+      this.scratch = null;
       this.active = true;
       this.calibrating = false;
-      this.noiseFloor = 0.018;
-      this.calibSamples = [];
-      this.score = 0; this.wind = 0;
+      this.noiseFloor = 0.01;
+      this.rmsSamples = [];
+      this.pitchSamples = [];
+      this.pitchValid = false; this.pitchHz = 0; this.clarity = 0;
       return true;
     } catch (err) {
-      console.warn('Microphone unavailable, touch wind mode:', err && (err.name || err.message || err));
+      console.warn('Microphone unavailable, touch hum mode:', err && (err.name || err.message || err));
       this.stop();
       return false;
     }
   }
   stop() {
-    this.active = false; this.calibrating = false; this.wind = 0; this.score = 0; this.rawRms = 0;
+    this.active = false; this.calibrating = false; this.pitchValid = false; this.pitchHz = 0; this.rms = 0;
     if (this.stream) { try { this.stream.getTracks().forEach((t) => t.stop()); } catch (e) {} this.stream = null; }
     if (this.ctx) { try { this.ctx.close(); } catch (e) {} this.ctx = null; }
     this.analyser = null;
@@ -698,743 +883,798 @@ class BreathAnalyzer {
   startCalibration() {
     if (!this.active) return;
     this.calibrating = true;
-    this.calibSamples = [];
-    this.noiseFloor = 0.018;
-    this.score = 0; this.wind = 0;
+    this.calibStage = 'noise';
+    this.rmsSamples = [];
+    this.pitchSamples = [];
+    this.pitchValid = false; this.pitchHz = 0;
   }
+  setCalibStage(s) { this.calibStage = s; }
   finishCalibration() {
-    if (!this.active) { this.calibrating = false; return; }
-    if (this.calibSamples.length) {
-      const s = this.calibSamples.slice().sort((a, b) => a - b);
-      const med = s[Math.floor(s.length / 2)];
-      // EMA toward measured ambient median, capped so a noisy room never fully locks out the breath
-      this.noiseFloor = clamp(this.noiseFloor * 0.55 + med * 0.45, 0.004, 0.075);
+    if (!this.active) { this.calibrating = false; return 0; }
+    if (this.rmsSamples.length) {
+      const s = this.rmsSamples.slice().sort((a, b) => a - b);
+      const low = s[Math.floor(s.length * 0.1)];   /* 10백분위 — 큰 소리가 섞여도 방 소음만 잡는다 */
+      this.noiseFloor = clamp(low, 0.0012, 0.02);
     }
     this.calibrating = false;
+    let base = 0;
+    if (this.pitchSamples.length >= 5) {
+      const s = this.pitchSamples.slice().sort((a, b) => a - b);
+      base = s[Math.floor(s.length / 2)];
+    }
+    return base;
   }
   update(dt) {
-    if (!this.active || !this.analyser) { this.wind *= Math.exp(-dt * 6); return 0; }
-    this.analyser.getFloatTimeDomainData(this.timeData);
-    this.analyser.getByteFrequencyData(this.freqData);
-    let sumSq = 0;
-    for (let i = 0; i < this.timeData.length; i++) sumSq += this.timeData[i] * this.timeData[i];
-    const rms = Math.sqrt(sumSq / this.timeData.length);
-    this.rawRms = rms;
-    const nyq = this.ctx.sampleRate / 2;
-    const binHz = nyq / this.freqData.length;
-    const bandAvg = (lo, hi) => {
-      const a = Math.max(1, Math.floor(lo / binHz));
-      const b = Math.min(this.freqData.length - 1, Math.floor(hi / binHz));
-      if (b < a) return 0;
-      let sum = 0; for (let i = a; i <= b; i++) sum += this.freqData[i];
-      return sum / (b - a + 1) / 255;
-    };
-    const lowAvg = bandAvg(90, 600);
-    const midAvg = bandAvg(600, 2200);
-    const highAvg = bandAvg(2200, 8000);
-    // air-like broadband breath: RMS + low/mid/high energy
-    const score = rms * 0.62 + lowAvg * 0.12 + midAvg * 0.20 + highAvg * 0.17;
-    this.score = score;
-
+    if (!this.active || !this.analyser) { this.pitchHz = 0; this.pitchValid = false; this.rms = 0; return; }
+    const buf = this.timeData, n = buf.length;
+    this.analyser.getFloatTimeDomainData(buf);
+    let sum = 0;
+    for (let i = 0; i < n; i++) sum += buf[i] * buf[i];
+    const rms = Math.sqrt(sum / n);
+    this.rms = rms;
+    this.gate = clamp(this.noiseFloor * 2.2, 0.006, 0.022);
+    const now = performance.now();
+    const loud = rms >= (this.calibrating ? 0.004 : this.gate);
+    let det = null;
+    if (loud) {
+      this.frameParity ^= 1;
+      if (this.frameParity === 0 || !this.pitchValid) {
+        if (!this.scratch || this.scratch.m !== (n >> 1)) this.scratch = pitchScratch(n >> 1);
+        det = detectF0(buf, this.sampleRate, this.scratch);
+      }
+    }
+    if (det && det.clarity >= PITCH_CLARITY && det.f0 >= PITCH_MIN_HZ * 0.94 && det.f0 <= PITCH_MAX_HZ * 1.08) {
+      if (!this.pitchValid) { this.logF = Math.log(det.f0); this.pitchHz = det.f0; }
+      else {
+        const k = 1 - Math.exp(-dt * 17);
+        this.logF += (Math.log(det.f0) - this.logF) * k;
+        this.pitchHz = Math.exp(this.logF);
+      }
+      this.pitchValid = true;
+      this.clarity = det.clarity;
+      this.lastValidAt = now;
+    } else if (det) {
+      this.clarity = det.clarity;
+    }
+    if (this.pitchValid && (!loud || now - this.lastValidAt > 120)) { this.pitchValid = false; this.pitchHz = 0; }
     if (this.calibrating) {
-      this.calibSamples.push(score);
-      if (this.calibSamples.length > 600) this.calibSamples.shift();
-      // live EMA baseline during the 3-2-1 countdown
-      this.noiseFloor = clamp(this.noiseFloor * 0.965 + Math.min(score, 0.12) * 0.035, 0.004, 0.075);
-      this.wind = 0;
-      return 0;
+      if (this.calibStage === 'noise') {
+        this.rmsSamples.push(rms);
+        if (this.rmsSamples.length > 500) this.rmsSamples.shift();
+      } else if (this.calibStage === 'baseline' && this.pitchValid) {
+        this.pitchSamples.push(this.pitchHz);
+      }
     }
-
-    const threshold = Math.max(0.022, this.noiseFloor * 1.55) + 0.018;
-    const span = threshold * 1.15 + 0.05;
-    let target = clamp((score - threshold * 0.82) / span, 0, 1);
-    // soft gate for tiny fluctuations
-    if (target < 0.06) target = 0;
-
-    // adaptive ambient EMA while quiet
-    if (target < 0.1) {
-      this.noiseFloor = clamp(this.noiseFloor * 0.996 + Math.min(score, threshold) * 0.004, 0.004, 0.075);
-    }
-    const rate = target > this.wind ? 15 : 7.5;
-    this.wind += (target - this.wind) * (1 - Math.exp(-dt * rate));
-    if (this.wind < 0.004) this.wind = 0;
-    return this.wind;
   }
 }
-const mic = new BreathAnalyzer();
+const mic = new PitchAnalyzer();
 
 /* =========================================================================
-   5. 3D SEA SCENE
+   5. SCENE — 6레인 육상 트랙 · 토끼와 거북이 CG 렌더링 (캔버스 2D, 외부 이미지 없음)
    ========================================================================= */
-let W = 0, H = 0, DPR = 1, CX = 0, HOR = 0, FOC = 600, CAMH = 3.0, BASE_Z = 8.5, LANE_W = 1.9;
-const Z_SCALE = 0.38;
-let stars = [];
-let glints = [];
-const particles = [];
-const streaks = [];
-let streakSeeds = [];
+let W = 0, H = 0, DPR = 1;
+const SCENE = { top: 0, bottom: 0, h: 0, backdropH: 100, horizon: 0, trackTop: 0, rulerH: 16, lanesTop: 0, laneH: 60, labelW: 62, trackL: 70, trackR: 378, runL: 84, runR: 362, laneScale: [1, 1, 1, 1, 1, 1] };
+let bgCanvas = null, bgCtx = null;
+let crowd = [], dust = [], confetti = [], streakSeeds = [];
 
-function buildSceneSeeds() {
-  stars = [];
-  for (let i = 0; i < 70; i++) stars.push({ x: Math.random(), y: Math.random() * 0.82, r: rand(0.5, 1.5), ph: Math.random() * 6.28, a: rand(0.18, 0.65) });
-  glints = [];
-  for (let i = 0; i < 104; i++) {
-    glints.push({
-      x: rand(-10.5, 10.5), p: rand(0, 46), len: rand(0.12, 0.46),
-      a: rand(0.06, 0.23), ph: Math.random() * 6.28, drift: rand(0.04, 0.16)
-    });
+function xOf(meters) {
+  return SCENE.runL + (clamp(meters, 0, state.goal) / state.goal) * (SCENE.runR - SCENE.runL);
+}
+
+function measureLayout() {
+  let top = 140, dockTop = H;
+  try {
+    const tr = uiTopEl.getBoundingClientRect();
+    top = tr.bottom;
+    const dr = bottomDock.getBoundingClientRect();
+    if (dr.top > 0 && dr.top < H) dockTop = dr.top;
+  } catch (e) {}
+  SCENE.top = clamp(top + 6, 40, H * 0.55);
+  SCENE.bottom = Math.max(SCENE.top + 150, dockTop - 8);
+  SCENE.h = SCENE.bottom - SCENE.top;
+  SCENE.backdropH = clamp(SCENE.h * 0.24, 44, 150);
+  SCENE.trackTop = SCENE.top + SCENE.backdropH;
+  SCENE.horizon = SCENE.top + SCENE.backdropH * 0.58;
+  SCENE.rulerH = W < 420 ? 15 : 18;
+  SCENE.lanesTop = SCENE.trackTop + SCENE.rulerH;
+  SCENE.laneH = (SCENE.bottom - SCENE.lanesTop) / N_LANES;
+  SCENE.labelW = W < 420 ? 62 : 92;
+  SCENE.trackL = SCENE.labelW + 8;
+  SCENE.trackR = W - (W < 420 ? 12 : 26);
+  SCENE.runL = SCENE.trackL + (W < 420 ? 20 : 24);
+  SCENE.runR = SCENE.trackR - (W < 420 ? 15 : 22);
+  SCENE.laneScale = [1, 1, 1, 1, 1, 1];
+  if (toastEl) toastEl.style.top = Math.round(SCENE.top + 2) + 'px';
+  if (humSlider) {
+    try {
+      const rr = humSlider.getBoundingClientRect();
+      if (rr.width > 20) {
+        const pos = (state.touchSem - (-12)) / 24;
+        humSlider.style.setProperty('--fill', Math.round(pos * 100) + '%');
+      }
+    } catch (e) {}
   }
-  streakSeeds = [];
-  for (let i = 0; i < 26; i++) streakSeeds.push({ xn: rand(-1, 1), ph: Math.random(), sp: rand(0.35, 0.72), len: rand(0.6, 1.4) });
 }
 
 function resize() {
-  W = window.innerWidth; H = window.innerHeight;
+  let z = 1;
+  try { z = parseFloat(getComputedStyle(document.documentElement).zoom) || 1; } catch (e) {}
+  W = Math.max(300, window.innerWidth);
+  H = Math.max(420, window.innerHeight);
   DPR = Math.min(window.devicePixelRatio || 1, 2);
-  canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
-  canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
+  canvas.width = Math.round(W * DPR);
+  canvas.height = Math.round(H * DPR);
+  canvas.style.width = (W / z) + 'px';
+  canvas.style.height = (H / z) + 'px';
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-  CX = W / 2;
-  if (W < 600) {
-    FOC = Math.min(520, Math.max(430, H * 0.56));
-    HOR = H * 0.355;
-    CAMH = 3.05;
-    BASE_Z = 9.2;
-    LANE_W = 1.70;
-  } else {
-    FOC = clamp(H * 0.80, 600, 780);
-    HOR = H * 0.33;
-    CAMH = 3.0;
-    BASE_Z = 8.0;
-    LANE_W = 2.05;
+  measureLayout();
+  buildBackdrop();
+  buildSeeds();
+}
+
+function buildSeeds() {
+  streakSeeds = [];
+  for (let i = 0; i < 18; i++) streakSeeds.push({ y: Math.random(), x: Math.random(), ph: Math.random(), sp: rand(0.5, 1.1), len: rand(10, 34) });
+}
+
+function buildBackdrop() {
+  const bh = Math.max(40, Math.round(SCENE.backdropH));
+  const bd = Math.min(DPR, 2);
+  bgCanvas = document.createElement('canvas');
+  bgCanvas.width = Math.max(1, Math.round(W * bd));
+  bgCanvas.height = Math.max(1, Math.round(bh * bd));
+  bgCtx = bgCanvas.getContext('2d');
+  bgCtx.setTransform(bd, 0, 0, bd, 0, 0);
+  const g = bgCtx;
+  const hor = bh * 0.56;
+  // 밤하늘
+  const sky = g.createLinearGradient(0, 0, 0, hor + 2);
+  sky.addColorStop(0, '#050817'); sky.addColorStop(0.5, '#0c1330'); sky.addColorStop(0.86, '#1a2150'); sky.addColorStop(1, '#322d58');
+  g.fillStyle = sky; g.fillRect(0, 0, W, hor + 2);
+  // 별
+  for (let i = 0; i < 46; i++) {
+    const sx = Math.random() * W, sy = Math.random() * hor * 0.74, sr = rand(0.4, 1.3);
+    g.fillStyle = `rgba(226,232,255,${(0.2 + Math.random() * 0.5).toFixed(2)})`;
+    g.beginPath(); g.arc(sx, sy, sr, 0, 6.283); g.fill();
   }
-}
-
-function project(x, y, z) {
-  const zz = Math.max(z, 0.55);
-  const s = FOC / zz;
-  return { x: CX + x * s, y: HOR + (CAMH - y) * s, s };
-}
-function boatZ(prog, cam) {
-  return BASE_Z + clamp(prog - cam, -7.5, 40) * Z_SCALE;
-}
-
-function drawSky(t) {
-  const sky = ctx.createLinearGradient(0, 0, 0, HOR + 2);
-  sky.addColorStop(0, '#080d20');
-  sky.addColorStop(0.42, '#111830');
-  sky.addColorStop(0.78, '#182040');
-  sky.addColorStop(1, '#182040');
-  ctx.fillStyle = sky;
-  ctx.fillRect(0, 0, W, HOR + 2);
-
-  // stars
-  ctx.save();
-  for (const s of stars) {
-    const sx = s.x * W, sy = s.y * HOR;
-    const a = s.a * (0.55 + 0.45 * Math.sin(t * 0.9 + s.ph));
-    ctx.fillStyle = `rgba(223,229,250,${a})`;
-    ctx.beginPath(); ctx.arc(sx, sy, s.r, 0, 6.283); ctx.fill();
-  }
-  ctx.restore();
-
-  // cinematic low sun behind the horizon
-  const sunR = W < 600 ? 72 : 128;
-  const sy = HOR - 4;
-  const glow = ctx.createRadialGradient(CX, sy, 0, CX, sy, sunR * 3.9);
-  glow.addColorStop(0, 'rgba(239,226,182,0.30)');
-  glow.addColorStop(0.28, 'rgba(227,207,143,0.14)');
-  glow.addColorStop(0.62, 'rgba(227,207,143,0.055)');
-  glow.addColorStop(1, 'rgba(17,24,48,0)');
-  ctx.fillStyle = glow;
-  ctx.fillRect(0, 0, W, HOR + 4);
-
-  ctx.save();
-  ctx.beginPath(); ctx.rect(0, 0, W, HOR + 1); ctx.clip();
-  // distant cloud bands
-  for (let i = 0; i < 4; i++) {
-    const cy = HOR - 20 - i * 22;
-    const cw = W * (0.34 + i * 0.1);
-    const cg = ctx.createRadialGradient(CX + (i % 2 ? -1 : 1) * W * 0.12, cy, 0, CX + (i % 2 ? -1 : 1) * W * 0.12, cy, cw);
-    cg.addColorStop(0, `rgba(24,32,64,${0.24 - i * 0.04})`);
-    cg.addColorStop(1, 'rgba(24,32,64,0)');
-    ctx.fillStyle = cg;
-    ctx.beginPath(); ctx.ellipse(CX + (i % 2 ? -1 : 1) * W * 0.12, cy, cw, 17 + i * 4, 0, 0, 6.283); ctx.fill();
-  }
-  // sun disc
-  const disk = ctx.createLinearGradient(0, HOR - sunR, 0, HOR + 2);
-  disk.addColorStop(0, 'rgba(253,248,236,0.82)');
-  disk.addColorStop(0.6, 'rgba(239,226,182,0.80)');
-  disk.addColorStop(1, 'rgba(227,207,143,0.76)');
-  ctx.fillStyle = disk;
-  ctx.beginPath(); ctx.arc(CX, HOR + 12, sunR, 0, 6.283); ctx.fill();
-  // subtle sun bands
-  ctx.fillStyle = 'rgba(21,29,61,0.28)';
-  for (let i = 0; i < 3; i++) ctx.fillRect(CX - sunR, HOR - 8 - i * 15, sunR * 2, 2.5);
-  ctx.restore();
-
-  // horizon luminous line
-  const hg = ctx.createLinearGradient(0, 0, W, 0);
-  hg.addColorStop(0, 'rgba(227,207,143,0)');
-  hg.addColorStop(0.26, 'rgba(227,207,143,0.22)');
-  hg.addColorStop(0.5, 'rgba(239,226,182,0.62)');
-  hg.addColorStop(0.74, 'rgba(227,207,143,0.22)');
-  hg.addColorStop(1, 'rgba(227,207,143,0)');
-  ctx.fillStyle = hg;
-  ctx.fillRect(0, HOR - 1, W, 2);
-  ctx.fillStyle = 'rgba(239,226,182,0.10)';
-  ctx.fillRect(CX - 1, HOR - 18, 2, 34);
-}
-
-function drawWater(t, cam) {
-  const wg = ctx.createLinearGradient(0, HOR, 0, H);
-  wg.addColorStop(0, '#182040');
-  wg.addColorStop(0.10, '#182040');
-  wg.addColorStop(0.42, '#151d3d');
-  wg.addColorStop(0.78, '#151d3d');
-  wg.addColorStop(1, '#111830');
-  ctx.fillStyle = wg;
-  ctx.fillRect(0, HOR, W, H - HOR);
-
-  // golden light path from horizon toward camera
-  ctx.save();
-  ctx.globalCompositeOperation = 'lighter';
-  const cg = ctx.createLinearGradient(0, HOR, 0, H);
-  cg.addColorStop(0, 'rgba(239,226,182,0.20)');
-  cg.addColorStop(0.35, 'rgba(227,207,143,0.07)');
-  cg.addColorStop(1, 'rgba(227,207,143,0)');
-  ctx.fillStyle = cg;
-  ctx.beginPath();
-  ctx.moveTo(CX - (W < 600 ? 26 : 44), HOR + 2);
-  ctx.lineTo(CX + (W < 600 ? 26 : 44), HOR + 2);
-  ctx.lineTo(CX + W * 0.34, H + 10);
-  ctx.lineTo(CX - W * 0.34, H + 10);
-  ctx.closePath(); ctx.fill();
-  ctx.restore();
-
-  // slow perspective wave bands
-  const bands = [2.5, 3.3, 4.4, 5.8, 7.7, 10.2, 13.8, 18.5, 25.5, 36];
-  for (let i = 0; i < bands.length; i++) {
-    const z = bands[i];
-    const y0 = HOR + CAMH * FOC / z;
-    if (y0 > H + 20) continue;
-    const amp = 1.1 + 3.2 * (BASE_Z / z);
-    const a = 0.035 + i * 0.006;
-    ctx.beginPath();
-    for (let sx = -20; sx <= W + 20; sx += 22) {
-      const yy = y0 + Math.sin(sx * 0.016 + t * (0.55 + i * 0.025) + z * 0.75 + i * 1.4) * amp
-                   + Math.sin(sx * 0.036 - t * 0.4 + i) * amp * 0.42;
-      if (sx === -20) ctx.moveTo(sx, yy); else ctx.lineTo(sx, yy);
+  // 스튜디오 조명(달) 글로우
+  const mx = W * 0.78, my = hor * 0.32, mr = Math.max(W * 0.5, 190);
+  const mg = g.createRadialGradient(mx, my, 0, mx, my, mr);
+  mg.addColorStop(0, 'rgba(255,242,208,.5)'); mg.addColorStop(0.14, 'rgba(243,222,160,.22)'); mg.addColorStop(0.5, 'rgba(227,207,143,.07)'); mg.addColorStop(1, 'rgba(17,24,48,0)');
+  g.fillStyle = mg; g.fillRect(0, 0, W, hor + 2);
+  g.fillStyle = 'rgba(255,246,222,.92)'; g.beginPath(); g.arc(mx, my, Math.min(18, bh * 0.13), 0, 6.283); g.fill();
+  // 먼 능선 두 겹
+  const hill = (baseY, amp, freq, phase, color) => {
+    g.beginPath(); g.moveTo(0, bh);
+    for (let x = 0; x <= W; x += 8) {
+      const y = baseY - Math.sin(x * freq + phase) * amp - Math.sin(x * freq * 2.3 + phase * 1.7) * amp * 0.35;
+      g.lineTo(x, y);
     }
-    ctx.strokeStyle = `rgba(227,207,143,${a})`;
+    g.lineTo(W, bh); g.closePath(); g.fillStyle = color; g.fill();
+  };
+  hill(hor + 2, bh * 0.17, 0.011, 0.6, '#131b3d');
+  hill(hor + 5, bh * 0.10, 0.019, 2.1, '#0d1430');
+
+  // 관중석 + LED 띠 + 조명탑
+  const stTop = hor + 4;
+  const standH = Math.max(12, bh - stTop);
+  const sg = g.createLinearGradient(0, stTop, 0, bh);
+  sg.addColorStop(0, '#171e45'); sg.addColorStop(1, '#080c22');
+  g.fillStyle = sg; g.fillRect(0, stTop, W, standH);
+  g.fillStyle = 'rgba(8,12,32,.92)'; g.fillRect(0, stTop, W, Math.max(2, standH * 0.12));
+  const ribH = Math.max(8, Math.min(14, standH * 0.26));
+  const ribY = stTop + Math.max(2, standH * 0.10);
+  const rg = g.createLinearGradient(0, ribY, W, ribY);
+  rg.addColorStop(0, 'rgba(227,207,143,.08)'); rg.addColorStop(0.5, 'rgba(227,207,143,.30)'); rg.addColorStop(1, 'rgba(227,207,143,.08)');
+  g.fillStyle = rg; g.fillRect(0, ribY, W, ribH);
+  g.fillStyle = 'rgba(255,248,228,.92)';
+  g.font = `900 ${Math.max(7, Math.round(ribH * 0.64))}px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText('토 끼 와  거 북 이  ·  결 승 전', W / 2, ribY + ribH / 2 + 0.5);
+  // 관중 점 (반짝임은 매 프레임)
+  crowd = [];
+  const startY = ribY + ribH + 2;
+  const avail = Math.max(4, bh - startY);
+  const rows = 3;
+  for (let r = 0; r < rows; r++) {
+    const y = startY + (r + 0.5) * avail / rows;
+    const count = Math.max(12, Math.round(W / 7));
+    for (let k = 0; k < count; k++) {
+      const x = (k + 0.5) * W / count + rand(-1.5, 1.5);
+      const pick = Math.random();
+      const col = pick < 0.45 ? [227, 207, 143] : (pick < 0.75 ? [118, 150, 235] : [235, 108, 104]);
+      crowd.push({ x: x, y: y + rand(-1, 1), c: col, ph: Math.random() * 6.28, tw: Math.random() < 0.4 });
+      g.fillStyle = rgba(col, 0.16 + Math.random() * 0.3);
+      g.beginPath(); g.arc(x, y, 1.0 + Math.random() * 0.8, 0, 6.283); g.fill();
+    }
+  }
+  // 조명탑 두 기 — 왼쪽·오른쪽 위에서 트랙을 비춘다
+  const tower = (tx, flip) => {
+    const tw = Math.max(3, bh * 0.035);
+    const th = bh * 0.42;
+    const ty = hor - th + 6;
+    g.fillStyle = 'rgba(10,14,36,.95)';
+    g.fillRect(tx - tw / 2, ty, tw, th);
+    // 램프
+    const lx = tx + flip * tw * 1.6, ly = ty + 1;
+    const lg = g.createRadialGradient(lx, ly, 0, lx, ly, Math.max(26, bh * 0.4));
+    lg.addColorStop(0, 'rgba(255,246,220,.85)'); lg.addColorStop(0.25, 'rgba(250,230,170,.3)'); lg.addColorStop(1, 'rgba(250,230,170,0)');
+    g.fillStyle = lg; g.beginPath(); g.arc(lx, ly, Math.max(26, bh * 0.4), 0, 6.283); g.fill();
+    g.fillStyle = 'rgba(255,250,235,.95)'; g.beginPath(); g.arc(lx, ly, 2.4, 0, 6.283); g.fill();
+    // 빛줄기
+    const beam = g.createLinearGradient(lx, ly, lx - flip * W * 0.5, bh);
+    beam.addColorStop(0, 'rgba(255,240,205,.15)'); beam.addColorStop(1, 'rgba(255,240,205,0)');
+    g.fillStyle = beam;
+    g.beginPath(); g.moveTo(lx, ly);
+    g.lineTo(lx - flip * W * 0.62, bh); g.lineTo(lx - flip * W * 0.22, bh); g.closePath(); g.fill();
+  };
+  tower(W * 0.06, 1);
+  tower(W * 0.94, -1);
+  // 트랙 위 경계 하이라이트
+  const edge = g.createLinearGradient(0, 0, W, 0);
+  edge.addColorStop(0, 'rgba(239,226,182,.05)'); edge.addColorStop(0.5, 'rgba(239,226,182,.32)'); edge.addColorStop(1, 'rgba(239,226,182,.05)');
+  g.fillStyle = edge; g.fillRect(0, bh - 1.5, W, 1.5);
+}
+
+/* --------------------------- 트랙 렌더 --------------------------- */
+function drawTrack(t, dt) {
+  const top = SCENE.trackTop, bottom = SCENE.bottom;
+  const bed = ctx.createLinearGradient(0, top, 0, bottom);
+  bed.addColorStop(0, '#1a2250'); bed.addColorStop(0.42, '#131a3c'); bed.addColorStop(1, '#0a0f26');
+  ctx.fillStyle = bed; ctx.fillRect(0, top, W, bottom - top);
+  ctx.fillStyle = 'rgba(239,226,182,.18)'; ctx.fillRect(0, top, W, 1);
+  drawRuler(t);
+  const ranks = computeRanks();
+  for (let i = 0; i < N_LANES; i++) drawLaneBase(t, i, ranks);
+  drawStartFinish(t);
+  for (let i = 0; i < N_LANES; i++) drawLaneRunner(t, i, dt);
+  drawParticles(dt);
+}
+
+function drawRuler(t) {
+  const yBase = SCENE.trackTop + SCENE.rulerH;
+  ctx.save();
+  ctx.font = `800 ${W < 420 ? 8 : 9}px ${FONT}`;
+  ctx.textBaseline = 'middle';
+  const step = state.goal <= 100 ? 10 : 20;
+  const labelEvery = state.goal <= 100 ? 20 : 40;
+  for (let m = 0; m <= state.goal; m += step) {
+    const x = xOf(m);
+    const major = (m % labelEvery === 0) || m === 0 || m === state.goal;
+    ctx.strokeStyle = major ? 'rgba(227,207,143,.52)' : 'rgba(227,207,143,.20)';
     ctx.lineWidth = 1;
-    ctx.stroke();
-  }
-
-  // glints (world-anchored, recycled as camera advances)
-  for (const g of glints) {
-    while (g.p < cam - 2) g.p += 46;
-    const dm = g.p - cam;
-    if (dm < -0.5 || dm > 44) continue;
-    const z = BASE_Z + dm * Z_SCALE;
-    if (z < 1.5) continue;
-    const yy = HOR + CAMH * FOC / z + Math.sin(t * 1.5 + g.ph) * clamp(FOC / z * 0.012, 0.4, 2.4);
-    const xx = CX + (g.x + Math.sin(t * 0.55 + g.ph) * g.drift) * FOC / z;
-    const half = g.len * FOC / z;
-    if (xx + half < -10 || xx - half > W + 10) continue;
-    const fade = clamp((BASE_Z + 5) / z, 0.2, 1.15);
-    const alpha = g.a * fade * (0.62 + 0.38 * Math.sin(t * 2.1 + g.ph));
-    if (alpha <= 0.01) continue;
-    ctx.strokeStyle = `rgba(239,226,182,${alpha})`;
-    ctx.lineWidth = Math.max(0.65, 1.9 * BASE_Z / z);
-    ctx.beginPath(); ctx.moveTo(xx - half, yy); ctx.lineTo(xx + half, yy); ctx.stroke();
-  }
-  // soft water fog at horizon
-  const fog = ctx.createLinearGradient(0, HOR, 0, HOR + (H - HOR) * 0.22);
-  fog.addColorStop(0, 'rgba(24,32,64,0.45)');
-  fog.addColorStop(1, 'rgba(21,29,61,0)');
-  ctx.fillStyle = fog;
-  ctx.fillRect(0, HOR, W, (H - HOR) * 0.22);
-}
-
-function drawLaneGuides(t, cam) {
-  const n = state.boats.length || 4;
-  const half = n * LANE_W / 2;
-  // lane surface tints
-  for (let i = 0; i < n; i++) {
-    const x0 = (i - n / 2) * LANE_W, x1 = (i + 1 - n / 2) * LANE_W;
-    const zNear = 2.1, zFar = 74;
-    const a = project(x0, 0, zNear), b = project(x1, 0, zNear);
-    const c = project(x1, 0, zFar), d = project(x0, 0, zFar);
-    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.lineTo(c.x, c.y); ctx.lineTo(d.x, d.y); ctx.closePath();
-    ctx.fillStyle = i % 2 === 0 ? 'rgba(246,242,232,0.022)' : 'rgba(227,207,143,0.024)';
-    ctx.fill();
-  }
-  // perspective divider lines
-  for (let j = 0; j <= n; j++) {
-    const bx = (j - n / 2) * LANE_W;
-    const near = project(bx, 0, 2.1), far = project(bx, 0, 76);
-    const lg = ctx.createLinearGradient(near.x, near.y, far.x, far.y);
-    lg.addColorStop(0, 'rgba(227,207,143,0.26)');
-    lg.addColorStop(0.4, 'rgba(227,207,143,0.14)');
-    lg.addColorStop(1, 'rgba(227,207,143,0.02)');
-    ctx.strokeStyle = lg;
-    ctx.lineWidth = 1.15;
-    ctx.beginPath(); ctx.moveTo(near.x, near.y); ctx.lineTo(far.x, far.y); ctx.stroke();
-  }
-  // start line (checkered gold/cyan strip)
-  const zs = BASE_Z + (0 - cam) * Z_SCALE;
-  if (zs > 1.5 && zs < 22) {
-    const L = project(-half, 0.015, zs), R = project(half, 0.015, zs);
-    const alpha = clamp((22 - zs) / 10, 0.15, 0.7);
-    ctx.save();
-    ctx.strokeStyle = `rgba(239,226,182,${alpha * 0.65})`;
-    ctx.lineWidth = Math.max(1, 2.6 * BASE_Z / zs);
-    const seg = 24;
-    for (let k = 0; k < seg; k++) {
-      if (k % 2 === 0) {
-        ctx.beginPath();
-        ctx.moveTo(lerp(L.x, R.x, k / seg), L.y);
-        ctx.lineTo(lerp(L.x, R.x, (k + 1) / seg), L.y);
-        ctx.stroke();
-      }
-    }
-    ctx.restore();
-  }
-}
-
-function drawBuoys(t, cam) {
-  const n = state.boats.length || 4;
-  const start = Math.floor((cam - 8) / 6) * 6;
-  for (let p = start; p <= cam + 66; p += 6) {
-    const z = BASE_Z + (p - cam) * Z_SCALE;
-    if (z < 1.4 || z > 62) continue;
-    const distFade = clamp((62 - z) / 36, 0.25, 1);
-    for (let j = 0; j <= n; j++) {
-      const bx = (j - n / 2) * LANE_W;
-      const bob = Math.sin(t * 1.7 + j * 1.3 + p * 0.3) * 0.035;
-      const pt = project(bx, 0.16 + bob, z);
-      const rad = clamp(0.062 * pt.s, 1.0, 6.2);
-      if (pt.x < -12 || pt.x > W + 12) continue;
-      const edge = (j === 0 || j === n);
-      const col = edge ? [252, 211, 77] : [52, 211, 153];
-      if (p > 0 && p % 24 === 0 && j === 0) {
-        ctx.fillStyle = `rgba(246,242,232,${0.36 * distFade})`;
-        ctx.font = `800 ${clamp(0.16 * pt.s, 8, 12)}px Pretendard, sans-serif`;
-        ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
-        ctx.fillText(`${p}m`, pt.x - rad * 2.2, pt.y - rad * 0.4);
-      }
-      // glow
-      if (rad > 1.8) {
-        const gg = ctx.createRadialGradient(pt.x, pt.y, 0, pt.x, pt.y, rad * 4.4);
-        gg.addColorStop(0, rgba(col, 0.26 * distFade));
-        gg.addColorStop(1, rgba(col, 0));
-        ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(pt.x, pt.y, rad * 4.4, 0, 6.283); ctx.fill();
-      }
-      // buoy body
-      ctx.fillStyle = rgba(col, 0.95 * distFade);
-      ctx.beginPath(); ctx.arc(pt.x, pt.y, rad, 0, 6.283); ctx.fill();
-      ctx.fillStyle = `rgba(255,250,240,${0.8 * distFade})`;
-      ctx.beginPath(); ctx.arc(pt.x - rad * 0.25, pt.y - rad * 0.28, Math.max(0.35, rad * 0.38), 0, 6.283); ctx.fill();
-      // reflection stem
-      ctx.strokeStyle = rgba(col, 0.22 * distFade);
-      ctx.lineWidth = Math.max(0.6, rad * 0.5);
-      ctx.beginPath(); ctx.moveTo(pt.x, pt.y + rad); ctx.lineTo(pt.x, pt.y + rad * 2.5); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x, yBase - (major ? 7 : 4)); ctx.lineTo(x, yBase - 1); ctx.stroke();
+    if (major) {
+      ctx.fillStyle = 'rgba(239,226,182,.72)';
+      if (m === 0) { ctx.textAlign = 'left'; ctx.fillText('0', x - 2, SCENE.trackTop + SCENE.rulerH * 0.40); }
+      else if (m === state.goal) { ctx.textAlign = 'right'; ctx.fillText(m + 'm', x + 2, SCENE.trackTop + SCENE.rulerH * 0.40); }
+      else { ctx.textAlign = 'center'; ctx.fillText(String(m), x, SCENE.trackTop + SCENE.rulerH * 0.40); }
     }
   }
+  ctx.restore();
 }
 
-function drawFinishGate(t, cam) {
-  const z = BASE_Z + (state.goal - cam) * Z_SCALE;
-  if (z < 1.2 || z > 95) return;
-  const n = state.boats.length || 4;
-  const half = n * LANE_W / 2 + 0.32;
-  const topY = 5.6;
-  const L = project(-half, 0, z), R = project(half, 0, z);
-  const Lt = project(-half, topY, z), Rt = project(half, topY, z);
-  const fade = clamp((95 - z) / 52, 0.22, 1);
-  const s = FOC / z;
-  const lw = clamp(0.115 * s, 1.1, 9);
-  const pulse = 0.82 + 0.18 * Math.sin(t * 2.4);
-  ctx.save();
-  // posts glow + core
-  ctx.shadowColor = `rgba(239,226,182,${0.55 * fade})`; ctx.shadowBlur = clamp(0.7 * s, 4, 22);
-  let postGrad = ctx.createLinearGradient(0, Lt.y, 0, L.y);
-  postGrad.addColorStop(0, `rgba(239,226,182,${0.95 * fade})`);
-  postGrad.addColorStop(0.55, `rgba(227,207,143,${0.72 * fade})`);
-  postGrad.addColorStop(1, `rgba(217,194,122,${0.45 * fade})`);
-  ctx.strokeStyle = postGrad; ctx.lineWidth = lw; ctx.lineCap = 'round';
-  ctx.beginPath(); ctx.moveTo(L.x, L.y); ctx.lineTo(Lt.x, Lt.y); ctx.moveTo(R.x, R.y); ctx.lineTo(Rt.x, Rt.y); ctx.stroke();
-  // top banner
-  const bandH = 0.9 * s;
-  const bannerTop = Math.min(Lt.y, Rt.y);
-  ctx.shadowBlur = clamp(0.45 * s, 3, 14);
-  ctx.fillStyle = `rgba(17,24,48,${0.82 * fade})`;
-  roundedRect(ctx, L.x, bannerTop, R.x - L.x, bandH, clamp(0.10 * s, 2, 8));
-  ctx.fill();
-  let border = ctx.createLinearGradient(L.x, 0, R.x, 0);
-  border.addColorStop(0, `rgba(227,207,143,${0.7 * fade})`);
-  border.addColorStop(0.5, `rgba(239,226,182,${0.95 * pulse * fade})`);
-  border.addColorStop(1, `rgba(227,207,143,${0.7 * fade})`);
-  ctx.strokeStyle = border; ctx.lineWidth = clamp(0.045 * s, 1, 3.2);
-  roundedRect(ctx, L.x, bannerTop, R.x - L.x, bandH, clamp(0.10 * s, 2, 8));
+function isActiveLane(i) {
+  if (state.mode === 'solo') return i === state.myTeam;
+  const idx = state.relay.activeIndex;
+  return i === idx && (state.phase === 'racing' || state.phase === 'countdown' || state.phase === 'requesting');
+}
+
+function drawLaneBase(t, i, ranks) {
+  const y0 = SCENE.lanesTop + i * SCENE.laneH;
+  const h = SCENE.laneH;
+  const team = TEAMS[i];
+  const b = state.boats[i];
+  const active = isActiveLane(i);
+  const bench = !!(b && b.bench && state.mode === 'relay');
+  const rr = Math.min(11, h * 0.2);
+  rrect(ctx, 5, y0 + 1.4, W - 10, h - 2.8, rr);
+  const lg = ctx.createLinearGradient(0, y0, W, y0);
+  const ta = bench ? 0.045 : active ? 0.28 : 0.15;
+  lg.addColorStop(0, rgbaHex(team.hex, ta));
+  lg.addColorStop(0.55, rgbaHex(team.hex, ta * 0.42));
+  lg.addColorStop(1, rgbaHex(team.hex, ta * 0.18));
+  ctx.fillStyle = lg; ctx.fill();
+  // 윗면 하이라이트
+  ctx.fillStyle = 'rgba(255,250,240,.06)'; ctx.fillRect(8, y0 + 3, W - 16, 1);
+  if (active) {
+    ctx.strokeStyle = 'rgba(255,244,214,.30)'; ctx.lineWidth = 4; ctx.stroke();
+  }
+  ctx.strokeStyle = active ? 'rgba(255,244,214,.95)' : rgbaHex(team.hex, bench ? 0.20 : 0.46);
+  ctx.lineWidth = active ? 1.6 : 1;
   ctx.stroke();
-  // FINISH text
-  const fs = clamp(0.42 * s, 8, 28);
-  ctx.shadowColor = `rgba(227,207,143,${0.5 * fade})`; ctx.shadowBlur = fs * 0.55;
-  ctx.font = `900 ${fs}px Pretendard, sans-serif`;
-  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  const tg = ctx.createLinearGradient(0, bannerTop, 0, bannerTop + bandH);
-  tg.addColorStop(0, `rgba(255,250,240,${0.98 * fade})`);
-  tg.addColorStop(1, `rgba(239,226,182,${0.98 * fade})`);
-  ctx.fillStyle = tg;
-  ctx.fillText('F I N I S H', (L.x + R.x) / 2, bannerTop + bandH / 2 + 0.5);
-  if (s > 28) {
-    ctx.shadowBlur = 0;
-    ctx.font = `800 ${clamp(0.20 * s, 8, 12)}px Pretendard, sans-serif`;
-    ctx.fillStyle = `rgba(195,203,236,${0.75 * fade})`;
-    ctx.fillText(`GOAL · ${state.goal}m`, (L.x + R.x) / 2, bannerTop + bandH + clamp(0.23 * s, 9, 15));
+
+  // 왼쪽 라벨 — 순위·팀 이름 (레인마다 색·이름·현재 순위)
+  const cx = 17, cy = y0 + h * 0.33, rr2 = Math.min(9.5, h * 0.21);
+  if (!bench) {
+    const rk = ranks[i];
+    ctx.beginPath(); ctx.arc(cx, cy, rr2, 0, 6.283);
+    ctx.fillStyle = rk === 1 ? 'rgba(245,232,190,.96)' : 'rgba(10,15,36,.78)'; ctx.fill();
+    ctx.strokeStyle = rk === 1 ? '#fff8e4' : rgbaHex(team.hex, 0.85); ctx.lineWidth = 1.2; ctx.stroke();
+    ctx.fillStyle = rk === 1 ? '#151d3d' : '#fffaf0';
+    ctx.font = `900 ${Math.max(8.5, Math.min(11, rr2 * 1.16))}px ${FONT}`;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(String(rk), cx, cy + 0.6);
+    // 내 팀 / 주자 태그
+    let tag = '';
+    if (state.mode === 'solo' && i === state.myTeam) tag = '내 팀';
+    else if (state.mode === 'relay' && active) tag = '달림';
+    else if (state.mode === 'relay' && i < state.relay.count) tag = '대기';
+    if (tag) {
+      ctx.textAlign = 'left';
+      ctx.font = `900 8px ${FONT}`;
+      ctx.fillStyle = tag === '내 팀' ? '#ffe9a8' : (tag === '달림' ? team.hi : 'rgba(195,203,236,.72)');
+      ctx.fillText(tag, cx + rr2 + 3, cy + 0.4);
+    }
+  } else {
+    ctx.fillStyle = 'rgba(195,203,236,.55)';
+    ctx.font = `800 8px ${FONT}`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    ctx.fillText('쉬는 중', 9, cy + 0.4);
   }
-  ctx.restore();
+  // 팀 이름
+  ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  ctx.font = `800 ${Math.max(8.2, Math.min(9.6, h * 0.166))}px ${FONT}`;
+  ctx.fillStyle = bench ? 'rgba(195,203,236,.5)' : team.pale;
+  ctx.fillText(b ? b.name : team.base, 8, y0 + h * 0.69);
 }
 
-function roundedRect(c, x, y, w, h, r) {
-  const rr = Math.min(r, Math.abs(w) / 2, Math.abs(h) / 2);
-  c.beginPath();
-  c.moveTo(x + rr, y);
-  c.lineTo(x + w - rr, y); c.quadraticCurveTo(x + w, y, x + w, y + rr);
-  c.lineTo(x + w, y + h - rr); c.quadraticCurveTo(x + w, y + h, x + w - rr, y + h);
-  c.lineTo(x + rr, y + h); c.quadraticCurveTo(x, y + h, x, y + h - rr);
-  c.lineTo(x, y + rr); c.quadraticCurveTo(x, y, x + rr, y);
-  c.closePath();
-}
-
-function drawBoat(b, t, cam, dt, isFocus) {
-  const n = state.boats.length || 4;
-  const z = boatZ(b.prog, cam);
-  if (z < 1.4 || z > 52) return;
-  const s = FOC / z;
-  const bx = (b.lane - (n - 1) / 2) * LANE_W;
-  const waterY = HOR + CAMH * s;
-  const bob = Math.sin(t * 1.9 + b.phase) * 0.032 + Math.sin(t * 2.7 + b.phase * 1.3) * 0.012;
-  const x = CX + bx * s + Math.sin(t * 0.7 + b.phase) * 0.035 * s;
-  const y = waterY - bob * s;
-  const roll = Math.sin(t * 1.55 + b.phase) * 0.022 + (b.speed / 3.4) * 0.008;
-  const pal = b.pal;
-  const windAmt = (isFocus && state.phase !== 'finished') ? state.windLevel : (b.isPlayer ? clamp(b.speed / 3.4, 0, 1) : 0.72);
-  const wakeAmt = clamp(b.speed / 3.4, 0, 1);
-
-  // --- under-water glow & wake behind hull ---
-  ctx.save();
-  ctx.translate(x, waterY);
-  ctx.scale(1, 0.30);
-  const glow = ctx.createRadialGradient(0, 0, 0, 0, 0, 1.7 * s);
-  glow.addColorStop(0, rgba(pal.bright, 0.20 + 0.12 * wakeAmt));
-  glow.addColorStop(1, rgba(pal.bright, 0));
-  ctx.fillStyle = glow;
-  ctx.beginPath(); ctx.arc(0, 0, 1.7 * s, 0, 6.283); ctx.fill();
-  ctx.restore();
-
-  if (wakeAmt > 0.04) {
-    const len = (0.45 + 1.15 * wakeAmt) * s;
-    if (len > 2) {
-      const w = 0.50 * s;
-      ctx.save();
-      ctx.lineCap = 'round';
-      // soft foam wedge that fades into the water behind the stern
-      const wedge = ctx.createLinearGradient(0, waterY, 0, waterY + len);
-      wedge.addColorStop(0, `rgba(255,250,240,${0.16 * wakeAmt})`);
-      wedge.addColorStop(0.5, `rgba(246,236,208,${0.05 * wakeAmt})`);
-      wedge.addColorStop(1, 'rgba(246,236,208,0)');
-      ctx.fillStyle = wedge;
-      ctx.beginPath();
-      ctx.moveTo(x - w * 0.72, waterY + 0.02 * s);
-      ctx.lineTo(x + w * 0.72, waterY + 0.02 * s);
-      ctx.lineTo(x + w * 1.45, waterY + len);
-      ctx.lineTo(x - w * 1.45, waterY + len);
-      ctx.closePath(); ctx.fill();
-      // two foam edges fading toward the wake tail
-      const edge = ctx.createLinearGradient(0, waterY, 0, waterY + len);
-      edge.addColorStop(0, `rgba(255,250,240,${0.30 * wakeAmt})`);
-      edge.addColorStop(1, 'rgba(255,250,240,0)');
-      ctx.strokeStyle = edge; ctx.lineWidth = Math.max(0.8, 0.026 * s);
-      ctx.beginPath();
-      ctx.moveTo(x - w * 0.66, waterY + 1);
-      ctx.quadraticCurveTo(x - w * 0.90, waterY + len * 0.5, x - w * 1.45, waterY + len);
-      ctx.moveTo(x + w * 0.66, waterY + 1);
-      ctx.quadraticCurveTo(x + w * 0.90, waterY + len * 0.5, x + w * 1.45, waterY + len);
-      ctx.stroke();
-      // foam at the stern
-      ctx.fillStyle = `rgba(255,250,240,${0.12 + 0.24 * wakeAmt})`;
-      ctx.beginPath(); ctx.ellipse(x, waterY + 0.10 * s, 0.66 * s, 0.18 * s, 0, 0, 6.283); ctx.fill();
-      for (let k = 1; k <= 2; k++) {
-        const yy = waterY + len * (0.20 + k * 0.24);
-        const ww = w * (0.80 + k * 0.55);
-        ctx.strokeStyle = `rgba(255,250,240,${0.10 * wakeAmt / k})`;
-        ctx.lineWidth = Math.max(0.7, 0.022 * s);
-        ctx.beginPath(); ctx.moveTo(x - ww, yy); ctx.lineTo(x + ww, yy); ctx.stroke();
+function drawStartFinish(t) {
+  const top = SCENE.lanesTop, bottom = SCENE.bottom;
+  const cell = Math.max(4, SCENE.laneH / 4.5);
+  const drawCheck = (x, w) => {
+    for (let y = top, k = 0; y < bottom; y += cell, k++) {
+      const hh = Math.min(cell, bottom - y);
+      for (let cI = 0; cI < 2; cI++) {
+        const on = (k + cI) % 2 === 0;
+        ctx.fillStyle = on ? 'rgba(252,248,236,.92)' : 'rgba(20,26,56,.9)';
+        ctx.fillRect(x + cI * (w / 2), y, w / 2, hh);
       }
-      ctx.restore();
     }
-  }
-
-  // --- boat body in local world-unit coordinates ---
+  };
+  // 출발선
   ctx.save();
-  ctx.translate(x, y);
-  ctx.scale(s, s);
-  ctx.rotate(roll);
-  const lw = Math.max(0.014, 1.15 / s);
-  const side = b.sailSide;
-  const billow = 0.80 + windAmt * 0.23 + Math.sin(t * 7.3 + b.phase) * (0.016 + 0.028 * windAmt);
-  const flutter = 0.88 + 0.12 * Math.sin(t * 9.5 + b.phase * 0.7);
-
-  // soft shadow under hull
-  ctx.fillStyle = 'rgba(0,0,0,0.30)';
-  ctx.beginPath(); ctx.ellipse(0, -0.01, 0.68, 0.11, 0, 0, 6.283); ctx.fill();
-
-  // sail (behind deck/mast? sail sits forward; draw before mast & hull so mast overlaps)
-  const sailGrad = ctx.createLinearGradient(0, -3.25, 0, -0.72);
-  sailGrad.addColorStop(0, '#fffaf0');
-  sailGrad.addColorStop(0.42, '#fffaf0');
-  sailGrad.addColorStop(0.78, '#dfe5fa');
-  sailGrad.addColorStop(1, '#e3cf8f');
-  ctx.beginPath();
-  ctx.moveTo(0, -3.16);
-  ctx.quadraticCurveTo(1.02 * billow * side, -2.30, 1.58 * billow * side, -0.98);
-  ctx.quadraticCurveTo(1.08 * billow * side, -0.80, 0.04 * side, -0.78);
-  ctx.closePath();
-  ctx.fillStyle = sailGrad; ctx.fill();
-  // sail shaded lower belly
-  ctx.save(); ctx.clip();
-  const belly = ctx.createLinearGradient(0.45 * side, -1.8, 0.1 * side, -0.78);
-  belly.addColorStop(0, 'rgba(21,29,61,0)');
-  belly.addColorStop(1, 'rgba(21,29,61,0.24)');
-  ctx.fillStyle = belly; ctx.fillRect(-1.8, -3.4, 3.6, 2.7);
-  // horizontal seam curves
-  ctx.strokeStyle = 'rgba(24,32,64,0.13)'; ctx.lineWidth = Math.max(0.008, 0.8 / s);
-  for (let k = 1; k <= 4; k++) {
-    const ky = -3.16 + k * 0.48;
-    ctx.beginPath(); ctx.moveTo(0, ky);
-    ctx.quadraticCurveTo(0.78 * billow * side, ky + 0.30, (1.16 + k * 0.06) * billow * side, ky - 0.18);
-    ctx.stroke();
-  }
-  // accent foot band
-  ctx.strokeStyle = rgba(pal.main, 0.85); ctx.lineWidth = 0.085;
-  ctx.beginPath(); ctx.moveTo(0.06 * side, -0.885);
-  ctx.quadraticCurveTo(0.78 * billow * side, -0.91, 1.52 * billow * side, -1.07); ctx.stroke();
+  ctx.globalAlpha = 0.8;
+  drawCheck(SCENE.trackL - 3, 5);
   ctx.restore();
-  // sail outline
-  ctx.strokeStyle = 'rgba(255,250,240,0.55)'; ctx.lineWidth = lw * 0.8;
-  ctx.beginPath();
-  ctx.moveTo(0, -3.16);
-  ctx.quadraticCurveTo(1.02 * billow * side, -2.30, 1.58 * billow * side, -0.98);
-  ctx.quadraticCurveTo(1.08 * billow * side, -0.80, 0.04 * side, -0.78);
-  ctx.closePath(); ctx.stroke();
+  // 결승선 + 깃발
+  ctx.save();
+  ctx.shadowColor = 'rgba(255,236,170,.8)'; ctx.shadowBlur = 12;
+  drawCheck(SCENE.trackR - 3, 6);
+  ctx.restore();
+  const fx = SCENE.trackR;
+  const fy = SCENE.lanesTop;
+  ctx.save();
+  ctx.strokeStyle = 'rgba(255,240,200,.9)'; ctx.lineWidth = 1.4;
+  ctx.beginPath(); ctx.moveTo(fx, fy - 2); ctx.lineTo(fx, fy - 15); ctx.stroke();
+  ctx.fillStyle = '#f2c23a';
+  ctx.beginPath(); ctx.moveTo(fx, fy - 15); ctx.lineTo(fx + 13, fy - 11.5); ctx.lineTo(fx, fy - 8); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = 'rgba(21,29,61,.95)'; ctx.font = `900 6.5px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText('F', fx + 4.4, fy - 11.5);
+  ctx.restore();
+}
 
-  // pennant at masthead
-  ctx.fillStyle = rgba(pal.accent, 0.92);
-  ctx.beginPath();
-  ctx.moveTo(0, -3.32);
-  ctx.lineTo(0.48 * side * flutter, -3.25);
-  ctx.lineTo(0, -3.15);
-  ctx.closePath(); ctx.fill();
+/* --------------------------- 캐릭터 CG --------------------------- */
+function drawLaneRunner(t, i, dt) {
+  const b = state.boats[i];
+  if (!b) return;
+  const team = TEAMS[i];
+  const y0 = SCENE.lanesTop + i * SCENE.laneH;
+  const h = SCENE.laneH;
+  const feetY = y0 + h - Math.max(5, h * 0.105);
+  const ch = h * 0.80;
+  const cx = xOf(b.prog);
+  const bench = b.bench && state.mode === 'relay';
+  const moving = b.speed > 0.06 && state.phase === 'racing';
+  const speedN = clamp(b.speed / MAX_RUN_SPEED, 0, 1);
+  b.anim += dt * (moving ? (4.8 + b.speed * 2.5) : 1.7);
 
-  // mast
-  ctx.strokeStyle = 'rgba(246,242,232,0.96)';
-  ctx.lineWidth = Math.max(0.032, 1.4 / s);
-  ctx.beginPath(); ctx.moveTo(0, -0.50); ctx.lineTo(0, -3.32); ctx.stroke();
-  ctx.fillStyle = rgba(pal.accent, 0.95);
-  ctx.beginPath(); ctx.arc(0, -3.35, 0.042, 0, 6.283); ctx.fill();
-
-  // cabin
-  ctx.fillStyle = 'rgba(17,24,48,0.92)';
-  ctx.beginPath(); ctx.moveTo(-0.24, -0.52); ctx.lineTo(-0.185, -0.77); ctx.lineTo(0.185, -0.77); ctx.lineTo(0.24, -0.52); ctx.closePath(); ctx.fill();
-  ctx.fillStyle = rgba(pal.bright, 0.72);
-  ctx.fillRect(-0.115, -0.71, 0.23, 0.04);
-
-  // hull stern (seen from behind)
-  const hullGrad = ctx.createLinearGradient(0, -0.55, 0, -0.01);
-  hullGrad.addColorStop(0, rgb(pal.bright));
-  hullGrad.addColorStop(0.40, rgb(pal.main));
-  hullGrad.addColorStop(1, 'rgb(17,24,48)');
-  ctx.beginPath();
-  ctx.moveTo(-0.54, -0.51);
-  ctx.bezierCurveTo(-0.635, -0.36, -0.63, -0.07, -0.33, 0);
-  ctx.lineTo(0.33, 0);
-  ctx.bezierCurveTo(0.63, -0.07, 0.635, -0.36, 0.54, -0.51);
-  ctx.closePath();
-  ctx.fillStyle = hullGrad; ctx.fill();
-  ctx.strokeStyle = 'rgba(255,250,240,0.26)'; ctx.lineWidth = lw; ctx.stroke();
-  // deck cap
-  ctx.fillStyle = 'rgba(255,250,240,0.92)';
-  ctx.beginPath(); ctx.ellipse(0, -0.515, 0.51, 0.058, 0, 0, 6.283); ctx.fill();
-  ctx.strokeStyle = 'rgba(21,29,61,0.42)'; ctx.lineWidth = lw * 0.9;
-  ctx.beginPath(); ctx.ellipse(0, -0.515, 0.51, 0.058, 0, 0, 6.283); ctx.stroke();
-  // champagne accent line on hull
-  ctx.strokeStyle = rgba(pal.accent, 0.96);
-  ctx.lineWidth = Math.max(0.036, 1.7 / s);
-  ctx.beginPath(); ctx.moveTo(-0.575, -0.375); ctx.quadraticCurveTo(0, -0.30, 0.575, -0.375); ctx.stroke();
-  // stern lights
-  ctx.fillStyle = rgba(pal.pale, 0.9);
-  ctx.beginPath(); ctx.arc(-0.34, -0.21, 0.03, 0, 6.283); ctx.fill();
-  ctx.beginPath(); ctx.arc(0.34, -0.21, 0.03, 0, 6.283); ctx.fill();
-
+  // 접지 그림자
+  const sw = ch * 0.5;
+  ctx.save();
+  ctx.translate(cx, feetY + 1.5); ctx.scale(1, 0.26);
+  const shg = ctx.createRadialGradient(0, 0, 0, 0, 0, sw);
+  shg.addColorStop(0, 'rgba(0,0,0,.55)'); shg.addColorStop(0.6, 'rgba(0,0,0,.28)'); shg.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = shg; ctx.beginPath(); ctx.arc(0, 0, sw, 0, 6.283); ctx.fill();
   ctx.restore();
 
-  // --- spray particles ---
-  if (b.speed > 0.55 && dt > 0) {
-    b.sprayAcc += dt * (0.7 + windAmt * 5.0);
-    while (b.sprayAcc > 0.055) {
-      b.sprayAcc -= 0.055;
-      const sgn = Math.random() < 0.5 ? -1 : 1;
-      particles.push({
-        x: x + sgn * rand(0.28, 0.56) * s + rand(-2, 2),
-        y: y - rand(0.0, 0.08) * s,
-        vx: sgn * rand(0.35, 0.95) * s,
-        vy: rand(0.35, 1.05) * s,
-        life: rand(0.36, 0.72), max: 0.72,
-        size: rand(1.0, 2.3) * clamp(s / 52, 0.55, 1.5),
-        col: pal.pale
-      });
-    }
-    if (particles.length > 260) particles.splice(0, particles.length - 260);
-  }
-
-  // --- name tag (not scaled) ---
-  if (s > 16) {
-    const label = (b.finished ? '✓ ' : '') + (b.shortName || b.name);
-    const activeNow = isFocus && (state.phase === 'racing' || state.phase === 'countdown');
-    let fs = clamp(0.19 * s, 9, 12.5);
+  // 속도 잔상 (빠를 때 뒤로 그어지는 빛줄기)
+  if (speedN > 0.45 && !bench) {
+    const a = clamp((speedN - 0.45) / 0.55, 0, 1);
     ctx.save();
-    ctx.font = `800 ${fs}px Pretendard, sans-serif`;
-    const tw = ctx.measureText(label).width;
-    const padX = 6, hh = fs + 7, ww = tw + padX * 2 + 10;
-    let tx = clamp(x - ww / 2, 4, W - ww - 4);
-    let ty = y - 3.55 * s - hh - 4;
-    if (ty < 8) ty = y - 3.55 * s - hh - 2;
-    roundedRect(ctx, tx, ty, ww, hh, 8);
-    ctx.fillStyle = activeNow ? 'rgba(21,29,61,0.88)' : 'rgba(17,24,48,0.72)';
-    ctx.fill();
-    ctx.strokeStyle = activeNow ? rgba(pal.accent, 0.78) : rgba(pal.bright, 0.36);
-    ctx.lineWidth = activeNow ? 1.3 : 1;
-    ctx.stroke();
-    ctx.fillStyle = rgba(pal.bright, 0.98);
-    ctx.beginPath(); ctx.arc(tx + 7.5, ty + hh / 2, 2.3, 0, 6.283); ctx.fill();
-    ctx.fillStyle = activeNow ? '#fffaf0' : 'rgba(255,250,240,0.9)';
-    ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-    ctx.fillText(label, tx + 13.5, ty + hh / 2 + 0.6);
+    const tg = ctx.createLinearGradient(cx - ch * 1.3, 0, cx - ch * 0.2, 0);
+    tg.addColorStop(0, rgbaHex(team.hi, 0)); tg.addColorStop(1, rgbaHex(team.hi, 0.42 * a));
+    ctx.strokeStyle = tg; ctx.lineWidth = Math.max(1.5, ch * 0.06); ctx.lineCap = 'round';
+    for (let k = -1; k <= 1; k++) {
+      const yy = feetY - ch * (0.55 + k * 0.18);
+      ctx.beginPath(); ctx.moveTo(cx - ch * (0.55 + 0.5 * a + k * 0.05), yy); ctx.lineTo(cx - ch * (1.25 + 0.4 * a), yy); ctx.stroke();
+    }
     ctx.restore();
   }
+
+  const opts = {
+    hop: moving ? Math.abs(Math.sin(b.anim)) : Math.abs(Math.sin(b.anim * 0.6)) * 0.12,
+    stride: moving ? Math.sin(b.anim) : Math.sin(b.anim * 0.6) * 0.15,
+    speedN: speedN,
+    nap: !!b.napState && state.phase === 'racing',
+    num: i + 1,
+    focus: b === focusBoat() && state.phase === 'racing',
+    t: t
+  };
+  ctx.save();
+  if (bench) ctx.globalAlpha = 0.34;
+  if (team.animal === 'rabbit') drawRabbit(ctx, cx, feetY, ch, team, opts);
+  else drawTurtle(ctx, cx, feetY, ch, team, opts);
+  ctx.restore();
+
+  if (opts.nap) drawNapBubbles(cx + ch * 0.46, feetY - ch * 0.98, t);
+
+  // 흙먼지
+  if (moving && b.speed > 1.0 && dt > 0) {
+    b.dustAcc += dt * (3 + b.speed * 3.4);
+    while (b.dustAcc > 0.085) {
+      b.dustAcc -= 0.085;
+      dust.push({ x: cx - ch * 0.3 + rand(-3, 3), y: feetY - rand(0, 3), vx: -rand(16, 62), vy: -rand(4, 22), r: rand(1.1, 2.4), life: rand(0.28, 0.5), max: 0.5, col: team.hi });
+    }
+    if (dust.length > 96) dust.splice(0, dust.length - 96);
+  }
 }
 
-function emitFinishBurst(boat) {
-  const n = state.boats.length || 4;
-  const z = boatZ(boat.prog, camProg);
-  const s = FOC / z;
-  const bx = (boat.lane - (n - 1) / 2) * LANE_W;
-  const x = CX + bx * s, y = HOR + CAMH * s - 1.7 * s;
-  for (let i = 0; i < 40; i++) {
-    const ang = rand(-Math.PI, 0);
-    const sp = rand(30, 150) * clamp(s / 52, 0.6, 1.4);
-    particles.push({
-      x: x + rand(-0.4, 0.4) * s, y: y + rand(-0.4, 0.4) * s,
-      vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp - 12,
-      life: rand(0.55, 1.15), max: 1.15, size: rand(1.5, 3.4),
-      col: i % 3 === 0 ? [253, 230, 138] : boat.pal.pale
+function drawRabbit(c, cx, feetY, ch, team, o) {
+  const u = ch / 100;
+  const stride = o.stride, hop = o.hop;
+  c.save();
+  c.translate(cx, feetY);
+  c.scale(u, u);
+  c.translate(0, -hop * 3.4);
+
+  // 먼 쪽 뒷다리(그늘)
+  const sw = stride * 0.55;
+  c.save(); c.translate(-12, -22); c.rotate(sw);
+  c.fillStyle = '#c3b6a0';
+  ell(c, 6, 14, 12, 5.3, 0.05); c.fill();
+  ell(c, -4, 2, 8, 11, 0.3); c.fill();
+  c.restore();
+  c.save(); c.translate(12, -24); c.rotate(-sw * 0.8);
+  c.fillStyle = '#c3b6a0'; ell(c, 3, 15, 4.5, 11, 0.12); c.fill();
+  c.restore();
+
+  // 복슬꼬리
+  const tg = c.createRadialGradient(-30, -45, 1, -26, -40, 10.5);
+  tg.addColorStop(0, '#ffffff'); tg.addColorStop(0.65, '#f2e9da'); tg.addColorStop(1, '#c7baa3');
+  c.fillStyle = tg; ell(c, -26, -40, 8.6, 8.6, 0); c.fill();
+
+  // 몸통
+  const bg = c.createRadialGradient(-6, -45, 2, -2, -36, 27);
+  bg.addColorStop(0, '#fffef9'); bg.addColorStop(0.55, '#f4ecdd'); bg.addColorStop(1, '#c2b49d');
+  c.fillStyle = bg; ell(c, -3, -36, 23, 17.5, -0.08); c.fill();
+
+  // 팀 색 저지
+  c.save();
+  ell(c, -3, -36, 23, 17.5, -0.08); c.clip();
+  const jg = c.createLinearGradient(-20, -54, 14, -20);
+  jg.addColorStop(0, team.hi); jg.addColorStop(0.42, team.hex); jg.addColorStop(1, team.dark);
+  c.fillStyle = jg;
+  c.beginPath(); c.moveTo(-24, -56); c.lineTo(10, -53); c.quadraticCurveTo(3, -36, 13, -17); c.lineTo(-24, -16); c.closePath(); c.fill();
+  c.fillStyle = 'rgba(255,255,255,.26)'; ell(c, -9, -47, 12, 3.2, -0.12); c.fill();
+  c.restore();
+
+  // 등번호
+  c.fillStyle = '#fffaf0'; ell(c, -3, -35.5, 8.4, 8.4, 0); c.fill();
+  c.strokeStyle = 'rgba(21,29,61,.35)'; c.lineWidth = 0.8; c.stroke();
+  c.fillStyle = '#151d3d'; c.font = `900 11px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle';
+  c.fillText(String(o.num), -3, -34.9);
+
+  // 가까운 쪽 뒷다리
+  c.save(); c.translate(-8, -20); c.rotate(-sw * 0.9 + 0.14);
+  const hlg = c.createLinearGradient(0, -10, 0, 22);
+  hlg.addColorStop(0, '#f8f1e4'); hlg.addColorStop(1, '#c9bba4');
+  c.fillStyle = hlg; ell(c, 2, 10, 10.4, 12, 0.15); c.fill();
+  ell(c, 12, 21, 10.4, 4.5, 0.04); c.fill();
+  c.restore();
+  // 가까운 쪽 앞발
+  c.save(); c.translate(13, -26); c.rotate(sw * 1.1);
+  c.fillStyle = '#f0e7d6'; ell(c, 2, 14, 4.5, 12, 0.16); c.fill();
+  c.fillStyle = '#d8ccb6'; ell(c, 4, 25.5, 5.1, 3.2, 0.1); c.fill();
+  c.restore();
+
+  // 머리
+  c.save();
+  c.translate(17, -58);
+  // 먼 쪽 귀
+  c.save(); c.translate(-3, -5); c.rotate(-0.42);
+  c.fillStyle = '#d6cab5'; ell(c, 0, -15, 5, 16, 0); c.fill(); c.restore();
+  // 얼굴
+  const hg = c.createRadialGradient(4, -6, 1, 0, 0, 17);
+  hg.addColorStop(0, '#fffefb'); hg.addColorStop(0.6, '#f6efe1'); hg.addColorStop(1, '#c8baa3');
+  c.fillStyle = hg; ell(c, 0, 0, 14.5, 13, 0); c.fill();
+  // 앞 귀
+  const earRot = 0.08 + o.stride * 0.06;
+  c.save(); c.translate(3, -8); c.rotate(earRot);
+  const eg = c.createLinearGradient(0, -34, 0, 0);
+  eg.addColorStop(0, '#fffbf3'); eg.addColorStop(1, '#e6dbc7');
+  c.fillStyle = eg; ell(c, 1, -17, 5.4, 17, 0); c.fill();
+  c.fillStyle = '#f2a7a4'; ell(c, 1, -16, 2.4, 11.5, 0); c.fill();
+  c.restore();
+  // 팀 머리띠
+  c.save(); c.lineCap = 'round';
+  c.strokeStyle = team.hex; c.lineWidth = 4.2;
+  c.beginPath(); c.moveTo(-13, -6.4); c.quadraticCurveTo(0, -11.6, 13.6, -6.6); c.stroke();
+  c.strokeStyle = team.hi; c.lineWidth = 1.2;
+  c.beginPath(); c.moveTo(-12, -7.8); c.quadraticCurveTo(0, -12.9, 12.6, -8.1); c.stroke();
+  c.restore();
+  // 눈
+  if (o.nap) {
+    c.strokeStyle = '#2a2b45'; c.lineWidth = 1.6; c.lineCap = 'round';
+    c.beginPath(); c.moveTo(6, -2); c.quadraticCurveTo(9, 0.7, 12, -2); c.stroke();
+  } else {
+    c.fillStyle = '#1c1e33'; ell(c, 9, -1.6, 2.4, 2.9, 0); c.fill();
+    c.fillStyle = 'rgba(255,255,255,.95)'; ell(c, 9.8, -2.7, 0.9, 1.0, 0); c.fill();
+  }
+  // 코·입·볼
+  c.fillStyle = '#ef9896'; ell(c, 13.6, 3.2, 2.0, 1.6, 0); c.fill();
+  c.strokeStyle = 'rgba(120,100,90,.7)'; c.lineWidth = 0.8;
+  c.beginPath(); c.moveTo(13.2, 5); c.quadraticCurveTo(11, 7.4, 8.6, 5.8); c.stroke();
+  c.fillStyle = 'rgba(244,150,150,.32)'; ell(c, 6, 4.6, 3.2, 2, 0); c.fill();
+  c.restore();
+
+  c.restore();
+}
+
+function drawTurtle(c, cx, feetY, ch, team, o) {
+  const u = ch / 80;
+  const sw = o.stride * 0.55;
+  c.save();
+  c.translate(cx, feetY);
+  c.scale(u, u);
+  c.translate(0, -o.hop * 1.4);
+  c.rotate(Math.sin(o.stride) * 0.045);
+
+  // 먼 쪽 다리
+  c.fillStyle = '#59875d';
+  c.save(); c.translate(19, -12); c.rotate(sw + 0.2); ell(c, 0, 8, 6.4, 9.4, 0); c.fill(); c.restore();
+  c.save(); c.translate(-15, -12); c.rotate(-sw + 0.2); ell(c, 0, 8, 6.4, 9.4, 0); c.fill(); c.restore();
+  // 꼬리
+  c.fillStyle = '#7ba876';
+  c.beginPath(); c.moveTo(-34, -22); c.lineTo(-44, -15); c.lineTo(-34, -13); c.closePath(); c.fill();
+
+  // 가까운 쪽 다리
+  const lg = c.createLinearGradient(0, -20, 0, 6);
+  lg.addColorStop(0, '#a9d695'); lg.addColorStop(1, '#5c8c60');
+  c.fillStyle = lg;
+  c.save(); c.translate(17, -10); c.rotate(-sw + 0.1); ell(c, 0, 8, 6.4, 9.8, 0); c.fill(); c.restore();
+  c.save(); c.translate(-17, -10); c.rotate(sw + 0.1); ell(c, 0, 8, 6.4, 9.8, 0); c.fill(); c.restore();
+
+  // 목 + 머리
+  const hg = c.createRadialGradient(28, -40, 1, 28, -34, 16);
+  hg.addColorStop(0, '#c6e8ab'); hg.addColorStop(0.6, '#8fbe80'); hg.addColorStop(1, '#527b56');
+  c.fillStyle = hg;
+  c.beginPath(); c.moveTo(8, -37); c.quadraticCurveTo(18, -45, 26, -41); c.lineTo(26, -26); c.quadraticCurveTo(16, -24, 7, -26); c.closePath(); c.fill();
+  ell(c, 30, -33, 11.5, 10, 0.05); c.fill();
+  // 팀 머리띠
+  c.strokeStyle = team.hex; c.lineWidth = 3.6; c.lineCap = 'round';
+  c.beginPath(); c.moveTo(20.5, -37.6); c.quadraticCurveTo(28, -41.4, 36.6, -36.6); c.stroke();
+  c.strokeStyle = team.hi; c.lineWidth = 1; c.beginPath(); c.moveTo(21.4, -39.2); c.quadraticCurveTo(28, -42.6, 35.8, -38.2); c.stroke();
+  // 눈
+  if (o.nap) {
+    c.strokeStyle = '#22331f'; c.lineWidth = 1.4; c.lineCap = 'round';
+    c.beginPath(); c.moveTo(31, -34.4); c.quadraticCurveTo(33.5, -32.2, 36, -34.4); c.stroke();
+  } else {
+    c.fillStyle = '#17311c'; ell(c, 33, -35.2, 2.1, 2.4, 0); c.fill();
+    c.fillStyle = 'rgba(255,255,255,.9)'; ell(c, 33.6, -36.1, 0.8, 0.8, 0); c.fill();
+  }
+  // 입
+  c.strokeStyle = 'rgba(30,55,35,.8)'; c.lineWidth = 0.9; c.lineCap = 'round';
+  c.beginPath(); c.moveTo(36, -29); c.quadraticCurveTo(33, -26.6, 29.5, -28.4); c.stroke();
+
+  // 등껍질 (팀 색)
+  const sg = c.createRadialGradient(-13, -53, 2, -4, -39, 38);
+  sg.addColorStop(0, team.hi); sg.addColorStop(0.42, team.hex); sg.addColorStop(1, team.dark);
+  c.fillStyle = sg; ell(c, -3, -40, 33, 27, 0); c.fill();
+  c.save(); ell(c, -3, -40, 33, 27, 0); c.clip();
+  c.strokeStyle = 'rgba(0,0,0,.26)'; c.lineWidth = 1.5;
+  for (let k = -1; k <= 1; k++) { c.beginPath(); c.ellipse(-3 + k * 17, -40, 12, 20, 0, 0, 6.283); c.stroke(); }
+  c.beginPath(); c.moveTo(-38, -42); c.quadraticCurveTo(-3, -49, 32, -42); c.stroke();
+  c.beginPath(); c.moveTo(-38, -33); c.quadraticCurveTo(-3, -40, 32, -33); c.stroke();
+  c.strokeStyle = 'rgba(255,255,255,.30)'; c.lineWidth = 3.4;
+  c.beginPath(); c.ellipse(-3, -40, 32, 26, 0, Math.PI * 1.06, Math.PI * 1.6); c.stroke();
+  c.restore();
+  // 껍질 테두리(금색 림) + 팀 색 띠
+  const rg = c.createLinearGradient(0, -21, 0, -8);
+  rg.addColorStop(0, '#f7e9bd'); rg.addColorStop(1, '#b3934f');
+  c.fillStyle = rg; ell(c, -3, -14.5, 33.5, 5.8, 0); c.fill();
+  c.strokeStyle = team.hex; c.lineWidth = 1.8; c.beginPath(); c.ellipse(-3, -14.5, 33.5, 5.8, 0, 0, 6.283); c.stroke();
+  // 등번호
+  c.fillStyle = '#fffaf0'; ell(c, -4, -42, 8.2, 8.2, 0); c.fill();
+  c.strokeStyle = 'rgba(21,29,61,.35)'; c.lineWidth = 0.8; c.stroke();
+  c.fillStyle = '#151d3d'; c.font = `900 11px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle';
+  c.fillText(String(o.num), -4, -41.4);
+
+  c.restore();
+}
+
+function drawNapBubbles(x, y, t) {
+  ctx.save();
+  for (let k = 0; k < 3; k++) {
+    const ph = ((t * 0.8) + k * 0.33) % 1;
+    const a = Math.sin(ph * Math.PI) * 0.85;
+    const r = 3.4 + k * 1.7 + ph * 4;
+    const xx = x + k * 6 + Math.sin(ph * 6.28 + k) * 2.5;
+    const yy = y - k * 6 - ph * 12;
+    ctx.fillStyle = `rgba(214,228,255,${(a * 0.8).toFixed(3)})`;
+    ctx.beginPath(); ctx.arc(xx, yy, r, 0, 6.283); ctx.fill();
+    ctx.fillStyle = `rgba(21,29,61,${(a * 0.9).toFixed(3)})`;
+    ctx.font = `900 ${Math.round(r * 1.3)}px ${FONT}`;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('Z', xx, yy + 0.4);
+  }
+  ctx.restore();
+}
+
+function drawParticles(dt) {
+  ctx.save();
+  for (let i = dust.length - 1; i >= 0; i--) {
+    const p = dust[i]; p.life -= dt;
+    if (p.life <= 0) { dust.splice(i, 1); continue; }
+    p.x += p.vx * dt; p.y += p.vy * dt; p.vx *= (1 - dt * 1.6); p.vy *= (1 - dt * 1.2);
+    const a = clamp(p.life / p.max, 0, 1) * 0.5;
+    ctx.fillStyle = rgbaHex(p.col, a);
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.r * (1.35 - a), 0, 6.283); ctx.fill();
+  }
+  for (let i = confetti.length - 1; i >= 0; i--) {
+    const p = confetti[i]; p.life -= dt;
+    if (p.life <= 0) { confetti.splice(i, 1); continue; }
+    p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 320 * dt; p.rot += p.vr * dt;
+    ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+    ctx.fillStyle = rgbaHex(p.col, clamp(p.life / p.max, 0, 1));
+    ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+    ctx.restore();
+  }
+  ctx.restore();
+}
+
+function emitFinishConfetti(boat) {
+  const i = boat.lane;
+  const y0 = SCENE.lanesTop + i * SCENE.laneH;
+  const x = xOf(state.goal), y = y0 + SCENE.laneH * 0.45;
+  for (let k = 0; k < 34; k++) {
+    const ang = rand(-Math.PI * 0.9, -Math.PI * 0.1);
+    const sp = rand(60, 240);
+    confetti.push({
+      x: x + rand(-6, 6), y: y + rand(-6, 6),
+      vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp - 30,
+      w: rand(3, 6), h: rand(2, 4), rot: rand(0, 6.28), vr: rand(-9, 9),
+      life: rand(0.7, 1.4), max: 1.4, col: k % 3 === 0 ? '#f2c23a' : TEAMS[i].hex
     });
   }
-}
-
-function updateAndDrawParticles(dt) {
-  ctx.save();
-  ctx.globalCompositeOperation = 'lighter';
-  for (let i = particles.length - 1; i >= 0; i--) {
-    const p = particles[i];
-    p.life -= dt;
-    if (p.life <= 0) { particles.splice(i, 1); continue; }
-    p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 36 * dt; p.vx *= (1 - dt * 0.8);
-    const a = clamp(p.life / p.max, 0, 1);
-    ctx.fillStyle = rgba(p.col, 0.62 * a);
-    ctx.beginPath(); ctx.arc(p.x, p.y, p.size * (0.45 + 0.55 * a), 0, 6.283); ctx.fill();
-  }
-  ctx.restore();
-}
-
-function drawSpeedStreaks(t) {
-  const fb = focusBoat();
-  const spd = fb && state.phase === 'racing' ? fb.speed : 0;
-  const strength = clamp((spd - 1.15) / 2.2, 0, 1);
-  if (strength < 0.04) return;
-  ctx.save();
-  ctx.globalCompositeOperation = 'lighter';
-  for (const s of streakSeeds) {
-    const k = (s.ph + t * s.sp * (0.45 + strength * 0.85)) % 1;
-    const y = HOR + Math.pow(k, 1.65) * (H - HOR) * 0.88;
-    const x = CX + s.xn * W * 0.5 * (0.24 + k * 1.12);
-    if (x < -20 || x > W + 20) continue;
-    const len = s.len * (5 + 27 * k) * strength;
-    const a = 0.16 * strength * Math.sin(k * Math.PI);
-    ctx.strokeStyle = `rgba(246,236,208,${a})`;
-    ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + s.xn * 5 * k, y + len); ctx.stroke();
-  }
-  ctx.restore();
+  if (confetti.length > 160) confetti.splice(0, confetti.length - 160);
 }
 
 function draw(t, dt) {
-  const fb = focusBoat();
-  const target = fb ? fb.prog : 0;
-  if (dt > 0) {
-    const k = 1 - Math.exp(-dt * 4.2);
-    camProg += (target - camProg) * k;
-    if (Math.abs(target - camProg) < 0.002) camProg = target;
-  }
   ctx.clearRect(0, 0, W, H);
-  drawSky(t);
-  drawWater(t, camProg);
-  drawLaneGuides(t, camProg);
-  drawFinishGate(t, camProg);
-  drawBuoys(t, camProg);
-
-  const sorted = state.boats.slice().sort((a, b) => boatZ(b.prog, camProg) - boatZ(a.prog, camProg));
-  for (const b of sorted) {
-    drawBoat(b, t, camProg, dt, b === fb);
+  ctx.fillStyle = '#0a1024'; ctx.fillRect(0, 0, W, H);
+  if (bgCanvas) ctx.drawImage(bgCanvas, 0, SCENE.top, W, SCENE.backdropH);
+  // 관중 반짝임
+  for (let k = 0; k < crowd.length; k++) {
+    const c = crowd[k];
+    if (!c.tw) continue;
+    const a = 0.14 + 0.18 * (0.5 + 0.5 * Math.sin(t * 2.4 + c.ph));
+    ctx.fillStyle = rgba(c.c, a);
+    ctx.fillRect(c.x - 1, c.y - 1, 2, 2);
   }
-  updateAndDrawParticles(dt);
-  drawSpeedStreaks(t);
+  drawTrack(t, dt);
 }
 
 /* =========================================================================
-   6. GAME LOGIC / STATE TRANSITIONS
+   6. GAME LOGIC / STATE TRANSITIONS — 허밍 음높이 → 속도 곡선
+      낮은 음 = 거북이 걸음(느림·기운 회복) / 기준 음 = 걸음 / 높은 음 = 토끼 질주(빠름·기운 소모)
+      기운이 바닥나면 낮잠(0 삐) — 낮게 허밍하거나 쉬면 기운이 다시 찬다.
    ========================================================================= */
+const SEM_MIN = -12, SEM_MAX = 12;
+const ZONE_TURTLE_MAX = -2.5, ZONE_RABBIT_MIN = 2.5;
+const NAP_SPEED = 0.45;
+const MAX_RUN_SPEED = 3.9;
+const STAMINA_RECOVER = 22;
+const STAMINA_DRAIN_K = 2.4;
+const NAP_WAKE_AT = 40;
+
+/* 음높이(기준 음 기준 반음) → 속도 m/s. 반음이 1 오를 때마다 조금씩 더 빨라진다. */
+function speedFromSem(sem) {
+  const s = clamp(sem, SEM_MIN, SEM_MAX);
+  return clamp(2.05 * Math.pow(2, (s / 12) * 1.3), 0.8, MAX_RUN_SPEED);
+}
+
+function compareBoats(a, b) {
+  const af = !!(a.finished && a.finishTime != null);
+  const bf = !!(b.finished && b.finishTime != null);
+  if (af && bf) return a.finishTime - b.finishTime;
+  if (af !== bf) return af ? -1 : 1;
+  if (Math.abs(b.prog - a.prog) > 0.001) return b.prog - a.prog;
+  return a.lane - b.lane;
+}
+function buildRanking(boats) { return boats.slice().sort(compareBoats); }
+function computeRanks() {
+  const sorted = buildRanking(state.boats);
+  const r = {};
+  sorted.forEach((b, i) => { r[b.lane] = i + 1; });
+  return r;
+}
+
+/* AI 페이스 — 토끼는 질주(sprint)→낮잠(nap) 반복, 거북이는 일정한 걸음(pace) */
+function aiStateAt(prof, t, goal) {
+  if (prof.kind === 'turtle') {
+    const ft = goal / prof.pace;
+    return { prog: Math.min(goal, prof.pace * t), speed: t >= ft ? 0 : prof.pace, finished: t >= ft, finishTime: ft, napping: false };
+  }
+  const delay = prof.delay || 0;
+  const sprint = prof.sprint, sSec = prof.sprintSec, nSec = prof.napSec;
+  const cyc = sSec + nSec;
+  const cycDist = sprint * sSec;
+  const tt = Math.max(0, t - delay);
+  const cycles = Math.floor(tt / cyc);
+  const rem = tt - cycles * cyc;
+  let prog = cycles * cycDist;
+  let napping = false, spd = 0;
+  if (rem < sSec) { prog += rem * sprint; spd = sprint; }
+  else { prog += cycDist; napping = true; }
+  const fullCycles = Math.floor((goal - 1e-9) / cycDist);
+  const left = goal - fullCycles * cycDist;
+  const ft = delay + fullCycles * cyc + (left > 1e-9 ? left / sprint : 0);
+  if (t >= ft) return { prog: goal, speed: 0, finished: true, finishTime: ft, napping: false };
+  return { prog: Math.min(goal, prog), speed: spd, finished: false, finishTime: ft, napping: napping };
+}
+
 function moveToward(v, target, maxDelta) {
   if (v < target) return Math.min(target, v + maxDelta);
   if (v > target) return Math.max(target, v - maxDelta);
   return v;
 }
 
-function getRawWind() {
-  if (state.simWind !== null) return clamp(state.simWind, 0, 1);
-  if (state.manualHold) return 1;
-  if (mic.active) return mic.wind;
-  return 0;
+function micOn() { return mic.active || state.micStatus === 'active'; }
+
+/* 지금 목소리(또는 터치 허밍·테스트 훅)의 높낮이 → { hz, sem } */
+function effectivePitch() {
+  if (state.simPitch !== null && state.simPitch !== undefined) {
+    const hz = Number(state.simPitch);
+    if (!(hz > 0)) return { hz: 0, sem: null };
+    const base = state.baselineHz || 200;
+    return { hz: hz, sem: 12 * Math.log2(hz / base) };
+  }
+  if (state.micStatus === 'denied') {
+    if (!state.manualHold) return { hz: 0, sem: null };
+    const base = state.baselineHz || 200;
+    return { hz: base * Math.pow(2, state.touchSem / 12), sem: state.touchSem };
+  }
+  if (mic.active && mic.pitchValid && mic.pitchHz > 0) {
+    const base = state.baselineHz || 200;
+    return { hz: mic.pitchHz, sem: 12 * Math.log2(mic.pitchHz / base) };
+  }
+  return { hz: 0, sem: null };
+}
+
+function setBaseline(hz, quiet) {
+  if (!(hz > 0)) return;
+  state.baselineHz = hz;
+  if (pitchBase) pitchBase.textContent = `기준 ${Math.round(hz)}Hz`;
+  if (!quiet) toast(`🎙️ 기준 음 ${Math.round(hz)}Hz — 편안한 허밍이 기준입니다`);
 }
 
 function resetRunFields(boat) {
   if (!boat) return;
-  boat.speed = 0; boat.currentBreath = 0; boat.breathGap = 0; boat.maxBreath = 0; boat.runTime = 0;
-  boat.sprayAcc = 0;
+  boat.speed = 0; boat.topSpeed = 0; boat.maxHz = 0; boat.maxSem = -99;
+  boat.napState = false; boat.dustAcc = 0; boat.runTime = 0;
 }
 
 function beginCountdown() {
   state.phase = 'countdown';
   state.raceTime = 0;
-  state.windLevel = 0;
   state.manualHold = false;
   state.timeScale = 1;
   state.goHideAt = 0;
+  state.stamina = 100; state.napping = false; state.napCount = 0;
+  state.baselineHz = 0; state.pitchHz = 0; state.sem = null; state.capBuf = [];
+  state.loudHintAt = 0;
+  if (pitchBase) pitchBase.textContent = '기준 —';
   const active = focusBoat();
-  if (active) { resetRunFields(active); active.finished = false; active.finishTime = null; active.attempted = false; }
+  if (active) resetRunFields(active);
   if (mic.active) mic.startCalibration();
   state.countdownStart = performance.now();
   state.countdownEnd = state.countdownStart + 3000;
@@ -1454,6 +1694,7 @@ function updateCountdown(now) {
     state.countdownStep = step;
     if (step > 0) {
       showCountdownNumber(step);
+      if (step === 1) onCountdownFinalSecond();
       sound.beep(step);
       haptic(16);
     } else {
@@ -1464,19 +1705,23 @@ function updateCountdown(now) {
       finishCountdown();
     }
   }
-  if (state.goHideAt && now >= state.goHideAt && state.phase !== 'countdown') {
-    hideCountdown();
-    state.goHideAt = 0;
-  }
+}
+
+function onCountdownFinalSecond() {
+  if (mic.active) mic.setCalibStage('baseline');
+  countSub.textContent = micOn() ? '편안하게 ‘으~’ 허밍 — 기준 음을 잡아요' : '출발 준비…';
 }
 
 function finishCountdown() {
-  if (mic.active && mic.calibrating) mic.finishCalibration();
+  let base = 0;
+  if (mic.active && mic.calibrating) base = mic.finishCalibration();
+  if (base > 0) setBaseline(base, false);
+  else if (state.micStatus === 'denied' && !state.baselineHz) setBaseline(200, true);
   state.phase = 'racing';
   state.raceTime = 0;
-  state.windLevel = 0;
+  state.stamina = 100; state.napping = false;
   const active = focusBoat();
-  if (active) { resetRunFields(active); }
+  if (active) resetRunFields(active);
   state.goHideAt = performance.now() + 680;
   updateDockUI();
   updateDockHintForState();
@@ -1490,40 +1735,73 @@ function updateRace(dt) {
   if (!active) return;
   state.raceTime += dt;
 
-  // player / active team wind and speed
-  const raw = getRawWind();
-  const rate = raw > state.windLevel ? 15 : 6.8;
-  state.windLevel += (raw - state.windLevel) * (1 - Math.exp(-dt * rate));
-  if (state.windLevel < 0.003) state.windLevel = 0;
-  sound.setWindAmbience(state.phase === 'racing' ? state.windLevel : 0);
+  // --- 허밍 음높이 ---
+  const pitch = effectivePitch();
+  state.pitchHz = pitch.hz;
+  state.sem = pitch.sem;
 
-  const targetSpeed = state.windLevel * active.maxSpeed;
-  const accel = targetSpeed > active.speed ? 3.9 : 4.7;
+  // 기준 음 자동 캡처(카운트다운 때 허밍을 못 잡았을 때 — 처음 안정된 허밍을 기준 음으로)
+  if (!state.baselineHz && pitch.hz > 0 && mic.active && mic.pitchValid) {
+    state.capBuf.push(pitch.hz);
+    if (state.capBuf.length >= 10) {
+      const s = state.capBuf.slice().sort((a, b) => a - b);
+      setBaseline(s[Math.floor(s.length / 2)], false);
+      state.capBuf = [];
+    }
+  }
+
+  // --- 음높이 → 속도 ---
+  let targetSpeed = pitch.sem === null ? 0 : speedFromSem(pitch.sem);
+
+  // --- 달릴 기운(스태미나) ---
+  if (!state.napping) {
+    if (pitch.sem !== null && pitch.sem > 0.5) state.stamina -= (pitch.sem - 0.5) * STAMINA_DRAIN_K * dt;
+    else state.stamina += STAMINA_RECOVER * dt;
+    if (state.stamina <= 0) {
+      state.stamina = 0; state.napping = true; state.napCount++;
+      sound.nap();
+      haptic([16, 30], 'rgba(255,150,140,.34)');
+      toast('😴 기운이 바닥났어요 — 낮게 ‘으~’ 허밍하면 기운이 회복됩니다');
+    }
+  } else {
+    const low = pitch.sem === null || pitch.sem <= 0.5;
+    state.stamina += (low ? STAMINA_RECOVER : 5) * dt;
+    if (state.stamina >= NAP_WAKE_AT) state.napping = false;
+  }
+  state.stamina = clamp(state.stamina, 0, 100);
+  if (state.napping) targetSpeed = Math.min(targetSpeed, NAP_SPEED);
+
+  if (pitch.hz > active.maxHz) active.maxHz = pitch.hz;
+  if (pitch.sem !== null && pitch.sem > active.maxSem) active.maxSem = pitch.sem;
+
+  const accel = targetSpeed > active.speed ? 5.6 : 6.8;
   active.speed = moveToward(active.speed, targetSpeed, accel * dt);
   if (active.speed < 0.004 && targetSpeed < 0.004) active.speed = 0;
+  if (active.speed > active.topSpeed) active.topSpeed = active.speed;
   active.prog = Math.min(state.goal, active.prog + active.speed * dt);
-
-  // continuous breath duration (brief sub-0.3s gaps don't break a single breath)
-  if (state.windLevel > 0.2) {
-    active.currentBreath += dt;
-    active.breathGap = 0;
-    if (active.currentBreath > active.maxBreath) active.maxBreath = active.currentBreath;
-  } else {
-    active.breathGap += dt;
-    if (active.breathGap > 0.3) active.currentBreath = 0;
-  }
   active.runTime = state.raceTime;
+  active.napState = state.napping;
+  sound.setRunAmbience(clamp(active.speed / MAX_RUN_SPEED, 0, 1));
 
-  // AI pace boats in solo mode
+  // 음량만 크고 음높이가 없는 소리(바람·박수) → 진행 없음 + 안내
+  if (mic.active && state.simPitch === null && !mic.pitchValid && mic.rms > mic.gate * 4) {
+    const now = performance.now();
+    if (now - state.loudHintAt > 7000) {
+      state.loudHintAt = now;
+      toast('음량이 아니라 ‘음높이(허밍)’가 속도를 바꿉니다');
+    }
+  }
+
+  // --- AI 상대 (혼자 모드) ---
   if (state.mode === 'solo') {
     for (const b of state.boats) {
-      if (b.isPlayer) continue;
-      const reach = state.goal / b.pace;
-      if (state.raceTime >= reach) {
-        b.prog = state.goal; b.finished = true; b.finishTime = reach; b.speed = 0;
-      } else {
-        b.prog = b.pace * state.raceTime; b.finished = false; b.speed = b.pace;
-      }
+      if (b === active) continue;
+      const st = aiStateAt(AI_PROFILES[b.lane], state.raceTime, state.goal);
+      b.prog = st.prog;
+      b.speed = st.finished ? 0 : st.speed;
+      b.napState = !!(st.napping && !st.finished) && state.phase === 'racing';
+      b.finished = st.finished;
+      b.finishTime = st.finished ? st.finishTime : null;
       b.runTime = state.raceTime;
     }
   }
@@ -1542,21 +1820,22 @@ function finishRace(completed) {
   if (!active) return;
   state.phase = 'finished';
   state.manualHold = false;
-  btnWind.classList.remove('holding');
-  state.windLevel = 0;
-  sound.setWindAmbience(0);
+  btnHum.classList.remove('holding');
+  state.napping = false;
+  sound.setRunAmbience(0);
   active.speed = 0;
+  active.napState = false;
   active.finished = !!completed;
   active.finishTime = completed ? state.raceTime : null;
   active.runTime = state.raceTime;
 
   if (state.mode === 'solo') {
     for (const b of state.boats) {
-      if (b.isPlayer) continue;
-      const reach = state.goal / b.pace;
-      if (state.raceTime >= reach - 1e-6) { b.finished = true; b.finishTime = reach; b.prog = state.goal; }
-      else { b.finished = false; b.finishTime = null; b.prog = Math.min(state.goal, b.pace * state.raceTime); }
-      b.speed = 0; b.runTime = state.raceTime;
+      if (b === active) continue;
+      const st = aiStateAt(AI_PROFILES[b.lane], state.raceTime, state.goal);
+      b.prog = st.prog; b.speed = 0; b.napState = false;
+      b.finished = st.finished; b.finishTime = st.finished ? st.finishTime : null;
+      b.runTime = state.raceTime;
     }
   } else {
     active.attempted = true;
@@ -1565,7 +1844,7 @@ function finishRace(completed) {
   if (completed) {
     sound.fanfare();
     haptic([28, 36, 55], 'rgba(239,226,182,.48)');
-    emitFinishBurst(active);
+    emitFinishConfetti(active);
   } else {
     sound.resolve();
     haptic([20, 30], 'rgba(227,207,143,.25)');
@@ -1576,11 +1855,7 @@ function finishRace(completed) {
   renderLeaderboard();
 
   clearTimeout(state.resultTimer);
-  if (state.mode === 'solo') {
-    state.resultTimer = setTimeout(showSoloResult, 500);
-  } else {
-    state.resultTimer = setTimeout(showRelayTeamResult, 500);
-  }
+  state.resultTimer = setTimeout(state.mode === 'solo' ? showSoloResult : showRelayTeamResult, 500);
 }
 
 function handleAgain() {
@@ -1620,10 +1895,13 @@ function advanceRelay() {
   if (state.relay.activeIndex >= state.relay.count - 1) { showFinalRelayResult(); return; }
   state.relay.activeIndex++;
   const next = focusBoat();
-  if (next) { resetRunFields(next); next.prog = 0; next.finished = false; next.finishTime = null; next.attempted = false; }
+  if (next) { resetRunFields(next); next.prog = 0; next.finished = false; next.finishTime = null; next.attempted = false; next.napState = false; }
   state.phase = 'idle';
-  state.raceTime = 0; state.windLevel = 0; state.manualHold = false; state.simWind = null; state.timeScale = 1;
+  state.raceTime = 0; state.manualHold = false; state.simPitch = null; state.timeScale = 1;
+  state.stamina = 100; state.napping = false; state.napCount = 0; state.baselineHz = 0; state.capBuf = [];
   state.goHideAt = 0;
+  if (mic) mic.calibrating = false;
+  if (pitchBase) pitchBase.textContent = '기준 —';
   hideCountdown();
   updateDockUI();
   updateDockHintForState();
@@ -1637,26 +1915,27 @@ function resetSession() {
   hideResultModal();
   state.phase = 'idle';
   state.raceTime = 0;
-  state.windLevel = 0;
   state.manualHold = false;
-  state.simWind = null;
+  state.simPitch = null;
   state.timeScale = 1;
   state.countdownStep = 0;
   state.goHideAt = 0;
+  state.stamina = 100; state.napping = false; state.napCount = 0;
+  state.pitchHz = 0; state.sem = null;
+  state.baselineHz = 0; state.capBuf = [];
   if (mic) mic.calibrating = false;
-  sound.setWindAmbience(0);
-  btnWind.classList.remove('holding');
+  sound.setRunAmbience(0);
+  btnHum.classList.remove('holding');
   hideCountdown();
+  dust.length = 0; confetti.length = 0;
+  if (pitchBase) pitchBase.textContent = '기준 —';
 
   if (state.mode === 'solo') {
     buildSoloBoats();
-    camProg = 0;
   } else {
     state.relay.activeIndex = 0;
     buildRelayBoats();
-    camProg = 0;
   }
-  particles.length = 0;
   if (state.rosterOpen) rebuildRosterInputs();
   updateDockUI();
   updateDockHintForState();
@@ -1675,6 +1954,8 @@ function setMode(mode) {
   });
   state.rosterOpen = false;
   resetSession();
+  updateTeamPick();
+  scheduleMeasure();
 }
 
 async function requestStart() {
@@ -1696,21 +1977,22 @@ async function requestStart() {
     if (token !== state.token) return;
     state.micStatus = ok ? 'active' : 'denied';
     if (!ok) {
-      toast('마이크 권한을 쓸 수 없어 터치 바람 모드로 진행합니다');
+      toast('마이크를 쓸 수 없어 터치 허밍 모드로 진행합니다 — 🎵 버튼과 높낮이 슬라이더');
+      updateDockUI();
+      scheduleMeasure();
     }
   }
   if (state.phase !== 'requesting') return;
-  if (mic.active) mic.startCalibration();
   beginCountdown();
 }
 
 /* =========================================================================
-   7. UI: HUD, LEADERBOARD, MODALS, ROSTER
+   7. UI: HUD, PITCH BAR, LEADERBOARD, MODALS, ROSTER, TEAM PICK
    ========================================================================= */
 function showCountdownNumber(n) {
   countdownEl.classList.remove('hidden');
   countNum.textContent = String(n);
-  countSub.textContent = (mic.active || state.micStatus === 'active') ? '마이크 주변 소음 보정 중…' : '터치 바람 모드 · 💨 버튼을 길게 누르세요';
+  countSub.textContent = micOn() ? '조용히 계세요 · 주변 소음 보정 중' : '터치 허밍 모드 준비 중';
   countNum.classList.remove('pop');
   void countNum.offsetWidth;
   countNum.classList.add('pop');
@@ -1721,7 +2003,7 @@ function showCountdownGo() {
   countNum.textContent = '출발!';
   countNum.style.fontSize = '';
   countNum.classList.add('go');
-  countSub.textContent = (mic.active || state.micStatus === 'active' || state.micStatus === 'requesting') ? "폰 마이크에 길게 ‘후~’!" : '💨 버튼을 길게 눌러 주세요';
+  countSub.textContent = micOn() ? '높게 ‘으~’ 토끼 질주 · 낮게 ‘으~’ 거북이 걸음!' : '🎵 버튼을 누르고 슬라이더로 음높이를!';
   countNum.classList.remove('pop');
   void countNum.offsetWidth;
   countNum.classList.add('pop');
@@ -1730,7 +2012,6 @@ function hideCountdown() {
   countdownEl.classList.add('hidden');
   countNum.classList.remove('go');
 }
-function showCountdownNumberStyleReset() { countNum.style.fontSize = ''; }
 
 function toast(msg) {
   toastEl.textContent = msg;
@@ -1746,11 +2027,62 @@ function haptic(pattern, rimColor) {
   }
 }
 
+let measureTimer = 0;
+function scheduleMeasure() {
+  clearTimeout(measureTimer);
+  measureTimer = setTimeout(() => { resize(); draw(performance.now() / 1000, 0); }, 60);
+}
+
+function renderTeamPick() {
+  teamPickEl.innerHTML = '';
+  const lab = document.createElement('span');
+  lab.className = 'tp-label'; lab.id = 'tp-label';
+  teamPickEl.appendChild(lab);
+  teamChips = TEAMS.map((tm, i) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'team-chip' + (i === state.myTeam ? ' active' : '');
+    btn.dataset.team = String(i);
+    btn.style.setProperty('--tc', tm.hex);
+    btn.setAttribute('aria-pressed', i === state.myTeam ? 'true' : 'false');
+    btn.setAttribute('aria-label', `${tm.base} — 내 팀으로 고르기`);
+    btn.title = tm.base;
+    btn.innerHTML = `<span class="tc-dot" aria-hidden="true"></span><span class="tc-an" aria-hidden="true">${tm.animal === 'rabbit' ? '🐰' : '🐢'}</span>`;
+    btn.addEventListener('click', () => {
+      if (state.phase !== 'idle') return;
+      if (state.myTeam === i) return;
+      sound.uiClick();
+      state.myTeam = i;
+      buildSoloBoats();
+      updateTeamPick();
+      updateDockHintForState();
+      updateHUD(true);
+      draw(performance.now() / 1000, 0);
+    });
+    teamPickEl.appendChild(btn);
+    return btn;
+  });
+  updateTeamPick();
+}
+function updateTeamPick() {
+  const lab = $('tp-label');
+  const tm = TEAMS[state.myTeam];
+  if (lab) {
+    lab.textContent = `내 팀 · ${tm.base}`;
+    lab.style.color = tm.hi;
+  }
+  teamChips.forEach((c, i) => {
+    c.classList.toggle('active', i === state.myTeam);
+    c.setAttribute('aria-pressed', i === state.myTeam ? 'true' : 'false');
+  });
+}
+
 function updateDockUI() {
   const isRelay = state.mode === 'relay';
   bottomDock.classList.toggle('relay-mode', isRelay);
   leaderboardEl.hidden = !isRelay;
   relayOnlyEls.forEach((el) => { el.hidden = !isRelay; });
+  teamPickEl.hidden = isRelay;
   rosterSheet.hidden = !(isRelay && state.rosterOpen);
   btnRoster.setAttribute('aria-expanded', state.rosterOpen ? 'true' : 'false');
   btnRoster.textContent = state.rosterOpen ? '명단 닫기 ▴' : '팀 명단 ✎';
@@ -1759,12 +2091,17 @@ function updateDockUI() {
   distBtns.forEach((b) => { b.disabled = locked; b.classList.toggle('active', Number(b.dataset.dist) === state.goal); });
   teamBtns.forEach((b) => { b.disabled = locked; b.classList.toggle('active', Number(b.dataset.teams) === state.relay.count); });
   btnRoster.disabled = locked;
+  teamChips.forEach((c) => { c.disabled = locked; });
 
-  let label = '출발하기', ico = '⛵', disabled = false;
+  const touch = state.micStatus === 'denied';
+  touchHumEl.hidden = !touch;
+  btnHum.hidden = !touch;
+
+  let label = '출발하기', ico = '🏁', disabled = false;
   if (state.phase === 'requesting') { label = '마이크 확인 중…'; ico = '🎙️'; disabled = true; }
-  else if (state.phase === 'countdown') { label = '준비 중…'; ico = '⛵'; disabled = true; }
-  else if (state.phase === 'racing') { label = '레이스 중'; ico = '🌊'; disabled = true; }
-  else if (state.phase === 'finished') { label = '레이스 완료'; ico = '🏁'; disabled = true; }
+  else if (state.phase === 'countdown') { label = '준비 중…'; ico = '🐇'; disabled = true; }
+  else if (state.phase === 'racing') { label = '달리는 중'; ico = '💨'; disabled = true; }
+  else if (state.phase === 'finished') { label = '경주 완료'; ico = '🏁'; disabled = true; }
   btnStartLabel.textContent = label;
   btnStartIco.textContent = ico;
   btnStart.disabled = disabled;
@@ -1772,22 +2109,39 @@ function updateDockUI() {
 
 function updateDockHintForState() {
   let msg = '';
-  const micOn = mic.active || state.micStatus === 'active';
+  const on = micOn();
+  const touch = state.micStatus === 'denied';
   if (state.phase === 'requesting') {
     msg = '🎙️ 마이크 권한을 확인하고 있습니다…';
   } else if (state.phase === 'countdown') {
-    msg = micOn ? '마이크 주변 소음 보정 중… 가만히 기다려 주세요' : '터치 바람 모드 · 💨 버튼을 길게 누르세요';
+    msg = on ? '조용히 계세요 · 주변 소음 보정 중…' : '터치 허밍 모드 준비 중…';
   } else if (state.phase === 'racing') {
-    msg = micOn ? '폰 마이크에 길게 ‘후~’ · 가만히 있으면 배가 멈춥니다' : '💨 버튼을 길게 눌러 돛을 부풀리세요';
+    msg = on ? '높게 ‘으~’ 토끼 질주 · 낮게 ‘으~’ 기운 회복 · 음량은 상관없어요' : '🎵 버튼을 누르고 슬라이더로 음높이를 조절하세요';
   } else if (state.phase === 'finished') {
-    msg = '레이스 종료 · 결과를 확인하세요';
+    msg = '경주 종료 · 결과를 확인하세요';
   } else if (state.mode === 'solo') {
-    msg = micOn ? "🎙️ 마이크 연결됨 · '후~' 불고 출발하세요" : '🎙️ 출발 시 마이크 1회 허용 · AI 페이스 1.4 / 2.1 / 2.8';
+    msg = touch ? '터치 허밍 · 슬라이더로 높낮이, 🎵 길게 눌러 달리기'
+      : (on ? '🎙️ 마이크 연결됨 · 허밍으로 내 팀을 달리게 하세요'
+            : '🎙️ 출발 시 마이크 1회 허용 · 높게 ‘으~’ 토끼 질주 / 낮게 ‘으~’ 거북이 걸음');
   } else {
     const nextName = relayName(state.relay.activeIndex);
-    msg = micOn ? `🎙️ 마이크 연결됨 · 다음 주자 ${nextName}` : `다음 주자 · ${nextName} — 출발을 누르면 시작`;
+    msg = on ? `🎙️ 마이크 연결됨 · 다음 주자 ${nextName}` : `다음 주자 · ${nextName} — 출발을 누르면 시작`;
   }
   dockHint.textContent = msg;
+}
+
+function updatePitchBar() {
+  let sem = null;
+  if (state.phase === 'racing' || state.phase === 'finished') sem = state.sem;
+  else if (state.micStatus === 'denied') sem = state.touchSem;
+  if (sem === null || sem === undefined || !isFinite(sem)) { pitchMarker.classList.remove('on'); return; }
+  const pct = clamp((sem - SEM_MIN) / (SEM_MAX - SEM_MIN), 0, 1) * 100;
+  pitchMarker.style.left = pct.toFixed(1) + '%';
+  pitchMarker.classList.add('on');
+  pitchMarker.classList.toggle('is-turtle', sem < ZONE_TURTLE_MAX);
+  pitchMarker.classList.toggle('is-walk', sem >= ZONE_TURTLE_MAX && sem < ZONE_RABBIT_MIN);
+  pitchMarker.classList.toggle('is-rabbit', sem >= ZONE_RABBIT_MIN);
+  pitchMarker.classList.toggle('is-nap', !!state.napping && state.phase === 'racing');
 }
 
 function updateHUD(force) {
@@ -1796,58 +2150,53 @@ function updateHUD(force) {
   state.lastHudAt = now;
   const b = focusBoat();
   if (!b) return;
-  const speed = state.phase === 'racing' ? b.speed : 0;
+  const racing = state.phase === 'racing';
+  hudSpeed.textContent = (racing ? b.speed : 0).toFixed(1);
   const remaining = Math.max(0, state.goal - b.prog);
-  hudSpeed.textContent = speed.toFixed(1);
   hudDist.textContent = remaining < 10 ? remaining.toFixed(1) : remaining.toFixed(0);
-  hudBreath.textContent = (b.currentBreath || 0).toFixed(1);
-  const windPct = state.phase === 'racing' ? clamp(state.windLevel, 0, 1) : 0;
-  hudWindFill.style.width = (windPct * 100).toFixed(1) + '%';
-  hudWindFill.classList.toggle('hot', windPct > 0.72);
+  hudPitch.textContent = state.pitchHz > 0 ? String(Math.round(state.pitchHz)) : '—';
+  const st = clamp(state.stamina, 0, 100);
+  hudStaminaFill.style.width = st.toFixed(1) + '%';
+  hudStaminaFill.classList.toggle('low', st < 22 || state.napping);
+  hudStaminaFill.classList.toggle('hot', !state.napping && st >= 55);
+  hudStaminaLabel.textContent = state.napping ? '😴 낮잠 — 기운 회복'
+    : (racing && state.sem !== null && state.sem >= ZONE_RABBIT_MIN ? '토끼 질주!' : '달릴 기운');
   let timerText;
   if (state.phase === 'racing') timerText = Math.max(0, state.timeLimit - state.raceTime).toFixed(1) + 's';
   else if (state.phase === 'finished') timerText = '종료';
   else timerText = `제한 ${state.timeLimit}초`;
   hudTimer.textContent = timerText;
+  updatePitchBar();
 }
-
-function compareBoats(a, b) {
-  const af = !!(a.finished && a.finishTime != null);
-  const bf = !!(b.finished && b.finishTime != null);
-  if (af && bf) return a.finishTime - b.finishTime;
-  if (af !== bf) return af ? -1 : 1;
-  if (Math.abs(b.prog - a.prog) > 0.001) return b.prog - a.prog;
-  return a.lane - b.lane;
-}
-function buildRanking(boats) { return boats.slice().sort(compareBoats); }
 
 function renderLeaderboard() {
   if (state.mode !== 'relay') return;
-  const sorted = buildRanking(state.boats);
+  const parts = state.boats.filter((b) => b.isPlayer);
+  const sorted = buildRanking(parts);
   const active = focusBoat();
   const rows = sorted.map((b, i) => {
     const isLive = b === active && (state.phase === 'racing' || state.phase === 'countdown' || state.phase === 'requesting');
-    let val = '대기', breath = '—';
+    let val = '대기', mh = '—';
     if (state.phase === 'racing' && b === active) {
       val = `${b.prog.toFixed(0)}m · ${state.raceTime.toFixed(1)}s`;
-      breath = b.maxBreath > 0 ? b.maxBreath.toFixed(1) + 's' : '—';
+      mh = b.maxHz > 0 ? Math.round(b.maxHz) + 'Hz' : '—';
     } else if (b.finished && b.finishTime != null) {
       val = `${state.goal}m · ${b.finishTime.toFixed(1)}s`;
-      breath = b.maxBreath > 0 ? b.maxBreath.toFixed(1) + 's' : '—';
+      mh = b.maxHz > 0 ? Math.round(b.maxHz) + 'Hz' : '—';
     } else if (b.attempted) {
       val = `${b.prog.toFixed(0)}m · ${b.runTime.toFixed(1)}s`;
-      breath = b.maxBreath > 0 ? b.maxBreath.toFixed(1) + 's' : '—';
+      mh = b.maxHz > 0 ? Math.round(b.maxHz) + 'Hz' : '—';
     }
     return `<div class="lb-row ${isLive ? 'is-live' : ''} ${i === 0 ? 'is-first' : ''}">
       <span class="lb-rank">${i + 1}</span>
-      <span class="lb-name"><i class="lb-dot" style="background:${rgb(b.pal.bright)};color:${rgb(b.pal.bright)}"></i>${esc(b.name)}</span>
+      <span class="lb-name"><i class="lb-dot" style="background:${b.team.hex};color:${b.team.hex}"></i>${esc(b.name)}</span>
       <span class="lb-dist">${val}</span>
-      <span class="lb-breath">${breath}</span>
+      <span class="lb-maxh">${mh}</span>
     </div>`;
   }).join('');
   lbRows.innerHTML = rows;
   const n = state.relay.count;
-  lbRound.textContent = state.phase === 'racing' ? `주행 중 · ${state.relay.activeIndex + 1}/${n}` :
+  lbRound.textContent = state.phase === 'racing' ? `달리는 중 · ${state.relay.activeIndex + 1}/${n}` :
                        state.phase === 'countdown' ? `출발 준비 · ${state.relay.activeIndex + 1}/${n}` :
                        `${state.relay.activeIndex + 1} / ${n} 차례`;
 }
@@ -1856,7 +2205,6 @@ function hideResultModal() {
   resultModal.classList.add('hidden');
   state.modalType = null;
 }
-
 function summaryCellHTML(label, value) {
   return `<div class="sum-cell"><small>${label}</small><b>${value}</b></div>`;
 }
@@ -1871,37 +2219,36 @@ function showSoloResult() {
   const time = p.runTime || state.raceTime;
   const avg = p.prog / Math.max(0.1, time);
 
-  resKicker.textContent = `${state.goal}m · 개인 · AI 대결`;
+  resKicker.textContent = `${state.goal}m · 6팀 레이스`;
   resRank.textContent = completed ? `${rank}위` : `${p.prog.toFixed(0)}m`;
   resRank.classList.toggle('small', !completed);
   if (completed) {
-    if (rank === 1) resTitle.textContent = state.goal === 200 ? '200m 마라톤 우승!' : '고급 AI까지 제쳤습니다';
-    else if (rank === 2) resTitle.textContent = '중급 AI를 앞섰습니다';
-    else if (rank === 3) resTitle.textContent = '초급 AI를 앞섰습니다';
-    else resTitle.textContent = '완주는 다음 도전에서';
+    if (rank === 1) resTitle.textContent = `${p.name} 우승!`;
+    else if (rank <= 3) resTitle.textContent = `${rank}위로 골인!`;
+    else resTitle.textContent = `${rank}위 · 완주했습니다`;
   } else {
     resTitle.textContent = '아쉽게 시간 종료';
   }
   resSub.textContent = completed
-    ? `${time.toFixed(1)}초 만에 ${state.goal}m 골인 · 최대 호흡 ${p.maxBreath.toFixed(1)}초 유지`
-    : `${p.prog.toFixed(0)}m 도달 · 남은 ${Math.max(0, state.goal - p.prog).toFixed(0)}m · 최대 호흡 ${p.maxBreath.toFixed(1)}초`;
+    ? `${time.toFixed(1)}초 만에 ${state.goal}m 골인 · 최고 음높이 ${Math.round(p.maxHz)}Hz · 평균 ${avg.toFixed(1)}m/s`
+    : `${p.prog.toFixed(0)}m 도달 · 남은 ${Math.max(0, state.goal - p.prog).toFixed(0)}m · 최고 음높이 ${p.maxHz > 0 ? Math.round(p.maxHz) + 'Hz' : '—'}`;
 
   resSummary.innerHTML =
     summaryCellHTML(completed ? '기록' : '도달 거리', completed ? `${time.toFixed(1)}초` : `${p.prog.toFixed(0)}m`) +
-    summaryCellHTML('최대 호흡 유지', `${p.maxBreath.toFixed(1)}초`) +
+    summaryCellHTML('최고 음높이', p.maxHz > 0 ? `${Math.round(p.maxHz)}Hz` : '—') +
     summaryCellHTML('평균 속도', `${avg.toFixed(1)}m/s`);
 
   resList.innerHTML = sorted.map((b, i) => {
     const val = (b.finished && b.finishTime != null) ? `${b.finishTime.toFixed(1)}초` : `${b.prog.toFixed(0)}m`;
     return `<div class="res-row ${b === p ? 'me' : ''}">
       <span class="rr-rank">${i + 1}</span>
-      <span class="rr-name">${esc(b.name)}</span>
+      <span class="rr-name"><i class="rr-dot" style="background:${b.team.hex}"></i>${esc(b.name)}</span>
       <span class="rr-val">${val}</span>
     </div>`;
   }).join('');
 
   btnAgainLabel.textContent = '다시 도전';
-  btnOtherLabel.textContent = '릴레이 팀 배틀에서 도전';
+  btnOtherLabel.textContent = '팀 릴레이로 전환';
   state.modalType = 'solo';
   resultModal.classList.remove('hidden');
 }
@@ -1910,12 +2257,12 @@ function relayResultRows(sorted) {
   return sorted.map((b, i) => {
     const val = b.finished && b.finishTime != null ? `${state.goal}m · ${b.finishTime.toFixed(1)}초` :
                 b.attempted ? `${b.prog.toFixed(0)}m` : '대기';
-    const breath = b.maxBreath > 0 ? `${b.maxBreath.toFixed(1)}s` : '—';
+    const mh = b.maxHz > 0 ? `${Math.round(b.maxHz)}Hz` : '—';
     return `<div class="res-row final ${i === 0 ? 'me' : ''}">
       <span class="rr-rank">${i + 1}</span>
-      <span class="rr-name">${esc(b.name)}</span>
+      <span class="rr-name"><i class="rr-dot" style="background:${b.team.hex}"></i>${esc(b.name)}</span>
       <span class="rr-val">${val}</span>
-      <span class="rr-breath">${breath}</span>
+      <span class="rr-breath">${mh}</span>
     </div>`;
   }).join('');
 }
@@ -1924,23 +2271,23 @@ function showRelayTeamResult() {
   if (state.mode !== 'relay' || state.phase !== 'finished') return;
   const b = focusBoat();
   if (!b) return;
-  const sorted = buildRanking(state.boats);
+  const sorted = buildRanking(state.boats.filter((x) => x.isPlayer));
   const rank = sorted.indexOf(b) + 1;
   const completed = !!b.finished;
   const idx = state.relay.activeIndex;
   const n = state.relay.count;
 
-  resKicker.textContent = `릴레이 팀 배틀 · ${idx + 1} / ${n} 차례`;
+  resKicker.textContent = `팀 릴레이 · ${idx + 1} / ${n} 차례`;
   resRank.textContent = completed ? `${b.runTime.toFixed(1)}초` : `${b.prog.toFixed(0)}m`;
   resRank.classList.add('small');
   resTitle.textContent = completed ? `${b.name} 완주!` : `${b.name} · ${b.prog.toFixed(0)}m 도달`;
   resSub.textContent = completed
-    ? `${state.goal}m 골인 · 최대 호흡 ${b.maxBreath.toFixed(1)}초 유지 · 현재 ${rank}위`
-    : `시간 종료 · 최대 호흡 ${b.maxBreath.toFixed(1)}초 유지 · 현재 ${rank}위`;
+    ? `${state.goal}m 골인 · 최고 음높이 ${b.maxHz > 0 ? Math.round(b.maxHz) + 'Hz' : '—'} · 현재 ${rank}위`
+    : `시간 종료 · 최고 음높이 ${b.maxHz > 0 ? Math.round(b.maxHz) + 'Hz' : '—'} · 현재 ${rank}위`;
   resSummary.innerHTML =
     summaryCellHTML('도달 거리', `${b.prog.toFixed(0)}m`) +
     summaryCellHTML('완주 시간', completed ? `${b.runTime.toFixed(1)}초` : '미완주') +
-    summaryCellHTML('최대 호흡 유지', `${b.maxBreath.toFixed(1)}초`);
+    summaryCellHTML('최고 음높이', b.maxHz > 0 ? `${Math.round(b.maxHz)}Hz` : '—');
   resList.innerHTML = relayResultRows(sorted);
 
   if (idx < n - 1) {
@@ -1956,24 +2303,24 @@ function showRelayTeamResult() {
 
 function showFinalRelayResult() {
   if (state.mode !== 'relay') return;
-  const sorted = buildRanking(state.boats);
+  const sorted = buildRanking(state.boats.filter((x) => x.isPlayer));
   const w = sorted[0];
   if (!w) return;
   const wFinished = !!(w.finished && w.finishTime != null);
-  resKicker.textContent = `릴레이 팀 배틀 · ${state.goal}m 최종 결과`;
+  resKicker.textContent = `팀 릴레이 · ${state.goal}m 최종 결과`;
   resRank.textContent = '1위';
   resRank.classList.remove('small');
   resTitle.textContent = `${w.name} 우승!`;
   resSub.textContent = wFinished
-    ? `${w.finishTime.toFixed(1)}초 완주 · 최대 호흡 ${w.maxBreath.toFixed(1)}초 유지`
-    : `${w.prog.toFixed(0)}m 최고 기록 · 최대 호흡 ${w.maxBreath.toFixed(1)}초 유지`;
+    ? `${w.finishTime.toFixed(1)}초 완주 · 최고 음높이 ${Math.round(w.maxHz)}Hz`
+    : `${w.prog.toFixed(0)}m 최고 기록 · 최고 음높이 ${w.maxHz > 0 ? Math.round(w.maxHz) + 'Hz' : '—'}`;
   resSummary.innerHTML =
     summaryCellHTML('우승 거리', `${w.prog.toFixed(0)}m`) +
     summaryCellHTML('기록', wFinished ? `${w.finishTime.toFixed(1)}초` : '미완주') +
-    summaryCellHTML('최대 호흡', `${w.maxBreath.toFixed(1)}초`);
+    summaryCellHTML('최고 음높이', w.maxHz > 0 ? `${Math.round(w.maxHz)}Hz` : '—');
   resList.innerHTML = relayResultRows(sorted);
   btnAgainLabel.textContent = '릴레이 다시 시작';
-  btnOtherLabel.textContent = '개인 · AI 대결로 전환';
+  btnOtherLabel.textContent = '혼자 · 6팀 레이스로 전환';
   state.modalType = 'relay-final';
   resultModal.classList.remove('hidden');
   updateDockHintForState();
@@ -1986,27 +2333,28 @@ function rebuildRosterInputs() {
     const label = document.createElement('label');
     label.className = 'roster-field';
     const span = document.createElement('span');
-    span.textContent = `${i + 1}팀`;
+    span.textContent = `${i + 1}`;
+    span.style.color = TEAMS[i].hi;
     const input = document.createElement('input');
     input.type = 'text';
     input.maxLength = 10;
-    input.value = state.relay.names[i] || `팀 ${i + 1}`;
-    input.placeholder = `팀 ${i + 1}`;
+    input.value = state.relay.names[i] || TEAMS[i].base;
+    input.placeholder = TEAMS[i].base;
     input.autocomplete = 'off';
-    input.setAttribute('aria-label', `${i + 1}팀 참가자 이름`);
+    input.setAttribute('aria-label', `${TEAMS[i].base} 팀 이름`);
     input.addEventListener('input', () => {
       state.relay.names[i] = input.value.slice(0, 10);
       const boat = state.boats[i];
-      if (boat) { boat.name = relayName(i); boat.shortName = boat.name; }
+      if (boat) boat.name = relayName(i);
       updateDockHintForState();
       renderLeaderboard();
     });
     input.addEventListener('change', () => {
       if (!input.value.trim()) {
-        input.value = `팀 ${i + 1}`;
+        input.value = TEAMS[i].base;
         state.relay.names[i] = input.value;
         const boat = state.boats[i];
-        if (boat) { boat.name = relayName(i); boat.shortName = boat.name; }
+        if (boat) boat.name = relayName(i);
         updateDockHintForState();
         renderLeaderboard();
       }
@@ -2058,42 +2406,60 @@ btnRosterClose.addEventListener('click', () => {
 
 btnStart.addEventListener('click', () => { requestStart(); });
 
-function startManualWind(ev) {
+function startManualHum(ev) {
+  if (state.micStatus !== 'denied') return;
   if (state.phase !== 'racing') {
-    if (state.phase === 'idle' && ev) toast('출발하기를 누른 뒤 💨 버튼을 길게 눌러 주세요');
+    if (state.phase === 'idle' && ev) toast('출발하기를 누른 뒤 🎵 버튼을 길게 누르세요');
     return;
   }
-  if (ev) { ev.preventDefault(); try { btnWind.setPointerCapture(ev.pointerId); } catch (e) {} }
+  if (ev) { ev.preventDefault(); try { btnHum.setPointerCapture(ev.pointerId); } catch (e) {} }
   state.manualHold = true;
-  btnWind.classList.add('holding');
+  btnHum.classList.add('holding');
   haptic(8);
-  sound.whoosh(0.4);
 }
-function stopManualWind() {
+function stopManualHum() {
   if (!state.manualHold) return;
   state.manualHold = false;
-  btnWind.classList.remove('holding');
+  btnHum.classList.remove('holding');
 }
-btnWind.addEventListener('pointerdown', startManualWind);
-btnWind.addEventListener('pointerup', stopManualWind);
-btnWind.addEventListener('pointercancel', stopManualWind);
-btnWind.addEventListener('lostpointercapture', stopManualWind);
-btnWind.addEventListener('contextmenu', (ev) => ev.preventDefault());
-window.addEventListener('blur', stopManualWind);
+btnHum.addEventListener('pointerdown', startManualHum);
+btnHum.addEventListener('pointerup', stopManualHum);
+btnHum.addEventListener('pointercancel', stopManualHum);
+btnHum.addEventListener('lostpointercapture', stopManualHum);
+btnHum.addEventListener('contextmenu', (ev) => ev.preventDefault());
+window.addEventListener('blur', stopManualHum);
+
+humSlider.addEventListener('input', () => {
+  state.touchSem = Number(humSlider.value) || 0;
+  humSliderVal.textContent = (state.touchSem > 0 ? '+' : '') + state.touchSem.toFixed(1);
+  updatePitchBar();
+});
+function setTouchSem(v) {
+  state.touchSem = clamp(v, -12, 12);
+  humSlider.value = String(state.touchSem);
+  humSliderVal.textContent = (state.touchSem > 0 ? '+' : '') + state.touchSem.toFixed(1);
+  updatePitchBar();
+}
 
 window.addEventListener('keydown', (ev) => {
   const t = ev.target;
   if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
   if (ev.code === 'Space' && !ev.repeat) {
-    if (state.phase === 'racing') { ev.preventDefault(); if (!state.manualHold) { state.manualHold = true; btnWind.classList.add('holding'); } }
+    if (state.phase === 'racing' && state.micStatus === 'denied') {
+      ev.preventDefault();
+      if (!state.manualHold) { state.manualHold = true; btnHum.classList.add('holding'); }
+    }
+  }
+  if (state.micStatus === 'denied' && (ev.code === 'ArrowUp' || ev.code === 'ArrowDown')) {
+    ev.preventDefault();
+    setTouchSem(state.touchSem + (ev.code === 'ArrowUp' ? 0.5 : -0.5));
   }
 });
 window.addEventListener('keyup', (ev) => {
-  if (ev.code === 'Space') stopManualWind();
+  if (ev.code === 'Space') stopManualHum();
 });
 
 btnReset.addEventListener('click', () => {
-  if (state.phase === 'requesting') { /* token invalidates pending permission */ }
   sound.uiClick();
   resetSession();
   toast(state.mode === 'relay' ? '릴레이를 처음부터 다시 준비합니다' : '처음 상태로 되돌렸습니다');
@@ -2114,10 +2480,7 @@ btnSfx.addEventListener('click', () => {
   toast(next ? '스튜디오 사운드 ON' : '스튜디오 사운드 OFF');
 });
 
-window.addEventListener('resize', () => {
-  resize();
-  draw(performance.now() / 1000, 0);
-});
+window.addEventListener('resize', () => { resize(); draw(performance.now() / 1000, 0); });
 
 /* =========================================================================
    9. TEST / DEBUG HOOK + MAIN LOOP + INIT
@@ -2126,33 +2489,56 @@ window.__sail = {
   state() {
     return {
       phase: state.phase, mode: state.mode, goal: state.goal, timeLimit: state.timeLimit,
-      raceTime: +state.raceTime.toFixed(3), wind: +state.windLevel.toFixed(3),
-      camProg: +camProg.toFixed(2), micActive: !!mic.active, micStatus: state.micStatus,
-      micStartCalls: state.micStartCalls, micNoiseFloor: +mic.noiseFloor.toFixed(4), micWind: +mic.wind.toFixed(3),
+      raceTime: +state.raceTime.toFixed(3),
+      pitchHz: +state.pitchHz.toFixed(1), sem: state.sem === null ? null : +state.sem.toFixed(2),
+      stamina: +state.stamina.toFixed(1), napping: !!state.napping, napCount: state.napCount,
+      baselineHz: +state.baselineHz.toFixed(1), myTeam: state.myTeam,
+      micActive: !!mic.active, micStatus: state.micStatus, micStartCalls: state.micStartCalls,
+      micNoiseFloor: +mic.noiseFloor.toFixed(4), micGate: +mic.gate.toFixed(4), micRms: +mic.rms.toFixed(4),
+      micPitchValid: !!mic.pitchValid, micClarity: +mic.clarity.toFixed(3),
       modalType: state.modalType,
       player: state.player ? {
+        team: state.player.team.id, lane: state.player.lane,
         prog: +state.player.prog.toFixed(2), speed: +state.player.speed.toFixed(2),
-        currentBreath: +state.player.currentBreath.toFixed(2), maxBreath: +state.player.maxBreath.toFixed(2),
+        maxHz: +state.player.maxHz.toFixed(1), maxSem: state.player.maxSem <= -90 ? null : +state.player.maxSem.toFixed(2),
+        topSpeed: +state.player.topSpeed.toFixed(2),
         finished: !!state.player.finished, finishTime: state.player.finishTime
       } : null,
       boats: state.boats.map((b) => ({
-        lane: b.lane, name: b.name, prog: +b.prog.toFixed(2), speed: +b.speed.toFixed(2),
+        lane: b.lane, team: b.team.id, name: b.name, prog: +b.prog.toFixed(2), speed: +b.speed.toFixed(2),
         finished: !!b.finished, finishTime: b.finishTime, runTime: +b.runTime.toFixed(2),
-        maxBreath: +b.maxBreath.toFixed(2), attempted: !!b.attempted, isPlayer: !!b.isPlayer
+        maxHz: +b.maxHz.toFixed(1), attempted: !!b.attempted, isPlayer: !!b.isPlayer, bench: !!b.bench, napping: !!b.napState
       })),
       relay: { count: state.relay.count, activeIndex: state.relay.activeIndex, names: state.relay.names.slice() }
     };
   },
   start() { return requestStart(); },
-  wind(v) { state.simWind = (v === null || v === undefined) ? null : clamp(Number(v), 0, 1); },
+  /* 시험용: 허밍 음높이(Hz)를 직접 넣는다. null/0 = 침묵 */
+  pitch(hz) { state.simPitch = (hz === null || hz === undefined || !(Number(hz) > 0)) ? null : clamp(Number(hz), 40, 2000); },
+  /* 시험용: 음량만 큰 소리(0~1) — 음높이가 없으므로 속도에 영향이 없다 */
+  loud(v) { state.simLoud = clamp(Number(v) || 0, 0, 1); },
   manual(v) { state.manualHold = !!v; },
+  setTeam(i) {
+    const n = Number(i);
+    if (!(n >= 0 && n < N_LANES) || state.mode !== 'solo' || state.phase !== 'idle') return false;
+    state.myTeam = n; buildSoloBoats(); updateTeamPick(); updateHUD(true); draw(performance.now() / 1000, 0);
+    return true;
+  },
+  setBaseline(hz) { setBaseline(Number(hz) || 0, true); },
+  setTouchSem(v) { setTouchSem(Number(v) || 0); },
   timeScale(v) { state.timeScale = clamp(Number(v) || 1, 0.1, 20); },
   skipCountdown() { if (state.phase === 'countdown') state.countdownEnd = performance.now() - 1; },
   setMode(m) { setMode(m); },
   reset() { resetSession(); },
   next() { if (state.modalType === 'relay-team') handleAgain(); },
   forceFinish() { if (state.phase === 'racing') { const b = focusBoat(); if (b) b.prog = state.goal; finishRace(true); } },
-  addProgress(m) { if (state.phase === 'racing') { const b = focusBoat(); if (b) b.prog = Math.min(state.goal, b.prog + Number(m || 0)); } }
+  addProgress(m) { if (state.phase === 'racing') { const b = focusBoat(); if (b) b.prog = Math.min(state.goal, b.prog + Number(m || 0)); } },
+  /* 피치 검출기 단독 시험: 시간영역 Float32Array와 샘플레이트를 넣으면 {f0, clarity} */
+  detectF0(buf, sr) {
+    const arr = (buf instanceof Float32Array) ? buf : Float32Array.from(buf);
+    return detectF0(arr, Number(sr) || 48000, pitchScratch(arr.length >> 1));
+  },
+  speedFromSem(sem) { return speedFromSem(Number(sem)); }
 };
 
 let lastFrame = performance.now();
@@ -2169,18 +2555,36 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 
+let lastGeom = '';
+function watchLayout() {
+  try {
+    const a = uiTopEl.getBoundingClientRect(), b = bottomDock.getBoundingClientRect();
+    const key = [Math.round(a.bottom), Math.round(b.top), Math.round(b.height), window.innerWidth, window.innerHeight].join(',');
+    if (key !== lastGeom) { lastGeom = key; resize(); }
+  } catch (e) {}
+}
+
 function init() {
-  buildSceneSeeds();
+  buildSeeds();
   ensureNames();
   buildSoloBoats();
+  renderTeamPick();
   resize();
   updateDockUI();
   updateDockHintForState();
   updateHUD(true);
   renderLeaderboard();
+  lastGeom = '';
+  watchLayout();
   draw(performance.now() / 1000, 0);
   lastFrame = performance.now();
   requestAnimationFrame(frame);
+  setInterval(watchLayout, 400);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => scheduleMeasure()).catch(() => {});
+  window.addEventListener('load', () => scheduleMeasure());
+  if (typeof ResizeObserver !== 'undefined') {
+    try { const ro = new ResizeObserver(() => scheduleMeasure()); ro.observe(bottomDock); ro.observe(uiTopEl); } catch (e) {}
+  }
 }
 init();
 
