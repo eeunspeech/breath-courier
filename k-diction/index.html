@@ -460,10 +460,40 @@
     }
     .engine-chip[data-state="listening"], .engine-chip[data-state="srOnly"] { background: rgba(5, 150, 105, .15); color: #059669; border-color: rgba(5, 150, 105, .45); }
     html.dark .engine-chip[data-state="listening"], html.dark .engine-chip[data-state="srOnly"] { background: rgba(16, 185, 129, .16); color: #6ee7b7; border-color: rgba(16, 185, 129, .5); }
-    .engine-chip[data-state="fallback"], .engine-chip[data-state="network"], .engine-chip[data-state="error"] { background: rgba(245, 158, 11, .16); color: #b45309; border-color: rgba(245, 158, 11, .55); }
-    html.dark .engine-chip[data-state="fallback"], html.dark .engine-chip[data-state="network"], html.dark .engine-chip[data-state="error"] { background: rgba(245, 158, 11, .16); color: #fcd34d; border-color: rgba(245, 158, 11, .5); }
-    .engine-chip[data-state="denied"], .engine-chip[data-state="unsupported"] { background: rgba(240, 68, 82, .14); color: #d92d3a; border-color: rgba(240, 68, 82, .5); }
-    html.dark .engine-chip[data-state="denied"], html.dark .engine-chip[data-state="unsupported"] { background: rgba(240, 68, 82, .18); color: #ff9aa1; border-color: rgba(240, 68, 82, .55); }
+    .engine-chip[data-state="fallback"], .engine-chip[data-state="network"], .engine-chip[data-state="error"], .engine-chip[data-state="noSpeech"], .engine-chip[data-state="noResult"] { background: rgba(245, 158, 11, .16); color: #b45309; border-color: rgba(245, 158, 11, .55); }
+    html.dark .engine-chip[data-state="fallback"], html.dark .engine-chip[data-state="network"], html.dark .engine-chip[data-state="error"], html.dark .engine-chip[data-state="noSpeech"], html.dark .engine-chip[data-state="noResult"] { background: rgba(245, 158, 11, .16); color: #fcd34d; border-color: rgba(245, 158, 11, .5); }
+    .engine-chip[data-state="denied"], .engine-chip[data-state="unsupported"], .engine-chip[data-state="serviceBlocked"] { background: rgba(240, 68, 82, .14); color: #d92d3a; border-color: rgba(240, 68, 82, .5); }
+    html.dark .engine-chip[data-state="denied"], html.dark .engine-chip[data-state="unsupported"], html.dark .engine-chip[data-state="serviceBlocked"] { background: rgba(240, 68, 82, .18); color: #ff9aa1; border-color: rgba(240, 68, 82, .55); }
+
+    /* ===== 음성인식 모드 토글(음성인식 우선/녹음+인식 동시) + 보조 진단 라벨 ===== */
+    .mic-mode-toggle {
+      display: inline-flex; align-items: center; gap: 2px; padding: 2px;
+      border: 1px solid var(--border-card); border-radius: 999px; background: var(--bg-subtle);
+    }
+    .mic-mode-toggle button {
+      border: 0; background: transparent; color: var(--ink-muted);
+      font-family: 'Pretendard', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 10.5px; font-weight: 800; line-height: 1.3; letter-spacing: -0.01em;
+      padding: 3px 9px; border-radius: 999px; white-space: nowrap; cursor: pointer;
+      transition: background-color .18s ease, color .18s ease;
+    }
+    .mic-mode-toggle button[aria-pressed="true"] { background: var(--brand-blue); color: #ffffff; }
+    html.dark .mic-mode-toggle button[aria-pressed="true"] { background: #d9c27a; color: #1b1b1b; }
+    .mic-mode-toggle button[disabled] { opacity: .5; cursor: not-allowed; }
+    .sr-diag {
+      font-size: 10px; font-weight: 700; line-height: 1.35; letter-spacing: -0.01em;
+      color: var(--ink-muted); overflow-wrap: anywhere; font-variant-numeric: tabular-nums;
+    }
+    .sr-diag[data-tone="warn"] { color: #b45309; }
+    html.dark .sr-diag[data-tone="warn"] { color: #fcd34d; }
+    .sr-diag[data-tone="bad"] { color: #d92d3a; }
+    html.dark .sr-diag[data-tone="bad"] { color: #ff9aa1; }
+    .sr-mode-note {
+      font-size: 11px; font-weight: 800; line-height: 1.4; letter-spacing: -0.01em;
+      color: #059669; background: rgba(5, 150, 105, .10); border: 1px solid rgba(5, 150, 105, .35);
+      border-radius: 0.75rem; padding: 0.4rem 0.7rem; overflow-wrap: anywhere;
+    }
+    html.dark .sr-mode-note { color: #6ee7b7; background: rgba(16, 185, 129, .12); border-color: rgba(16, 185, 129, .4); }
 
     /* 하단 도크에도 같은 엔진 상태를 짧게 (기록 중에만) */
     #recordDock .rd-state { gap: 5px; }
@@ -475,10 +505,10 @@
     }
     #recordDock .rd-engine[hidden] { display: none !important; }
     html.dark #recordDock .rd-engine { color: #6ee7b7; }
-    #recordDock .rd-engine[data-state="fallback"], #recordDock .rd-engine[data-state="network"], #recordDock .rd-engine[data-state="error"] { background: rgba(245, 158, 11, .18); color: #b45309; }
-    html.dark #recordDock .rd-engine[data-state="fallback"], html.dark #recordDock .rd-engine[data-state="network"], html.dark #recordDock .rd-engine[data-state="error"] { color: #fcd34d; }
-    #recordDock .rd-engine[data-state="denied"], #recordDock .rd-engine[data-state="unsupported"] { background: rgba(240, 68, 82, .16); color: #d92d3a; }
-    html.dark #recordDock .rd-engine[data-state="denied"], html.dark #recordDock .rd-engine[data-state="unsupported"] { color: #ff9aa1; }
+    #recordDock .rd-engine[data-state="fallback"], #recordDock .rd-engine[data-state="network"], #recordDock .rd-engine[data-state="error"], #recordDock .rd-engine[data-state="noSpeech"], #recordDock .rd-engine[data-state="noResult"] { background: rgba(245, 158, 11, .18); color: #b45309; }
+    html.dark #recordDock .rd-engine[data-state="fallback"], html.dark #recordDock .rd-engine[data-state="network"], html.dark #recordDock .rd-engine[data-state="error"], html.dark #recordDock .rd-engine[data-state="noSpeech"], html.dark #recordDock .rd-engine[data-state="noResult"] { color: #fcd34d; }
+    #recordDock .rd-engine[data-state="denied"], #recordDock .rd-engine[data-state="unsupported"], #recordDock .rd-engine[data-state="serviceBlocked"] { background: rgba(240, 68, 82, .16); color: #d92d3a; }
+    html.dark #recordDock .rd-engine[data-state="denied"], html.dark #recordDock .rd-engine[data-state="unsupported"], html.dark #recordDock .rd-engine[data-state="serviceBlocked"] { color: #ff9aa1; }
     html[data-text-scale="130"] #recordDock .rd-engine { font-size: 8.5px; padding: 1px 4px; }
 
     /* ===== 직접 입력 폴백 (음성인식이 막힌 인앱 브라우저에서도 채점 테스트) ===== */
@@ -839,6 +869,16 @@
                 <button id="replayVoiceBtn" type="button" aria-pressed="false" title="방금 녹음한 내 목소리 다시 듣기 · Replay my voice">🔊 내 목소리 재생</button>
               </div>
             </div>
+
+            <!-- 음성인식 모드 토글 + 보조 진단 라벨 (안드로이드 기본 = 음성인식 우선 단독) -->
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div id="micModeToggle" class="mic-mode-toggle" role="group" aria-label="마이크 모드 · Mic mode">
+                <button type="button" data-mode="sr-only" aria-pressed="false" title="SpeechRecognition 단독 — 안드로이드 기본, 실시간 채점 정확도 최적화">🎙 음성인식 우선</button>
+                <button type="button" data-mode="mic" aria-pressed="false" title="SpeechRecognition + 녹음(파형·내 목소리 재생) 동시 사용">🎚 녹음+인식 동시</button>
+              </div>
+              <span id="srDiag" class="sr-diag" role="status" aria-live="polite">모드 확인 중…</span>
+            </div>
+            <div id="srModeNote" class="sr-mode-note hidden">음성인식 우선 모드 — 실시간 채점 정확도 최적화<span class="font-semibold opacity-80"> · 내 목소리 재생은 「녹음+인식 동시」 모드에서 사용</span></div>
 
             <!-- High-DPI Rounded Pill-Bar Canvas -->
             <div class="w-full h-16 sm:h-20 relative">
@@ -1383,6 +1423,11 @@
       // =========================================================================
       // 2. APPLICATION STATE
       // =========================================================================
+      // 안드로이드(모바일) 크롬은 getUserMedia 가 마이크를 쥐고 있으면 SpeechRecognition 이
+      // 결과를 거의 못 받는다 → 안드로이드 UA 는 '음성인식 우선(단독)'을 기본값으로,
+      // 데스크톱 등 그 외 환경은 기존처럼 '녹음+인식 동시'를 기본값으로 둔다.
+      const UA_IS_ANDROID = /android/i.test(navigator.userAgent || '');
+      const DEFAULT_MIC_MODE = UA_IS_ANDROID ? 'sr-only' : 'mic';
       const state = {
         cat: 'battle',
         idx: 0,
@@ -1406,7 +1451,9 @@
         micAttached: false,
         micAttaching: false,
         micMode: 'mic',          // 'mic' = SpeechRecognition + 선택적 getUserMedia · 'sr-only' = 음성인식 단독
-        srOnlyPreferred: false,  // 이 탭에서 마이크 충돌을 겪어 단독 모드로 전환됨
+        micModePref: DEFAULT_MIC_MODE,  // 이 탭에 적용된 모드 선택 ('sr-only' = 음성인식 우선 · 'mic' = 녹음+인식 동시)
+        srOnlyPreferred: false,  // 이 탭에서 마이크 충돌을 겪어 단독 모드로 자동 전환됨
+        srAnimToken: 0,
         engineState: 'idle',
         manualStt: '',
         finalStt: '',
@@ -1462,6 +1509,9 @@
         micText: document.getElementById('micText'),
         engineChip: document.getElementById('engineChip'),
         dockEngine: document.getElementById('dockEngine'),
+        micModeToggle: document.getElementById('micModeToggle'),
+        srModeNote: document.getElementById('srModeNote'),
+        srDiag: document.getElementById('srDiag'),
         manualToggleBtn: document.getElementById('manualToggleBtn'),
         manualInputWrap: document.getElementById('manualInputWrap'),
         manualSttInput: document.getElementById('manualSttInput'),
@@ -2034,11 +2084,12 @@
         el.romanizationBox.classList.toggle('hidden', state.hintMode === 'off' || !script.english);
       }
 
-      function updateLiveWordTracking(transcript) {
+      function updateLiveWordTracking(transcript, sc) {
         const script = getCurrentScript();
         const targetWords = script.text.split(/\s+/).filter(Boolean);
-        const spokenCount = transcript.trim().split(/\s+/).filter(Boolean).length;
-        const nextActive = Math.min(targetWords.length - 1, Math.max(0, spokenCount));
+        // 띄어쓰기가 쪼개져도(STT "한 여름 밤 독립 문") 어절 정렬 기준 진행도를 쓴다
+        const reached = sc && typeof sc.reached === 'number' ? sc.reached : 0;
+        const nextActive = Math.min(targetWords.length - 1, Math.max(0, reached));
         if (nextActive !== state.activeWordIndex) {
           state.activeWordIndex = nextActive;
           renderTeleprompter(nextActive);
@@ -2056,27 +2107,97 @@
       function cleanWord(w) {
         return String(w || '').toLowerCase().replace(/[^0-9a-z가-힯]/g, '');
       }
+      // 어절 정렬 — STT 가 띄어쓰기를 달리해("한 여름 밤 독립 문" · "인천 국제 공항") 어절 수가 밀려도
+      // 순서를 지키는 최적 정렬(양쪽 자유 건너뛰기 + 한 어절↔여러 어절 이어붙임 허용)로 맞춘다.
+      function alignTranscriptWords(tWords, hWords) {
+        const n = tWords.length, m = hWords.length;
+        const tC = tWords.map(cleanWord);
+        const hC = hWords.map(cleanWord);
+        const TH = 0.72;
+        const cache = new Map();
+        const sim = (a, b) => {
+          if (!a || !b) return 0;
+          if (a === b) return 1;
+          const key = a + '\u0001' + b;
+          let v = cache.get(key);
+          if (v === undefined) { v = jamoSim(a, b); cache.set(key, v); }
+          return v;
+        };
+        // dp[i][j] = { ok, sim } — 목표 i.. / 인식 j.. 의 최적 정렬 (앞쪽 어절부터 순서 보장)
+        const dp = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(null));
+        const choice = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(null));
+        for (let i = n; i >= 0; i--) {
+          for (let j = m; j >= 0; j--) {
+            if (i === n) { dp[i][j] = { ok: 0, sim: 0 }; choice[i][j] = j < m ? { t: 'skipH' } : null; continue; }
+            let best = null, ch = null;
+            const offer = (cand, c) => {
+              if (!best || cand.ok > best.ok || (cand.ok === best.ok && cand.sim > best.sim + 1e-9)) { best = cand; ch = c; }
+            };
+            const base = dp[i + 1][j];
+            offer({ ok: base.ok, sim: base.sim }, { t: 'skipT' });
+            if (j < m) {
+              const bh = dp[i][j + 1];
+              offer({ ok: bh.ok, sim: bh.sim }, { t: 'skipH' });
+              const s1 = sim(tC[i], hC[j]);
+              if (s1 >= TH) { const b = dp[i + 1][j + 1]; offer({ ok: b.ok + 1, sim: b.sim + s1 }, { t: 'match', tc: 1, hc: 1 }); }
+              if (j + 1 < m) {
+                const s2 = sim(tC[i], hC[j] + hC[j + 1]);
+                if (s2 >= TH) { const b = dp[i + 1][j + 2]; offer({ ok: b.ok + 1, sim: b.sim + s2 }, { t: 'match', tc: 1, hc: 2 }); }
+              }
+              if (j + 2 < m) {
+                const s3 = sim(tC[i], hC[j] + hC[j + 1] + hC[j + 2]);
+                if (s3 >= TH) { const b = dp[i + 1][j + 3]; offer({ ok: b.ok + 1, sim: b.sim + s3 }, { t: 'match', tc: 1, hc: 3 }); }
+              }
+              if (i + 1 < n) {
+                const sm = sim(tC[i] + tC[i + 1], hC[j]);
+                if (sm >= 0.8) { const b = dp[i + 2][j + 1]; offer({ ok: b.ok + 2, sim: b.sim + sm }, { t: 'match', tc: 2, hc: 1 }); }
+              }
+            }
+            dp[i][j] = best; choice[i][j] = ch;
+          }
+        }
+        // 역추적 — 목표 어절별 matched 여부 · 매칭된 인식 어절 범위
+        const matched = new Array(n).fill(false);
+        const spanStart = new Array(n).fill(-1);
+        const spanEnd = new Array(n).fill(-1);
+        const sims = new Array(n).fill(0);
+        let i = 0, j = 0, lastMatchI = -1, jAfterLastMatch = 0;
+        while (i < n) {
+          const c = choice[i][j];
+          if (!c) break;
+          if (c.t === 'skipT') { i++; }
+          else if (c.t === 'skipH') { j++; }
+          else {
+            const hJoined = hC.slice(j, j + c.hc).join('');
+            const s = sim(c.tc === 2 ? (tC[i] + tC[i + 1]) : tC[i], hJoined);
+            for (let k = 0; k < c.tc; k++) { matched[i + k] = true; spanStart[i + k] = j; spanEnd[i + k] = j + c.hc - 1; sims[i + k] = s; }
+            lastMatchI = i + c.tc - 1;
+            i += c.tc; j += c.hc;
+            jAfterLastMatch = j;
+          }
+        }
+        // reached = 지금까지 읽힌 것으로 간주되는 목표 어절 수(매칭 + 남은 인식 어절만큼)
+        const leftover = Math.max(0, m - jAfterLastMatch);
+        let reached = lastMatchI < 0 ? Math.min(n, m) : Math.min(n, lastMatchI + 1 + leftover);
+        reached = Math.max(reached, lastMatchI + 1);
+        return { matched, spanStart, spanEnd, sims, reached, n, m };
+      }
+
       function scoreTranscript(transcript) {
         const script = getCurrentScript();
         const tWords = script.text.split(/\s+/).filter(Boolean);
         const total = tWords.length;
         const norm = normalizeKoreanNumbers(transcript || '');
         const hWords = norm.split(/\s+/).filter(Boolean);
+        const al = alignTranscriptWords(tWords, hWords);
         let ok = 0, bad = 0, combo = 0;
-        for (let i = 0; i < total; i++) {
-          const tw = cleanWord(tWords[i]);
-          if (i >= hWords.length) break;
-          let best = 0;
-          for (let j = Math.max(0, i - 1); j <= Math.min(hWords.length - 1, i + 1); j++) {
-            const s = jamoSim(tw, cleanWord(hWords[j]));
-            if (s > best) best = s;
-          }
-          if (best >= 0.72 || (tw && tw === cleanWord(hWords[i]))) { ok++; combo++; }
+        for (let i = 0; i < al.reached; i++) {
+          if (al.matched[i]) { ok++; combo++; }
           else { bad++; combo = 0; }
         }
         const rest = Math.max(0, total - ok - bad);
         const score = total ? Math.round((ok / total) * 100) : 0;
-        return { score, combo, ok, bad, rest, total };
+        return { score, combo, ok, bad, rest, total, reached: al.reached, align: al };
       }
       function applyScoreToHud(sc) {
         el.hudScore.textContent = String(sc.score);
@@ -2095,7 +2216,9 @@
       function applyLiveTranscript(full) {
         const script = getCurrentScript();
         if (full) el.liveSttPreview.innerHTML = highlightEntitiesHtml(escapeHtml(full), script);
-        applyScoreToHud(scoreTranscript(full || ''));
+        const sc = scoreTranscript(full || '');
+        applyScoreToHud(sc);
+        return sc;
       }
       // 녹음 종료 → 최종 정밀 채점 결과를 게임 채점 바에 반영
       function syncHudFromResult(res) {
@@ -2370,6 +2493,41 @@
         loop();
       }
 
+      // 6d-2. 음성인식 우선(단독) 모드 시각 피드백 — getUserMedia/analyser 없이
+      //       캔버스에 잔물결 → 말하는 중(onresult 감지 직후) 파형이 살아나는 애니메이션
+      function startSrVisualizer() {
+        cancelAnimationFrame(state.animId);
+        const tok = (state.srAnimToken = (state.srAnimToken || 0) + 1);
+        const c = el.visualizerCanvas;
+        const ctx = c.getContext('2d');
+        const loop = () => {
+          if (!state.isRecording || state.micMode !== 'sr-only' || state.srAnimToken !== tok) return;
+          state.animId = requestAnimationFrame(loop);
+          const w = c.width, h = c.height;
+          ctx.clearRect(0, 0, w, h);
+          const t = performance.now() / 1000;
+          const since = Date.now() - (stt.lastResultAt || 0);
+          const speaking = stt.gotResult && since < 1100;
+          const boost = speaking ? Math.max(0.25, 1 - since / 1100) : 0;
+          const barCount = 42;
+          const gap = w / barCount;
+          const barW = Math.max(3, gap * 0.48);
+          for (let i = 0; i < barCount; i++) {
+            const wave = Math.sin(t * 6.8 + i * 0.52) * Math.sin(t *2.2 + i * 0.19) + 0.45 * Math.sin(t * 13.1 + i * 1.13);
+            const base = 0.14 + 0.10 * Math.abs(Math.sin(t * 1.6 + i * 0.21));
+            const amp = Math.max(0.06, Math.min(0.95, base + boost * (0.42 + 0.36 * wave)));
+            const bh = Math.max(h * 0.12, amp * h * 0.88);
+            const x = i * gap + (gap - barW) / 2;
+            const y = (h - bh) / 2;
+            ctx.fillStyle = (speaking && amp > 0.45) ? (state.darkMode ? '#e3cf8f' : '#3182F6') : (state.darkMode ? 'rgba(138, 122, 74, 0.75)' : '#93C5FD');
+            ctx.beginPath();
+            ctx.roundRect(x, y, barW, bh, barW / 2);
+            ctx.fill();
+          }
+        };
+        loop();
+      }
+
       // =========================================================================
       // 6e. 읽는 속도에 따른 자동 스크롤 — 활성 어절(.eojeol-active)을 화면 34% 높이에 유지
       //   · 시작 직후 첫 어절을 화면 상단~중간(≈34%)에 부드럽게 맞춘다.
@@ -2442,16 +2600,80 @@
         listening: '🟢 실시간 인식 중',
         fallback: '⚠️ 음성인식 충돌 — 단독 모드로 전환',
         srOnly: '🟢 실시간 인식 중 · 단독 모드',
-        denied: '⚠️ 권한 필요',
+        denied: '⚠️ 마이크 권한 필요(not-allowed)',
         unsupported: '⚠️ 이 브라우저는 음성인식 미지원(크롬 권장)',
         network: '⚠️ 음성인식 네트워크 오류 — 다시 연결 중',
-        error: '⚠️ 음성인식 오류 — 다시 시도 중'
+        error: '⚠️ 음성인식 오류 — 다시 시도 중',
+        noSpeech: '⚠️ 무음만 감지 — 조금 더 가까이 말해 주세요',
+        noResult: '⚠️ 5초째 인식 결과 없음 — 다시 시작 중',
+        serviceBlocked: '⚠️ 음성인식 서비스 차단(service-not-allowed) — 크롬에서 열어 주세요'
       };
       const DOCK_LABEL = {
         starting: '🎤 인식 대기', listening: '🎤 인식 중', fallback: '⚠️ 단독 모드',
         srOnly: '🎤 단독 모드', denied: '⚠️ 권한 필요', unsupported: '⚠️ 미지원',
-        network: '⚠️ 네트워크', error: '⚠️ 인식 오류'
+        network: '⚠️ 네트워크', error: '⚠️ 인식 오류',
+        noSpeech: '⚠️ 무음', noResult: '⚠️ 응답 없음', serviceBlocked: '⚠️ 차단'
       };
+
+      // onerror 코드 → 한글 이유(코드 그대로 병기 — 또 안 될 때 1초 만에 원인 파악)
+      const SR_ERR_KO = {
+        'no-speech': '무음(no-speech)',
+        'audio-capture': '마이크 못 잡음(audio-capture)',
+        'not-allowed': '마이크 권한 거부(not-allowed)',
+        'service-not-allowed': '음성인식 서비스 차단(service-not-allowed)',
+        'network': '네트워크 오류(network)',
+        'aborted': '중단됨(aborted)',
+        'language-not-supported': '한국어 미지원(language-not-supported)',
+        'no-start': '시작 응답 없음(onstart 없음)',
+        'no-result': '5초째 결과 없음(onresult 0건)'
+      };
+
+      function updateSrDiag() {
+        const d = el.srDiag;
+        if (!d) return;
+        const g = stt.diag || {};
+        const parts = [];
+        if (!state.isRecording) {
+          parts.push(`모드: ${state.micModePref === 'sr-only' ? '음성인식 우선(단독)' : '녹음+인식 동시'}`);
+          if (g.lastError) parts.push(`오류: ${SR_ERR_KO[g.lastError] || g.lastError}`);
+          else if (g.onstart || g.results) parts.push(`start ${g.onstart ? '✓' : '—'} · 결과 ${g.results}건`);
+          d.dataset.tone = g.lastError ? ((g.lastError === 'service-not-allowed' || g.lastError === 'not-allowed') ? 'bad' : 'warn') : '';
+          d.textContent = parts.join(' · ');
+          return;
+        }
+        parts.push(`start ${g.onstart ? '✓' : '…'}`, `소리 ${g.audio ? '✓' : '—'}`, `결과 ${g.results}건`);
+        if (g.lastError) parts.push(`오류: ${SR_ERR_KO[g.lastError] || g.lastError}`);
+        d.dataset.tone = g.lastError ? ((g.lastError === 'service-not-allowed' || g.lastError === 'not-allowed') ? 'bad' : 'warn') : '';
+        d.textContent = parts.join(' · ');
+      }
+
+      // 모드 토글·안내·재생 버튼을 현재 선호 모드(micModePref)에 맞춘다
+      function applyMicModeUi() {
+        const srOnly = state.micModePref === 'sr-only';
+        if (el.micModeToggle) {
+          el.micModeToggle.querySelectorAll('button').forEach(b => {
+            b.setAttribute('aria-pressed', b.getAttribute('data-mode') === state.micModePref ? 'true' : 'false');
+          });
+        }
+        if (el.replayVoiceBtn) {
+          el.replayVoiceBtn.hidden = srOnly;
+          el.replayVoiceBtn.style.display = srOnly ? 'none' : '';
+          el.replayVoiceBtn.title = srOnly ? '동시 녹음 모드에서 사용' : '방금 녹음한 내 목소리 다시 듣기 · Replay my voice';
+        }
+        if (el.srModeNote) el.srModeNote.classList.toggle('hidden', !srOnly);
+        if (!state.isRecording) {
+          if (srOnly) {
+            el.micDot.className = 'w-2 h-2 rounded-full bg-[#059669]';
+            el.micText.textContent = '음성인식 단독 모드';
+            el.standbyIndicator.textContent = '음성인식 우선 모드 · 말하면 파형이 반응해요';
+          } else {
+            el.micDot.className = 'w-2 h-2 rounded-full bg-slate-400';
+            el.micText.textContent = '마이크 대기';
+            el.standbyIndicator.textContent = '실시간 음성 파형';
+          }
+        }
+        updateSrDiag();
+      }
 
       function setEngineChip(key, text) {
         state.engineState = key;
@@ -2466,10 +2688,16 @@
         }
       }
       function initEngineChip() {
-        if (state.srOnlyPreferred) { setEngineChip('srOnly'); return; }
-        if (SR()) { setEngineChip('idle'); return; }
+        if (stt.diag && stt.diag.lastError === 'not-allowed') { setEngineChip('denied'); updateSrDiag(); return; }
+        if (stt.diag && stt.diag.lastError === 'service-not-allowed') { setEngineChip('serviceBlocked'); updateSrDiag(); return; }
+        if (SR()) {
+          setEngineChip('idle', state.micModePref === 'sr-only' ? '🎤 음성인식 우선 · 대기' : '🎤 인식 대기');
+          updateSrDiag();
+          return;
+        }
         setEngineChip('unsupported');
         openManualInput(true);      // 음성인식 미지원 브라우저 — 직접 입력으로도 채점 가능
+        updateSrDiag();
       }
 
       // ── 실시간 인식 세션 상태 ────────────────────────────────────────────────
@@ -2486,7 +2714,12 @@
         attachTimer: null,
         retry: 0,
         conflictSwitched: false,
-        lastError: ''
+        lastError: '',
+        lastResultAt: 0,      // 마지막 onresult 시각 (단독 모드 시각 피드백용)
+        noSpeechCount: 0,     // 연속 no-speech 횟수
+        noResultRetries: 0,   // 5초 무응답 재시작 횟수
+        watchTimer: null,     // onstart 후 5초째 결과 0건 감시 타이머
+        diag: { onstart: false, audio: false, speech: false, results: 0, lastError: '' }
       };
 
       function combinedSttText() {
@@ -2496,6 +2729,9 @@
       function resetSttSession() {
         stt.committed = ''; stt.map = new Map(); stt.sessionFinal = ''; stt.interim = '';
         stt.gotResult = false; stt.retry = 0; stt.conflictSwitched = false; stt.lastError = '';
+        stt.lastResultAt = 0; stt.noSpeechCount = 0; stt.noResultRetries = 0;
+        stt.diag = { onstart: false, audio: false, speech: false, results: 0, lastError: '' };
+        clearTimeout(stt.watchTimer); stt.watchTimer = null;
       }
       function commitSessionFinal(promoteInterim) {
         // onend 로 세션이 끝날 때 아직 final 로 오지 않은 interim 꼬리가 있으면 버리지 않고 확정에 합친다
@@ -2520,8 +2756,8 @@
         state.interimStt = [stt.sessionFinal, stt.interim, state.manualStt].filter(Boolean).join(' ').replace(/\s+/g, ' ').trim();
         if (!full) return;
         state.hasSpoken = true;
-        applyLiveTranscript(full);
-        updateLiveWordTracking(full);
+        const sc = applyLiveTranscript(full);
+        updateLiveWordTracking(full, sc);
       }
 
       // ── SpeechRecognition 인스턴스 수명 ───────────────────────────────────────
@@ -2536,11 +2772,39 @@
       function stopRecognition() {
         clearTimeout(stt.restartTimer); stt.restartTimer = null;
         clearTimeout(stt.attachTimer); stt.attachTimer = null;
+        clearTimeout(stt.watchTimer); stt.watchTimer = null;
         const inst = stt.current;
         stt.current = null;
         if (inst) detachInstance(inst);
         state.recognition = null;
       }
+
+      // 5초 무응답 감시 — onstart 는 됐는데 onaudiostart/onspeechstart/onresult 가 5초째 0건이면
+      // 이유를 표시하고 안전하게 세션을 재시작한다(안드로이드 크롬 무음 사망 대비).
+      function armSrWatch() {
+        clearTimeout(stt.watchTimer); stt.watchTimer = null;
+        if (!state.isRecording || !SR()) return;
+        stt.watchTimer = setTimeout(() => {
+          stt.watchTimer = null;
+          if (!state.isRecording) return;
+          if (stt.diag.results > 0) return;                 // 이번 녹음에서 결과를 이미 받았으면 정상
+          stt.noResultRetries++;
+          const inst = stt.current;
+          stt.diag.lastError = stt.diag.onstart ? 'no-result' : 'no-start';
+          stt.lastError = stt.diag.lastError;               // onend 쪽에서 중복 예약하지 않게
+          if (stt.noResultRetries >= 2) {
+            setEngineChip('noResult', '⚠️ 5초째 인식 결과 없음 — 크롬·마이크 권한 확인 후 재시도');
+            showToast('음성인식 결과가 5초째 들어오지 않아 다시 시작했어요. 크롬 최신 버전과 마이크 권한을 확인해 주세요.', 'info');
+          } else {
+            setEngineChip('noResult', '⚠️ 5초째 인식 결과 없음 — 다시 시작 중');
+          }
+          updateSrDiag();
+          if (inst) detachInstance(inst);
+          scheduleRestart(stt.noResultRetries >= 2 ? 900 : 300, 'noResult');
+          armSrWatch();                                     // 다음 5초 구간도 감시
+        }, 5000);
+      }
+
       function startRecognitionInstance() {
         const SRClass = SR();
         if (!SRClass || !state.isRecording) return;
@@ -2567,13 +2831,21 @@
           if (stt.current !== inst) return;
           inst.started = true;
           stt.lastError = '';
+          stt.diag.onstart = true;
           if (!state.isRecording) return;
-          if (state.micMode === 'sr-only') { if (state.engineState !== 'fallback') setEngineChip('srOnly'); }
-          else setEngineChip('listening');
+          if (state.micMode === 'sr-only') {
+            // 재시작 직후에도 결과가 올 때까지는 경고 칩(무음·응답 없음·충돌 전환)을 유지한다
+            if (state.engineState !== 'fallback' && state.engineState !== 'noResult' && state.engineState !== 'noSpeech') setEngineChip('srOnly');
+          } else {
+            if (state.engineState !== 'noResult' && state.engineState !== 'noSpeech') setEngineChip('listening');
+          }
+          updateSrDiag();
           // 인식이 실제로 시작된 뒤에만 getUserMedia 를 '선택적으로' 연결(충돌 최소화)
-          attachMicForRecording();
+          // — 안드로이드 기본인 음성인식 우선(단독) 모드에서는 getUserMedia 를 아예 호출하지 않는다.
+          if (state.micMode !== 'sr-only') attachMicForRecording();
         };
-        rec.onaudiostart = () => { if (stt.current === inst) inst.started = true; };
+        rec.onaudiostart = () => { if (stt.current === inst) { inst.started = true; stt.diag.audio = true; updateSrDiag(); } };
+        rec.onspeechstart = () => { if (stt.current === inst) { inst.started = true; stt.diag.speech = true; updateSrDiag(); } };
         rec.onresult = (e) => { if (stt.current !== inst) return; inst.started = true; handleSRResult(e); };
         rec.onerror = (e) => { if (stt.current !== inst) return; handleSRError(e); };
         rec.onend = () => { if (stt.current !== inst) return; handleSREnd(inst); };
@@ -2604,6 +2876,12 @@
         stt.gotResult = true;
         stt.retry = 0;
         stt.lastError = '';
+        stt.noSpeechCount = 0;
+        stt.noResultRetries = 0;
+        stt.lastResultAt = Date.now();
+        stt.diag.results++;
+        stt.diag.lastError = '';
+        updateSrDiag();
         if (!state.isRecording) return;
         if (state.micMode === 'sr-only') setEngineChip('srOnly');
         else if (state.engineState !== 'listening') setEngineChip('listening');
@@ -2614,9 +2892,18 @@
         const code = (ev && ev.error) || 'unknown';
         if (!state.isRecording) return;
         stt.lastError = code;
+        stt.diag.lastError = code;
+        updateSrDiag();
         if (code === 'no-speech') {
           // 조용한 구간 — onend 가 안 오는 구현도 있어 여기서 바로 다음 세션을 예약한다
           stt.lastError = '';
+          stt.noSpeechCount++;
+          if (stt.noSpeechCount >= 2) {
+            setEngineChip('noSpeech', stt.noSpeechCount >= 3
+              ? '⚠️ 무음만 감지됨 — 마이크가 음소거·차단인지 확인해 주세요'
+              : '⚠️ 무음만 감지 — 조금 더 가까이 또렷하게 말해 주세요');
+            if (stt.noSpeechCount === 3) showToast('무음만 감지되고 있어요. 마이크를 가까이 대고 또렷하게 읽어 보세요.', 'info');
+          }
           scheduleRestart(250, state.micMode === 'sr-only' ? 'srOnly' : 'listening');
           return;
         }
@@ -2627,11 +2914,12 @@
         }
         if (code === 'audio-capture') {
           if (state.micMode !== 'sr-only') { switchToSrOnly('audio-capture'); return; }
-          setEngineChip('error', '⚠️ 마이크를 찾을 수 없음 — 다시 시도 중');
+          setEngineChip('error', '⚠️ 마이크를 찾을 수 없음(audio-capture) — 다시 시도 중');
           scheduleRestart(700, 'error');
           return;
         }
-        if (code === 'not-allowed' || code === 'service-not-allowed') { handlePermissionDenied(); return; }
+        if (code === 'not-allowed') { handlePermissionDenied(); return; }
+        if (code === 'service-not-allowed') { handleServiceBlocked(); return; }
         if (code === 'network') {
           stt.retry++;
           setEngineChip('network');
@@ -2643,7 +2931,7 @@
           abortRecording();
           return;
         }
-        setEngineChip('error');
+        setEngineChip('error', `⚠️ 음성인식 오류(${code}) — 다시 시도 중`);
         scheduleRestart(450, 'error');
       }
 
@@ -2662,6 +2950,7 @@
         commitSessionFinal(true);             // 확정 문장(남은 interim 꼬리 포함) 보존 → 재시작해도 사라지지 않는다
         if (!state.isRecording) return;
         refreshLiveScoring();
+        updateSrDiag();
         if (stt.lastError) { stt.lastError = ''; return; }   // onerror 쪽에서 이미 재시작을 예약했다
         const elapsed = Date.now() - stt.startedAt;
         if (state.micMode !== 'sr-only' && !stt.gotResult && (elapsed < 1500 || recentSpeechEnergy())) {
@@ -2675,7 +2964,7 @@
       function scheduleRestart(delay, chipKey) {
         if (!state.isRecording) return;
         clearTimeout(stt.restartTimer);
-        if (chipKey && chipKey !== 'listening' && chipKey !== 'srOnly') setEngineChip(chipKey);
+        if (chipKey && chipKey !== 'listening' && chipKey !== 'srOnly' && chipKey !== state.engineState) setEngineChip(chipKey);
         stt.restartTimer = setTimeout(() => {
           stt.restartTimer = null;
           if (!state.isRecording) return;
@@ -2756,28 +3045,45 @@
         if (state.micMode === 'sr-only') { scheduleRestart(260, 'srOnly'); return; }
         state.micMode = 'sr-only';
         state.srOnlyPreferred = true;          // 이 탭에서는 다음 측정부터 처음부터 단독 모드
+        state.micModePref = 'sr-only';         // 토글에도 반영
         stt.conflictSwitched = true;
         const inst = stt.current;
         stt.current = null;
         if (inst) detachInstance(inst);
         teardownMic();                         // 트랙 해제 → 마이크를 음성인식에 양보
+        applyMicModeUi();
         el.micDot.className = 'w-2 h-2 rounded-full bg-[#F59E0B]';
         el.micText.textContent = '음성인식 단독 모드';
         drawIdleBars();
         el.dbReadout.textContent = '— dB';
         el.dockDb.textContent = '— dB';
+        if (state.isRecording) startSrVisualizer();
         setEngineChip('fallback');             // ⚠️ 음성인식 충돌 — 단독 모드로 전환
         showToast('마이크 충돌을 감지해 음성인식 단독 모드로 전환했어요.', 'info');
         scheduleRestart(260, 'fallback');
       }
 
       function handlePermissionDenied() {
-        setEngineChip('denied');               // ⚠️ 권한 필요
+        stt.diag.lastError = 'not-allowed';
+        setEngineChip('denied');               // ⚠️ 마이크 권한 필요(not-allowed)
+        updateSrDiag();
         el.micDot.className = 'w-2 h-2 rounded-full bg-[#F04452]';
         el.micText.textContent = '마이크 권한 거부됨';
         showToast('마이크 권한이 필요합니다. 주소창 🔒 → 마이크 허용 후 다시 시작해 주세요.', 'error');
         abortRecording();                      // 채점 결과 화면 없이 측정 취소
         openManualInput(true);                 // 직접 입력으로도 채점해 볼 수 있게
+      }
+
+      // service-not-allowed — 인앱 브라우저·브라우저 음성인식 서비스 차단(권한 거부와 다른 원인)
+      function handleServiceBlocked() {
+        stt.diag.lastError = 'service-not-allowed';
+        setEngineChip('serviceBlocked');
+        updateSrDiag();
+        el.micDot.className = 'w-2 h-2 rounded-full bg-[#F04452]';
+        el.micText.textContent = '음성인식 서비스 차단됨';
+        showToast('이 브라우저에서는 음성인식 서비스가 차단되어 있어요. 크롬에서 열거나 직접 입력으로 채점해 주세요.', 'error');
+        abortRecording();
+        openManualInput(true);
       }
 
       function abortRecording() {
@@ -2806,7 +3112,8 @@
         renderTeleprompter(-1);
         if (el.dockEngine) el.dockEngine.hidden = true;
         drawIdleBars();
-        if (state.engineState !== 'denied') setEngineChip(SR() ? 'idle' : 'unsupported');
+        updateSrDiag();
+        if (state.engineState !== 'denied' && state.engineState !== 'serviceBlocked') setEngineChip(SR() ? 'idle' : 'unsupported');
       }
 
       // ── 직접 입력 폴백 (음성인식이 막힌 인앱 브라우저·권한 거부에서도 채점) ─────
@@ -2849,12 +3156,19 @@
         state.silenceStart = null;
         state.rmsSamples = [];
         state.recordStartTime = Date.now();
-        state.micMode = (hasSR && state.srOnlyPreferred) ? 'sr-only' : 'mic';
+        state.micMode = (hasSR && (state.micModePref === 'sr-only' || state.srOnlyPreferred)) ? 'sr-only' : 'mic';
         state.micAttached = false;
         state.micAttaching = false;
         state.mediaRecorder = null;
         resetSttSession();
         closeManualInput(true);
+
+        if (state.micMode === 'sr-only') {
+          el.micDot.className = 'w-2 h-2 rounded-full bg-[#059669]';
+          el.micText.textContent = '음성인식 단독 모드';
+          el.dbReadout.textContent = '— dB';
+          el.dockDb.textContent = '— dB';
+        }
 
         el.feedbackSection.classList.add('hidden');
         el.liveRecIndicator.classList.remove('hidden');
@@ -2884,10 +3198,16 @@
         // 1) 음성인식 최우선 — 이 클릭(사용자 제스처) 안에서 곧바로 시작한다
         if (hasSR) {
           setEngineChip(state.micMode === 'sr-only' ? 'srOnly' : 'starting');
+          updateSrDiag();
+          if (state.micMode === 'sr-only') startSrVisualizer();
           startRecognitionInstance();
+          armSrWatch();                 // onstart 후 5초째 결과 0건이면 이유를 표시하고 재시작
           // 일부 구현은 onstart 를 늦게·안 주므로 350ms 뒤에는 선택적 마이크 연결을 시도
+          // (음성인식 우선 단독 모드에서는 getUserMedia 를 아예 호출하지 않는다)
           clearTimeout(stt.attachTimer);
-          stt.attachTimer = setTimeout(() => { if (state.isRecording) attachMicForRecording(); }, 350);
+          if (state.micMode !== 'sr-only') {
+            stt.attachTimer = setTimeout(() => { if (state.isRecording) attachMicForRecording(); }, 350);
+          }
         } else {
           // 음성인식 미지원(인앱 브라우저 등) — 파형만, 직접 입력으로 채점
           setEngineChip('unsupported');
@@ -2922,7 +3242,8 @@
         el.dockDb.textContent = '-60 dB';
         el.dockTimer.textContent = '00:00';
         if (el.dockEngine) el.dockEngine.hidden = true;
-        setEngineChip(SR() ? 'idle' : 'unsupported');
+        if (SR()) setEngineChip('idle', state.micModePref === 'sr-only' ? '🎤 음성인식 우선 · 대기' : '🎤 인식 대기');
+        else setEngineChip('unsupported');
 
         const audioBlob = await new Promise((resolve) => {
           const mr = state.mediaRecorder;
@@ -2939,6 +3260,7 @@
         releaseAudioUrl();
         state.lastAudioUrl = audioBlob ? URL.createObjectURL(audioBlob) : null;
         setReplayUi(false);
+        updateSrDiag();
 
         const rawStt = combinedSttText();
         await evaluateSpeech(audioBlob, rawStt, durationSec);
@@ -3095,6 +3417,7 @@
         const norm = normalizeKoreanNumbers(rawStt || '');
         const tWords = script.text.split(/\s+/).filter(Boolean);
         const hWords = norm.split(/\s+/).filter(Boolean);
+        const al = alignTranscriptWords(tWords, hWords);
 
         let simSum = 0, entSum = 0, entCnt = 0;
         const feedback = [];
@@ -3103,9 +3426,15 @@
         tWords.forEach((tw, idx) => {
           const isEntity = (script.numbers || []).some(n => tw.includes(n)) || (script.properNouns || []).some(p => tw.includes(p)) || /\d/.test(tw);
           let best = '', bestS = 0;
-          for (let j = Math.max(0, idx - 2); j <= Math.min(hWords.length - 1, idx + 2); j++) {
-            const s = jamoSim(tw, hWords[j]);
-            if (s > bestS) { bestS = s; best = hWords[j]; }
+          if (al.matched[idx] && al.spanStart[idx] >= 0) {
+            // 정렬로 찾은 인식 어절(띄어쓰기가 쪼개지면 여러 어절을 이어 붙임) — idx±2 창 밀림 없이 정확히 짝짓는다
+            best = hWords.slice(al.spanStart[idx], al.spanEnd[idx] + 1).join(' ');
+            bestS = jamoSim(tw, best) || al.sims[idx] || 0;
+          } else {
+            for (let j = Math.max(0, idx - 3); j <= Math.min(hWords.length - 1, idx + 3); j++) {
+              const s = jamoSim(tw, hWords[j]);
+              if (s > bestS) { bestS = s; best = hWords[j]; }
+            }
           }
 
           let status = 'miss', tip = script.hints?.[tw] ? `표준 발음 ${script.hints[tw]}을 참고해 또렷하게 읽어보세요.` : '받침과 모음을 조금 더 명확히 발음해 보세요.';
@@ -3599,6 +3928,26 @@
       el.demoBtn.addEventListener('click', toggleDemo);
       el.replayVoiceBtn.addEventListener('click', toggleReplayVoice);
 
+      // 음성인식 모드 토글 — 안드로이드 기본 = 음성인식 우선(단독), 필요하면 수동으로 동시 모드 시험
+      if (el.micModeToggle) {
+        el.micModeToggle.querySelectorAll('button').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const mode = btn.getAttribute('data-mode');
+            if (state.isRecording) { showToast('측정 중에는 모드를 바꿀 수 없어요. 측정을 종료한 뒤 바꿔 주세요.', 'info'); return; }
+            if (state.micModePref === mode && !state.srOnlyPreferred) return;
+            state.micModePref = mode === 'sr-only' ? 'sr-only' : 'mic';
+            state.srOnlyPreferred = false;
+            stt.diag.lastError = '';
+            applyMicModeUi();
+            if (SR()) setEngineChip('idle', state.micModePref === 'sr-only' ? '🎤 음성인식 우선 · 대기' : '🎤 인식 대기');
+            else setEngineChip('unsupported');
+            showToast(mode === 'sr-only'
+              ? '음성인식 우선(단독) 모드 — 마이크 녹음·내 목소리 재생은 꺼집니다.'
+              : '녹음+인식 동시 모드 — 파형·내 목소리 재생을 함께 사용합니다.', 'info');
+          });
+        });
+      }
+
       // 직접 입력 폴백 (음성인식이 막힌 인앱 브라우저·권한 거부에서도 채점)
       el.manualToggleBtn.addEventListener('click', () => {
         openManualInput(el.manualInputWrap.classList.contains('hidden'));
@@ -3702,6 +4051,7 @@
         syncHintChips();
         renderTeleprompter(-1);
         resetGameHud();
+        applyMicModeUi();
         initEngineChip();
         renderLeaderboard();
         resizeCanvas();
