@@ -217,6 +217,23 @@
       color: var(--ink-muted);
       font-weight: 600;
     }
+    /* 실시간 채점 오인식 음절 — 원문 글자 중 틀린 음절만 빨간색 + 밑줄(색각 이상 대비) + 옅은 배경 */
+    .eojeol-syl { white-space: normal; }
+    .eojeol-syl-bad {
+      color: #F04452;
+      font-weight: 900;
+      background-color: rgba(240, 68, 82, 0.11);
+      border-radius: 5px;
+      text-decoration: underline;
+      text-decoration-thickness: 2.5px;
+      text-underline-offset: 0.16em;
+      text-decoration-color: currentColor;
+      -webkit-text-decoration-color: currentColor;
+    }
+    html.dark .eojeol-syl-bad {
+      color: #ff8f97;
+      background-color: rgba(255, 143, 151, 0.16);
+    }
 
     /* Recording pulse */
     @keyframes recPulseBlue {
@@ -404,7 +421,7 @@
     .hint-chip:hover { color: var(--ink-primary); }
     .hint-chip[aria-pressed="true"] { background: var(--brand-blue); color: #ffffff; box-shadow: 0 4px 10px -4px rgba(49, 130, 246, 0.55); }
     html.dark .hint-chip[aria-pressed="true"] { color: var(--accent-ink); box-shadow: 0 4px 10px -4px rgba(217, 194, 122, 0.55); }
-    #ttsBtn {
+    #ttsBtn, #demoReadBtn {
       display: inline-flex; align-items: center; justify-content: center;
       padding: 7px 11px; border: 1px solid var(--border-card); border-radius: 999px;
       background: var(--bg-card); color: var(--ink-primary);
@@ -412,20 +429,8 @@
       font-size: 11.5px; font-weight: 800; line-height: 1; letter-spacing: -0.01em;
       white-space: nowrap; cursor: pointer; transition: all 0.15s ease; -webkit-tap-highlight-color: transparent;
     }
-    #ttsBtn:hover { border-color: var(--brand-blue); }
-    #ttsBtn[aria-pressed="true"] { background: #F04452; border-color: #F04452; color: #ffffff; }
-
-    /* ===== 내 목소리 재생 버튼 (LIVE SPEECH MONITOR 안) ===== */
-    #replayVoiceBtn {
-      display: inline-flex; align-items: center; gap: 4px;
-      height: 26px; padding: 0 9px; border-radius: 9px;
-      border: 1px solid var(--border-card); background: var(--bg-card); color: var(--ink-primary);
-      font-family: 'Pretendard', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      font-size: 11px; font-weight: 800; letter-spacing: -0.01em;
-      white-space: nowrap; cursor: pointer; transition: all 0.15s ease; -webkit-tap-highlight-color: transparent;
-    }
-    #replayVoiceBtn:hover { border-color: var(--brand-blue); }
-    #replayVoiceBtn.is-playing { background: #F04452; border-color: #F04452; color: #ffffff; }
+    #ttsBtn:hover, #demoReadBtn:hover { border-color: var(--brand-blue); }
+    #ttsBtn[aria-pressed="true"], #demoReadBtn[aria-pressed="true"] { background: #F04452; border-color: #F04452; color: #ffffff; }
     .err-tts-btn {
       display: inline-flex; align-items: center; gap: 4px;
       padding: 6px 10px; border: 1px solid var(--border-card); border-radius: 999px;
@@ -778,6 +783,7 @@
                 표준 발음 힌트 <span class="bi-en">· Pron. hint</span>
               </button>
               <button id="ttsBtn" type="button" aria-pressed="false" title="현재 문장을 표준 발음으로 듣기 · Browser TTS (ko-KR)">🔊 표준발음 듣기</button>
+              <button id="demoReadBtn" type="button" aria-pressed="false" title="현재 문장을 소리로 읽어 주며 어절을 하나씩 따라갑니다 · Read-along demo (TTS)">🎬 데모로 읽어 주기</button>
             </div>
 
             <div class="flex items-center gap-2 text-xs font-semibold" style="color: var(--ink-muted)">
@@ -861,12 +867,11 @@
                 <span id="silenceSec" class="font-mono tabular-nums">5.0s</span>
               </div>
 
-              <!-- Live dB & Timer + 내 목소리 재생 -->
+              <!-- Live dB & Timer -->
               <div class="flex items-center gap-2.5 font-mono text-xs font-bold" style="color: var(--ink-secondary)">
                 <span id="dbReadout" class="tabular-nums">-60 dB</span>
                 <span class="text-slate-300 dark:text-slate-600">|</span>
                 <span id="timerReadout" class="tabular-nums">00:00</span>
-                <button id="replayVoiceBtn" type="button" aria-pressed="false" title="방금 녹음한 내 목소리 다시 듣기 · Replay my voice">🔊 내 목소리 재생</button>
               </div>
             </div>
 
@@ -874,11 +879,11 @@
             <div class="flex items-center justify-between gap-2 flex-wrap">
               <div id="micModeToggle" class="mic-mode-toggle" role="group" aria-label="마이크 모드 · Mic mode">
                 <button type="button" data-mode="sr-only" aria-pressed="false" title="SpeechRecognition 단독 — 안드로이드 기본, 실시간 채점 정확도 최적화">🎙 음성인식 우선</button>
-                <button type="button" data-mode="mic" aria-pressed="false" title="SpeechRecognition + 녹음(파형·내 목소리 재생) 동시 사용">🎚 녹음+인식 동시</button>
+                <button type="button" data-mode="mic" aria-pressed="false" title="SpeechRecognition + 녹음(파형) 동시 사용">🎚 녹음+인식 동시</button>
               </div>
               <span id="srDiag" class="sr-diag" role="status" aria-live="polite">모드 확인 중…</span>
             </div>
-            <div id="srModeNote" class="sr-mode-note hidden">음성인식 우선 모드 — 실시간 채점 정확도 최적화<span class="font-semibold opacity-80"> · 내 목소리 재생은 「녹음+인식 동시」 모드에서 사용</span></div>
+            <div id="srModeNote" class="sr-mode-note hidden">음성인식 우선 모드 — 실시간 채점 정확도 최적화</div>
 
             <!-- High-DPI Rounded Pill-Bar Canvas -->
             <div class="w-full h-16 sm:h-20 relative">
@@ -946,12 +951,8 @@
                 </div>
                 <p id="engineLabel" class="text-[11px] font-semibold mt-2" style="color: var(--ink-muted)">GEMINI 2.5 AI PRECISION ENGINE</p>
 
-                <!-- Replay Recorded Voice Button -->
+                <!-- Result Card Buttons: Full card overlay -->
                 <div class="flex flex-wrap items-center gap-2 mt-3">
-                  <button id="replayAudioBtn" class="px-3.5 py-1.5 rounded-xl tb-subtle hover:border-[var(--brand-blue)] text-xs font-bold flex items-center gap-1.5 transition" style="color: var(--ink-primary)">
-                    <span>🔊</span>
-                    <span>다시 듣기 <span class="bi-en">· Replay</span></span>
-                  </button>
                   <button id="openYtOverlayBtn" class="px-3.5 py-1.5 rounded-xl bg-[#191F28] dark:bg-white text-white dark:text-[#191F28] text-xs font-bold flex items-center gap-1.5 hover:opacity-90 transition">
                     <span>📺</span>
                     <span>결과 카드 크게 보기 <span class="bi-en">· Full card</span></span>
@@ -1442,9 +1443,6 @@
         analyser: null,
         mediaRecorder: null,
         audioChunks: [],
-        lastAudioUrl: null,
-        replayAudio: null,
-        isReplaying: false,
         tts: { speaking: false, utt: null, token: 0, watchdog: null, activeBtn: null },
         recognition: null,
         micSource: null,
@@ -1465,6 +1463,8 @@
         hasSpoken: false,
         silenceStart: null,
         rmsSamples: [],
+        liveBad: null,           // 실시간 채점 오인식 음절 표시 { script, flags, sig } — flags[어절idx] = 글자별 오인식 여부
+        liveMarksDirty: false,   // 오인식 음절 표시가 바뀌어 텔레프롬프터를 다시 그려야 함
         lastResult: null,
         leaderboard: JSON.parse(localStorage.getItem('kd_vs_board_v2') || 'null') || DEFAULT_LEADERBOARD
       };
@@ -1493,6 +1493,7 @@
         togglePronHint: document.getElementById('togglePronHint'),
         hintChips: document.querySelectorAll('.hint-chip'),
         ttsBtn: document.getElementById('ttsBtn'),
+        demoReadBtn: document.getElementById('demoReadBtn'),
         demoBtn: document.getElementById('demoBtn'),
         hudScore: document.getElementById('hudScore'),
         hudCombo: document.getElementById('hudCombo'),
@@ -1501,7 +1502,6 @@
         hudRest: document.getElementById('hudRest'),
         hudBar: document.getElementById('hudBar'),
         demoLiveIndicator: document.getElementById('demoLiveIndicator'),
-        replayVoiceBtn: document.getElementById('replayVoiceBtn'),
         errorExplainWrap: document.getElementById('errorExplainWrap'),
         errorExplainCount: document.getElementById('errorExplainCount'),
         errorExplainList: document.getElementById('errorExplainList'),
@@ -1549,7 +1549,6 @@
         tierBadge: document.getElementById('tierBadge'),
         highlightBadge: document.getElementById('highlightBadge'),
         engineLabel: document.getElementById('engineLabel'),
-        replayAudioBtn: document.getElementById('replayAudioBtn'),
         openYtOverlayBtn: document.getElementById('openYtOverlayBtn'),
         refinedOutputHtml: document.getElementById('refinedOutputHtml'),
         wordBreakdownGrid: document.getElementById('wordBreakdownGrid'),
@@ -1693,6 +1692,7 @@
         state.tts.activeBtn = null;
         state.tts.utt = null;
         state.tts.speaking = false;
+        if (demoRead.active) resetDemoReadUi();   // 데모로 읽어 주기 중이었으면 텔레프롬프터·스크롤 원복
       }
       function speakWithTts(text, btn, baseLabel, opts) {
         const s = TTS.synth();
@@ -1719,7 +1719,7 @@
         if (btn) {
           btn.setAttribute('aria-pressed', 'true');
           btn.classList.add('is-speaking');
-          btn.textContent = btn.id === 'ttsBtn' ? '■ 듣기 정지 · Stop' : '■ 정지';
+          btn.textContent = btn.id === 'ttsBtn' ? '■ 듣기 정지 · Stop' : (btn.id === 'demoReadBtn' ? '■ 읽기 정지 · Stop' : '■ 정지');
         }
         let started = false;
         u.onstart = () => {
@@ -1727,6 +1727,12 @@
           started = true;
           clearTimeout(state.tts.watchdog);
           state.tts.watchdog = null;
+          if (opts && typeof opts.onStart === 'function') { try { opts.onStart(); } catch (e) {} }
+        };
+        // onboundary(charIndex) — 실제 발음 중인 글자 위치(지원 브라우저만 이벤트가 온다)
+        u.onboundary = (ev) => {
+          if (state.tts.token !== tok) return;
+          if (opts && typeof opts.onBoundary === 'function') { try { opts.onBoundary(ev || {}); } catch (e) {} }
         };
         u.onend = () => {
           if (state.tts.token !== tok) return;
@@ -1734,6 +1740,7 @@
           state.tts.utt = null; state.tts.speaking = false;
           if (state.tts.activeBtn) resetTtsBtn(state.tts.activeBtn);
           state.tts.activeBtn = null;
+          if (demoRead.active) resetDemoReadUi();
         };
         u.onerror = (ev) => {
           if (state.tts.token !== tok) return;
@@ -1742,6 +1749,7 @@
           state.tts.utt = null; state.tts.speaking = false;
           if (state.tts.activeBtn) resetTtsBtn(state.tts.activeBtn);
           state.tts.activeBtn = null;
+          if (demoRead.active) resetDemoReadUi();
           if (err && err !== 'interrupted' && err !== 'canceled') showToast('음성을 재생하지 못했습니다. 기기의 TTS·한국어 음성을 확인해 주세요.', 'error');
         };
         state.tts.watchdog = setTimeout(() => {
@@ -2050,7 +2058,18 @@
 
           const mainSpan = document.createElement('span');
           mainSpan.className = 'eojeol-main';
-          mainSpan.textContent = word;
+          const badFlags = (state.liveBad && state.liveBad.script === script) ? state.liveBad.flags[i] : null;
+          if (badFlags && badFlags.some(Boolean)) {
+            // 실시간 채점 오인식 — 원문 어절은 그대로 두고 틀린 음절만 빨간색(.eojeol-syl-bad)으로 감싼다
+            [...word].forEach((ch, ci) => {
+              const syl = document.createElement('span');
+              syl.className = badFlags[ci] ? 'eojeol-syl eojeol-syl-bad' : 'eojeol-syl';
+              syl.textContent = ch;
+              mainSpan.appendChild(syl);
+            });
+          } else {
+            mainSpan.textContent = word;
+          }
           wrap.appendChild(mainSpan);
 
           // 발음 힌트: 한글 어절 바로 아래 1px 인라인 — 로마자 / 쉬운 영어 / カタカナ / 숨김
@@ -2076,12 +2095,12 @@
           el.teleprompterWords.appendChild(wrap);
         });
 
-        // 읽는 속도에 따른 자동 스크롤 — 활성 어절이 바뀐 뒤 화면 34% 높이를 따라간다
-        if (autoScroll.active && activeIdx >= 0) autoScrollFollow(false);
+        // 읽는 속도에 따른 자동 스크롤 — rAF 루프(autoScrollStep)가 활성 어절을 화면 34% 높이로 연속적으로 따라간다
 
         // English meaning (supplement to the per-word reading hint)
         el.englishMeaning.textContent = script.english || '';
         el.romanizationBox.classList.toggle('hidden', state.hintMode === 'off' || !script.english);
+        state.liveMarksDirty = false;
       }
 
       function updateLiveWordTracking(transcript, sc) {
@@ -2090,10 +2109,10 @@
         // 띄어쓰기가 쪼개져도(STT "한 여름 밤 독립 문") 어절 정렬 기준 진행도를 쓴다
         const reached = sc && typeof sc.reached === 'number' ? sc.reached : 0;
         const nextActive = Math.min(targetWords.length - 1, Math.max(0, reached));
-        if (nextActive !== state.activeWordIndex) {
-          state.activeWordIndex = nextActive;
-          renderTeleprompter(nextActive);
-        }
+        const activeChanged = nextActive !== state.activeWordIndex;
+        state.activeWordIndex = nextActive;
+        // 진행 어절이 그대로여도 오인식 음절 표시가 바뀌면(interim 갱신) 다시 그린다
+        if (activeChanged || state.liveMarksDirty) renderTeleprompter(nextActive);
       }
 
       // =========================================================================
@@ -2180,7 +2199,7 @@
         const leftover = Math.max(0, m - jAfterLastMatch);
         let reached = lastMatchI < 0 ? Math.min(n, m) : Math.min(n, lastMatchI + 1 + leftover);
         reached = Math.max(reached, lastMatchI + 1);
-        return { matched, spanStart, spanEnd, sims, reached, n, m };
+        return { matched, spanStart, spanEnd, sims, reached, n, m, hWords: hWords.slice() };
       }
 
       function scoreTranscript(transcript) {
@@ -2212,13 +2231,93 @@
         const total = getCurrentScript().text.split(/\s+/).filter(Boolean).length;
         applyScoreToHud({ score: 0, combo: 0, ok: 0, bad: 0, rest: total, total });
       }
-      // 음성인식(interim/final) 결과가 올 때마다: 실시간 인식 문장(숫자·고유명사 칩) + 점수·COMBO 갱신
+      // 음성인식(interim/final) 결과가 올 때마다: 실시간 인식 문장(숫자·고유명사 칩) + 점수·COMBO 갱신 + 오인식 음절 표시
       function applyLiveTranscript(full) {
         const script = getCurrentScript();
         if (full) el.liveSttPreview.innerHTML = highlightEntitiesHtml(escapeHtml(full), script);
         const sc = scoreTranscript(full || '');
         applyScoreToHud(sc);
+        applyLiveSyllableMarks(script, full ? sc.align : null);
         return sc;
+      }
+
+      // ── 실시간 채점 오인식 음절 — 목표 어절의 글자별 비교로 틀린 음절만 빨간색 표시 ────────
+      // 목표 어절과 인식 어절을 순서 보존 정렬(같은 글자 +2 · 다른 글자 -1 · 빈칸 -1)해
+      // 같은 글자는 정상(현재 어절 상태 색 유지), 다른·빠진 목표 글자만 true(빨간색)로 돌려준다.
+      // 예: 따르면 ↔ 가르면 → [true, false, false] (따만 빨강)
+      function diffWordSyllables(targetWord, heardWord) {
+        const chars = [...String(targetWord || '')];
+        const flags = new Array(chars.length).fill(false);
+        const tPos = [], tCh = [];
+        chars.forEach((ch, i) => { if (/[0-9a-zA-Z가-힣]/.test(ch)) { tPos.push(i); tCh.push(ch.toLowerCase()); } });
+        const hCh = [];
+        for (const ch of String(heardWord || '')) { if (/[0-9a-zA-Z가-힣]/.test(ch)) hCh.push(ch.toLowerCase()); }
+        const n = tCh.length, m = hCh.length;
+        if (!n || !m) return flags;   // 아예 들리지 않은 어절은 표시하지 않는다(기존 표시 그대로)
+        const dp = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));
+        for (let i = 1; i <= n; i++) dp[i][0] = -i;
+        for (let j = 1; j <= m; j++) dp[0][j] = -j;
+        for (let i = 1; i <= n; i++) {
+          for (let j = 1; j <= m; j++) {
+            const s = tCh[i - 1] === hCh[j - 1] ? 2 : -1;
+            dp[i][j] = Math.max(dp[i - 1][j - 1] + s, dp[i - 1][j] - 1, dp[i][j - 1] - 1);
+          }
+        }
+        let i = n, j = m;
+        while (i > 0 && j > 0) {
+          const s = tCh[i - 1] === hCh[j - 1] ? 2 : -1;
+          if (dp[i][j] === dp[i - 1][j - 1] + s) {
+            if (tCh[i - 1] !== hCh[j - 1]) flags[tPos[i - 1]] = true;
+            i--; j--;
+          } else if (dp[i][j] === dp[i - 1][j] - 1) { flags[tPos[i - 1]] = true; i--; }
+          else { j--; }
+        }
+        while (i > 0) { flags[tPos[i - 1]] = true; i--; }
+        return flags;
+      }
+      function buildLiveSyllableMarks(script, al) {
+        const tWords = script.text.split(/\s+/).filter(Boolean);
+        const hWords = (al && al.hWords) || [];
+        const reach = Math.max(0, Math.min(tWords.length, al && typeof al.reached === 'number' ? al.reached : 0));
+        const flags = new Array(tWords.length).fill(null);
+        if (!hWords.length) return null;
+        let any = false;
+        for (let i = 0; i < reach; i++) {
+          let heard = '';
+          if (al.matched[i] && al.spanStart[i] >= 0 && al.spanEnd[i] >= al.spanStart[i]) {
+            heard = hWords.slice(al.spanStart[i], al.spanEnd[i] + 1).join('');
+          } else {
+            // 오답 처리된 어절 — 앞뒤 매칭 어절 사이의 인식 어절 중 가장 비슷한 것과 음절 비교
+            let lo = 0, hi = hWords.length - 1;
+            for (let p = i - 1; p >= 0; p--) { if (al.matched[p] && al.spanEnd[p] >= 0) { lo = al.spanEnd[p] + 1; break; } }
+            for (let q = i + 1; q < tWords.length; q++) { if (al.matched[q] && al.spanStart[q] >= 0) { hi = al.spanStart[q] - 1; break; } }
+            let best = '', bestS = 0;
+            for (let j = Math.max(0, lo); j <= Math.min(hWords.length - 1, hi); j++) {
+              const s = jamoSim(cleanWord(tWords[i]), cleanWord(hWords[j]));
+              if (s > bestS) { bestS = s; best = hWords[j]; }
+            }
+            if (bestS < 0.25) continue;   // 실제로 안 읽힌(누락) 어절 — 기존 표시 그대로
+            heard = best;
+          }
+          const f = diffWordSyllables(tWords[i], heard);
+          if (f.some(Boolean)) { flags[i] = f; any = true; }
+        }
+        return any ? flags : null;
+      }
+      function applyLiveSyllableMarks(script, al) {
+        const flags = al ? buildLiveSyllableMarks(script, al) : null;
+        const sig = flags ? flags.map(f => f ? f.map(x => x ? '1' : '0').join('') : '-').join('|') : '';
+        const prev = (state.liveBad && state.liveBad.script === script) ? state.liveBad : null;
+        const changed = sig !== (prev ? prev.sig : '');
+        state.liveBad = flags ? { script, flags, sig } : null;
+        state.liveMarksDirty = changed;
+        return changed;
+      }
+      function clearLiveSyllableMarks(doRender, activeIdx) {
+        const had = !!state.liveBad;
+        state.liveBad = null;
+        state.liveMarksDirty = false;
+        if (doRender && had) renderTeleprompter(activeIdx == null ? -1 : activeIdx);
       }
       // 녹음 종료 → 최종 정밀 채점 결과를 게임 채점 바에 반영
       function syncHudFromResult(res) {
@@ -2232,10 +2331,12 @@
         applyScoreToHud({ score, combo: maxCombo, ok, bad, rest: Math.max(0, fb.length - ok - bad), total: fb.length });
       }
       function resetForNewSentence() {
+        if (demoRead.active) stopTts();   // 데모로 읽어 주기 중이면 중지(강조·스크롤 원복)
         if (demo.active) stopDemo(true);
         else {
           resetGameHud();
           el.liveSttPreview.textContent = IDLE_PREVIEW;
+          clearLiveSyllableMarks(true, -1);
         }
         state.manualStt = '';
         if (el.manualSttInput) el.manualSttInput.value = '';
@@ -2244,7 +2345,73 @@
       // =========================================================================
       // 6c. 게임 채점 데모 — 마이크 없이 현재 문장을 0.38초 간격으로 읽히듯 시연
       // =========================================================================
-      const demo = { active: false, timer: null, raf: null, step: 0, token: 0, startTs: 0 };
+      const demo = { active: false, timer: null, raf: null, step: 0, token: 0, startTs: 0, plan: {} };
+
+      // 게임 채점 데모 — 실제 STT 처럼 일부 어절을 살짝 잘못 인식한 문장으로 보낸다(오답 음절 빨간 표시 시연).
+      // 사전은 [어절 번호, 원문 어절, 인식된 어절] — 원문 어절이 그대로일 때만 적용한다.
+      // 일부러 [경한 오인식(어절은 정답, 음절 일부 빨강)] + [무거운 오인식(어절 오답 + 빨강)]을 섞어
+      // HUD(정답·오답·콤보)가 오인식 반영값으로 계산되는 것을 보여 준다.
+      const DEMO_MISHEAR_PLANS = {
+        'battle#0': [[1, '밤', '방'], [2, '독립문', '동립문']],
+        'battle#1': [[6, '앞', '압'], [18, '밟고', '밥고']],
+        'battle#2': [[13, '김', '킴'], [45, '부여잡고', '부여잡꼬']],
+        'battle#3': [[7, '깬', '갠'], [11, '연휴', '연유']],
+        'battle#4': [[2, '빅테크', '빅태크'], [27, '데', '대']],
+        'battle#5': [[5, '물가상승률과', '물가상승율과'], [17, '반도체', '반도채']],
+        'battle#6': [[7, '강', '간'], [32, '말뚝이', '말뚜기']],
+        'battle#7': [[12, '샷', '샵'], [22, '헤비해서', '해비해서']],
+        'news#0': [[5, '삼각지역', '사거리역'], [15, '집계됐습니다.', '집계됬습니다']],
+        'news#1': [[5, '기준금리를', '기준금리로'], [12, '밝혔습니다.', '발혔습니다']],
+        'news#2': [[0, '인천국제공항', '인천국 제궁항'], [12, '경신했습니다.', '경심했습니다']],
+        'nouns#0': [[2, '거쳐', '거처'], [11, '새롭게', '새럽게']],
+        'nouns#1': [[1, '한라산', '할라산'], [10, '많이', '만이']],
+        'nouns#2': [[2, '창제한', '창재한'], [10, '사용하는', '사용하느']],
+        'global#0': [[6, '앞에서', '압에서'], [12, '김치찌개를', '김치찌게를']],
+        'global#1': [[10, '또렷하게', '또럿하게'], [14, '있습니다.', '잇습니다']],
+        'global#2': [[4, '120골', '120곧'], [11, '열광시켰습니다.', '열광시켯습니다']],
+        'diction#0': [[0, '간장공장', '간장공상'], [3, '공장장이고,', '공장장이구']],
+        'diction#1': [[0, '중앙청', '중앙처'], [3, '시청의', '시청에']],
+        'diction#2': [[4, '박', '빡'], [5, '법학박사이고,', '법학박사이구']],
+      };
+      const MISHEAR_CHO = { 'ㄱ':'ㅋ', 'ㄲ':'ㄱ', 'ㄴ':'ㄹ', 'ㄷ':'ㅌ', 'ㄸ':'ㄷ', 'ㄹ':'ㄴ', 'ㅁ':'ㅂ', 'ㅂ':'ㅍ', 'ㅃ':'ㅂ', 'ㅅ':'ㅆ', 'ㅆ':'ㅅ', 'ㅈ':'ㅊ', 'ㅉ':'ㅈ', 'ㅊ':'ㅈ', 'ㅋ':'ㄱ', 'ㅌ':'ㄷ', 'ㅍ':'ㅂ', 'ㅎ':'ㅇ' };
+      const MISHEAR_JUNG = { 'ㅏ':'ㅓ', 'ㅓ':'ㅏ', 'ㅗ':'ㅜ', 'ㅜ':'ㅗ', 'ㅐ':'ㅔ', 'ㅔ':'ㅐ', 'ㅣ':'ㅡ', 'ㅡ':'ㅣ', 'ㅕ':'ㅓ' };
+      // 사전에 없는 문장(내 문장) — 첫 한글 음절 하나를 비슷한 소리로 바꿔 인식한 것처럼 만든다
+      function roughMishearWord(word) {
+        const chars = [...String(word || '')];
+        for (let k = 0; k < chars.length; k++) {
+          const code = chars[k].charCodeAt(0);
+          if (code < 0xAC00 || code > 0xD7A3) continue;
+          const idx = code - 0xAC00;
+          const cho = Math.floor(idx / 588), jung = Math.floor((idx % 588) / 28), jong = idx % 28;
+          const cCh = ROM_CHO_STR[cho], jCh = ROM_JUNG_STR[jung];
+          let nCho = cho, nJung = jung;
+          if (cCh !== 'ㅇ' && MISHEAR_CHO[cCh]) nCho = ROM_CHO_STR.indexOf(MISHEAR_CHO[cCh]);
+          else if (MISHEAR_JUNG[jCh]) nJung = ROM_JUNG_STR.indexOf(MISHEAR_JUNG[jCh]);
+          if (nCho === cho && nJung === jung) continue;
+          chars[k] = String.fromCharCode(0xAC00 + nCho * 588 + nJung * 28 + jong);
+          return chars.join('');
+        }
+        return word;
+      }
+      function buildDemoPlan(words) {
+        const plan = {};
+        if (words.length < 4) return plan;   // 짧은 문장(1~3어절)은 그대로 읽어 만점 시연 유지
+        const rows = state.cat === 'custom' ? null : DEMO_MISHEAR_PLANS[state.cat + '#' + state.idx];
+        if (rows) {
+          rows.forEach(([i, orig, mis]) => {
+            if (words[i] && cleanWord(words[i]) === cleanWord(orig)) plan[i] = mis;
+          });
+        } else {
+          const i = Math.floor(words.length * 0.4);
+          const alt = roughMishearWord(words[i]);
+          if (alt && alt !== words[i]) plan[i] = alt;
+        }
+        return plan;
+      }
+      // 데모용 인식 문장(앞 k어절) — 일부 어절만 살짝 잘못 인식된 형태
+      function demoPartialText(words, k) {
+        return words.slice(0, k).map((w, i) => (demo.plan && demo.plan[i]) || w).join(' ');
+      }
 
       function demoVisualLoop(tok) {
         if (!demo.active || demo.token !== tok) return;
@@ -2279,7 +2446,8 @@
         const words = script.text.split(/\s+/).filter(Boolean);
         demo.step = Math.min(demo.step + 1, words.length);
         const k = demo.step;
-        const partial = words.slice(0, k).join(' ');
+        // 실제 STT 처럼 일부 어절을 살짝 잘못 인식한 문장으로 보낸다 → 점수·HUD도 그 오인식 반영값
+        const partial = demoPartialText(words, k);
         applyLiveTranscript(partial);
         const sec = Math.floor((Date.now() - demo.startTs) / 1000);
         el.timerReadout.textContent = `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
@@ -2316,6 +2484,7 @@
         resetDemoUi();
         if (reset) {
           resetGameHud();
+          clearLiveSyllableMarks(false);
           renderTeleprompter(-1);
           el.liveSttPreview.textContent = IDLE_PREVIEW;
         }
@@ -2329,7 +2498,9 @@
         demo.active = true; demo.token++; demo.step = 0;
         const tok = demo.token;
         demo.startTs = Date.now();
+        demo.plan = buildDemoPlan(words);
         resetGameHud();
+        clearLiveSyllableMarks(false);
         el.demoBtn.textContent = '■ 데모 중지';
         el.demoBtn.setAttribute('aria-pressed', 'true');
         el.demoLiveIndicator.classList.remove('hidden');
@@ -2346,46 +2517,97 @@
       function toggleDemo() { if (demo.active) stopDemo(true); else startDemo(); }
 
       // =========================================================================
-      // 6d. 내 목소리 재생 — 방금 녹음한 내 목소리(MediaRecorder Blob) 즉시 다시 듣기
+      // 6d. 데모로 읽어 주기 — 표준발음 TTS로 문장을 소리 내어 읽어 주면서 어절을 하나씩 따라가며 강조
+      //   · SpeechSynthesisUtterance.onboundary(charIndex)로 실제 발음 위치를 따라간다(지원 브라우저).
+      //   · onboundary 가 오지 않는 브라우저(안드로이드 크롬 등)는 문장 길이 기반 시간 배분으로 진행.
+      //   · 자동 스크롤도 같은 부드러운 스크롤로 따라가고, 끝나거나 중지하면 원래 대기 화면으로 복귀.
       // =========================================================================
-      function setReplayUi(on) {
-        state.isReplaying = !!on;
-        const btn = el.replayVoiceBtn;
-        if (!btn) return;
-        btn.classList.toggle('is-playing', !!on);
-        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-        btn.textContent = on ? '■ 정지 · Stop' : '🔊 내 목소리 재생';
+      const demoRead = { active: false, timer: null, guard: null, token: 0, words: [], text: '', totalMs: 0, totalWeight: 0, startedAt: 0, wordIdx: -1, boundarySeen: false };
+
+      function demoReadOffsets(text) {
+        const out = [];
+        const re = /\S+/g;
+        let m;
+        while ((m = re.exec(text))) out.push({ s: m.index, e: m.index + m[0].length, len: m[0].length });
+        return out;
       }
-      function stopReplayAudio() {
-        const a = state.replayAudio;
-        state.replayAudio = null;
-        if (a) { a.onpause = null; a.onended = null; a.onerror = null; try { a.pause(); } catch (_) {} }
-        setReplayUi(false);
+      function demoReadWordAt(charIndex) {
+        const ws = demoRead.words;
+        if (!ws.length) return 0;
+        const ci = Math.max(0, Number(charIndex) || 0);
+        for (let i = 0; i < ws.length; i++) { if (ci < ws[i].e) return i; }
+        return ws.length - 1;
       }
-      function releaseAudioUrl() {
-        stopReplayAudio();
-        if (state.lastAudioUrl) { try { URL.revokeObjectURL(state.lastAudioUrl); } catch (_) {} }
-        state.lastAudioUrl = null;
+      function setDemoReadWord(idx) {
+        if (!demoRead.active || !demoRead.words.length) return;
+        const i = Math.max(0, Math.min(demoRead.words.length - 1, idx));
+        if (i === demoRead.wordIdx) return;
+        demoRead.wordIdx = i;
+        renderTeleprompter(i);
       }
-      function toggleReplayVoice() {
-        if (!state.lastAudioUrl) {
-          showToast('아직 녹음한 내 목소리가 없습니다. 먼저 측정을 시작해 주세요.', 'info');
-          return;
+      function demoReadTick() {
+        if (!demoRead.active || demoRead.boundarySeen) return;
+        // 문장 길이 기반 시간 배분 — 어절 글자 수에 비례해 진행 (균등 분배에 가깝게 가중치 = 글자 수 + 1)
+        const elapsed = Date.now() - demoRead.startedAt;
+        const total = demoRead.totalWeight || 1;
+        let acc = 0, idx = demoRead.words.length - 1;
+        for (let i = 0; i < demoRead.words.length; i++) {
+          acc += demoRead.words[i].len + 1;
+          if (elapsed < (acc / total) * demoRead.totalMs) { idx = i; break; }
         }
-        if (state.isReplaying && state.replayAudio) { stopReplayAudio(); return; }
-        stopReplayAudio();
-        const audio = new Audio(state.lastAudioUrl);
-        state.replayAudio = audio;
-        audio.onended = () => { if (state.replayAudio === audio) stopReplayAudio(); };
-        audio.onerror = () => { if (state.replayAudio === audio) stopReplayAudio(); };
-        const p = audio.play();
-        if (p && typeof p.then === 'function') {
-          p.then(() => { if (state.replayAudio === audio) setReplayUi(true); })
-            .catch(() => { if (state.replayAudio === audio) { stopReplayAudio(); showToast('내 목소리를 재생할 수 없습니다.', 'error'); } });
-        } else {
-          setReplayUi(true);
-        }
+        setDemoReadWord(idx);
       }
+      function resetDemoReadUi() {
+        demoRead.active = false;
+        demoRead.token++;
+        clearInterval(demoRead.timer); demoRead.timer = null;
+        clearTimeout(demoRead.guard); demoRead.guard = null;
+        demoRead.wordIdx = -1;
+        demoRead.boundarySeen = false;
+        endAutoScroll();
+        renderTeleprompter(-1);
+      }
+      function startDemoRead() {
+        if (state.isRecording) { showToast('녹음 중에는 데모로 읽어 주기를 사용할 수 없습니다. 녹음을 먼저 종료해 주세요.', 'info'); return; }
+        if (!TTS.available()) { showToast('이 브라우저는 데모로 읽어 주기(TTS)를 지원하지 않습니다. 크롬·엣지·사파리에서 열어 주세요.', 'error'); return; }
+        if (demo.active) stopDemo(true);
+        if (state.tts.speaking) stopTts();
+        const text = String(getCurrentScript().text || '').trim();
+        const words = demoReadOffsets(text);
+        if (!words.length) return;
+        demoRead.active = true;
+        const myTok = ++demoRead.token;
+        demoRead.text = text;
+        demoRead.words = words;
+        demoRead.totalWeight = words.reduce((a, w) => a + w.len + 1, 0);
+        // 예상 재생 시간(글자 가중치당 ~175ms, 0.95 배속 기준 대략) — 2~90초로 제한
+        demoRead.totalMs = Math.max(2000, Math.min(90000, demoRead.totalWeight * 175));
+        demoRead.startedAt = Date.now();
+        demoRead.wordIdx = 0;
+        demoRead.boundarySeen = false;
+        clearLiveSyllableMarks(false);
+        renderTeleprompter(0);
+        beginAutoScroll();
+        // TTS 가 onstart·onend 를 못 주는 경우에도 무한정 남지 않도록 안전 타이머
+        clearTimeout(demoRead.guard);
+        demoRead.guard = setTimeout(() => { if (demoRead.token === myTok && demoRead.active) stopTts(); }, demoRead.totalMs * 2 + 6000);
+        speakWithTts(text, el.demoReadBtn, '🎬 데모로 읽어 주기', {
+          rate: 0.95,
+          onStart: () => {
+            if (demoRead.token !== myTok || !demoRead.active) return;
+            demoRead.startedAt = Date.now();
+            clearInterval(demoRead.timer);
+            demoRead.timer = setInterval(() => { if (demoRead.token === myTok) demoReadTick(); }, 60);
+          },
+          onBoundary: (ev) => {
+            if (demoRead.token !== myTok || !demoRead.active) return;
+            demoRead.boundarySeen = true;
+            clearInterval(demoRead.timer); demoRead.timer = null;
+            setDemoReadWord(demoReadWordAt(ev && ev.charIndex));
+          }
+        });
+      }
+      function toggleDemoRead() { if (demoRead.active) stopTts(); else startDemoRead(); }
 
       // =========================================================================
       // 6. HIGH-DPI ROUNDED PILL-BAR AUDIO VISUALIZER
@@ -2530,50 +2752,52 @@
 
       // =========================================================================
       // 6e. 읽는 속도에 따른 자동 스크롤 — 활성 어절(.eojeol-active)을 화면 34% 높이에 유지
-      //   · 시작 직후 첫 어절을 화면 상단~중간(≈34%)에 부드럽게 맞춘다.
-      //   · 진행 중에는 활성 어절의 줄(y)이 48px 이상 벗어날 때만 부드럽게 따라간다(같은 줄에서는 흔들리지 않음).
-      //   · 사용자가 직접 스크롤(휠·터치·스크롤)하면 2.6초 동안 쉬었다가 다음 어절부터 다시 따라간다.
-      //   · 녹음·데모 종료 시 중지.
+      //   · rAF 기반 연속 부드러운 스크롤: 매 프레임 현재 스크롤 → 목표 위치로 lerp(10%·최대 28px/프레임).
+      //     어절이 바뀔 때마다 한 칸씩 툭 내려가지 않고 천천히 미끄러지듯 따라간다.
+      //   · 사용자가 직접 스크롤(휠·터치·스크롤바)하면 2.6초 동안 쉬었다가 다시 따라간다.
+      //   · 녹음·게임 채점 데모·데모로 읽어 주기 종료 시 중지.
       // =========================================================================
-      const autoScroll = { active: false, pausedUntil: 0, programmatic: false, progTimer: null };
+      const autoScroll = { active: false, pausedUntil: 0, raf: null, progAt: 0 };
 
       function autoScrollTargetY() {
         const vh = window.innerHeight || document.documentElement.clientHeight || 844;
         return vh * 0.34;
       }
-      function autoScrollFollow(force) {
-        if (!autoScroll.active) return;
-        if (!force && Date.now() < autoScroll.pausedUntil) return;
+      function autoScrollStep() {
+        if (!autoScroll.active) { autoScroll.raf = null; return; }
+        autoScroll.raf = requestAnimationFrame(autoScrollStep);
+        if (Date.now() < autoScroll.pausedUntil) return;
         const a = document.querySelector('#teleprompterWords .eojeol-active');
         if (!a) return;
         const r = a.getBoundingClientRect();
-        const targetTop = autoScrollTargetY();
-        const delta = r.top - targetTop;
-        if (!force && Math.abs(delta) <= 48) return;   // 같은 줄·임계값 안이면 흔들지 않는다
+        const delta = r.top - autoScrollTargetY();
+        if (Math.abs(delta) < 0.5) return;
         const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-        const top = Math.max(0, Math.min(maxY, Math.round(window.scrollY + r.top - targetTop)));
-        if (Math.abs(top - window.scrollY) < 4) return;
-        autoScroll.programmatic = true;
-        clearTimeout(autoScroll.progTimer);
-        autoScroll.progTimer = setTimeout(() => { autoScroll.programmatic = false; }, 900);
-        window.scrollTo({ top, behavior: 'smooth' });
+        const cur = window.scrollY;
+        // 목표 스크롤 위치(현재 + 남은 거리)로 매 프레임 10%씩, 최대 28px/프레임 — 연속 ease-out
+        let step = delta * 0.10;
+        if (step > 28) step = 28; else if (step < -28) step = -28;
+        const next = Math.max(0, Math.min(maxY, cur + step));
+        if (Math.abs(next - cur) < 0.25) return;
+        autoScroll.progAt = performance.now();
+        window.scrollTo(0, next);
       }
       function beginAutoScroll() {
         autoScroll.active = true;
         autoScroll.pausedUntil = 0;
-        requestAnimationFrame(() => { autoScrollFollow(true); setTimeout(() => autoScrollFollow(true), 120); });
+        if (!autoScroll.raf) autoScroll.raf = requestAnimationFrame(autoScrollStep);
       }
       function endAutoScroll() {
         autoScroll.active = false;
-        clearTimeout(autoScroll.progTimer);
-        autoScroll.progTimer = null;
-        autoScroll.programmatic = false;
+        if (autoScroll.raf) { cancelAnimationFrame(autoScroll.raf); autoScroll.raf = null; }
+        autoScroll.pausedUntil = 0;
       }
       // 사용자가 손가락·휠·스크롤바로 직접 스크롤하면 잠시 쉬었다가 이어 간다
       window.addEventListener('wheel', () => { if (autoScroll.active) autoScroll.pausedUntil = Date.now() + 2600; }, { passive: true });
       window.addEventListener('touchmove', () => { if (autoScroll.active) autoScroll.pausedUntil = Date.now() + 2600; }, { passive: true });
       window.addEventListener('scroll', () => {
-        if (!autoScroll.active || autoScroll.programmatic) return;
+        if (!autoScroll.active) return;
+        if (performance.now() - autoScroll.progAt < 150) return;   // 자동 스크롤이 옮긴 스크롤
         autoScroll.pausedUntil = Date.now() + 2600;
       }, { passive: true });
 
@@ -2581,7 +2805,7 @@
       // 7. 실시간 음성인식 우선 · 선택적 마이크 연결 · 듀얼 스테이지 녹음
       //   · 1순위 = SpeechRecognition(실시간 인식 → 어절 채점). 클릭·Space 제스처 안에서 곧바로 start().
       //     (예전처럼 getUserMedia 를 먼저 await 하며 마이크를 점유하지 않는다.)
-      //   · 2순위(선택) = getUserMedia → 파형·dB·5초 침묵 종료·내 목소리 재생(MediaRecorder).
+      //   · 2순위(선택) = getUserMedia → 파형·dB·5초 침묵 종료(MediaRecorder).
       //     안드로이드 크롬은 마이크를 getUserMedia 가 쥐고 있으면 SpeechRecognition 이
       //     audio-capture/aborted 로, 또는 아무 결과 없이 조용히 죽으므로
       //     gUM 은 인식이 시작(onstart)된 뒤에만 '선택적으로' 연결한다.
@@ -2647,18 +2871,13 @@
         d.textContent = parts.join(' · ');
       }
 
-      // 모드 토글·안내·재생 버튼을 현재 선호 모드(micModePref)에 맞춘다
+      // 모드 토글·안내를 현재 선호 모드(micModePref)에 맞춘다
       function applyMicModeUi() {
         const srOnly = state.micModePref === 'sr-only';
         if (el.micModeToggle) {
           el.micModeToggle.querySelectorAll('button').forEach(b => {
             b.setAttribute('aria-pressed', b.getAttribute('data-mode') === state.micModePref ? 'true' : 'false');
           });
-        }
-        if (el.replayVoiceBtn) {
-          el.replayVoiceBtn.hidden = srOnly;
-          el.replayVoiceBtn.style.display = srOnly ? 'none' : '';
-          el.replayVoiceBtn.title = srOnly ? '동시 녹음 모드에서 사용' : '방금 녹음한 내 목소리 다시 듣기 · Replay my voice';
         }
         if (el.srModeNote) el.srModeNote.classList.toggle('hidden', !srOnly);
         if (!state.isRecording) {
@@ -3142,9 +3361,8 @@
         if (state.isRecording) return;
         const hasSR = !!SR();
         if (demo.active) stopDemo(true);   // 데모 중이면 즉시 리셋
-        if (state.tts.speaking) stopTts();
+        if (state.tts.speaking || demoRead.active) stopTts();   // 데모로 읽어 주기 중이면 중지
         playCue('start');
-        releaseAudioUrl();                  // 새 녹음 시작 시 이전 objectURL 해제
 
         state.isRecording = true;
         state.finalStt = '';
@@ -3185,6 +3403,7 @@
         el.dockDb.textContent = '— dB';
         el.dockTimer.textContent = '00:00';
 
+        clearLiveSyllableMarks(false);
         renderTeleprompter(0);
         beginAutoScroll();
 
@@ -3257,11 +3476,9 @@
         teardownMic();                      // 다음 측정의 음성인식 시작을 막지 않도록 마이크 해제
         drawIdleBars();
 
-        releaseAudioUrl();
-        state.lastAudioUrl = audioBlob ? URL.createObjectURL(audioBlob) : null;
-        setReplayUi(false);
         updateSrDiag();
 
+        clearLiveSyllableMarks(true, state.activeWordIndex);   // 녹음 종료 → 결과 화면: 오답 음절 표시 초기화
         const rawStt = combinedSttText();
         await evaluateSpeech(audioBlob, rawStt, durationSec);
       }
@@ -3924,9 +4141,9 @@
         speakWithTts(getCurrentScript().text, el.ttsBtn, '🔊 표준발음 듣기', { rate: 0.95 });
       });
 
-      // 게임 채점 데모 / 내 목소리 재생
+      // 게임 채점 데모 / 데모로 읽어 주기
       el.demoBtn.addEventListener('click', toggleDemo);
-      el.replayVoiceBtn.addEventListener('click', toggleReplayVoice);
+      el.demoReadBtn.addEventListener('click', toggleDemoRead);
 
       // 음성인식 모드 토글 — 안드로이드 기본 = 음성인식 우선(단독), 필요하면 수동으로 동시 모드 시험
       if (el.micModeToggle) {
@@ -3942,8 +4159,8 @@
             if (SR()) setEngineChip('idle', state.micModePref === 'sr-only' ? '🎤 음성인식 우선 · 대기' : '🎤 인식 대기');
             else setEngineChip('unsupported');
             showToast(mode === 'sr-only'
-              ? '음성인식 우선(단독) 모드 — 마이크 녹음·내 목소리 재생은 꺼집니다.'
-              : '녹음+인식 동시 모드 — 파형·내 목소리 재생을 함께 사용합니다.', 'info');
+              ? '음성인식 우선(단독) 모드 — 마이크 녹음은 꺼집니다.'
+              : '녹음+인식 동시 모드 — 파형을 함께 사용합니다.', 'info');
           });
         });
       }
@@ -3983,8 +4200,6 @@
         el.feedbackSection.classList.add('hidden');
         startRecording();
       });
-
-      el.replayAudioBtn.addEventListener('click', toggleReplayVoice);
 
       el.openYtOverlayBtn.addEventListener('click', () => {
         if (!state.lastResult) return;
