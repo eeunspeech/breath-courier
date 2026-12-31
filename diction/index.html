@@ -46,9 +46,9 @@
   --rd-track: rgba(255,250,240,.08);
   --rd-fill: linear-gradient(90deg, #b79c4f, #e3cf8f);
   --rd-fill-glow: rgba(217,194,122,.5);
-  /* 실시간 틀린 글자 빨강 — 22번 K-딕션 기준(라이트 #F04452 · 다크 #ff8f97), 밑줄 병행 */
-  --live-bad: #F04452;
-  --live-bad-bg: rgba(240,68,82,.14);
+  /* 실시간 틀린 글자 빨강 — 22번 K-딕션과 같은 색 규칙(한 톤 낮은 빨강 + 밑줄 병행 · 라이트 #CC4242 · 다크 #ED8282) */
+  --live-bad: #CC4242;
+  --live-bad-bg: rgba(204,66,66,.12);
 }
 html.dark {
   --bg-canvas: #0c1226;
@@ -85,8 +85,8 @@ html.dark {
   --rd-track: rgba(255,250,240,.08);
   --rd-fill: linear-gradient(90deg, #d9c27a, #efe2b6);
   --rd-fill-glow: rgba(227,207,143,.55);
-  --live-bad: #ff8f97;
-  --live-bad-bg: rgba(255,143,151,.16);
+  --live-bad: #ED8282;
+  --live-bad-bg: rgba(237,130,130,.16);
 }
 
 * { box-sizing: border-box; }
@@ -413,13 +413,15 @@ html.dark .eojeol-next { box-shadow: inset 0 1px 0 rgba(255,250,240,0.06); }
 .tp-diff .d-ok, .tp-diff .d-bad, .tp-diff .d-plain { animation: diffIn 0.35s ease-out both; }
 @keyframes diffIn { from { opacity: 0; } to { opacity: 1; } }
 
-/* ---------- 실시간 틀린 글자 빨강 (읽는 중) — 라이트 #F04452 · 다크 #ff8f97 · 밑줄 병행 · 색만으로 구분하지 않게 ---------- */
+/* ---------- 실시간 틀린 글자 빨강 (읽는 중) — 22번과 같은 색 규칙: 한 톤 낮은 빨강 + 밑줄 병행(색만으로 구분하지 않게)
+     읽은 어절(.eojeol-spoken)은 opacity 로 가라앉지만, 틀린 음절이 있는 어절은 .has-bad 로 opacity 1 — 회색에 덮이지 않는다 ---------- */
 .eojeol-item .tc.tc-bad {
   color: var(--live-bad); font-weight: 800;
   background: var(--live-bad-bg); border-radius: 4px;
   text-decoration: underline; text-decoration-color: var(--live-bad);
   text-decoration-thickness: 2px; text-underline-offset: 3px;
 }
+.eojeol-item.has-bad { opacity: 1; }
 
 /* ---------- 스크롤 프롬프터로 읽기 진입 버튼 (19번 script-edit btn-ghost와 같은 금색 테두리) ---------- */
 .prompter-entry-row { display: flex; justify-content: center; }
@@ -437,7 +439,9 @@ html.dark .eojeol-next { box-shadow: inset 0 1px 0 rgba(255,250,240,0.06); }
 .prompter {
   position: fixed; inset: 0; background: #070d28; z-index: 50; display: flex; flex-direction: column;
   --rd-line: 78px; --rd-base: 36%; --p-gold: #d9c27a; --p-gold2: #e3cf8f; --p-muted: #a9b3dd;
-  --p-bad: #ff8f97; --p-bad-bg: rgba(255,143,151,.16);
+  /* 22번과 같은 글자 색 규칙(프롬프터는 항상 남색 바탕 — 다크 값): 안 읽은 말=진한 크림 · 읽은 말=반투명 크림 · 틀린 음절=한 톤 낮은 빨강 */
+  --p-ink: #fffaf0; --p-read: rgba(255,250,240,.42); --p-next: #f0e0b0;
+  --p-bad: #ED8282; --p-bad-bg: rgba(237,130,130,.16);
 }
 .prompter.hidden { display: none !important; }
 .prompter .phead {
@@ -473,9 +477,9 @@ html.dark .eojeol-next { box-shadow: inset 0 1px 0 rgba(255,250,240,0.06); }
   transition: color .22s ease, background-color .22s ease, box-shadow .22s ease;
 }
 .prompter .pw .pchars { display: inline-block; white-space: nowrap; }
-.prompter .pw.future { color: #fff; font-weight: 700; }
-.prompter .pw.next { color: #fff; font-weight: 800; }
-.prompter .pw.spoken { color: rgba(255,255,255,.38); font-weight: 600; }
+.prompter .pw.future { color: var(--p-ink); font-weight: 700; }
+.prompter .pw.next { color: var(--p-next); font-weight: 700; background: rgba(217,194,122,.14); box-shadow: inset 0 0 0 1px rgba(217,194,122,.16); }
+.prompter .pw.spoken { color: var(--p-read); font-weight: 600; }
 .prompter .pw.active {
   color: #f5dfa0; font-weight: 900;
   background: linear-gradient(180deg, rgba(217,194,122,.24) 0%, rgba(217,194,122,.08) 100%);
@@ -2678,6 +2682,7 @@ var StudioAudio = (function () {
       else if (i === activeIdx) cls += 'eojeol-active';
       else if (i === activeIdx + 1) cls += 'eojeol-next';
       else cls += 'eojeol-future';
+      if (tpWordEls[i].querySelector('.tc-bad')) cls += ' has-bad';
       tpWordEls[i].className = cls;
     }
     prompterApplyWordStates(activeIdx);
@@ -3782,6 +3787,11 @@ var StudioAudio = (function () {
       var pel = prompterCharEls[i];
       if (!pel) continue;
       if (ls.status[i] === 'bad') pel.classList.add('pc-bad'); else pel.classList.remove('pc-bad');
+    }
+    /* 틀린 음절이 있는 어절은 읽고 지나가도 회색(opacity)에 덮이지 않게 표시 */
+    for (i = 0; i < tpWordEls.length; i++) {
+      if (tpWordEls[i].querySelector('.tc-bad')) tpWordEls[i].classList.add('has-bad');
+      else tpWordEls[i].classList.remove('has-bad');
     }
     return ls;
   }
