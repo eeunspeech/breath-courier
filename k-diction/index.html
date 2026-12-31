@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>K-딕션 배틀 by eeun · K-Diction Battle by eeun</title>
-  <meta name="description" content="K-딕션 배틀 by eeun (K-Diction Battle by eeun) — 한국어 발음 정밀 측정 · 외국인용 한글 바로 아래 로마자 읽기 힌트 · 한/글로벌 VS 리더보드" />
+  <title>K-딕션 배틀 by 이은스피치랩 · K-Diction Battle by 이은스피치랩</title>
+  <meta name="description" content="K-딕션 배틀 by 이은스피치랩 (K-Diction Battle by 이은스피치랩) — 한국어 발음 정밀 측정 · 외국인용 한글 바로 아래 로마자 읽기 힌트 · 한/글로벌 VS 리더보드" />
 
   <!-- Fonts: Pretendard & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -25,15 +25,15 @@
           },
           colors: {
             kd: {
-              bg: '#F4F6F9',
-              card: '#FFFFFF',
-              border: '#E8EDF3',
-              blue: '#3182F6',
-              blueHover: '#1B64DA',
-              lightBlue: '#E8F3FF',
-              ink: '#191F28',
-              sub: '#4E5968',
-              muted: '#8B95A1',
+              bg: '#F5EDDF',
+              card: '#FFFDF8',
+              border: '#E6D8C3',
+              brand: '#B8432B',
+              brandHover: '#A63A23',
+              brandTint: '#FBEAE2',
+              ink: '#2A2421',
+              sub: '#5C514A',
+              muted: '#6F645A',
               emerald: '#059669',
               emeraldBg: '#ECFDF5',
               coral: '#F04452',
@@ -46,21 +46,28 @@
   </script>
 
   <style>
+    /* 라이트 모드: 이은스피치랩 테라코타·아이보리(종이) 팔레트 — 밝은 회색 바탕 + 선명한 파랑 계열 앱과 겹치지 않는 색감 */
     :root {
-      --bg-canvas: #F4F6F9;
-      --bg-card: #FFFFFF;
-      --bg-subtle: #F8FAFC;
-      --border-card: #E8EDF3;
-      --ink-primary: #191F28;
-      --ink-secondary: #4E5968;
-      --ink-muted: #8B95A1;
-      --brand-blue: #3182F6;
-      --brand-blue-hover: #1B64DA;
-      --brand-light-bg: #E8F3FF;
-      --brand-light-text: #1B64DA;
-      --brand-blue-2: #60A5FA;
+      --bg-canvas: #F5EDDF;
+      --bg-card: #FFFDF8;
+      --bg-subtle: #FAF4E8;
+      --border-card: #E6D8C3;
+      --ink-primary: #2A2421;
+      --ink-secondary: #5C514A;
+      --ink-muted: #6F645A;
+      --brand: #B8432B;
+      --brand-hover: #9A3521;
+      --brand-tint: #FBEAE2;
+      --brand-tint-text: #9A3A24;
+      --brand-2: #D4A24A;
+      --accent-2: #B79C4F;
+      --accent-2-text: #7E6216;
+      --grad-2: #B7791F;
+      --ink-rest: #A99B8C;
+      --dot-ok: #B7791F;
+      --ink-rest-track: rgba(122, 104, 88, .20);
       --accent-ink: #FFFFFF;
-      --card-shadow: 0 8px 28px -8px rgba(25, 31, 40, 0.06), 0 2px 6px -2px rgba(25, 31, 40, 0.03);
+      --card-shadow: 0 8px 28px -8px rgba(74, 52, 32, 0.10), 0 2px 6px -2px rgba(74, 52, 32, 0.05);
     }
 
     /* 남색·금색 스튜디오 톤 (허브 · 19번 아나운서 대본 첨삭과 같은 팔레트) */
@@ -72,11 +79,17 @@
       --ink-primary: #fffaf0;
       --ink-secondary: #c3cbea;
       --ink-muted: #95a0cc;
-      --brand-blue: #d9c27a;
-      --brand-blue-hover: #e3cf8f;
-      --brand-blue-2: #efe2b6;
-      --brand-light-bg: rgba(217, 194, 122, 0.14);
-      --brand-light-text: #e3cf8f;
+      --brand: #d9c27a;
+      --brand-hover: #e3cf8f;
+      --brand-2: #efe2b6;
+      --brand-tint: rgba(217, 194, 122, 0.14);
+      --brand-tint-text: #e3cf8f;
+      --accent-2: #6366f1;
+      --accent-2-text: #a5b4fc;
+      --grad-2: #4f46e5;
+      --ink-rest: #94a3b8;
+      --dot-ok: #3182F6;
+      --ink-rest-track: rgba(148, 163, 184, .22);
       --accent-ink: #1a1400;
       --card-shadow: 0 18px 44px -24px rgba(0, 0, 0, 0.55), 0 12px 28px -18px rgba(0, 0, 0, 0.5);
     }
@@ -89,6 +102,36 @@
       transition: background-color 0.25s ease, color 0.25s ease;
       overflow-x: hidden;
     }
+
+    /* 라이트(테라코타·아이보리) 보조 클래스 — 다크에서는 위 html.dark 금색 규칙이 덮는다 */
+    .kd-shadow-glow-sm { box-shadow: 0 4px 6px -1px rgba(184, 67, 43, .20), 0 2px 4px -2px rgba(184, 67, 43, .20) !important; }
+    .kd-shadow-glow { box-shadow: 0 1px 2px 0 rgba(184, 67, 43, .30) !important; }
+    .kd-bd-brand { border-color: #EFC9BC; }
+    .kd-bd-brand-soft { border-color: rgba(184, 67, 43, .28); }
+    .kd-track { background-color: rgba(184, 67, 43, .14); }
+    .kd-spin-ring { border-color: rgba(184, 67, 43, .18); border-top-color: var(--brand); }
+    html.dark .kd-spin-ring { border-color: rgba(217, 194, 122, .22); border-top-color: var(--brand); }
+    html:not(.dark) #hudCombo { background: rgba(122, 104, 88, .12); }
+    .kd-accent2-text { color: var(--accent-2-text); }
+    .kd-accent2-bg { background-color: var(--accent-2); }
+    .kd-upset-sub { color: #FFEFE0; }
+    .kd-ring-track { stroke: rgba(122, 104, 88, .18); }
+    .esl-logo { display: block; height: 20px; width: auto; flex: none; }
+    html.dark .esl-logo { filter: invert(1); }
+    @media (max-width: 420px) { .esl-logo { height: 18px; } }
+
+    /* 라이트 모드 웜 뉴트럴 — 쿨그레이(slate) 대신 종이·차콜 계열 (다크는 기존 값 그대로) */
+    html:not(.dark) .text-slate-400 { color: #756A5F; }
+    html:not(.dark) .placeholder-slate-400::placeholder { color: #7E7266; }
+    html:not(.dark) .text-slate-300 { color: #CFC2B2; }
+    html:not(.dark) .bg-slate-400 { background-color: #A99B8C; }
+    html:not(.dark) .bg-slate-300 { background-color: #D6C8B5; }
+    html:not(.dark) .bg-slate-200 { background-color: #E7DAC8; }
+    html:not(.dark) .bg-slate-200\/80 { background-color: rgba(122, 104, 88, .20); }
+    html:not(.dark) .border-slate-100 { border-color: #EFE4D3; }
+    html:not(.dark) .border-slate-200\/70 { border-color: #E4D6C2; }
+    html:not(.dark) .hover\:bg-slate-100:hover { background-color: #F3EADB; }
+    html:not(.dark) .bg-white\/85 { background-color: rgba(255, 253, 248, .88); }
 
     .tb-card {
       background-color: var(--bg-card);
@@ -138,9 +181,10 @@
       text-align: center;
       pointer-events: none;
     }
-    .eojeol-active .eojeol-rom { color: var(--brand-blue); font-weight: 800; }
-    .eojeol-next .eojeol-rom { color: var(--brand-blue); font-weight: 700; }
+    .eojeol-active .eojeol-rom { color: var(--brand); font-weight: 800; }
+    .eojeol-next .eojeol-rom { color: var(--brand); font-weight: 700; }
     .eojeol-future .eojeol-rom { color: var(--ink-secondary); opacity: 0.85; }
+    .eojeol-spoken .eojeol-rom { color: var(--ink-muted); opacity: 0.8; }
     header p { word-break: keep-all; }
     .bi-en {
       font-family: 'Inter', 'Pretendard', -apple-system, sans-serif;
@@ -150,14 +194,14 @@
       opacity: 0.8;
     }
     /* 남색·금색 다크 테마: 금색 강조 버튼 위 글자는 남색(--accent-ink) */
-    html.dark .bg-\[var\(--brand-blue\)\] { color: var(--accent-ink) !important; }
-    html.dark .bg-\[var\(--brand-blue\)\] .text-white { color: var(--accent-ink) !important; }
-    html.dark .shadow-blue-500\/25, html.dark .shadow-blue-500\/20 { box-shadow: 0 10px 24px -10px rgba(217, 194, 122, .42) !important; }
-    html.dark .dark\:bg-blue-500\/20 { background-color: rgba(217, 194, 122, .16) !important; }
-    html.dark .dark\:bg-blue-500\/15 { background-color: rgba(217, 194, 122, .13) !important; }
-    html.dark .dark\:bg-blue-500\/10 { background-color: rgba(217, 194, 122, .09) !important; }
-    html.dark .dark\:text-blue-300, html.dark .dark\:text-blue-200 { color: #e3cf8f !important; }
-    html.dark .dark\:border-blue-500\/30, html.dark .dark\:border-blue-500\/20 { border-color: rgba(217, 194, 122, .36) !important; }
+    html.dark .bg-\[var\(--brand\)\] { color: var(--accent-ink) !important; }
+    html.dark .bg-\[var\(--brand\)\] .text-white { color: var(--accent-ink) !important; }
+    html.dark .kd-shadow-glow, html.dark .kd-shadow-glow-sm { box-shadow: 0 10px 24px -10px rgba(217, 194, 122, .42) !important; }
+    html.dark .kd-dk-bg20 { background-color: rgba(217, 194, 122, .16) !important; }
+    html.dark .kd-dk-bg15 { background-color: rgba(217, 194, 122, .13) !important; }
+    html.dark .kd-dk-bg10 { background-color: rgba(217, 194, 122, .09) !important; }
+    html.dark .kd-dk-tx { color: #e3cf8f !important; }
+    html.dark .kd-dk-bd { border-color: rgba(217, 194, 122, .36) !important; }
     html.dark .dark\:bg-slate-900 { background-color: #151d3d !important; }
     html.dark .dark\:border-slate-800 { border-color: #2c3763 !important; }
     html.dark .dark\:border-slate-700\/60 { border-color: rgba(44, 55, 99, .72) !important; }
@@ -167,11 +211,11 @@
     html.dark .bg-\[\#ECFDF5\] { background-color: rgba(16, 185, 129, .15) !important; }
     html.dark .text-\[\#F04452\] { color: #ff8f97 !important; }
     html.dark .bg-\[\#FFF0F1\] { background-color: rgba(240, 68, 82, .16) !important; }
-    html.dark .text-indigo-500 { color: #a5b4fc !important; }
-    html.dark .text-indigo-700 { color: #c7d2fe !important; }
-    html.dark .bg-indigo-50 { background-color: rgba(99, 102, 241, .18) !important; }
     html.dark .dark\:bg-white { background-color: #e3cf8f !important; }
-    html.dark .dark\:text-\[\#191F28\] { color: #1a1400 !important; }
+    html.dark .dark\:text-\[\#2A2421\] { color: #1a1400 !important; }
+    html.dark .kd-upset-sub { color: #dbeafe !important; }
+    html.dark .kd-ring-track { stroke: rgba(148, 163, 184, 0.18); }
+    html.dark .ent-dot-num { background: #0EA5E9; }
     /* K-딕션 배틀: 긴 문장(8개 문장)은 조금 촐촐하게 읽기 패널 한 화면에 더 많이 */
     #teleprompterWords.tp-long { font-size: 22px; line-height: 1.5; }
     @media (min-width: 640px) { #teleprompterWords.tp-long { font-size: 25px; } }
@@ -184,12 +228,13 @@
     details > summary::-webkit-details-marker { display: none; }
     details > summary::before { content: '▸ '; }
     details[open] > summary::before { content: '▾ '; }
+    /* 읽고 지나간 어절은 회색으로 물러난다 (아직 안 읽은 .eojeol-future 가 진한 잉크) */
     .eojeol-spoken {
-      color: var(--ink-primary);
-      font-weight: 800;
+      color: var(--ink-muted);
+      font-weight: 500;
     }
     .eojeol-active {
-      color: var(--brand-blue);
+      color: var(--brand);
       font-weight: 900;
     }
     .eojeol-active .eojeol-main {
@@ -203,26 +248,32 @@
       bottom: -3px;
       height: 3.5px;
       border-radius: 9999px;
-      background-color: var(--brand-blue);
+      background-color: var(--brand);
     }
     .eojeol-next {
-      background-color: var(--brand-light-bg);
-      color: var(--brand-blue);
+      background-color: var(--brand-tint);
+      color: var(--brand);
       font-weight: 700;
     }
     html.dark .eojeol-next {
       color: #f0e0b0;
     }
     .eojeol-future {
-      color: var(--ink-muted);
-      font-weight: 600;
+      color: var(--ink-primary);
+      font-weight: 700;
     }
-    /* 실시간 채점 오인식 음절 — 원문 글자 중 틀린 음절만 빨간색 + 밑줄(색각 이상 대비) + 옅은 배경 */
+    /* 실시간 채점 오인식 음절 — 원문 글자 중 틀린 음절만 '한 톤 낮춘 빨강' + 밑줄(색각 이상 대비) + 옅은 배경
+       어절이 spoken(회색)·active·next·future 어느 상태여도 틀린 음절은 빨강을 유지한다. */
     .eojeol-syl { white-space: normal; }
-    .eojeol-syl-bad {
-      color: #F04452;
+    .eojeol-syl-bad,
+    .eojeol-item .eojeol-syl-bad,
+    .eojeol-spoken .eojeol-syl-bad,
+    .eojeol-active .eojeol-syl-bad,
+    .eojeol-next .eojeol-syl-bad,
+    .eojeol-future .eojeol-syl-bad {
+      color: #CC4242;
       font-weight: 900;
-      background-color: rgba(240, 68, 82, 0.11);
+      background-color: rgba(204, 66, 66, 0.12);
       border-radius: 5px;
       text-decoration: underline;
       text-decoration-thickness: 2.5px;
@@ -230,18 +281,23 @@
       text-decoration-color: currentColor;
       -webkit-text-decoration-color: currentColor;
     }
-    html.dark .eojeol-syl-bad {
-      color: #ff8f97;
-      background-color: rgba(255, 143, 151, 0.16);
+    html.dark .eojeol-syl-bad,
+    html.dark .eojeol-item .eojeol-syl-bad,
+    html.dark .eojeol-spoken .eojeol-syl-bad,
+    html.dark .eojeol-active .eojeol-syl-bad,
+    html.dark .eojeol-next .eojeol-syl-bad,
+    html.dark .eojeol-future .eojeol-syl-bad {
+      color: #ED8282;
+      background-color: rgba(237, 130, 130, 0.16);
     }
 
     /* Recording pulse */
-    @keyframes recPulseBlue {
+    @keyframes recPulseRing {
       0%, 100% { box-shadow: 0 0 0 0 rgba(240, 68, 82, 0.45); }
       50% { box-shadow: 0 0 0 14px rgba(240, 68, 82, 0); }
     }
     .rec-pulse-coral {
-      animation: recPulseBlue 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+      animation: recPulseRing 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
     }
 
     @keyframes fadeSlideUp {
@@ -354,7 +410,7 @@
       padding: 0 16px;
       border: 0;
       border-radius: 999px;
-      background: var(--brand-blue);
+      background: var(--brand);
       color: #ffffff;
       font-family: 'Pretendard', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 16px;
@@ -363,14 +419,15 @@
       letter-spacing: -0.01em;
       white-space: nowrap;
       cursor: pointer;
-      box-shadow: 0 12px 24px -12px rgba(49, 130, 246, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      box-shadow: 0 12px 24px -12px rgba(184, 67, 43, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.22);
       transition: background-color 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
       -webkit-tap-highlight-color: transparent;
     }
-    #recordDock .rd-btn:hover { background: var(--brand-blue-hover); }
+    #recordDock .rd-btn:hover { background: var(--brand-hover); }
     #recordDock .rd-btn:active { transform: scale(0.985); }
-    #recordDock .rd-btn:focus-visible { outline: 2px solid var(--brand-blue); outline-offset: 2px; }
+    #recordDock .rd-btn:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
     html.dark #recordDock .rd-btn { color: var(--accent-ink); }
+    html.dark #recordDock .rd-btn { box-shadow: 0 12px 24px -12px rgba(217, 194, 122, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.22); }
     #recordDock .rd-btn-dot {
       width: 10px;
       height: 10px;
@@ -385,7 +442,7 @@
       background: #F04452;
       color: #ffffff;
       box-shadow: 0 12px 24px -12px rgba(240, 68, 82, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.22);
-      animation: recPulseBlue 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+      animation: recPulseRing 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
     }
     #recordDock .rd-btn.rd-btn-rec:hover { background: #e11d48; }
     /* 글자 크기 130% (html zoom 1.3)에서는 가용 폭이 300px 로 줄어 버튼 문구가 길어도 넘치지 않게 */
@@ -404,7 +461,7 @@
       font-size: 12px; font-weight: 800; letter-spacing: -0.01em;
       white-space: nowrap; cursor: pointer; transition: all 0.15s ease; -webkit-tap-highlight-color: transparent;
     }
-    .hud-btn:hover { border-color: var(--brand-blue); }
+    .hud-btn:hover { border-color: var(--brand); }
     .hud-btn[aria-pressed="true"] { background: #F04452; border-color: #F04452; color: #ffffff; }
 
     /* ===== 발음 힌트 4단 칩 (로마자 | 쉬운 영어 | カタカナ | 숨김) · 표준발음 듣기 ===== */
@@ -419,7 +476,7 @@
       -webkit-tap-highlight-color: transparent;
     }
     .hint-chip:hover { color: var(--ink-primary); }
-    .hint-chip[aria-pressed="true"] { background: var(--brand-blue); color: #ffffff; box-shadow: 0 4px 10px -4px rgba(49, 130, 246, 0.55); }
+    .hint-chip[aria-pressed="true"] { background: var(--brand); color: #ffffff; box-shadow: 0 4px 10px -4px rgba(184, 67, 43, 0.45); }
     html.dark .hint-chip[aria-pressed="true"] { color: var(--accent-ink); box-shadow: 0 4px 10px -4px rgba(217, 194, 122, 0.55); }
     #ttsBtn, #demoReadBtn {
       display: inline-flex; align-items: center; justify-content: center;
@@ -429,7 +486,7 @@
       font-size: 11.5px; font-weight: 800; line-height: 1; letter-spacing: -0.01em;
       white-space: nowrap; cursor: pointer; transition: all 0.15s ease; -webkit-tap-highlight-color: transparent;
     }
-    #ttsBtn:hover, #demoReadBtn:hover { border-color: var(--brand-blue); }
+    #ttsBtn:hover, #demoReadBtn:hover { border-color: var(--brand); }
     #ttsBtn[aria-pressed="true"], #demoReadBtn[aria-pressed="true"] { background: #F04452; border-color: #F04452; color: #ffffff; }
     .err-tts-btn {
       display: inline-flex; align-items: center; gap: 4px;
@@ -439,18 +496,18 @@
       font-size: 11px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap;
       cursor: pointer; transition: all 0.15s ease; -webkit-tap-highlight-color: transparent;
     }
-    .err-tts-btn:hover { border-color: var(--brand-blue); }
+    .err-tts-btn:hover { border-color: var(--brand); }
     .err-tts-btn[aria-pressed="true"] { background: #F04452; border-color: #F04452; color: #ffffff; }
 
-    /* ===== 숫자 자동 변환(파란/시안 칩) · 고유명사 보존(보라/금색 칩) ===== */
+    /* ===== 숫자 자동 변환(골드 앰버 칩) · 고유명사 보존(올리브 골드 칩) — 다크는 기존 시안/금색 ===== */
     .ent-chip { display: inline-block; padding: 0.12em 0.5em; margin: 0 0.08em; border-radius: 0.5em; font-weight: 800; white-space: nowrap; }
-    .ent-chip-num { background: #E0F2FE; color: #0369A1; }
+    .ent-chip-num { background: #FBEBC8; color: #8A5A00; }
     html.dark .ent-chip-num { background: rgba(56, 189, 248, 0.16); color: #7DD3FC; }
-    .ent-chip-noun { background: #EEF2FF; color: #4338CA; }
+    .ent-chip-noun { background: #F7EFD8; color: #7A5B12; }
     html.dark .ent-chip-noun { background: rgba(217, 194, 122, 0.2); color: #e3cf8f; }
     .ent-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex: none; }
-    .ent-dot-num { background: #0EA5E9; }
-    .ent-dot-noun { background: #6366f1; }
+    .ent-dot-num { background: #B7791F; }
+    .ent-dot-noun { background: #B79C4F; }
     html.dark .ent-dot-noun { background: #d9c27a; }
 
     /* ===== 음성인식 엔진 상태 칩 (LIVE SPEECH MONITOR 상단) — 지금 어떤 상태인지 눈에 띄게 ===== */
@@ -482,7 +539,7 @@
       padding: 3px 9px; border-radius: 999px; white-space: nowrap; cursor: pointer;
       transition: background-color .18s ease, color .18s ease;
     }
-    .mic-mode-toggle button[aria-pressed="true"] { background: var(--brand-blue); color: #ffffff; }
+    .mic-mode-toggle button[aria-pressed="true"] { background: var(--brand); color: #ffffff; }
     html.dark .mic-mode-toggle button[aria-pressed="true"] { background: #d9c27a; color: #1b1b1b; }
     .mic-mode-toggle button[disabled] { opacity: .5; cursor: not-allowed; }
     .sr-diag {
@@ -525,8 +582,8 @@
       font-size: 10px; font-weight: 800; line-height: 1.2; white-space: nowrap;
       cursor: pointer; transition: all .15s ease; -webkit-tap-highlight-color: transparent;
     }
-    .manual-btn:hover { color: var(--ink-primary); border-color: var(--brand-blue); }
-    .manual-btn[aria-pressed="true"] { color: var(--brand-blue); border-color: var(--brand-blue); }
+    .manual-btn:hover { color: var(--ink-primary); border-color: var(--brand); }
+    .manual-btn[aria-pressed="true"] { color: var(--brand); border-color: var(--brand); }
     #manualInputWrap { display: flex; align-items: center; gap: 6px; }
     #manualInputWrap.hidden { display: none !important; }
     #manualSttInput {
@@ -535,10 +592,10 @@
       background: var(--bg-card); color: var(--ink-primary);
       font-size: 12.5px; font-weight: 600;
     }
-    #manualSttInput:focus { outline: none; border-color: var(--brand-blue); }
+    #manualSttInput:focus { outline: none; border-color: var(--brand); }
     #manualApplyBtn {
       flex: none; padding: 8px 12px; border: 0; border-radius: 12px;
-      background: var(--brand-blue); color: #fff; font-size: 12px; font-weight: 800; cursor: pointer;
+      background: var(--brand); color: #fff; font-size: 12px; font-weight: 800; cursor: pointer;
     }
 
     /* ===== 인앱 브라우저 → 크롬으로 열기 안내 바 (인앱 UA 일 때만 표시) ===== */
@@ -630,21 +687,22 @@
   <!-- Main Wrapper -->
   <div class="yt-container w-full max-w-[1260px] mx-auto px-4 sm:px-6 py-4 sm:py-6 flex-1 flex flex-col gap-4 sm:gap-5">
 
-    <!-- 1. TOP BAR (K-딕션 배틀 by eeun · Clean Header + Challenger Selector + YouTube & Theme Toggles) -->
+    <!-- 1. TOP BAR (K-딕션 배틀 by 이은스피치랩 · Clean Header + Challenger Selector + YouTube & Theme Toggles) -->
     <header class="tb-card px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
       <!-- Brand Identity -->
       <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-2xl bg-[var(--brand-blue)] flex items-center justify-center shadow-md shadow-blue-500/20 shrink-0">
+        <div class="w-10 h-10 rounded-2xl bg-[var(--brand)] flex items-center justify-center kd-shadow-glow-sm shrink-0">
           <svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6 6 0 006-6v-1.5m-6 7.5a6 6 0 01-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 01-3-3V4.5a3 3 0 116 0v8.25a3 3 0 01-3 3z" />
           </svg>
         </div>
         <div class="min-w-0">
           <div class="flex items-center gap-2 flex-wrap">
-            <h1 class="text-lg sm:text-xl font-extrabold tracking-tight" style="color: var(--ink-primary)">K-딕션 배틀 by eeun</h1>
-            <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-[var(--brand-light-bg)] text-[var(--brand-light-text)] dark:bg-blue-500/20 dark:text-blue-300">K-DICTION</span>
+            <h1 class="text-base sm:text-xl font-extrabold tracking-tight" style="color: var(--ink-primary)">K-딕션 배틀 by 이은스피치랩</h1>
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-[var(--brand-tint)] text-[var(--brand-tint-text)] kd-dk-bg20 kd-dk-tx">K-DICTION</span>
+            <img src="img/esl-logo.png" alt="이은스피치랩" class="esl-logo" width="88" height="20" decoding="async" />
           </div>
-          <p class="text-[11px] font-medium" style="color: var(--ink-muted)"><span class="bi-en">K-Diction Battle by eeun</span> · 한국어 발음·딕션 정밀 측정 스튜디오</p>
+          <p class="text-[11px] font-medium" style="color: var(--ink-muted)"><span class="bi-en">K-Diction Battle by 이은스피치랩</span> · 한국어 발음·딕션 정밀 측정 스튜디오</p>
         </div>
       </div>
 
@@ -669,19 +727,19 @@
         </div>
 
         <!-- YouTube 16:9 Broadcast Mode Toggle -->
-        <button id="ytModeToggle" title="YouTube 16:9 Mode / 유튜브 촬영 모드" class="tb-subtle hover:border-[var(--brand-blue)] transition rounded-xl px-3 py-2 text-xs font-bold flex items-center gap-1.5" style="color: var(--ink-secondary)">
+        <button id="ytModeToggle" title="YouTube 16:9 Mode / 유튜브 촬영 모드" class="tb-subtle hover:border-[var(--brand)] transition rounded-xl px-3 py-2 text-xs font-bold flex items-center gap-1.5" style="color: var(--ink-secondary)">
           <span class="w-2 h-2 rounded-full bg-[#F04452]"></span>
           <span>유튜브 촬영 모드 <span class="bi-en">· YouTube 16:9</span></span>
         </button>
 
         <!-- Theme Switch (스튜디오 다크 / 라이트 모드) -->
-        <button id="themeToggleBtn" title="Theme / 테마" class="tb-subtle hover:border-[var(--brand-blue)] transition rounded-xl px-3 py-2 text-xs font-bold flex items-center gap-1.5" style="color: var(--ink-secondary)">
+        <button id="themeToggleBtn" title="Theme / 테마" class="tb-subtle hover:border-[var(--brand)] transition rounded-xl px-3 py-2 text-xs font-bold flex items-center gap-1.5" style="color: var(--ink-secondary)">
           <span id="themeIcon">🌙</span>
           <span id="themeLabel">스튜디오 다크</span>
         </button>
 
         <!-- Sound FX Mute Toggle -->
-        <button id="soundToggleBtn" aria-label="효과음 켜기/끄기 · Sound FX" title="효과음 켜기/끄기 · Sound FX" class="tb-subtle hover:border-[var(--brand-blue)] transition rounded-xl p-2 text-[var(--brand-blue)]">
+        <button id="soundToggleBtn" aria-label="효과음 켜기/끄기 · Sound FX" title="효과음 켜기/끄기 · Sound FX" class="tb-subtle hover:border-[var(--brand)] transition rounded-xl p-2 text-[var(--brand)]">
           <svg id="soundOnIcon" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z" />
           </svg>
@@ -695,22 +753,22 @@
     <!-- 2. CATEGORY PILL TABS ("챌린지 / 자유훈련 / 내 문장 읽기") -->
     <nav class="flex items-center justify-between gap-3 flex-wrap">
       <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5">
-        <button data-cat="battle" title="K-Diction Battle — Level 1~4, 8 sentences" class="cat-tab shrink-0 px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold transition bg-[var(--brand-blue)] text-white shadow-sm shadow-blue-500/25">
+        <button data-cat="battle" title="K-Diction Battle — Level 1~4, 8 sentences" class="cat-tab shrink-0 px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold transition bg-[var(--brand)] text-white kd-shadow-glow">
           K-딕션 배틀 · Level 1–4
         </button>
-        <button data-cat="news" title="News &amp; Numbers" class="cat-tab shrink-0 px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold transition tb-card hover:border-[var(--brand-blue)]" style="color: var(--ink-secondary)">
+        <button data-cat="news" title="News &amp; Numbers" class="cat-tab shrink-0 px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold transition tb-card hover:border-[var(--brand)]" style="color: var(--ink-secondary)">
           뉴스·숫자 정밀
         </button>
-        <button data-cat="nouns" title="Proper Nouns" class="cat-tab shrink-0 px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold transition tb-card hover:border-[var(--brand-blue)]" style="color: var(--ink-secondary)">
+        <button data-cat="nouns" title="Proper Nouns" class="cat-tab shrink-0 px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold transition tb-card hover:border-[var(--brand)]" style="color: var(--ink-secondary)">
           고유명사 마스터
         </button>
-        <button data-cat="global" title="Global Upset Challenge" class="cat-tab shrink-0 px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold transition tb-card hover:border-[var(--brand-blue)]" style="color: var(--ink-secondary)">
+        <button data-cat="global" title="Global Upset Challenge" class="cat-tab shrink-0 px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold transition tb-card hover:border-[var(--brand)]" style="color: var(--ink-secondary)">
           글로벌 역전 챌린지
         </button>
-        <button data-cat="diction" title="Advanced Diction" class="cat-tab shrink-0 px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold transition tb-card hover:border-[var(--brand-blue)]" style="color: var(--ink-secondary)">
+        <button data-cat="diction" title="Advanced Diction" class="cat-tab shrink-0 px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold transition tb-card hover:border-[var(--brand)]" style="color: var(--ink-secondary)">
           고난도 발음·딕션
         </button>
-        <button data-cat="custom" title="My Sentence — type your own" class="cat-tab shrink-0 px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold transition tb-card hover:border-[var(--brand-blue)]" style="color: var(--ink-secondary)">
+        <button data-cat="custom" title="My Sentence — type your own" class="cat-tab shrink-0 px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold transition tb-card hover:border-[var(--brand)]" style="color: var(--ink-secondary)">
           내 문장 읽기 · 직접 입력
         </button>
       </div>
@@ -733,8 +791,8 @@
         <input id="customScriptInput" type="text"
           placeholder="한국어 문장을 입력하거나 붙여넣으세요 · Type any Korean sentence (예: 2027년 서울 광화문광장에서 만나요)"
           aria-label="한국어 문장 입력 · Type any Korean sentence"
-          class="flex-1 tb-subtle rounded-2xl px-4 py-3 text-sm sm:text-base font-medium focus:outline-none focus:border-[var(--brand-blue)]" style="color: var(--ink-primary)" />
-        <button id="applyCustomBtn" class="px-6 py-3 rounded-2xl bg-[var(--brand-blue)] hover:bg-[var(--brand-blue-hover)] text-white font-bold text-sm transition shrink-0">
+          class="flex-1 tb-subtle rounded-2xl px-4 py-3 text-sm sm:text-base font-medium focus:outline-none focus:border-[var(--brand)]" style="color: var(--ink-primary)" />
+        <button id="applyCustomBtn" class="px-6 py-3 rounded-2xl bg-[var(--brand)] hover:bg-[var(--brand-hover)] text-white font-bold text-sm transition shrink-0">
           문장 적용하기 <span class="bi-en">· Apply</span>
         </button>
       </div>
@@ -753,19 +811,19 @@
             <div class="flex items-center justify-between gap-2 flex-wrap">
               <div class="flex items-baseline gap-1.5 min-w-0 flex-wrap">
                 <span class="text-[11px] font-extrabold" style="color: var(--ink-muted)">실시간 점수</span>
-                <span id="hudScore" class="text-2xl font-black tabular-nums leading-none" style="color: var(--brand-blue)">0</span>
+                <span id="hudScore" class="text-2xl font-black tabular-nums leading-none" style="color: var(--brand)">0</span>
                 <span class="text-xs font-extrabold" style="color: var(--ink-muted)">점</span>
                 <span id="hudCombo" class="ml-1 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-extrabold tabular-nums" aria-live="off">🔥 COMBO 0</span>
               </div>
               <button id="demoBtn" type="button" class="hud-btn" aria-pressed="false" title="마이크 없이 현재 문장을 읽히듯 시연 · Game scoring demo">🎮 게임 채점 데모</button>
             </div>
             <div class="flex items-center gap-3 flex-wrap text-[11px] font-extrabold" style="color: var(--ink-secondary)">
-              <span class="inline-flex items-center gap-1.5"><span class="hud-dot" style="background:#3182F6"></span>정답 <span id="hudOk" class="tabular-nums">0</span></span>
+              <span class="inline-flex items-center gap-1.5"><span class="hud-dot" style="background:var(--dot-ok)"></span>정답 <span id="hudOk" class="tabular-nums">0</span></span>
               <span class="inline-flex items-center gap-1.5"><span class="hud-dot" style="background:#F04452"></span>오답 <span id="hudBad" class="tabular-nums">0</span></span>
-              <span class="inline-flex items-center gap-1.5"><span class="hud-dot" style="background:#94a3b8"></span>남음 <span id="hudRest" class="tabular-nums">0</span></span>
+              <span class="inline-flex items-center gap-1.5"><span class="hud-dot" style="background:var(--ink-rest)"></span>남음 <span id="hudRest" class="tabular-nums">0</span></span>
             </div>
-            <div class="w-full h-2 rounded-full overflow-hidden" style="background: rgba(148,163,184,.22)">
-              <div id="hudBar" class="h-full rounded-full transition-all duration-300" style="width: 0%; background: linear-gradient(90deg, var(--brand-blue), var(--brand-blue-2))"></div>
+            <div class="w-full h-2 rounded-full overflow-hidden" style="background: var(--ink-rest-track)">
+              <div id="hudBar" class="h-full rounded-full transition-all duration-300" style="width: 0%; background: linear-gradient(90deg, var(--brand), var(--brand-2))"></div>
             </div>
           </div>
 
@@ -801,7 +859,7 @@
               한글 읽기 · <span class="bi-en">Read aloud — pronunciation hint right under each word</span>
             </p>
             <div id="battleMeta" class="hidden flex-col items-center gap-1 mb-2">
-              <span id="battleLevelBadge" class="px-3 py-1 rounded-full text-[11px] font-extrabold bg-[var(--brand-light-bg)] text-[var(--brand-light-text)] border border-blue-200 dark:bg-blue-500/20 dark:text-blue-300 dark:border-blue-500/30"></span>
+              <span id="battleLevelBadge" class="px-3 py-1 rounded-full text-[11px] font-extrabold bg-[var(--brand-tint)] text-[var(--brand-tint-text)] border kd-bd-brand kd-dk-bg20 kd-dk-tx kd-dk-bd"></span>
               <p id="battleLevelTitle" class="text-[11px] sm:text-xs font-bold" style="color: var(--ink-secondary)"></p>
             </div>
             <div id="teleprompterWords" class="text-[24px] sm:text-[29px] lg:text-[32px] leading-[1.7] tracking-tight break-keep flex flex-wrap justify-center items-start">
@@ -816,13 +874,13 @@
 
             <!-- K-딕션 배틀: 핵심 함정 태그(접이식 칩) -->
             <details id="trapBox" class="hidden mt-3 text-left rounded-2xl tb-subtle px-4 py-3">
-              <summary class="cursor-pointer text-xs font-extrabold" style="color: var(--brand-blue)">핵심 함정 <span id="trapCount"></span> · Checkpoints</summary>
+              <summary class="cursor-pointer text-xs font-extrabold" style="color: var(--brand)">핵심 함정 <span id="trapCount"></span> · Checkpoints</summary>
               <div id="trapChips" class="flex flex-wrap gap-1.5 mt-2.5"></div>
             </details>
 
             <!-- AI 주요 오류 유형 안내 -->
             <details id="errorGuide" class="hidden mt-2 text-left rounded-2xl tb-subtle px-4 py-3">
-              <summary class="cursor-pointer text-xs font-extrabold" style="color: var(--brand-blue)">AI 주요 오류 유형 · Why AI mishears these</summary>
+              <summary class="cursor-pointer text-xs font-extrabold" style="color: var(--brand)">AI 주요 오류 유형 · Why AI mishears these</summary>
               <div class="mt-2.5 overflow-x-auto">
                 <table class="w-full text-[11px] sm:text-xs" style="color: var(--ink-secondary)">
                   <thead>
@@ -859,10 +917,10 @@
               </div>
 
               <!-- 5-Second Pause Tolerance Countdown -->
-              <div id="silenceWrap" class="hidden items-center gap-2 text-[11px] font-bold text-[var(--brand-blue)]">
+              <div id="silenceWrap" class="hidden items-center gap-2 text-[11px] font-bold text-[var(--brand)]">
                 <span>침묵 감지 · 자동 종료</span>
-                <div class="w-16 h-1.5 rounded-full bg-blue-100 dark:bg-slate-700 overflow-hidden">
-                  <div id="silenceBar" class="h-full bg-[var(--brand-blue)] transition-all duration-100" style="width: 0%"></div>
+                <div class="w-16 h-1.5 rounded-full kd-track dark:bg-slate-700 overflow-hidden">
+                  <div id="silenceBar" class="h-full bg-[var(--brand)] transition-all duration-100" style="width: 0%"></div>
                 </div>
                 <span id="silenceSec" class="font-mono tabular-nums">5.0s</span>
               </div>
@@ -892,7 +950,7 @@
 
             <!-- Live Interim STT Strip -->
             <div class="flex items-start gap-2 pt-2 border-t border-slate-200/70 dark:border-slate-700/60 min-h-[28px]">
-              <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-[var(--brand-light-bg)] text-[var(--brand-light-text)] dark:bg-blue-500/20 dark:text-blue-300 shrink-0 mt-0.5">실시간 인식</span>
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-[var(--brand-tint)] text-[var(--brand-tint-text)] kd-dk-bg20 kd-dk-tx shrink-0 mt-0.5">실시간 인식</span>
               <p id="liveSttPreview" class="flex-1 min-w-0 text-xs sm:text-sm font-medium leading-relaxed" style="color: var(--ink-secondary); overflow-wrap: anywhere;">
                 아래 버튼을 누르거나 Space 키를 눌러 또렷하게 읽어보세요. · Tap Start or press Space.
               </p>
@@ -913,7 +971,7 @@
 
           <!-- Analyzing Overlay -->
           <div id="analyzingOverlay" class="hidden absolute inset-0 bg-white/85 dark:bg-slate-950/85 backdrop-blur-sm z-20 flex flex-col items-center justify-center gap-3">
-            <div class="w-11 h-11 rounded-full border-4 border-blue-100 border-t-[#3182F6] animate-spin"></div>
+            <div class="w-11 h-11 rounded-full border-4 kd-spin-ring animate-spin"></div>
             <p class="text-base font-extrabold" style="color: var(--ink-primary)">AI 딕션 코치가 발음을 분석 중입니다... <span class="bi-en">Analyzing…</span></p>
             <p class="text-xs font-medium" style="color: var(--ink-muted)">숫자·고유명사 정합성과 음절별 또렷함을 정밀 계산하고 있어요</p>
           </div>
@@ -928,13 +986,13 @@
               <div class="relative w-28 h-28 flex items-center justify-center shrink-0">
                 <svg class="w-full h-full" viewBox="0 0 120 120">
                   <defs>
-                    <linearGradient id="kdBlueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" style="stop-color: var(--brand-blue)" />
-                      <stop offset="100%" style="stop-color: var(--brand-blue-2)" />
+                    <linearGradient id="kdScoreGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" style="stop-color: var(--brand)" />
+                      <stop offset="100%" style="stop-color: var(--brand-2)" />
                     </linearGradient>
                   </defs>
-                  <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(148,163,184,0.18)" stroke-width="10" />
-                  <circle id="scoreRing" class="score-ring-circle" cx="60" cy="60" r="50" fill="none" stroke="url(#kdBlueGrad)" stroke-width="10" stroke-linecap="round"
+                  <circle cx="60" cy="60" r="50" fill="none" class="kd-ring-track" stroke="rgba(148,163,184,0.18)" stroke-width="10" />
+                  <circle id="scoreRing" class="score-ring-circle" cx="60" cy="60" r="50" fill="none" stroke="url(#kdScoreGrad)" stroke-width="10" stroke-linecap="round"
                     stroke-dasharray="314.16" stroke-dashoffset="314.16" />
                 </svg>
                 <div class="absolute inset-0 flex flex-col items-center justify-center">
@@ -946,14 +1004,14 @@
               <!-- Tier Badge & Highlight -->
               <div>
                 <div class="flex flex-wrap items-center gap-2">
-                  <span id="tierBadge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-[var(--brand-light-bg)] text-[var(--brand-light-text)] dark:bg-blue-500/20 dark:text-blue-300">S+ 아나운서</span>
+                  <span id="tierBadge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-[var(--brand-tint)] text-[var(--brand-tint-text)] kd-dk-bg20 kd-dk-tx">S+ 아나운서</span>
                   <span id="highlightBadge" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#ECFDF5] text-[#059669] dark:bg-emerald-500/20 dark:text-emerald-300">완벽한 숫자 전달</span>
                 </div>
                 <p id="engineLabel" class="text-[11px] font-semibold mt-2" style="color: var(--ink-muted)">GEMINI 2.5 AI PRECISION ENGINE</p>
 
                 <!-- Result Card Buttons: Full card overlay -->
                 <div class="flex flex-wrap items-center gap-2 mt-3">
-                  <button id="openYtOverlayBtn" class="px-3.5 py-1.5 rounded-xl bg-[#191F28] dark:bg-white text-white dark:text-[#191F28] text-xs font-bold flex items-center gap-1.5 hover:opacity-90 transition">
+                  <button id="openYtOverlayBtn" class="px-3.5 py-1.5 rounded-xl bg-[#2A2421] dark:bg-white text-white dark:text-[#2A2421] text-xs font-bold flex items-center gap-1.5 hover:opacity-90 transition">
                     <span>📺</span>
                     <span>결과 카드 크게 보기 <span class="bi-en">· Full card</span></span>
                   </button>
@@ -962,10 +1020,10 @@
             </div>
           </div>
 
-          <!-- Refined Recognized Output Card (Numbers as Blue Chips, Proper Nouns as Indigo Badges) -->
+          <!-- Refined Recognized Output Card (Numbers as Gold-Amber Chips, Proper Nouns as Olive-Gold Badges) -->
           <div class="tb-subtle rounded-2xl p-4 sm:p-5 flex flex-col gap-2">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-extrabold text-[var(--brand-blue)]">정제된 음성 인식 결과 <span class="bi-en">· Recognized</span></span>
+              <span class="text-xs font-extrabold text-[var(--brand)]">정제된 음성 인식 결과 <span class="bi-en">· Recognized</span></span>
               <div class="flex items-center gap-2 text-[11px] font-semibold" style="color: var(--ink-muted)">
                 <span class="inline-flex items-center gap-1"><span class="ent-dot ent-dot-num"></span>숫자 자동 변환</span>
                 <span class="inline-flex items-center gap-1"><span class="ent-dot ent-dot-noun"></span>고유명사 보존</span>
@@ -983,7 +1041,7 @@
             <div id="wordBreakdownGrid" class="flex flex-wrap gap-2"></div>
 
             <!-- Interactive Detail Tip Box -->
-            <div id="wordDetailTip" class="hidden rounded-2xl p-3.5 bg-[var(--brand-light-bg)] dark:bg-blue-500/15 border border-blue-200/70 dark:border-blue-500/30 text-xs sm:text-sm font-semibold text-[var(--brand-light-text)] dark:text-blue-200 animate-fade-up"></div>
+            <div id="wordDetailTip" class="hidden rounded-2xl p-3.5 bg-[var(--brand-tint)] kd-dk-bg15 border kd-bd-brand-soft kd-dk-bd text-xs sm:text-sm font-semibold text-[var(--brand-tint-text)] kd-dk-tx animate-fade-up"></div>
           </div>
 
           <!-- 왜 틀렸는지 · 어떻게 발음하는지 (오답·누락 어절별 설명 카드 + 표준발음 듣기) -->
@@ -1000,10 +1058,10 @@
             <div class="tb-subtle rounded-2xl p-3.5">
               <div class="flex justify-between text-xs font-bold mb-1.5">
                 <span style="color: var(--ink-secondary)">발음 정확도</span>
-                <span id="mAccVal" class="text-[var(--brand-blue)] tabular-nums">0%</span>
+                <span id="mAccVal" class="text-[var(--brand)] tabular-nums">0%</span>
               </div>
               <div class="w-full h-2 rounded-full bg-slate-200/80 dark:bg-slate-700 overflow-hidden">
-                <div id="mAccBar" class="h-full bg-[var(--brand-blue)] rounded-full transition-all duration-700" style="width: 0%"></div>
+                <div id="mAccBar" class="h-full bg-[var(--brand)] rounded-full transition-all duration-700" style="width: 0%"></div>
               </div>
             </div>
 
@@ -1020,38 +1078,38 @@
             <div class="tb-subtle rounded-2xl p-3.5">
               <div class="flex justify-between text-xs font-bold mb-1.5">
                 <span style="color: var(--ink-secondary)">말하기 속도 (적정 4.0~5.5 음절/초)</span>
-                <span id="mSpdVal" class="text-indigo-500 tabular-nums">0.0 음절/초</span>
+                <span id="mSpdVal" class="kd-accent2-text tabular-nums">0.0 음절/초</span>
               </div>
               <div class="w-full h-2 rounded-full bg-slate-200/80 dark:bg-slate-700 overflow-hidden">
-                <div id="mSpdBar" class="h-full bg-indigo-500 rounded-full transition-all duration-700" style="width: 0%"></div>
+                <div id="mSpdBar" class="h-full kd-accent2-bg rounded-full transition-all duration-700" style="width: 0%"></div>
               </div>
             </div>
 
             <div class="tb-subtle rounded-2xl p-3.5">
               <div class="flex justify-between text-xs font-bold mb-1.5">
                 <span style="color: var(--ink-secondary)">숫자·고유명사 인식률</span>
-                <span id="mEntVal" class="text-[var(--brand-blue)] tabular-nums">0%</span>
+                <span id="mEntVal" class="text-[var(--brand)] tabular-nums">0%</span>
               </div>
               <div class="w-full h-2 rounded-full bg-slate-200/80 dark:bg-slate-700 overflow-hidden">
-                <div id="mEntBar" class="h-full bg-[var(--brand-blue)] rounded-full transition-all duration-700" style="width: 0%"></div>
+                <div id="mEntBar" class="h-full bg-[var(--brand)] rounded-full transition-all duration-700" style="width: 0%"></div>
               </div>
             </div>
           </div>
 
           <!-- AI Speech Coach Summary -->
-          <div class="rounded-2xl p-4 bg-[var(--brand-light-bg)] dark:bg-blue-500/10 border border-blue-200/70 dark:border-blue-500/20">
+          <div class="rounded-2xl p-4 bg-[var(--brand-tint)] kd-dk-bg10 border kd-bd-brand-soft kd-dk-bd">
             <div class="flex items-center gap-2 mb-1">
-              <span class="text-xs font-extrabold text-[var(--brand-light-text)] dark:text-blue-300">🎙️ AI 스피치 코치 총평 <span class="bi-en">· Coach summary</span></span>
+              <span class="text-xs font-extrabold text-[var(--brand-tint-text)] kd-dk-tx">🎙️ AI 스피치 코치 총평 <span class="bi-en">· Coach summary</span></span>
             </div>
             <p id="coachSummaryText" class="text-sm font-semibold leading-relaxed" style="color: var(--ink-primary)"></p>
           </div>
 
           <!-- Bottom Actions -->
           <div class="flex flex-wrap items-center justify-between gap-2.5 pt-1">
-            <button id="retryBtn" class="px-5 py-2.5 rounded-xl tb-subtle hover:border-[var(--brand-blue)] text-sm font-bold transition" style="color: var(--ink-primary)">
+            <button id="retryBtn" class="px-5 py-2.5 rounded-xl tb-subtle hover:border-[var(--brand)] text-sm font-bold transition" style="color: var(--ink-primary)">
               다시 도전하기 <span class="bi-en">· Retry</span>
             </button>
-            <button id="nextFromResultBtn" class="px-5 py-2.5 rounded-xl bg-[var(--brand-blue)] hover:bg-[var(--brand-blue-hover)] text-white text-sm font-bold transition">
+            <button id="nextFromResultBtn" class="px-5 py-2.5 rounded-xl bg-[var(--brand)] hover:bg-[var(--brand-hover)] text-white text-sm font-bold transition">
               다음 문장 도전 <span class="bi-en">· Next</span> →
             </button>
           </div>
@@ -1072,12 +1130,12 @@
         </div>
 
         <!-- GLOBAL UPSET CELEBRATION BANNER -->
-        <div id="globalUpsetBanner" class="hidden rounded-2xl p-3.5 bg-gradient-to-r from-[var(--brand-blue)] to-indigo-600 text-white shadow-md shadow-blue-500/25 animate-fade-up">
+        <div id="globalUpsetBanner" class="hidden rounded-2xl p-3.5 bg-gradient-to-r from-[var(--brand)] to-[var(--grad-2)] text-white kd-shadow-glow animate-fade-up">
           <div class="flex items-center gap-2">
             <span class="text-xl">🔥</span>
             <div>
               <p class="text-xs font-black tracking-wide uppercase">GLOBAL UPSET · 외국인 역전!</p>
-              <p id="upsetSubText" class="text-[11px] text-blue-100 font-medium mt-0.5">외국인 도전자가 한국인 최고 기록을 넘었습니다!</p>
+              <p id="upsetSubText" class="text-[11px] kd-upset-sub font-medium mt-0.5">외국인 도전자가 한국인 최고 기록을 넘었습니다!</p>
             </div>
           </div>
         </div>
@@ -1085,12 +1143,12 @@
         <!-- Head-to-Head Comparison Bar (한국인 최고 vs 외국인 최고) -->
         <div class="tb-subtle rounded-2xl p-3.5 flex flex-col gap-2">
           <div class="flex items-center justify-between text-xs font-extrabold">
-            <span class="text-[var(--brand-blue)]" title="Korea best">🇰🇷 한국인 최고 <span id="topKrScore" class="tabular-nums">0.0</span></span>
-            <span class="text-indigo-500" title="Global best">🌍 외국인 최고 <span id="topGlobalScore" class="tabular-nums">0.0</span></span>
+            <span class="text-[var(--brand)]" title="Korea best">🇰🇷 한국인 최고 <span id="topKrScore" class="tabular-nums">0.0</span></span>
+            <span class="kd-accent2-text" title="Global best">🌍 외국인 최고 <span id="topGlobalScore" class="tabular-nums">0.0</span></span>
           </div>
           <div class="w-full h-2.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden flex">
-            <div id="h2hKrBar" class="h-full bg-[var(--brand-blue)] transition-all duration-700" style="width: 50%"></div>
-            <div id="h2hGlobalBar" class="h-full bg-indigo-500 transition-all duration-700" style="width: 50%"></div>
+            <div id="h2hKrBar" class="h-full bg-[var(--brand)] transition-all duration-700" style="width: 50%"></div>
+            <div id="h2hGlobalBar" class="h-full kd-accent2-bg transition-all duration-700" style="width: 50%"></div>
           </div>
         </div>
 
@@ -1130,10 +1188,10 @@
 
       <div class="flex items-center justify-between gap-3 mb-6 pt-9 sm:pt-0 sm:pr-36">
         <div class="flex items-center gap-2 min-w-0">
-          <span class="w-2.5 h-2.5 rounded-full bg-[var(--brand-blue)] shrink-0"></span>
-          <span class="text-xs font-extrabold tracking-wider text-[var(--brand-blue)] uppercase">K-딕션 배틀 by eeun · OFFICIAL RESULT</span>
+          <span class="w-2.5 h-2.5 rounded-full bg-[var(--brand)] shrink-0"></span>
+          <span class="text-xs font-extrabold tracking-wider text-[var(--brand)] uppercase">K-딕션 배틀 by 이은스피치랩 · OFFICIAL RESULT</span>
         </div>
-        <span id="ytCatBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-[var(--brand-light-bg)] text-[var(--brand-light-text)] dark:bg-blue-500/20 dark:text-blue-300">뉴스·숫자 정밀</span>
+        <span id="ytCatBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-[var(--brand-tint)] text-[var(--brand-tint-text)] kd-dk-bg20 kd-dk-tx">뉴스·숫자 정밀</span>
       </div>
 
       <div class="flex flex-col sm:flex-row items-center justify-between gap-6 py-5 border-y border-slate-200/70 dark:border-slate-700/60">
@@ -1142,13 +1200,13 @@
           <div>
             <p class="text-xs font-bold uppercase tracking-wider" style="color: var(--ink-muted)">CHALLENGER</p>
             <h2 id="ytName" class="text-3xl sm:text-4xl font-black tracking-tight" style="color: var(--ink-primary)">김민수</h2>
-            <span id="ytTier" class="inline-block mt-2 px-3 py-1 rounded-full text-xs font-extrabold bg-[var(--brand-light-bg)] text-[var(--brand-light-text)] dark:bg-blue-500/20 dark:text-blue-300">S+ 아나운서</span>
+            <span id="ytTier" class="inline-block mt-2 px-3 py-1 rounded-full text-xs font-extrabold bg-[var(--brand-tint)] text-[var(--brand-tint-text)] kd-dk-bg20 kd-dk-tx">S+ 아나운서</span>
           </div>
         </div>
 
         <div class="text-center sm:text-right">
           <p class="text-xs font-bold uppercase tracking-wider" style="color: var(--ink-muted)">PRECISION SCORE</p>
-          <p id="ytScore" class="text-6xl sm:text-7xl font-black tracking-tighter text-[var(--brand-blue)] tabular-nums">96.4</p>
+          <p id="ytScore" class="text-6xl sm:text-7xl font-black tracking-tighter text-[var(--brand)] tabular-nums">96.4</p>
         </div>
       </div>
 
@@ -1622,7 +1680,7 @@
         const box = document.getElementById('toastContainer');
         const t = document.createElement('div');
         const styles = {
-          info: 'bg-[#191F28] text-white border-slate-700',
+          info: 'bg-[#2A2421] text-white border-slate-700',
           success: 'bg-[#059669] text-white border-emerald-500',
           error: 'bg-[#F04452] text-white border-rose-400'
         };
@@ -2018,7 +2076,7 @@
         el.trapChips.innerHTML = '';
         traps.forEach(t => {
           const chip = document.createElement('span');
-          chip.className = 'px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-bold bg-[var(--brand-light-bg)] text-[var(--brand-light-text)] dark:bg-blue-500/20 dark:text-blue-300';
+          chip.className = 'px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-bold bg-[var(--brand-tint)] text-[var(--brand-tint-text)] kd-dk-bg20 kd-dk-tx';
           chip.textContent = `${t.w} [${t.p}]`;
           el.trapChips.appendChild(chip);
         });
@@ -2044,7 +2102,7 @@
           const wrap = document.createElement('span');
           let cls = 'eojeol-item ';
           if (activeIdx === -1) {
-            // Standby state: highlight first word as active, second word as light-blue next preview
+            // Standby state: highlight first word as active, second word as next preview
             if (i === 0) cls += 'eojeol-active';
             else if (i === 1) cls += 'eojeol-next';
             else cls += 'eojeol-future';
@@ -2087,7 +2145,7 @@
           // Standard pronunciation hint badge below tricky words
           if (state.showPronHint && script.hints && script.hints[word]) {
             const hintSpan = document.createElement('span');
-            hintSpan.className = 'mt-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-[var(--brand-light-bg)] text-[var(--brand-light-text)] dark:bg-blue-500/20 dark:text-blue-300 leading-none';
+            hintSpan.className = 'mt-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-[var(--brand-tint)] text-[var(--brand-tint-text)] kd-dk-bg20 kd-dk-tx leading-none';
             hintSpan.textContent = script.hints[word];
             wrap.appendChild(hintSpan);
           }
@@ -2431,7 +2489,7 @@
           const bh = Math.max(h * 0.12, amp * h * 0.88);
           const x = i * gap + (gap - barW) / 2;
           const y = (h - bh) / 2;
-          ctx.fillStyle = amp > 0.55 ? (state.darkMode ? '#e3cf8f' : '#3182F6') : (state.darkMode ? '#8a7a4a' : '#93C5FD');
+          ctx.fillStyle = amp > 0.55 ? (state.darkMode ? '#e3cf8f' : '#B8432B') : (state.darkMode ? '#8a7a4a' : '#E0A18D');
           ctx.beginPath();
           ctx.roundRect(x, y, barW, bh, barW / 2);
           ctx.fill();
@@ -2630,7 +2688,7 @@
         const barCount = 42;
         const gap = w / barCount;
         const barW = Math.max(3, gap * 0.45);
-        ctx.fillStyle = state.darkMode ? 'rgba(217, 194, 122, 0.22)' : 'rgba(49, 130, 246, 0.18)';
+        ctx.fillStyle = state.darkMode ? 'rgba(217, 194, 122, 0.22)' : 'rgba(184, 67, 43, 0.16)';
 
         for (let i = 0; i < barCount; i++) {
           const bh = Math.max(6, h * 0.14);
@@ -2706,7 +2764,7 @@
             const x = i * gap + (gap - barW) / 2;
             const y = (h - bh) / 2;
 
-            ctx.fillStyle = val > 0.45 ? (state.darkMode ? '#e3cf8f' : '#3182F6') : (state.darkMode ? '#8a7a4a' : '#93C5FD');
+            ctx.fillStyle = val > 0.45 ? (state.darkMode ? '#e3cf8f' : '#B8432B') : (state.darkMode ? '#8a7a4a' : '#E0A18D');
             ctx.beginPath();
             ctx.roundRect(x, y, barW, bh, barW / 2);
             ctx.fill();
@@ -2741,7 +2799,7 @@
             const bh = Math.max(h * 0.12, amp * h * 0.88);
             const x = i * gap + (gap - barW) / 2;
             const y = (h - bh) / 2;
-            ctx.fillStyle = (speaking && amp > 0.45) ? (state.darkMode ? '#e3cf8f' : '#3182F6') : (state.darkMode ? 'rgba(138, 122, 74, 0.75)' : '#93C5FD');
+            ctx.fillStyle = (speaking && amp > 0.45) ? (state.darkMode ? '#e3cf8f' : '#B8432B') : (state.darkMode ? 'rgba(138, 122, 74, 0.75)' : '#E0A18D');
             ctx.beginPath();
             ctx.roundRect(x, y, barW, bh, barW / 2);
             ctx.fill();
@@ -3879,7 +3937,7 @@
           card.innerHTML = `
             <div class="flex items-center justify-between gap-2 flex-wrap">
               <div class="flex items-center gap-2 min-w-0 flex-wrap">
-                <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold text-white shrink-0" style="background:${isMiss ? '#8b95a1' : '#F04452'}">${isMiss ? '누락' : '오답'}</span>
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold text-white shrink-0" style="background:${isMiss ? '#6F645A' : '#F04452'}">${isMiss ? '누락' : '오답'}</span>
                 <span class="text-sm font-extrabold" style="color: var(--ink-primary)">${escapeHtml(word)}</span>
               </div>
               <button type="button" class="err-tts-btn" aria-pressed="false" data-word="${escapeHtml(word)}" title="이 단어의 표준발음만 듣기 · Hear this word">🔊 표준발음</button>
@@ -3887,14 +3945,14 @@
             <div class="flex items-center gap-x-2 gap-y-1 flex-wrap text-[11px] font-bold" style="color: var(--ink-secondary)">
               <span>들린 발음 <span class="px-1.5 py-0.5 rounded-md" style="background: rgba(240,68,82,.12); color:#F04452">"${escapeHtml(heard || '인식 없음')}"</span></span>
               <span style="color: var(--ink-muted)">→</span>
-              <span>원문 <span class="px-1.5 py-0.5 rounded-md" style="background: rgba(148,163,184,.18); color: var(--ink-primary)">"${escapeHtml(word)}"</span></span>
+              <span>원문 <span class="px-1.5 py-0.5 rounded-md" style="background: rgba(122,104,88,.14); color: var(--ink-primary)">"${escapeHtml(word)}"</span></span>
             </div>
             <div class="flex flex-wrap gap-1.5">
-              ${causes.map(c => `<span class="px-2 py-0.5 rounded-full text-[10.5px] font-extrabold" style="background: var(--brand-light-bg); color: var(--brand-light-text)">● ${c.label}</span>`).join('')}
+              ${causes.map(c => `<span class="px-2 py-0.5 rounded-full text-[10.5px] font-extrabold" style="background: var(--brand-tint); color: var(--brand-tint-text)">● ${c.label}</span>`).join('')}
             </div>
             <p class="text-[11.5px] font-semibold leading-relaxed" style="color: var(--ink-secondary)">${primary.note}</p>
-            <div class="rounded-xl px-3 py-2.5 flex flex-col gap-1" style="background: var(--brand-light-bg)">
-              <p class="text-xs font-extrabold" style="color: var(--brand-light-text)">표준 발음 ${escapeHtml(info.bracket)}</p>
+            <div class="rounded-xl px-3 py-2.5 flex flex-col gap-1" style="background: var(--brand-tint)">
+              <p class="text-xs font-extrabold" style="color: var(--brand-tint-text)">표준 발음 ${escapeHtml(info.bracket)}</p>
               <p class="text-[11px] font-semibold leading-relaxed" style="color: var(--ink-secondary)">로마자 <b>${escapeHtml(info.roman)}</b> · 쉬운 영어 <b>${escapeHtml(info.eng)}</b> · カタカナ <b>${escapeHtml(info.kata)}</b></p>
               <p class="text-[11px] font-semibold leading-relaxed" style="color: var(--ink-secondary)">🗣 ${primary.tip}</p>
             </div>
@@ -3934,7 +3992,7 @@
           }
         }, 20);
 
-        // Refined Transcript with Blue Number Chips & Indigo Proper Noun Badges
+        // Refined Transcript with Gold-Amber Number Chips & Olive-Gold Proper Noun Badges
         el.refinedOutputHtml.innerHTML = highlightEntitiesHtml(res.recognizedText || '', script);
 
         // Interactive Word Breakdown
@@ -3946,7 +4004,7 @@
           if (item.status === 'ok') {
             cls += 'bg-[#ECFDF5] text-[#059669] border-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-500/30';
           } else if (item.status === 'warn') {
-            cls += 'bg-[var(--brand-light-bg)] text-[var(--brand-light-text)] border-blue-200 dark:bg-blue-500/15 dark:text-blue-300 dark:border-blue-500/30';
+            cls += 'bg-[var(--brand-tint)] text-[var(--brand-tint-text)] kd-bd-brand kd-dk-bg15 kd-dk-tx kd-dk-bd';
           } else {
             cls += 'bg-[#FFF0F1] text-[#F04452] border-rose-200 underline decoration-wavy dark:bg-rose-500/15 dark:text-rose-300 dark:border-rose-500/30';
           }
@@ -4040,19 +4098,19 @@
           const isFirst = idx === 0;
           row.className = `flex items-center justify-between gap-2.5 px-3.5 py-3 rounded-2xl border transition ${
             isFirst
-              ? 'bg-[var(--brand-light-bg)] dark:bg-blue-500/15 border-blue-200 dark:border-blue-500/30'
+              ? 'bg-[var(--brand-tint)] kd-dk-bg15 kd-bd-brand kd-dk-bd'
               : 'tb-subtle'
           }`;
           row.innerHTML = `
             <div class="flex items-center gap-2.5 min-w-0">
-              <span class="w-6 text-center text-xs font-black ${isFirst ? 'text-[var(--brand-blue)]' : 'text-slate-400'}">${idx + 1}</span>
+              <span class="w-6 text-center text-xs font-black ${isFirst ? 'text-[var(--brand)]' : 'text-slate-400'}">${idx + 1}</span>
               <span class="text-xl">${entry.flag}</span>
               <div class="min-w-0">
                 <p class="text-sm font-extrabold truncate" style="color: var(--ink-primary)">${entry.name}</p>
                 <p class="text-[11px] font-medium truncate" style="color: var(--ink-muted)">${entry.cat} · ${entry.tier}</p>
               </div>
             </div>
-            <span class="text-lg font-black tabular-nums ${isFirst ? 'text-[var(--brand-blue)]' : ''}" style="${isFirst ? '' : 'color: var(--ink-primary)'}">${entry.score.toFixed(1)}</span>
+            <span class="text-lg font-black tabular-nums ${isFirst ? 'text-[var(--brand)]' : ''}" style="${isFirst ? '' : 'color: var(--ink-primary)'}">${entry.score.toFixed(1)}</span>
           `;
           el.leaderboardList.appendChild(row);
         });
@@ -4061,7 +4119,7 @@
       // =========================================================================
       // 10. EVENT LISTENERS & INITIALIZATION
       // =========================================================================
-      const CHIP_ON = 'px-3 py-1.5 rounded-full text-xs font-bold transition bg-[var(--brand-light-bg)] text-[var(--brand-light-text)] border border-blue-200 dark:bg-blue-500/20 dark:text-blue-300 dark:border-blue-500/30';
+      const CHIP_ON = 'px-3 py-1.5 rounded-full text-xs font-bold transition bg-[var(--brand-tint)] text-[var(--brand-tint-text)] border kd-bd-brand kd-dk-bg20 kd-dk-tx kd-dk-bd';
       const CHIP_OFF = 'px-3 py-1.5 rounded-full text-xs font-bold transition tb-subtle';
       function syncHintChips() {
         el.hintChips.forEach(btn => {
@@ -4096,10 +4154,10 @@
           state.cat = btn.getAttribute('data-cat');
           state.idx = 0;
           el.catTabs.forEach(b => {
-            b.className = 'cat-tab shrink-0 px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold transition tb-card hover:border-[var(--brand-blue)]';
+            b.className = 'cat-tab shrink-0 px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold transition tb-card hover:border-[var(--brand)]';
             b.style.color = 'var(--ink-secondary)';
           });
-          btn.className = 'cat-tab shrink-0 px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold transition bg-[var(--brand-blue)] text-white shadow-sm shadow-blue-500/25';
+          btn.className = 'cat-tab shrink-0 px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold transition bg-[var(--brand)] text-white kd-shadow-glow';
           btn.style.color = '#FFFFFF';
 
           el.customScriptSection.classList.toggle('hidden', state.cat !== 'custom');
@@ -4238,7 +4296,7 @@
       el.ytModeToggle.addEventListener('click', () => {
         state.ytMode = !state.ytMode;
         document.body.classList.toggle('yt-mode', state.ytMode);
-        el.ytModeToggle.classList.toggle('border-[var(--brand-blue)]', state.ytMode);
+        el.ytModeToggle.classList.toggle('border-[var(--brand)]', state.ytMode);
         showToast(state.ytMode ? '유튜브 16:9 촬영 모드가 활성화되었습니다.' : '기본 모드로 전환되었습니다.', 'info');
       });
 
