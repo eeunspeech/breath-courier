@@ -756,6 +756,9 @@
         <button data-cat="battle" title="K-Diction Battle — Level 1~4, 8 sentences" class="cat-tab shrink-0 px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold transition bg-[var(--brand)] text-white kd-shadow-glow">
           K-딕션 배틀 · Level 1–4
         </button>
+        <button data-cat="ai19" title="AI Speech Recognition Practice — 19 sentences, Level 1~3 (쉬움·보통·어려움)" class="cat-tab shrink-0 px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold transition tb-card hover:border-[var(--brand)]" style="color: var(--ink-secondary)">
+          AI 인식 연습 19선
+        </button>
         <button data-cat="news" title="News &amp; Numbers" class="cat-tab shrink-0 px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold transition tb-card hover:border-[var(--brand)]" style="color: var(--ink-secondary)">
           뉴스·숫자 정밀
         </button>
@@ -861,6 +864,7 @@
             <div id="battleMeta" class="hidden flex-col items-center gap-1 mb-2">
               <span id="battleLevelBadge" class="px-3 py-1 rounded-full text-[11px] font-extrabold bg-[var(--brand-tint)] text-[var(--brand-tint-text)] border kd-bd-brand kd-dk-bg20 kd-dk-tx kd-dk-bd"></span>
               <p id="battleLevelTitle" class="text-[11px] sm:text-xs font-bold" style="color: var(--ink-secondary)"></p>
+              <span id="battleTagBadge" class="hidden px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300"></span>
             </div>
             <div id="teleprompterWords" class="text-[24px] sm:text-[29px] lg:text-[32px] leading-[1.7] tracking-tight break-keep flex flex-wrap justify-center items-start">
               <!-- Populated dynamically with word highlighting + .eojeol-rom reading hint -->
@@ -1298,6 +1302,163 @@
             numbers: [], properNouns: []
           }
         ],
+        // AI 인식 연습 19선 — AI 음성인식 테스트·연습 문장 19선을 난이도별 3단계로 (Level 1 쉬움 6 · 2 보통 6 · 3 어려움 7)
+        ai19: [
+          {
+            code: "1-1", level: 1, levelName: "쉬움 — 짧은 일상·기본 숫자·외래어",
+            text: "사과 3개랑 배 2개 주세요.",
+            hints: { "3개랑": "[세 개랑]", "2개": "[두 개]" },
+            traps: [{ w: "3개", p: "세 개" }, { w: "2개", p: "두 개" }],
+            notes: ["숫자 3개→세 개 · 2개→두 개", "사과·배 또렷하게 한 어절씩"],
+            numbers: ["3개랑", "2개"], properNouns: []
+          },
+          {
+            code: "1-2", level: 1, levelName: "쉬움 — 짧은 일상·기본 숫자·외래어",
+            text: "아이유 최신 노래 틀어줘.",
+            hints: { "틀어줘": "[트러줘]" },
+            traps: [{ w: "틀어줘", p: "트러줘" }],
+            notes: ["ㄹ 받침 연음 [트러줘]", "이름 '아이유' 3음절 또렷이"],
+            numbers: [], properNouns: ["아이유"]
+          },
+          {
+            code: "1-3", level: 1, levelName: "쉬움 — 짧은 일상·기본 숫자·외래어",
+            text: "유튜브에 올린 영상 조회수가 얼마예요?",
+            hints: { "유튜브에": "[유튜브에]" },
+            traps: [],
+            notes: ["외래어 '유튜브' — '유트브'로 줄이지 않기", "'조회수' ㅚ 발음 또렷이"],
+            numbers: [], properNouns: ["유튜브"]
+          },
+          {
+            code: "1-4", level: 1, levelName: "쉬움 — 짧은 일상·기본 숫자·외래어",
+            text: "삼십만 원짜리 상품이에요.",
+            hints: { "삼십만": "[삼심만]" },
+            traps: [{ w: "삼십만", p: "삼심만" }],
+            notes: ["ㅂ+ㅁ 비음화 [삼심만]", "금액 '삼십만 원' 한 호흡에 또렷하게"],
+            numbers: ["삼십만"], properNouns: []
+          },
+          {
+            code: "1-5", level: 1, levelName: "쉬움 — 짧은 일상·기본 숫자·외래어",
+            text: "3시 20분에 3층에서 만나요.",
+            hints: { "3시": "[세 시]", "20분에": "[이십뿐에]", "3층에서": "[삼층에서]" },
+            traps: [{ w: "3시", p: "세 시" }, { w: "20분", p: "이십뿐" }, { w: "3층", p: "삼층" }],
+            notes: ["시간 '3시'는 고유어 '세 시'", "'분' 앞 ㅂ→된소리 [이십뿐]", "숫자마다 한 호흡"],
+            numbers: ["3시", "20분에", "3층에서"], properNouns: []
+          },
+          {
+            code: "1-6", level: 1, levelName: "쉬움 — 짧은 일상·기본 숫자·외래어",
+            text: "2026년 1월 1일 금요일입니다.",
+            hints: { "2026년": "[이천이십융년]", "1월": "[이러월]", "1일": "[이릴]", "금요일입니다.": "[그묘이리입니다]" },
+            traps: [{ w: "2026년", p: "이천이십융년" }, { w: "1월", p: "이러월" }, { w: "1일", p: "이릴" }, { w: "금요일", p: "그묘일" }],
+            notes: ["ㄹ 연음 [이러월]·[이릴]", "'육년' ㄴ 앞 ㄱ 비음화 [이천이십융년]", "'금요일' [그묘일]"],
+            numbers: ["2026년", "1월", "1일"], properNouns: []
+          },
+          {
+            code: "2-1", level: 2, levelName: "보통 — 외래어·평음/경음/종성·중간 길이",
+            text: "스타벅스 아메리카노 톨 사이즈로 주세요.",
+            hints: { "스타벅스": "[스타벅쓰]" },
+            traps: [{ w: "스타벅스", p: "스타벅쓰" }],
+            notes: ["ㄱ+ㅅ 된소리 [스타벅쓰]", "외래어 '아메리카노' 5음절 천천히"],
+            numbers: [], properNouns: ["스타벅스"]
+          },
+          {
+            code: "2-2", level: 2, levelName: "보통 — 외래어·평음/경음/종성·중간 길이",
+            text: "팔팔하게 끓여 주세요.",
+            hints: { "끓여": "[끄려]" },
+            traps: [{ w: "끓여", p: "끄려" }],
+            notes: ["겹받침 ㅀ — ㅎ 소리 없이 [끄려]", "'팔팔하게' ㅎ 살리기"],
+            numbers: [], properNouns: []
+          },
+          {
+            code: "2-3", level: 2, levelName: "보통 — 외래어·평음/경음/종성·중간 길이",
+            text: "값이 얼마예요? 깎아주세요.",
+            hints: { "값이": "[갑씨]", "깎아주세요.": "[까까주세요]" },
+            traps: [{ w: "값이", p: "갑씨" }, { w: "깎아", p: "까까" }],
+            notes: ["겹받침 ㅄ 연음+된소리 [갑씨]", "겹받침 ㄲ 연음 [까까주세요]"],
+            numbers: [], properNouns: []
+          },
+          {
+            code: "2-4", level: 2, levelName: "보통 — 외래어·평음/경음/종성·중간 길이",
+            text: "닭고기 볶음밥이랑 김치찌개 주세요.",
+            hints: { "닭고기": "[닥꼬기]", "볶음밥이랑": "[보끔바비랑]", "김치찌개": "[김치찌개]" },
+            traps: [{ w: "닭고기", p: "닥꼬기" }, { w: "볶음밥", p: "보끔밥" }],
+            notes: ["겹받침 ㄺ → ㄱ + 된소리 [닥꼬기]", "'볶음' ㅈ→ㄲ 받침 [보끔]", "'밥이랑' 연음 [바비랑]"],
+            numbers: [], properNouns: []
+          },
+          {
+            code: "2-5", level: 2, levelName: "보통 — 외래어·평음/경음/종성·중간 길이",
+            text: "어제 산 신발이 너무 작아서 교환하러 가려고 해.",
+            hints: { "신발이": "[신바리]", "작아서": "[자가서]" },
+            traps: [{ w: "신발이", p: "신바리" }, { w: "작아서", p: "자가서" }],
+            notes: ["받침 ㄹ 연음 [신바리]", "받침 ㄱ 연음 [자가서]", "'교환' ㅘ 또렷이"],
+            numbers: [], properNouns: []
+          },
+          {
+            code: "2-6", level: 2, levelName: "보통 — 외래어·평음/경음/종성·중간 길이",
+            text: "오늘 아침에 데브 브랜치 오류 관련해서 이슈 남긴 거 봤어요?",
+            hints: { "아침에": "[아치메]", "관련해서": "[괄련해서]", "봤어요?": "[봐써요]" },
+            traps: [{ w: "관련해서", p: "괄련해서" }, { w: "봤어요", p: "봐써요" }],
+            notes: ["ㄴ+ㄹ 유음화 [괄련해서]", "'봤어요' ㅆ 연음 [봐써요]", "외래어 '데브 브랜치' 붙이지 말고 또렷이"],
+            numbers: [], properNouns: ["데브", "브랜치"]
+          },
+          {
+            code: "3-1", level: 3, levelName: "어려움 — 복합·긴 문장·사투리",
+            text: "어… 그… 저기 롯데캐슬 아파트로 가 주세요.",
+            hints: { "롯데캐슬": "[롣떼캐슬]" },
+            traps: [{ w: "롯데캐슬", p: "롣떼캐슬" }],
+            notes: ["군말 '어… 그…' 뒤 이름은 또렷하게", "롯+데 ㄷ+ㄷ 된소리 [롣떼]"],
+            numbers: [], properNouns: ["롯데캐슬"]
+          },
+          {
+            code: "3-2", level: 3, levelName: "어려움 — 복합·긴 문장·사투리",
+            text: "조용한 카페에서 아메리카노 한 잔 마시고 싶은데 근처에 어디 있어?",
+            hints: { "싶은데": "[시픈데]", "있어?": "[이써]" },
+            traps: [{ w: "싶은데", p: "시픈데" }, { w: "있어", p: "이써" }],
+            notes: ["'싶은' ㅍ 연음 [시픈]", "'있어' ㅆ 연음 [이써]", "긴 문장 — 세 토막으로 끊어 읽기"],
+            numbers: [], properNouns: []
+          },
+          {
+            code: "3-3", level: 3, levelName: "어려움 — 복합·긴 문장·사투리",
+            text: "내일 아침 비 오는지 확인해 주고, 우산 챙기라고 알려줘.",
+            hints: { "확인해": "[화긴해]" },
+            traps: [{ w: "확인해", p: "화긴해" }],
+            notes: ["'확인' ㄱ 연음 [화긴]", "쉼표 뒤에 한 호흡"],
+            numbers: [], properNouns: []
+          },
+          {
+            code: "3-4", level: 3, levelName: "어려움 — 복합·긴 문장·사투리",
+            text: "회의가 끝나고 나서 바로 점심 먹으러 가자고 했는데, 어디가 좋을까?",
+            hints: { "끝나고": "[끈나고]", "먹으러": "[머그러]", "했는데,": "[핸는데]", "좋을까?": "[조을까]" },
+            traps: [{ w: "끝나고", p: "끈나고" }, { w: "먹으러", p: "머그러" }, { w: "했는데", p: "핸는데" }],
+            notes: ["ㅌ+ㄴ 비음화 [끈나고]", "'했는데' ㅆ→ㄴ [핸는데]", "긴 문장 — 쉼표에서 한 호흡"],
+            numbers: [], properNouns: []
+          },
+          {
+            code: "3-5", level: 3, levelName: "어려움 — 복합·긴 문장·사투리",
+            text: "여기 사고 신고서를 작성해 주세요.",
+            hints: {},
+            traps: [],
+            notes: ["표준어 문장 — 같은 내용을 경상도 사투리로 바꿔 비교해 보기", "'작성해' 받침 ㄱ·ㅇ 또렷이"],
+            numbers: [], properNouns: []
+          },
+          {
+            code: "3-6", level: 3, levelName: "어려움 — 복합·긴 문장·사투리",
+            tag: "경상도 사투리",
+            text: "뭐라고 카노? 다시 한 번 말해보소.",
+            hints: {},
+            traps: [],
+            notes: ["(경상도 사투리)", "억양은 사투리 그대로, 끝소리만 또렷이", "표준어 '뭐라고 하니? 다시 한 번 말해 봐'"],
+            numbers: [], properNouns: []
+          },
+          {
+            code: "3-7", level: 3, levelName: "어려움 — 복합·긴 문장·사투리",
+            tag: "경상도 사투리",
+            text: "그라지 안 카노?",
+            hints: {},
+            traps: [],
+            notes: ["(경상도 사투리)", "표준어 '그렇지 않으냐?'"],
+            numbers: [], properNouns: []
+          }
+        ],
         news: [
           {
             text: "2027년 1월 25일 기준, 서울 삼각지역 일대 유동 인구는 전년 대비 14.8% 증가한 35만 2,400명으로 집계됐습니다.",
@@ -1466,6 +1627,7 @@
 
       const CAT_LABELS = {
         battle: "K-딕션 배틀",
+        ai19: "AI 인식 연습 19선",
         news: "뉴스·숫자 정밀",
         nouns: "고유명사 마스터",
         global: "글로벌 역전 챌린지",
@@ -1578,6 +1740,7 @@
         battleMeta: document.getElementById('battleMeta'),
         battleLevelBadge: document.getElementById('battleLevelBadge'),
         battleLevelTitle: document.getElementById('battleLevelTitle'),
+        battleTagBadge: document.getElementById('battleTagBadge'),
         trapBox: document.getElementById('trapBox'),
         trapCount: document.getElementById('trapCount'),
         trapChips: document.getElementById('trapChips'),
@@ -1871,7 +2034,11 @@
           // (a) ㅎ 계열 종성 (ㅎ · ㄶ · ㅀ)
           if (c === 'ㅎ' || c === 'ㄶ' || c === 'ㅀ') {
             const keep = c === 'ㄶ' ? 'ㄴ' : (c === 'ㅀ' ? 'ㄹ' : '');
-            if (nCho === 'ㅇ') { cur.jong = keep; continue; }
+            if (nCho === 'ㅇ') {
+              /* ㅀ + 모음: ㅎ은 소리 나지 않고 ㄹ이 다음 음절로 넘어간다 (끓여 → [끄려], 뚫어 → [뚜러]) */
+              if (c === 'ㅀ') { cur.jong = ''; next.cho = 'ㄹ'; continue; }
+              cur.jong = keep; continue;
+            }
             if (nCho === 'ㄱ') { cur.jong = keep; next.cho = 'ㅋ'; continue; }
             if (nCho === 'ㄷ') { cur.jong = keep; next.cho = 'ㅌ'; continue; }
             if (nCho === 'ㅈ') { cur.jong = keep; next.cho = 'ㅊ'; continue; }
@@ -2059,16 +2226,20 @@
       }
 
       function renderBattleGuide(script) {
-        const isBattle = state.cat === 'battle' && !!script.code;
+        const isBattle = (state.cat === 'battle' || state.cat === 'ai19') && !!script.code;
         el.battleMeta.classList.toggle('hidden', !isBattle);
         el.battleMeta.classList.toggle('flex', isBattle);
-        el.errorGuide.classList.toggle('hidden', state.cat !== 'battle');
+        el.errorGuide.classList.toggle('hidden', state.cat !== 'battle' && state.cat !== 'ai19');
         if (!isBattle) {
           el.trapBox.classList.add('hidden');
           return;
         }
         el.battleLevelBadge.textContent = `LEVEL ${script.level} · 문장 ${script.code}`;
         el.battleLevelTitle.textContent = script.levelName || '';
+        if (el.battleTagBadge) {
+          if (script.tag) { el.battleTagBadge.textContent = `(${script.tag})`; el.battleTagBadge.classList.remove('hidden'); }
+          else { el.battleTagBadge.textContent = ''; el.battleTagBadge.classList.add('hidden'); }
+        }
         const traps = script.traps || [];
         const notes = script.notes || [];
         el.trapBox.classList.toggle('hidden', traps.length + notes.length === 0);
@@ -3649,7 +3820,10 @@
           [/팔천만/g, '8천만'], [/백이십/g, '120'],
           [/이십오일/g, '25일'], [/일월/g, '1월'], [/아홉\s*시/g, '9시'],
           [/일곱\s*시/g, '7시'], [/삼십\s*분/g, '30분'], [/십일\s*번/g, '11번'],
-          [/제이/g, '제2'], [/퍼센트/g, '%']
+          [/제이/g, '제2'], [/퍼센트/g, '%'],
+          /* AI 인식 연습 19선 — 숫자로 적힌 문장을 한글 수사로 받아쓴 경우를 같은 표기로 맞춘다 */
+          [/세\s*시/g, '3시'], [/이십\s*분/g, '20분'], [/세\s*개/g, '3개'], [/두\s*개/g, '2개'],
+          [/삼층/g, '3층'], [/이천이십육\s*년/g, '2026년'], [/일일/g, '1일'], [/30만/g, '삼십만']
         ];
         map.forEach(([re, rep]) => { s = s.replace(re, rep); });
         return s;
